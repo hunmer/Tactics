@@ -1,4 +1,4 @@
-## 可独立覆盖任意 Control 的纸面装饰。三层从底到顶为花饰、内阴影、金边。
+## 可独立覆盖任意 Control 的纸面装饰。三层从底到顶为花饰、内阴影、银边。
 @tool
 class_name SrpgPaperDecor
 extends Control
@@ -45,7 +45,7 @@ func _draw() -> void:
 		var extent := Vector2.ONE * side * floral_scale
 		draw_texture_rect(FLORAL, Rect2((size - extent) * 0.5, extent), false, Color(Color.WHITE, floral_opacity))
 	if shadow_opacity > 0:
-		_draw_edge(SHADOW, 320, shadow_depth, Color(0.12, 0.06, 0.03, shadow_opacity), true)
+		_draw_edge(SHADOW, 320, shadow_depth, Color(0.07, 0.07, 0.07, shadow_opacity), true)
 	_draw_edge(GOLD, 144, gold_corner, gold_tint, false)
 
 

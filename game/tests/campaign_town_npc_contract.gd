@@ -91,7 +91,18 @@ func _run() -> void:
 		_check(foot.distance_to(shadow) < 1.0, "角色脚点对齐地面阴影")
 		_check(sprite.portrait.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "立绘不重复投影")
 	_check(not town.step(Vector2i.UP), "队长不能踩进居民格")
+	var markers = town._markers
+	var villager = town._unit_sprites[town.chapter.npcUnits[0].id]
+	_check(markers.prompt.is_visible_in_tree() and markers.prompt_target == villager, "相邻村民头顶显示互动提示")
+	var prompt: AnimatedSprite2D = markers.prompt
+	_check(prompt.sprite_frames.get_frame_count(&"default") == 45, "互动提示使用 45 张序列帧")
+	prompt.frame = 44
+	await create_timer(0.1).timeout
+	_check(prompt.is_playing() and prompt.frame < 44, "互动提示从最后一帧循环播放")
 	town.interact()
+	await process_frame
+	await process_frame
+	_check(not prompt.visible and not prompt.is_playing() and prompt.frame == 0, "交谈期间隐藏并重置互动提示")
 	var modal = main._modal_layer.get_child(0)
 	_check(modal.model.choices.is_empty(), "村民没有商店")
 	_check("麦子" in modal.find_child("DialogueText", true, false).text, "村民有专属对白")
@@ -132,13 +143,15 @@ func _run() -> void:
 	var until := Time.get_ticks_msec() + 3500
 	while not main.modal_open() and Time.get_ticks_msec() < until:
 		await process_frame
+		if town.hero.position == Vector2i(2, 1):
+			_check(markers.prompt_target == null and not markers.prompt.visible, "远离居民不显示互动提示")
 	if not main.modal_open():
 		printerr("未自动打开商人对话")
 		quit(1)
 		return
 	modal = main._modal_layer.get_child(0)
 	_check(modal.model.choices[0].id == "shop", "显示交易入口")
-	modal._choices.get_child(0).pressed.emit()
+	modal._choice_list.get_child(0).pressed.emit()
 	_check(main.srpg_screen_id() == "shop" and main._srpg_state.shop_return == "town", "进入营地商店")
 	var loading := root.get_node("LoadingScreen")
 	var transitions := []
@@ -146,6 +159,16 @@ func _run() -> void:
 	var actor = town.actor
 	main._on_srpg_action("shop.back", {})
 	_check(main.srpg_screen_id() == "town" and town.visible and town.hero.position == Vector2i(3, 1), "返回原位置")
+	await process_frame
+	await process_frame
+	# 信使在下、商人在右，返回后按原有交谈顺序选中信使。
+	_check(markers.prompt.is_visible_in_tree() and markers.prompt_target == town._unit_sprites[messenger.id], "多人相邻时提示跟随当前交谈对象")
+	town.get_node("LeftShortcuts/evolution").pressed.emit()
+	_check(main.srpg_screen_id() == "evolution" and not town.visible, "营地快捷键进入独立进化界面")
+	var evolution = main._srpg.get_view("evolution")
+	_check(not evolution._tabs.visible and not evolution._launch.visible, "进化页隐藏整备页签和出击操作")
+	evolution._back.pressed.emit()
+	_check(main.srpg_screen_id() == "town" and town.visible, "进化返回原营地")
 	main._use_facility("inventory")
 	_check(main.srpg_screen_id() == "prep" and not town.visible, "从营地打开整备")
 	_check(not ambience.chatter.playing and not ambience.water.playing, "隐藏营地停止环境音")
@@ -154,7 +177,10 @@ func _run() -> void:
 	_check(main.srpg_screen_id() == "prep" and not town.visible, "整备中的商店先返回整备")
 	main._on_srpg_action("prep.back", {})
 	_check(main.srpg_screen_id() == "town" and town.visible, "整备返回营地")
-	main._home_or_map()
+	main.show_srpg("worldmap")
+	session._last_result = {"result": "win"}
+	await main._continue_results(session)
+	_check(main.srpg_screen_id() == "town" and town.visible and session.get_last_result().is_empty(), "胜利结算返回营地")
 	_check(main._town == town and town.actor == actor and town.hero.position == Vector2i(3, 1), "复用营地、角色及原站位")
 	_check(transitions.is_empty() and not loading.is_loading_shown(), "返回已有营地不触发加载遮罩")
 	town.interact()

@@ -189,6 +189,7 @@
         {
           "speaker": "narrator",
           "emotion": "neutral",
+          "sfx": "sfx_rain_ambient",
           "text": "冷雨敲打石阶。双手反绑的[帝国降将]跪在积水里，义勇军众人围立四周，空气紧绷得一触即断。",
           "background": "bg_ch07_inner_steps_rain"
         },

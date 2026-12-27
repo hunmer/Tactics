@@ -5,7 +5,32 @@
 | 需要 | 真实用法 | 实现 |
 | --- | --- | --- |
 | 通用按钮、输入、页签、媒体和容器 | [通用画廊](../scenes/test/UIComponentGallery.tscn) · [组件契约](../tests/ui_components_contract.gd) | [Pixel 组件](components/) · [UIFactory](../scripts/ui/ui_factory.gd) |
-| 技能槽、物品格、资源条、状态、目标、光环头像、纸张装饰 | [战棋画廊](../scenes/test/gameuicomponentgallery.tscn) · [参数与预设](../scripts/scenes/game_ui_component_gallery.gd) | [SrpgUi](srpg/srpg_ui.gd) · [SrpgFrame](srpg/srpg_frame.gd) |
+| 技能槽、物品格、资源条、状态、目标、节点光环、纸张装饰 | [战棋画廊](../scenes/test/gameuicomponentgallery.tscn) · [参数与预设](../scripts/scenes/game_ui_component_gallery.gd) | [SrpgUi](srpg/srpg_ui.gd) · [SrpgFrame](srpg/srpg_frame.gd) |
+| 折带提示栏 | 战棋画廊 → 分隔与装饰 | [HintRibbon](layouts/hint_ribbon.tscn) 的 `text` 设置提示，`Accent.self_modulate` 设置折带颜色 |
+| 按键提示 | 战棋画廊 → 图标 | [KeyPrompt](layouts/key_prompt.tscn) 的 `%Key` 和 `%Caption` 设置按键与说明，`Accent.self_modulate` 设置键帽颜色 |
+| 指令牌 | 战棋画廊 → 指令牌 | [CommandTag](layouts/command_tag.tscn) · [分层素材](../assets/ui/command_tags/) |
+| 道具底板 | 战棋画廊 → 纸张装饰 → A2 / B3，可切换标准、加宽、加高 | [ItemPanel](layouts/item_panel.tscn) · [九宫格主题](theme/item_panels.tres) |
+| 花纹线 | 战棋画廊 → 纸张装饰 → 花纹线 A2 / B2 / C2 | [PaperBorder](layouts/paper_border.tscn) · [平铺单元](../assets/ui/paper_borders/) |
+| C1 星月绳结头像框 | 战棋画廊 → 星盘与法阵 | [StarMoonPortrait](layouts/star_moon_portrait.tscn) 继承光环头像。设置 `Portrait.texture` 更换头像，根节点 `self_modulate` 单独调整[边框](../assets/ui/portrait_frames/star_moon_c1.png)颜色。 |
+
+### 花纹线
+
+实例化 `res://ui/layouts/paper_border.tscn`，用 `preset` 选择银灰花格、铃花藤蔓或白银绳结。高度决定纹样大小，宽度决定平铺范围。通过 `ink_color` 调整花纹颜色，根节点的 `color` 控制纸底，设为 `Color.TRANSPARENT` 可叠在已有纸面上。
+
+### 道具底板
+
+实例化 `res://ui/layouts/item_panel.tscn`，设置 `Accent.theme_type_variation` 选择 A2 银叶藏书纸（`SilverleafPanel`，默认）或 B3 月桂窗棂（`LaurelPanel`）。调整根控件尺寸即可拉伸，`Accent.self_modulate` 单独控制底色。文案可作为根控件的另一个子节点添加。
+
+[两张原图](../assets/ui/item_panels/)按 404 × 184 导入。主题用 `region_rect` 排除黑边，固定角花，仅伸缩中段。修改导入尺寸时需同步调整取图区域和九宫格边距。
+
+### 指令牌
+
+在场景中实例化 `res://ui/layouts/command_tag.tscn`，连接 `pressed`。通过 `preset` 选择确认、返回、切换、菜单、技能、装备、物品或地图。原图按键为 1012×240，功能菜单为 1082×257。调整控件尺寸时，各层一起等比居中，空余位置保持透明。
+
+- 按键字母和文案都由 `Label` 使用系统字体绘制。`caption` 留空显示预设英文名称。`custom_icon` 可替换左侧字母或图标，清空后恢复预设。
+- `inset_color`、`plate_color`、`icon_color`、`text_color` 分别调整键帽、底板、左侧字母或图标、右侧文案。画廊的「中文文案」开关可预览文字替换，「重置」恢复初始配色和英文名称。
+
+### 通用约定
 
 - 动态通用按钮走 `UIFactory.button`，全局 `Sfx` 已负责发声。单独使用 [PixelButton](components/pixel_button.gd) 时避免叠加组件音效。未配置独立总线时走 `Master`。
 - [横向页签](components/pixel_tabs.gd) 使用原生 TabContainer 信号。[竖向页签](components/pixel_tabs_vertical.gd) 的真实页容器在 `tabs`。单值选择用 `PixelOptionButton`，动作菜单用 `PixelDropdown`。

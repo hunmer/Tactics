@@ -5,6 +5,8 @@ signal member_selected(unit_id: String)
 const Riding = preload("res://scripts/characters/riding_frames.gd")
 const PARTY_LIMIT := CampaignRoster.TOWN_PARTY_LIMIT
 var members: Array = []
+# 换装保存需要完整队列，仅隐藏整备中尚未到场的角色。
+var hidden_members: Dictionary = {}
 var studio_preview := false
 var require_flight := false
 var _ride_look: StringName
@@ -177,7 +179,7 @@ func _refresh() -> void:
 		if u.townFollow:
 			count += 1
 		if u.townLeader:
-			captain = u.name
+			captain = "—" if str(u.id) in hidden_members else u.name
 		roles.set_item_text(i, u.name + (" · 队长" if u.townLeader else (" · 跟随" if u.townFollow else "")))
 	_followers = CampaignRoster.town_followers(members)
 	_show_order()
@@ -217,6 +219,7 @@ func _show_order() -> void:
 	for i in _slots.size():
 		var slot := _slots[i]
 		slot.disabled = i >= _followers.size()
+		slot.visible = slot.disabled or str(_followers[i].id) not in hidden_members
 		if slot.disabled:
 			slot.text = "   %d   空位" % (i + 1)
 			slot.tooltip_text = ""

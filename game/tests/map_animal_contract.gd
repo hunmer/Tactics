@@ -47,6 +47,8 @@ func _run() -> void:
 		root.add_child(animal)
 		check(animal.setup(id, start, renderer, reserved), id + " 初始化")
 		_check_material(animal, animal._idle_normal)
+		if id == "frog":
+			check(is_zero_approx(animal.get_item_rect().position.y), "青蛙待机帧底边贴地")
 		var key := "%d,%d" % [end.x, end.y]
 		renderer.grid.building_cells[key] = "house"
 		animal._choose_step(2147483647)
@@ -60,14 +62,18 @@ func _run() -> void:
 				check(img.get_region(Rect2i(p, size)).get_used_rect().has_area(), sheet.resource_path + str(i))
 		animal._process(2.0)
 		_check_material(animal, animal._move_normal)
+		if id == "frog":
+			check(is_zero_approx(animal.get_item_rect().position.y), "青蛙起跳帧底边贴地")
 		check(animal.target == end and reserved.size() == 2, id + " 水陆与占位")
 		animal._process(0.25)
 		check(animal.position != animal._point(start), id + " 平滑移动")
-		if id == "rabbit":
-			check(animal.position.y > animal._point(start).y, "兔子跳跃离地")
+		if id in ["rabbit", "frog"]:
+			check(animal.position.y > animal._point(start).y, id + " 跳跃离地")
 		animal._process(2.0)
 		_check_material(animal, animal._idle_normal)
 		check(animal.cell == end and reserved.size() == 1, id + " 到达")
+		if id == "frog":
+			check(is_zero_approx(animal.get_item_rect().position.y), "青蛙落地后恢复待机锚点")
 		reserved[start] = true
 		animal._process(4.0)
 		check(animal.target == end, id + " 无路等待")
@@ -107,12 +113,27 @@ func _run() -> void:
 	check("boar" in woods and "raccoon" in woods and "duck" not in woods, "林缘出现野猪和浣熊")
 	check("calico_cat" in ambient._species_at(Vector2i(5, 0)), "村庄出现三花猫")
 	_test_flee(renderer)
+	_test_bird_facing(renderer)
 	_test_building_clearance(renderer)
 	ambient.free()
 	camera.free()
 	renderer.free()
 	print("MAP_ANIMAL_CONTRACT_", "OK" if not failures else "FAIL")
 	quit(0 if not failures else 1)
+
+
+func _test_bird_facing(renderer: BattlefieldRenderer) -> void:
+	renderer.grid = GridSystem.new(2, 1, [[&"plain", &"plain"]])
+	var bird := Animal.new()
+	root.add_child(bird)
+	check(bird.setup("bird", Vector2i.ZERO, renderer, {}), "鸽子初始化")
+	bird._process(2.0)
+	bird._process(0.2)
+	check(bird.target == Vector2i.RIGHT and not bird.flip_h, "鸽子向右走时保持原图朝向")
+	renderer.grid.place_unit({&"position": Vector2i(-1, -1), &"id": "walker"}, 1, 0)
+	bird._process(0.16)
+	check(bird.target == Vector2i.ZERO and bird.flip_h, "鸽子途中向左掉头时同步翻转")
+	bird.free()
 
 
 func _test_building_clearance(renderer: BattlefieldRenderer) -> void:

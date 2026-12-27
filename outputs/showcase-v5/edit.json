@@ -1,0 +1,57 @@
+{
+  "01-camp": [
+    "../../.tmp/showcase-v4/Tactics.mp4",
+    0,
+    333
+  ],
+  "02-street": [
+    "../../.tmp/showcase-v5/street.mp4",
+    0,
+    426
+  ],
+  "03-dialogue": [
+    "../../.tmp/showcase-v5/street.mp4",
+    426,
+    795
+  ],
+  "04-animals": [
+    "../../.tmp/showcase-v5/animals.mp4",
+    0,
+    276
+  ],
+  "05-weather": [
+    "../../.tmp/showcase-v5/animals.mp4",
+    276,
+    729
+  ],
+  "06-fireball": [
+    "../../.tmp/showcase-v4/Tactics.mp4",
+    333,
+    1028
+  ],
+  "07-sword": [
+    "../../.tmp/showcase-v4/Tactics.mp4",
+    1361,
+    251
+  ],
+  "08-bow": [
+    "../../.tmp/showcase-v4/Tactics.mp4",
+    1612,
+    234
+  ],
+  "09-rider": [
+    "../../.tmp/showcase-v4/Tactics.mp4",
+    1846,
+    263
+  ],
+  "10-enemy": [
+    "../../.tmp/showcase-v4/Tactics.mp4",
+    2109,
+    484
+  ],
+  "11-title": [
+    "../../.tmp/showcase-v4/Tactics.mp4",
+    3100,
+    87
+  ]
+}

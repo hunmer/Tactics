@@ -375,6 +375,7 @@
         {
           "speaker": "narrator",
           "emotion": "neutral",
+          "sfx": "sfx_war_drum",
           "text": "[精灵同伴]沉默了片刻，重新拉低兜帽。夜风吹过河谷，远方隐约传来低沉的战鼓。"
         }
       ]

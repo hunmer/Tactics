@@ -6,14 +6,28 @@
 [ext_resource type="Texture2D" path="res://assets/ui/backgrounds/kraft_paper.png" id="paper"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_shield.png" id="shield"]
 [ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="heading"]
+[ext_resource type="Theme" path="res://ui/theme/unit_detail_tabs.tres" id="tabs"]
+[ext_resource type="Shader" path="res://ui/srpg/unit_tab.gdshader" id="tab_mask"]
+
+[sub_resource type="ShaderMaterial" id="tab_material"]
+shader = ExtResource("tab_mask")
+
+[sub_resource type="Gradient" id="tab_fade"]
+offsets = PackedFloat32Array(0, 0.14, 0.5, 0.86, 1)
+colors = PackedColorArray(0.025, 0.025, 0.025, 0, 0.025, 0.025, 0.025, 0.74, 0.025, 0.025, 0.025, 0.95, 0.025, 0.025, 0.025, 0.74, 0.025, 0.025, 0.025, 0)
+
+[sub_resource type="GradientTexture2D" id="tab_ribbon"]
+gradient = SubResource("tab_fade")
+width = 384
+height = 1
 
 [sub_resource type="StyleBoxFlat" id="portrait"]
-bg_color = Color(0.78, 0.69, 0.56, 1)
+bg_color = Color(0.8, 0.8, 0.8, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.55, 0.4, 0.2, 0.75)
+border_color = Color(0.4, 0.4, 0.4, 0.75)
 corner_radius_top_left = 100
 corner_radius_top_right = 100
 corner_radius_bottom_right = 100
@@ -22,12 +36,12 @@ corner_radius_bottom_left = 100
 [sub_resource type="StyleBoxFlat" id="ruled"]
 draw_center = false
 border_width_bottom = 1
-border_color = Color(0.31, 0.22, 0.15, 0.42)
+border_color = Color(0.22, 0.22, 0.22, 0.42)
 content_margin_bottom = 7.0
 content_margin_top = 3.0
 
 [sub_resource type="StyleBoxFlat" id="parchment"]
-bg_color = Color(0.98, 0.96, 0.88, 1)
+bg_color = Color(1, 1, 1, 1)
 
 [node name="UnitDetailPanel" type="Control"]
 z_index = 2
@@ -92,7 +106,6 @@ theme_override_constants/separation = 8
 [node name="Crest" type="TextureRect" parent="UnitDetailCard/Header"]
 layout_mode = 2
 custom_minimum_size = Vector2(36, 36)
-self_modulate = Color(1, 0.8, 0.43, 1)
 texture = ExtResource("shield")
 expand_mode = 1
 stretch_mode = 5
@@ -102,43 +115,67 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgText"
 theme_override_font_sizes/font_size = 30
-theme_override_colors/font_color = Color(1, 0.93, 0.76, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "阵营 · 单位名称"
 size_flags_horizontal = 3
 text_overrun_behavior = 3
 
-[node name="Categories" type="HBoxContainer" parent="UnitDetailCard/Header"]
-unique_name_in_owner = true
+[node name="TabStrip" type="MarginContainer" parent="UnitDetailCard/Header"]
 layout_mode = 2
 
-[node name="Skills" type="Button" parent="UnitDetailCard/Header/Categories"]
+[node name="Ribbon" type="TextureRect" parent="UnitDetailCard/Header/TabStrip"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("tab_ribbon")
+expand_mode = 1
+
+[node name="Categories" type="HBoxContainer" parent="UnitDetailCard/Header/TabStrip"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(128, 46)
+theme_override_constants/separation = 0
+
+[node name="Skills" type="Button" parent="UnitDetailCard/Header/TabStrip/Categories"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(128, 48)
+texture_filter = 4
+material = SubResource("tab_material")
+theme = ExtResource("tabs")
 theme_override_font_sizes/font_size = 20
 theme_type_variation = &"SrpgTabActive"
 text = "技能"
 script = ExtResource("button")
+paper_enabled = false
 skin = &"SrpgTabActive"
 
-[node name="Gear" type="Button" parent="UnitDetailCard/Header/Categories"]
+[node name="Gear" type="Button" parent="UnitDetailCard/Header/TabStrip/Categories"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(128, 46)
+custom_minimum_size = Vector2(128, 48)
+texture_filter = 4
+material = SubResource("tab_material")
+theme = ExtResource("tabs")
 theme_override_font_sizes/font_size = 20
 theme_type_variation = &"SrpgTab"
 text = "装备"
 script = ExtResource("button")
+paper_enabled = false
 skin = &"SrpgTab"
 
-[node name="Items" type="Button" parent="UnitDetailCard/Header/Categories"]
+[node name="Items" type="Button" parent="UnitDetailCard/Header/TabStrip/Categories"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(128, 46)
+custom_minimum_size = Vector2(128, 48)
+texture_filter = 4
+material = SubResource("tab_material")
+theme = ExtResource("tabs")
 theme_override_font_sizes/font_size = 20
 theme_type_variation = &"SrpgTab"
 text = "背包"
 script = ExtResource("button")
+paper_enabled = false
 skin = &"SrpgTab"
 
 [node name="Close" type="Button" parent="UnitDetailCard/Header"]
@@ -362,7 +399,7 @@ size_flags_horizontal = 3
 [node name="Divider" type="ColorRect" parent="UnitDetailCard/Body"]
 layout_mode = 2
 custom_minimum_size = Vector2(1, 0)
-color = Color(0.36, 0.25, 0.16, 0.4)
+color = Color(0.25, 0.25, 0.25, 0.4)
 
 [node name="Details" type="VBoxContainer" parent="UnitDetailCard/Body"]
 unique_name_in_owner = true

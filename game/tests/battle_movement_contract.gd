@@ -32,6 +32,7 @@ func _expect_unit_facing_matches_last_step(sprite: UnitSprite3D, label: String) 
 
 
 func _run() -> void:
+	_test_ally_passage()
 	_test_path_around_obstacles()
 	_test_move_overlay()
 	await _run_b2()
@@ -41,6 +42,29 @@ func _run() -> void:
 	else:
 		printerr("BATTLE_MOVEMENT_CONTRACT_FAILED: %d 处失败" % failures)
 	quit(0 if failures == 0 else 1)
+
+
+func _test_ally_passage() -> void:
+	var grid := GridSystem.new(5, 1, [[&"plain", &"forest", &"plain", &"plain", &"plain"]])
+	var start := Vector2i.ZERO
+	var goal := Vector2i(2, 0)
+	var mover := {id = &"mover", position = start, faction = &"player", moveType = &"cavalry", stats = {mov = 4}}
+	grid.place_unit(mover, 0, 0)
+	grid.place_unit({id = &"ally", position = Vector2i.RIGHT, faction = &"player"}, 1, 0)
+	grid.place_unit({id = &"enemy", position = Vector2i(3, 0), faction = &"enemy"}, 3, 0)
+	var moves := grid.compute_move_range(0, 0, mover.moveType, 8, mover.faction)
+	_expect(moves == {"0,0": 0, "2,0": 4}, "友军森林格按地形计费，只允许停在空格，敌军阻路")
+	_expect(grid.find_path(start, goal, mover.moveType, 4) == [start, Vector2i.RIGHT, goal]
+		and grid.find_path(start, goal, mover.moveType, 3).is_empty(), "穿过友军仍受移动力限制")
+	_expect(grid.find_path(start, Vector2i(4, 0), mover.moveType, 8).is_empty(), "不能穿过敌军")
+	_expect(grid.move_toward_cells(mover, {Vector2i.RIGHT: true, goal: true}) == goal, "AI 应跳过友军占据的目标")
+	mover.stats.mov = 3
+	_expect(grid.move_toward_cells(mover, {goal: true}) == start, "移动力耗尽时不能停在友军格")
+	grid.place_unit(mover, 1, 0)
+	_expect(mover.position == start and grid.unit_at(1, 0).id == &"ally", "落位不能覆盖友军")
+	grid.place_unit(mover, 2, 0)
+	_expect(grid.unit_at(0, 0).is_empty() and grid.unit_at(1, 0).id == &"ally"
+		and grid.unit_at(2, 0).id == mover.id, "穿过友军后双方占位正确")
 
 
 func _test_path_around_obstacles() -> void:
@@ -56,8 +80,9 @@ func _test_path_around_obstacles() -> void:
 	grid.place_unit({&"id": &"ally", &"position": ally_cell, &"faction": &"player"}, ally_cell.x, ally_cell.y)
 	grid.place_unit({&"id": &"enemy", &"position": enemy_cell, &"faction": &"enemy"}, enemy_cell.x, enemy_cell.y)
 	var path: Array = grid.find_path(start, goal, &"foot", 5)
-	_expect(path == [start, Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), goal],
-		"路线应逐格绕开友军、敌军和建筑")
+	_expect(path.size() == 6 and path[0] == start and path[1] in [ally_cell, Vector2i(0, 2)]
+		and path.slice(2) == [Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), goal],
+		"路线应绕开敌军和建筑")
 	var moves: Dictionary = grid.compute_move_range(start.x, start.y, &"foot", 5, &"player")
 	_expect(moves.get("3,1") == 5 and not moves.has("1,1") and not moves.has("1,0") and not moves.has("2,1"),
 		"可达范围应排除占用格，并计算实际绕行成本")
@@ -95,6 +120,10 @@ func _test_move_overlay() -> void:
 	var arrays := ground.mesh.surface_get_arrays(0)
 	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var hidden := material.next_pass as ShaderMaterial
+	_expect(hidden != null and hidden.shader == preload("res://shaders/battle_move_border.gdshader"),
+		"移动范围应附加遮挡虚线材质")
 	var filled: Dictionary = {}
 	var edges: Dictionary = {}
 	var directions := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
@@ -103,8 +132,11 @@ func _test_move_overlay() -> void:
 		var world_cell := IsoProjection.world_to_grid(center)
 		var cell := world_cell - origin
 		if colors[i].a < 1.0:
+			_expect(uvs.slice(i, i + 6).count(Vector2.ZERO) == 6, "范围填色不参与遮挡虚线")
 			filled[cell] = true
 		else:
+			_expect(uvs.slice(i, i + 6) == PackedVector2Array([Vector2.DOWN, Vector2.ONE, Vector2.ONE,
+				Vector2.DOWN, Vector2.ONE, Vector2.DOWN]), "两片三角形沿同一格边连续绘制虚线")
 			var boundary_mid := (vertices[i] + vertices[i + 1]) * 0.5
 			var delta := IsoProjection.world_to_grid_position(boundary_mid) - Vector2(world_cell)
 			var edge := directions.find(Vector2i((delta * 2.0).round()))
@@ -174,7 +206,7 @@ func _run_b2() -> void:
 	root.add_child(battle)
 	# 开场链（转场/对峙演出）结束后才进入首个玩家回合，固定等待会读到"遭遇战"临时文案。
 	await battle.battle_ready
-	_expect(not battle.renderer.building_fade_enabled, "战斗地图中建筑遮挡单位时保持不透明")
+	_expect(battle.renderer.building_fade_enabled, "实战应启用建筑遮挡淡化")
 	await process_frame
 	await process_frame
 	_expect(battle.battle_ui.phase_label.text == "第 1 轮 · 我方行动", "B2 顶部未显示中文当前轮数")
@@ -187,6 +219,7 @@ func _run_b2() -> void:
 	var selection_play_times: Dictionary = root.get_node("Sfx").get("_last_play_at")
 	selection_play_times.erase(&"ui_select")
 	battle._on_tile_click(0, 0)
+	_expect(battle.mode == battle.Mode.MENU and battle.battle_ui.has_open_menu(), "单击可行动友军应打开行动菜单")
 	_expect(selection_play_times.has(&"ui_select"), "点选我方单位应播放选中音效")
 	selection_play_times.erase(&"ui_select")
 	battle._hud_select_unit(String(player.id))
@@ -234,6 +267,13 @@ func _run_b2() -> void:
 	player.mp = 10
 	var start_facing := FacingRules.get_facing(player)
 	var target_screen: Vector2 = battle._b2_cell_to_screen(target.x, target.y)
+	battle._on_cancel()
+	battle.cursor_pos = player.position
+	battle._on_confirm()
+	_expect(battle.mode == battle.Mode.UNIT_SELECTED and not battle.battle_ui.has_open_menu(),
+		"地图首次确认应进入选落点状态")
+	battle._on_confirm()
+	_expect(battle.battle_ui.has_open_menu(), "在原格再次确认应打开菜单")
 	battle._on_tile_click_at_screen(target_screen)
 	await create_timer(0.5).timeout
 	_expect(player.position == target and battle.grid.unit_at(target.x, target.y).get("id", &"") == player.id,

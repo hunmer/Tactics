@@ -7,7 +7,7 @@
 ##      - 技能：(stop, skill, skill_targets) → 技能效果评分
 ##      - 物品：(stop, item, item_targets) → 物品效果评分
 ##   3. 选全局最高分，返回 {moveTarget, action:{type, ...}}。
-##   4. 无攻击/技能/物品候选时，按移动消耗追向可达攻击格（novice 档原地待命）。
+##   4. 无攻击/技能/物品候选时，按移动消耗追向可达攻击格。
 ##
 ## 返回结构：
 ##   { moveTarget: Vector2i|null,
@@ -53,7 +53,7 @@ static func decide(
 	difficulty: StringName = AIDifficulty.DEFAULT,
 	limit_targets: Array = [], tactical_positioning := false
 ) -> Dictionary:
-	if players.is_empty() or dormant(enemy, players):
+	if players.is_empty() or enemy.get("awaitingRecruit", false) or dormant(enemy, players):
 		return { &"moveTarget": null, &"attackTarget": {}, &"action": { &"type": &"normal" } }
 
 	alert_guard(enemy)
@@ -118,7 +118,7 @@ static func decide(
 			&"action": act,
 		}
 
-	# 无任何行动候选 → 按移动消耗追向可达攻击格（novice 档原地待命）
+	# 无任何行动候选 → 按移动消耗追向可达攻击格
 	if hold or not AIDifficultyScoring.should_pursue(prof):
 		return { &"moveTarget": null, &"attackTarget": {}, &"action": { &"type": &"normal" } }
 	var pursuit := players

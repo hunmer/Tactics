@@ -71,6 +71,8 @@ var _camera: Camera3D = null
 var pixel_player: PixelFxPlayerScript
 const HitFeedback = preload("res://scripts/battle/hit_feedback.gd")
 var hit_feedback: HitFeedback
+## 沉浸技能由舞台统一取景，保留动作与特效，省去目标框和额外推镜。
+var cinematic := false
 var _float_text_handler: Callable = Callable()
 var _layer: CanvasLayer = null
 var _effect_root: Control = null
@@ -193,7 +195,8 @@ func prepare_event(event: Dictionary, anim_speed: float = 1.0, skipped: bool = f
 ## 单次出手循环（windup→step→strike→hit→return），作用于 strike_event 的
 ## attacker_id / primary_target / impacts；结束不自动收尾，由调用方决定
 ## 继续下一次出手或 finish_event（快照恢复以 prepare_event 捕获值为准）。
-func run_strike(strike_event: Dictionary, approach_target := false, hold_position := false) -> void:
+func run_strike(strike_event: Dictionary, approach_target := false, hold_position := false,
+		approach_camera := Callable(), charge := Callable()) -> void:
 	var attacker_id := StringName(strike_event.get(&"attacker_id", &""))
 	var target_id := AttackEventScript.primary_target_id(strike_event)
 	var attacker := _sprite(attacker_id)
@@ -207,14 +210,22 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 	if bow or (attacker != null and attacker.uses_staff()):
 		approach_target = false
 		hold_position = true
+	# 蓄力替代短起手，和位移一样由主时间轴处理倍速和跳过。
+	var windup := _new_main_tween()
+	if charge.is_valid():
+		charge.call(windup)
+	else:
+		windup.tween_interval(WINDUP_SKILL if skill else WINDUP_NORMAL)
 	phase_started.emit(PHASE_WINDUP, strike_event)
-	await _wait(WINDUP_SKILL if skill else WINDUP_NORMAL)
+	if not _skip_requested:
+		await windup.finished
+	_active_tween = null
 	if _skip_requested:
 		finish_event()
 		return
 
 	phase_started.emit(PHASE_STEP, strike_event)
-	if target != null and not strike_event.has(&"area_world"):
+	if not cinematic and target != null and not strike_event.has(&"area_world"):
 		_spawn_highlight(target_id, strike_seconds + STEP_NORMAL)
 	var aim := Vector3.INF
 	if attacker != null and target != null and attacker != target:
@@ -231,7 +242,7 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 			if travel > 0.0:
 				var seconds := clampf(travel / (IsoProjection.GRID_STEP * 16.0), STEP_NORMAL, 0.8)
 				attacker.set_pose(CharacterSheet.POSE_RUN, direction)
-				await _main_property(attacker, "global_position", start + direction * travel, seconds)
+				await _move_attacker(attacker, start + direction * travel, seconds, approach_camera)
 			else:
 				attacker.set_pose(CharacterSheet.POSE_IDLE, direction)
 		elif mounted or hold_position:
@@ -240,7 +251,7 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 		else:
 			var step_position := start + direction * (IsoProjection.GRID_STEP * 0.5)
 			attacker.set_pose(CharacterSheet.POSE_RUN, direction)
-			await _main_property(attacker, "global_position", step_position, STEP_SKILL if skill else STEP_NORMAL)
+			await _move_attacker(attacker, step_position, STEP_SKILL if skill else STEP_NORMAL)
 	else:
 		await _wait(STEP_SKILL if skill else STEP_NORMAL)
 	if _skip_requested:
@@ -261,7 +272,8 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 		_spawn_template(strike_event, attacker_id, target_id)
 	# 松弦前完成推镜，飞行期间保持屏幕上的起点和落点稳定。
 	var draw_seconds := BOW_DRAW_SECONDS if arrow else strike_seconds
-	_camera_push(strike_event, draw_seconds)
+	if not cinematic:
+		_camera_push(strike_event, draw_seconds)
 	await _attack_segment(attacker, 0, attacker.attack_impact() if attacker != null else 6, draw_seconds)
 	if arrow and not _skip_requested:
 		_spawn_template(strike_event, attacker_id, target_id)
@@ -293,11 +305,7 @@ func run_strike(strike_event: Dictionary, approach_target := false, hold_positio
 	_camera_restore(RETURN_SKILL if skill else RETURN_NORMAL)
 	if attacker != null and (not mounted or approach_target):
 		var start: Vector3 = _visual_states[attacker_id][&"position"]
-		var tween := _new_main_tween()
-		tween.tween_property(attacker, "global_position", start, RETURN_SKILL if skill else RETURN_NORMAL)
-		await tween.finished
-		if _active_tween == tween:
-			_active_tween = null
+		await _move_attacker(attacker, start, RETURN_SKILL if skill else RETURN_NORMAL, approach_camera, true)
 	else:
 		await _wait(RETURN_SKILL if skill else RETURN_NORMAL)
 	# 事件级收尾（恢复视觉/相机 + finished）由 finish_event 统一执行。
@@ -398,11 +406,15 @@ func _new_main_tween() -> Tween:
 	return tween
 
 
-func _main_property(object: Object, property: NodePath, value: Variant, seconds: float) -> void:
+func _move_attacker(actor: UnitSprite3D, destination: Vector3, seconds: float,
+		approach_camera := Callable(), returning := false) -> void:
 	if _skip_requested:
 		return
 	var tween := _new_main_tween()
-	tween.tween_property(object, property, value, seconds)
+	tween.tween_property(actor, "global_position", destination, seconds)
+	if approach_camera.is_valid():
+		# 与位移共用时钟，接敌时保持近景，后退时才拉回。
+		tween.parallel().tween_method(approach_camera, 1.0, 0.0 if returning else 1.0, seconds)
 	await tween.finished
 	if _active_tween == tween:
 		_active_tween = null
@@ -603,7 +615,7 @@ func _present_impacts(event: Dictionary) -> void:
 			impacts = copies
 	for raw_impact in impacts:
 		var impact: Dictionary = raw_impact
-		if bool(impact.get(&"pincer", false)):
+		if not cinematic and bool(impact.get(&"pincer", false)):
 			# 夹击追击出手：给追击友军一次金色菱形高亮，指明追加攻击者。
 			# （skipped/关闭演出路径不进本函数，天然无表现。）
 			_spawn_highlight(StringName(impact.get(&"source_id", &"")), 0.35)
@@ -680,6 +692,11 @@ func _present_float_text(impact: Dictionary) -> void:
 	if blocked or (impact.get("hit", true) and impact.get("damage", 0) > 0 and impact.get("healing", 0) <= 0):
 		if _skip_requested or play_damage(impact, text, _speed):
 			return
+	if cinematic:
+		var sprite := _sprite(unit_id)
+		if not _skip_requested and sprite != null and is_instance_valid(_camera):
+			hit_feedback.show_text(_camera, sprite, text, color, impact)
+		return
 	if _float_text_handler.is_valid():
 		_float_text_handler.call(unit_id, text, color, font_size)
 	else:
@@ -691,7 +708,7 @@ func play_damage(impact: Dictionary, text: String, speed := 1.0) -> bool:
 	var target := _sprite(impact.target_id)
 	if target == null or not is_instance_valid(_camera):
 		return false
-	hit_feedback.play(_camera, target, impact, text, speed)
+	hit_feedback.play(_camera, target, impact, text, speed, cinematic)
 	return true
 
 

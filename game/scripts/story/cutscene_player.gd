@@ -26,7 +26,8 @@ signal _settled
 
 const CutsceneScript := preload("res://scripts/story/cutscene_script.gd")
 const Bindings := preload("res://scripts/input_bindings.gd")
-## 说话人不在画面内时，镜头先移过去的时长。
+## 战场逐句聚焦，其他地图只在说话人出画时移动镜头。
+var center_speakers := false
 const SPEAKER_FOCUS_SECONDS := 0.4
 
 ## >= 0 时台词显示完整后自动推进（秒）；-1 = 等玩家点击（默认）。
@@ -214,7 +215,7 @@ func _say(step: Dictionary) -> void:
 		said.handle = handle
 		if handle != null and _cutscene.get("trigger") == "story":
 			await _idle(String(said.actor_key))
-			if not skipping and not _host.on_screen(handle):
+			if not skipping and (center_speakers or not _host.on_screen(handle)):
 				await _host.focus_camera(_host.actor_world(handle), SPEAKER_FOCUS_SECONDS)
 			if skipping:
 				return
@@ -223,8 +224,10 @@ func _say(step: Dictionary) -> void:
 		_box_open = false
 		return
 	await _idle(String(said.actor_key))
-	if not _host.on_screen(handle):
+	if center_speakers or not _host.on_screen(handle):
 		await _host.focus_camera(_host.actor_world(handle), SPEAKER_FOCUS_SECONDS)
+		if skipping:
+			return
 	_bubble_length = String(said.text).length()
 	var settings := get_node("/root/Settings")
 	_text_speed = settings.text_speed

@@ -48,6 +48,10 @@ func _run() -> void:
 		var player := sfx.get_node(pair[0]) as AudioStreamPlayer
 		_check(player.playing and player.stream.resource_path == pair[1], pair[0])
 		player.stop()
+	impact.critical = true
+	var critical: AudioStreamPlayer = sfx.play_strike_voice({"attacker_id": &"a", "impacts": [impact]})
+	_check(critical != null and critical.playing and critical.stream.resource_path == registry.characters.hero.voices.critical.path,
+		"角色暴击使用专属语音")
 	_check(registry.units.has_all(["unit_male", "unit_female"]), "男女共用语音入库")
 	_check(registry.unit_voice_ids.get("unit_wyvern_rider") == "unit_male", "飞龙骑兵男声")
 	_check(registry.unit_voice_ids.get("unit_elf_archer") == "unit_female", "精灵弓手女声")

@@ -50,16 +50,16 @@ func show_pair(units: Dictionary, impact: Dictionary) -> void:
 	var left: Dictionary = units.get(impact.get("source_id"), {})
 	var right: Dictionary = units.get(impact.get("target_id"), {})
 	_from_right = Layout.side_of(left) == Layout.SIDE_ENEMY
-	var portrait: String = Adapter.portrait_for(left).portrait
-	%SkillPortrait.texture = Assets.portrait(portrait)
-	%SkillPortrait.flip_h = Assets.should_flip(portrait, "right" if _from_right else "left")
+	var weapon := WeaponData.unit_weapon(left)
+	var weapon_id: StringName = weapon.get(&"id", WeaponData.DEFAULT_WEAPON_BY_TYPE.get(weapon.get(&"type"), &""))
+	var equipment := EquipmentData.get_entry(weapon_id)
+	%WeaponIcon.texture = EquipmentIcons.get_texture(equipment.icon_id) if not equipment.is_empty() else Assets.ui_texture("icon_swords.png")
 	if Layout.side_of(left) == Layout.SIDE_ENEMY and Layout.side_of(right) == Layout.SIDE_ALLY:
 		var swap := left
 		left = right
 		right = swap
 	_card($Left, left, "left")
 	_card($Right, right if left != right else {}, "right")
-	show()
 
 
 func _card(card: Panel, unit: Dictionary, side: String) -> void:
@@ -68,7 +68,14 @@ func _card(card: Panel, unit: Dictionary, side: String) -> void:
 		return
 	var portrait: String = Adapter.portrait_for(unit).portrait
 	var face := card.get_node("Portrait") as TextureRect
-	face.texture = Assets.portrait(portrait)
+	var texture := Assets.portrait(portrait)
+	# 竖版半身像从顶部取正方形，避免居中裁掉头顶。
+	if texture != null and texture.get_height() > texture.get_width():
+		var crop := AtlasTexture.new()
+		crop.atlas = texture
+		crop.region = Rect2(Vector2.ZERO, Vector2.ONE * texture.get_width())
+		texture = crop
+	face.texture = texture
 	face.flip_h = Assets.should_flip(portrait, side)
 	card.get_node("Name").text = CharacterNames.display(unit.get("name", String(unit.id)))
 	var hp := int(unit.hp)
@@ -97,7 +104,7 @@ func _status(unit: Dictionary) -> String:
 	return "状态正常" if effects.is_empty() else "   ".join(effects)
 
 
-func announce(strike: Dictionary) -> void:
+func announce(strike: Dictionary, animate := true) -> void:
 	var title := String(strike.get("_stage_label", ""))
 	if strike.impacts[0].get("pincer", false):
 		title = "追击"
@@ -107,6 +114,8 @@ func announce(strike: Dictionary) -> void:
 		if title.is_empty() and not id.is_empty():
 			title = SkillData.skill_name(id)
 	%SkillName.text = title if not title.is_empty() else "普通攻击"
+	if not animate:
+		return
 	if _title_tween != null:
 		_title_tween.kill()
 	_banner.layout_direction = Control.LAYOUT_DIRECTION_RTL if _from_right else Control.LAYOUT_DIRECTION_LTR
@@ -119,8 +128,14 @@ func announce(strike: Dictionary) -> void:
 	_title_tween.tween_method(_slide_card, 0.0, 1.0, 0.10).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
-# 语音和跑位时长不固定，实际出手后再倒计时退场。
+func is_announcing() -> bool:
+	return _title_tween != null and _title_tween.is_running()
+
+
+# 实际出手后再倒计时退场。
 func finish_announcement() -> void:
+	if not _banner.visible:
+		return
 	_title_tween.kill()
 	_slide_card(1.0)
 	_title_tween = create_tween()

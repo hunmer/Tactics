@@ -85,10 +85,10 @@ func _rebuild_settings() -> void:
 	_settings.add_child(palette)
 	var colors: Dictionary = {
 		"铁灰": UIThemeScript.SRPG_IRON_GRAY, "深墨": UIThemeScript.SRPG_DEEP_INK,
-		"暗金": UIThemeScript.SRPG_DARK_GOLD, "魔导蓝": UIThemeScript.SRPG_LEY_BLUE,
+		"银灰": UIThemeScript.SRPG_DARK_GOLD, "魔导蓝": UIThemeScript.SRPG_LEY_BLUE,
 		"血红": UIThemeScript.SRPG_BLOOD_RED, "秘法紫": UIThemeScript.SRPG_VIOLET,
 		"翡翠": UIThemeScript.SRPG_EMERALD, "余烬橙": UIThemeScript.SRPG_EMBER,
-		"羊皮纸": UIThemeScript.SRPG_PARCHMENT, "骨白": UIThemeScript.SRPG_BONE,
+		"浅灰": UIThemeScript.SRPG_PARCHMENT, "纯白": UIThemeScript.SRPG_BONE,
 	}
 	for color_name: String in colors:
 		palette.add_child(Ui.label(color_name, ComponentThemeScript.SRPG_CAPTION))

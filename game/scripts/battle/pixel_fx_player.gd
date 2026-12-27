@@ -1,9 +1,10 @@
-## pixel_fx_player.gd — 战棋与沉浸舞台共用的像素图集命中特效播放器（纯表现）。
+## pixel_fx_player.gd — 战棋与沉浸舞台共用的脚本与像素图集特效播放器（纯表现）。
 ## 职责：把 PixelEffectLibrary.build_atlas 的图集参数实例化为一帧帧 SpriteFrames，
 ## 以 pivot 像素对齐舞台视口锚点在目标处播放一次，播完自回收；
 ## 跳过 / 演出结束 / 场景退出由 clear() / 随树释放兜底。零结算耦合、零 IO。
 extends Node
 
+const StarFx := preload("res://scripts/battle/star_skill_fx.gd")
 const IsoProjection := preload("res://scripts/iso/iso_projection_3d.gd")
 
 signal fx_spawned(sprite: Node)
@@ -107,6 +108,10 @@ func _process(_delta: float) -> void:
 		var height := projected_height(unit, _camera)
 		if height > 0.0:
 			sprite.scale = Vector2.ONE * (height / REF_HEIGHT) * float(sprite.get_meta(&"scale_factor"))
+		if sprite is StarFx and sprite.drain_source != &"":
+			var source := _anchor(_units.get(sprite.drain_source))
+			if source.x >= 0.0:
+				sprite.source_offset = (source - anchor) / sprite.scale
 
 
 ## 返回 true 时由图集帧负责飘字。每次命中只拆分显示值，不重复结算。
@@ -129,6 +134,12 @@ func play_impact(impact: Dictionary, atlas: Dictionary, show_text: Callable, pla
 		else:
 			flip = _facing_flip_between_units(StringName(impact.get(&"source_id", &"")), target_id)
 	var sprite := play_at(anchor, fx, target_id, scale, on_cue, flip)
+	if sprite is StarFx:
+		sprite.strike_index = int(impact.get("strike_index", 0))
+		if _on_board:
+			sprite.delay_strike()
+		if impact.get("drain", 0) > 0:
+			sprite.drain_source = StringName(impact.get("source_id", &""))
 	if sprite != null and atlas.get("audio") != null and show_text.is_valid():
 		impact[&"has_pixel_audio"] = true
 	return sprite != null and on_cue.is_valid()
@@ -190,6 +201,9 @@ func _text_cue(impact: Dictionary, atlas: Dictionary, show_text: Callable) -> Ca
 			if kind == "damage" and count > 1:
 				part.damage_index = ordinal
 				part.damage_count = mini(amount, count)
+			elif kind == "heal" and count > 1:
+				part.heal_index = ordinal
+				part.heal_count = mini(amount, count)
 			if ordinal > 1:
 				part.erase("condition_label")
 			if ordinal > 1 and kind == "damage":
@@ -204,10 +218,14 @@ func _text_cue(impact: Dictionary, atlas: Dictionary, show_text: Callable) -> Ca
 ## scale 为可选等比缩放（默认 1）：在加入场景并发出 fx_spawned 之前生效，
 ## 观察者首帧即见最终尺寸；offset=-pivot 在缩放后仍使 pivot 像素锚在 anchor。
 ## 旧调用（不含 scale）行为不变。flip 围绕节点原点（pivot 已对齐到原点）水平镜像，
-## 不改变 sprite.scale，脚点锚与等比缩放保持原样。返回生成的 AnimatedSprite2D；参数无效返回 null。
+## 不改变 sprite.scale，脚点锚与等比缩放保持原样。返回生成的特效节点；参数无效返回 null。
 func play_at(anchor: Vector2, fx: Dictionary, target_id: StringName = &"", scale := Vector2.ONE, on_cue := Callable(), flip := false) -> Node:
 	if anchor.x < 0.0 or anchor.y < 0.0 or fx.is_empty() or not is_inside_tree():
 		return null
+	if fx.has("script_fx"):
+		if not StarFx.STYLE.has(fx.script_fx):
+			return null
+		return _attach(StarFx.new(fx.script_fx, flip), anchor, fx, target_id, scale, on_cue, flip)
 	var atlas_texture: Texture2D = fx.get("texture")
 	if atlas_texture == null:
 		return null
@@ -243,20 +261,28 @@ func play_at(anchor: Vector2, fx: Dictionary, target_id: StringName = &"", scale
 		sprite.offset = Vector2(float(pivot.x - frame_width), -float(pivot.y))
 	else:
 		sprite.offset = -Vector2(pivot)
+	sprite.flip_h = flip
+	return _attach(sprite, anchor, fx, target_id, scale, on_cue, flip)
+
+
+## 实时绘制和图集共用锚点、卡点、跳过与回收。
+func _attach(sprite, anchor: Vector2, fx: Dictionary, target_id: StringName, scale: Vector2, on_cue: Callable, flip: bool) -> Node:
+	var frame_count := int(fx.frame_count)
+	var fps := float(fx.get("fps", 12.0))
 	sprite.position = anchor
 	# 倍率跟随每个实例保存，镜头变化时始终基于当前投影重新计算。
 	var factor := float(fx.get("board_scale", 1.0)) if _on_board else 1.0
 	sprite.set_meta(&"scale_factor", factor)
 	sprite.scale = scale * factor
 	sprite.set_meta(&"facing_flip", flip)
-	sprite.flip_h = flip
 	sprite.self_modulate = fx.get("color", Color.WHITE)
 	if fx.has(&"area_world"):
 		sprite.set_meta(&"area_world", fx.area_world)
 	sprite.set_meta(&"target_id", target_id)
 	sprite.set_meta(&"frame_count", frame_count)
 	_root.add_child(sprite)
-	sprite.play()
+	if sprite is AnimatedSprite2D:
+		sprite.play()
 	_active.append(sprite)
 	sprite.animation_finished.connect(_atlas_finished.bind(sprite))
 	fx_spawned.emit(sprite)
@@ -299,7 +325,7 @@ func active_sprites() -> Array:
 
 
 ## 图集结束只隐藏自身，子粒子继续显示。最后一簇消散后才允许下一次出手。
-func _atlas_finished(sprite: AnimatedSprite2D) -> void:
+func _atlas_finished(sprite: Node2D) -> void:
 	sprite.self_modulate.a = 0.0
 	for child in sprite.get_children():
 		if child is AudioStreamPlayer:
@@ -310,7 +336,7 @@ func _atlas_finished(sprite: AnimatedSprite2D) -> void:
 	_finish_if_drained(sprite)
 
 
-func _finish_if_drained(sprite: AnimatedSprite2D) -> void:
+func _finish_if_drained(sprite: Node2D) -> void:
 	for child in sprite.get_children():
 		if child is CPUParticles2D and not child.is_queued_for_deletion():
 			return
@@ -329,7 +355,7 @@ func _finish(sprite) -> void:
 	fx_finished.emit(sprite)
 
 ## 每个实例独立推进，首帧和低帧率跨越的事件都只触发一次。
-func _advance(sprite: AnimatedSprite2D, fx: Dictionary, cursor: Dictionary, on_cue: Callable) -> void:
+func _advance(sprite, fx: Dictionary, cursor: Dictionary, on_cue: Callable) -> void:
 	if not _active.has(sprite) or sprite.frame <= cursor.frame:
 		return
 	var start := int(fx.get("audio_frame", -1))
@@ -352,7 +378,7 @@ func _advance(sprite: AnimatedSprite2D, fx: Dictionary, cursor: Dictionary, on_c
 	cursor.frame = sprite.frame
 
 
-func _burst(sprite: AnimatedSprite2D, density: int) -> void:
+func _burst(sprite: Node2D, density: int) -> void:
 	var sparks := CPUParticles2D.new()
 	sparks.emitting = false
 	sparks.amount = density

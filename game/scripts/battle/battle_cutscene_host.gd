@@ -87,6 +87,8 @@ func follow(sprite: Variant) -> void:
 
 
 func focus_camera(world: Vector3, seconds: float) -> void:
+	if _camera.focus_position.is_equal_approx(world):
+		return
 	follow(null)
 	if seconds <= 0.0:
 		_camera.focus_position = world
@@ -200,7 +202,7 @@ func show_bubble(sprite: UnitSprite3D, text: String) -> void:
 		_bubble = Bubble.new()
 		_bubble.town = _battle
 		_battle.add_child(_bubble)
-	_bubble.show_text(text, sprite, _camera)
+	_bubble.show_cutscene_text(text, sprite, _camera)
 	_bubble.displayed = true
 
 

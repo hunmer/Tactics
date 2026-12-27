@@ -77,10 +77,10 @@ func _build_markers(points: Array) -> void:
 	_place_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_place_name.z_index = 3
 	_place_name.add_theme_font_size_override("font_size", 15)
-	_place_name.add_theme_color_override("font_color", Color("fff1c2"))
+	_place_name.add_theme_color_override("font_color", UIThemeScript.SRPG_BONE)
 	var plaque := StyleBoxFlat.new()
-	plaque.bg_color = Color("271d16f5")
-	plaque.border_color = Color("e7c487")
+	plaque.bg_color = Color("1a1a24f5")
+	plaque.border_color = UIThemeScript.SRPG_DARK_GOLD
 	plaque.set_border_width_all(1)
 	plaque.set_corner_radius_all(4)
 	plaque.set_content_margin_all(6)
@@ -98,7 +98,7 @@ func _build_markers(points: Array) -> void:
 		button.accessibility_name = point.text
 		button.mouse_entered.connect(_show_place_name.bind(button, point.text))
 		button.mouse_exited.connect(_place_name.hide)
-		var color := Color("403326") if button.disabled else Color("2e5e8c")
+		var color := Color("32323a") if button.disabled else Color("2e5e8c")
 		if not button.disabled and point.id == current_chapter_id:
 			color = Color("8b1a1a")
 		for state in ["normal", "disabled", "hover", "pressed"]:
@@ -106,8 +106,8 @@ func _build_markers(points: Array) -> void:
 			style.bg_color = color.lightened(0.2) if state == "hover" else color
 			style.set_corner_radius_all(9)
 			style.set_border_width_all(2)
-			style.border_color = Color("fff2b6") if not button.disabled else Color("c2ac89")
-			style.shadow_color = Color("29170899")
+			style.border_color = UIThemeScript.SRPG_BONE if not button.disabled else Color("acacac")
+			style.shadow_color = Color("18181a99")
 			style.shadow_size = 2
 			button.add_theme_stylebox_override(state, style)
 		# Sfx 自动为可用按钮挂接 ui_hover，避免重复播放。

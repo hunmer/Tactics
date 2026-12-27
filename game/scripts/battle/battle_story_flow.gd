@@ -21,7 +21,10 @@ const StoryActSchedulerScript = preload("res://scripts/battle/story_act_schedule
 const StoryCaptionsOverlayScript = preload("res://scripts/battle/story_captions_overlay.gd")
 const StageHost := preload("res://scripts/battle/battle_cutscene_host.gd")
 const StagePlayer := preload("res://scripts/story/cutscene_player.gd")
+const CharacterNames := preload("res://scripts/story/character_names.gd")
 var stage: Node2D
+var _dialogue_focus := Vector3.INF
+var _speaker: UnitSprite3D
 
 ## captions 解析产物（空 = 未装配，各钩子零行为）。
 var _captions: Dictionary = {}
@@ -64,7 +67,10 @@ func setup_captions(chapter: Dictionary, campaign_token: String) -> void:
 	var loaded := _load_chapter(session, binding, group)
 	var active_id: String = loaded.get("captions", {}).get("chapter_id", binding.get("chapter_id", ""))
 	_chapter_id = active_id
-	talk.setup(chapter, active_id)
+	var choices := []
+	if session != null and session.has_method("story_choices") and active_id in ["ch11", "ch12b"]:
+		choices = session.story_choices("ch10" if active_id == "ch11" else "ch11")
+	talk.setup(chapter, active_id, choices)
 	if active_id != binding.get("chapter_id"):
 		binding = {}
 	if not bool(loaded.get("ok", false)):
@@ -75,7 +81,13 @@ func setup_captions(chapter: Dictionary, campaign_token: String) -> void:
 	if chapter_id.is_empty():
 		return
 	var scheduler = StoryActSchedulerScript.new()
-	scheduler.setup(captions, binding.get("trigger_overrides", {}), binding.get("required_scenes", []))
+	var overrides: Dictionary = binding.get("trigger_overrides", {}).duplicate()
+	var required: Array = binding.get("required_scenes", []).duplicate()
+	# 新版河谷战场的囚牢戏只随招降触发。旧地图没有待招降的窃贼，仍按原回合播放。
+	if chapter_id == "ch06" and chapter.enemyUnits.any(func(u): return talk.role(u) == "thief"):
+		overrides["ch06_mid_thief_defects"] = "recruit"
+		required.erase("ch06_mid_thief_defects")
+	scheduler.setup(captions, overrides, required)
 	_enemies = chapter.get("enemyUnits", [])
 	# 幂等底座：战役侧已看标记注入调度器（读档/重试不重播）。
 	if session != null and session.has_method("story_seen_scenes"):
@@ -120,6 +132,7 @@ func _load_chapter(session: Node, binding: Dictionary, group: Dictionary) -> Dic
 			var parsed := StoryCaptions.parse_document(source)
 			if parsed.ok:
 				parsed.captions.backgrounds = opening.get("backgrounds", {})
+				parsed.captions.stages = opening.get("stages", {})
 				return parsed
 	return StoryCaptionsLoaderScript.load_for_binding(binding)
 
@@ -161,16 +174,80 @@ func play_duels(actor: Dictionary, targets: Array) -> void:
 	await play_retreats()
 
 
-func talk_options(actor: Dictionary) -> Array:
-	var allowed := false
-	if talk.role(actor) == "best_friend":
-		var session := _session()
-		allowed = session != null and session.has_method("story_choices") and "allow_convoy" in session.story_choices("ch10")
-	return talk.options(actor, allowed)
+func talk_options(actor: Dictionary, targets: Array) -> Array:
+	return talk.options(actor, targets, stage.turn.turn_number)
+
+
+## 交剑时保留演员和占格。演完再把首领从战场移除，触发胜利。
+func surrender_act(target: Dictionary) -> void:
+	target.surrendered = true
+	await _play_all(func() -> Dictionary: return _scheduler.boss_state_act(false, true))
+
+
+func refresh_recruit_marks(turn_number: int) -> void:
+	for enemy: Dictionary in stage.chapter.enemyUnits:
+		var sprite: UnitSprite3D = stage._unit_sprites.get(enemy.id)
+		if sprite == null:
+			continue
+		var rule := talk.rule_for(enemy, turn_number)
+		sprite.set_recruit_mark(not rule.is_empty() and stage.chapter.playerUnits.any(
+			func(ally): return not ally.isDead and talk.role(ally) == rule.actor))
 
 
 func dialogue_active() -> bool:
 	return is_instance_valid(retreat_view) or is_instance_valid(_active_act)
+
+
+## 地图血条是 3D 单位的子节点，隐藏 HUD 不会自动隐藏它们。
+func begin_dialogue() -> bool:
+	var hud_visible := _battle_ui.visible
+	_battle_ui.hide()
+	if is_instance_valid(stage):
+		stage._handoff.stop_focus()
+		for sprite: UnitSprite3D in stage._unit_sprites.values():
+			sprite.hide_bar_for_dialogue = true
+	return hud_visible
+
+
+func end_dialogue(hud_visible: bool) -> void:
+	if is_instance_valid(stage):
+		if _dialogue_focus != Vector3.INF:
+			stage._handoff.stop_focus()
+			stage.board.camera.focus_position = _dialogue_focus
+			_dialogue_focus = Vector3.INF
+			_speaker = null
+		for sprite: UnitSprite3D in stage._unit_sprites.values():
+			sprite.hide_bar_for_dialogue = false
+	_battle_ui.visible = hud_visible
+
+
+## 无剧场走位的对白优先认角色身份，旧稿别名再按立绘和称谓匹配。
+func focus_speaker(key: String, speaker: Dictionary) -> void:
+	if not is_instance_valid(stage) or key == "narrator":
+		return
+	var portrait := String(speaker.get("portrait", "")).get_file().get_basename()
+	var label := CharacterNames.display(String(speaker.get("name", "")).strip_edges())
+	var fallback: UnitSprite3D
+	for sprite: UnitSprite3D in stage._unit_sprites.values():
+		if not sprite.is_visible_in_tree() or sprite.unit.isDead:
+			continue
+		var unit := sprite.unit
+		var role := talk.role(unit)
+		if not key.is_empty() and key in [role, str(unit.id), str(unit.get("characterId", "")), str(unit.get("assetId", ""))]:
+			_focus_actor(sprite)
+			return
+		if (not portrait.is_empty() and portrait == role) or (not label.is_empty() and label == CharacterNames.display(unit.name)):
+			fallback = sprite
+	_focus_actor(fallback)
+
+
+func _focus_actor(sprite: UnitSprite3D) -> void:
+	if not is_instance_valid(sprite) or not sprite.is_visible_in_tree() or sprite == _speaker:
+		return
+	if _dialogue_focus == Vector3.INF:
+		_dialogue_focus = stage.board.camera.focus_position
+	_speaker = sprite
+	stage._focus_next_unit(sprite.unit)
 
 
 func has_retreats() -> bool:
@@ -180,10 +257,9 @@ func has_retreats() -> bool:
 func play_retreats() -> void:
 	if _retreats.is_empty() or not is_inside_tree():
 		return
-	var hud_visible := _battle_ui.visible
+	var hud_visible := begin_dialogue()
 	var previous_mode: int = _mode_now.call()
 	_set_mode.call(_animating_mode)
-	_battle_ui.hide()
 	var overlay := CanvasLayer.new()
 	overlay.name = "RetreatDialogue"
 	overlay.layer = 120
@@ -193,6 +269,8 @@ func play_retreats() -> void:
 	while not _retreats.is_empty():
 		var entry: Dictionary = _retreats.pop_front()
 		var unit: Dictionary = entry.unit
+		if is_instance_valid(stage):
+			_focus_actor(stage._unit_sprites.get(unit.id))
 		retreat_view.set_model({
 			"chapter_title": entry.get("title", "我方退场"), "speaker": unit.name, "text": entry.line,
 			"left_portrait": SrpgBattleAdapter.portrait_for(unit).portrait,
@@ -212,7 +290,7 @@ func play_retreats() -> void:
 	overlay.hide()
 	overlay.queue_free()
 	retreat_view = null
-	_battle_ui.visible = hud_visible
+	end_dialogue(hud_visible)
 	_set_mode.call(previous_mode)
 
 
@@ -379,11 +457,24 @@ func _play_act(scene: Dictionary, end_label: String = "继续") -> void:
 		return
 	var session := _session()
 	var scene_id := String(scene.get("id", ""))
+	if StoryCaptions.RECRUIT_LINES.has(scene_id) and is_instance_valid(stage):
+		var members: Array = session.story_party() if session != null and session.has_method("story_party") else []
+		for ally: Dictionary in stage.chapter.playerUnits:
+			if ally.isDead:
+				members.erase(ally.name)
+			elif ally.name not in members:
+				members.append(ally.name)
+		scene = StoryCaptions.for_party(scene, members, _enemies.any(func(u): return u.get("surrendered", false)))
+	# 未接应窃贼时仍能夺卷，跳过只有他在场才能发生的烧借据段落。
+	if scene_id == "ch06_mid_vault_breach" and is_instance_valid(stage) and scene.lines.size() > 4 \
+			and not stage.chapter.playerUnits.any(func(u): return talk.role(u) == "thief" and not u.isDead):
+		scene = scene.duplicate()
+		scene.lines = scene.lines.slice(4)
+		scene.dialogue_only = true
 	var choices: Array = scene.get("choices", [])
 	if choices.is_empty() and session != null and session.has_method("mark_story_scene_seen"):
 		session.mark_story_scene_seen(_chapter_id, scene_id)
-	var hud_visible := _battle_ui.visible
-	_battle_ui.visible = false
+	var hud_visible := begin_dialogue()
 	var previous_mode: int = _mode_now.call()
 	_set_mode.call(_animating_mode)
 	var overlay := StoryCaptionsOverlayScript.new()
@@ -392,14 +483,26 @@ func _play_act(scene: Dictionary, end_label: String = "继续") -> void:
 	add_child(overlay)
 	var picked: Array = [""]
 	overlay.choice_selected.connect(func(choice_id: String) -> void: picked[0] = choice_id)
-	var performance := _performance(scene) if choices.is_empty() else {}
-	overlay.staged = not performance.is_empty()
+	var ref: Dictionary = _captions.get("stages", {}).get(scene_id, {}) if not scene.get("dialogue_only", false) else {}
+	var town := _open_stage(overlay, scene, ref) if choices.is_empty() else null
+	var performance := _performance(scene, stage.chapter) if town == null and choices.is_empty() and is_instance_valid(stage) else {}
+	overlay.staged = town != null or not performance.is_empty()
+	if not overlay.staged:
+		overlay.speaker_changed.connect(focus_speaker)
 	overlay.play(_captions, scene, end_label)
-	if overlay.staged:
+	if town != null:
+		overlay.skip_requested.connect(town.cutscene_skip)
+		await town.play_cutscene(ref.cutscene)
+		overlay.stop()
+	elif overlay.staged:
 		var player := StagePlayer.new()
+		player.center_speakers = true
 		add_child(player)
 		overlay.skip_requested.connect(player.skip)
-		await player.play(performance, StageHost.new(stage, overlay), _captions)
+		# 走位镜头与对白框共用本次实际说话人，避免镜头仍寻找缺席的同伴。
+		var act_captions := _captions.duplicate()
+		act_captions.scenes = [scene]
+		await player.play(performance, StageHost.new(stage, overlay), act_captions)
 		player.queue_free()
 		overlay.stop()
 	else:
@@ -407,7 +510,7 @@ func _play_act(scene: Dictionary, end_label: String = "继续") -> void:
 	_active_act = null
 	if not is_inside_tree():
 		return
-	_battle_ui.visible = hud_visible
+	end_dialogue(hud_visible)
 	_set_mode.call(previous_mode)
 	if picked[0].is_empty():
 		return
@@ -424,11 +527,33 @@ func _play_act(scene: Dictionary, end_label: String = "继续") -> void:
 			return
 
 
+## 战中切到另一张剧情地图。独立视口随对白层释放，保留原战场、相机和行动状态。
+func _open_stage(overlay: CanvasLayer, scene: Dictionary, ref: Dictionary) -> Node:
+	if not ref.has("level") or not ref.has("cutscene"):
+		return null
+	var session := _session()
+	if session == null or not session.has_method("load_scene_map"):
+		return null
+	var loaded: Dictionary = session.load_scene_map(ref.level)
+	if not loaded.get("ok", false) or _performance(scene, loaded.chapter, ref.cutscene).is_empty():
+		push_warning("[story] %s 的舞台缺失或对白版本不符，沿用战场对白" % scene.id)
+		return null
+	var container := preload("res://ui/layouts/battle_story_stage.tscn").instantiate()
+	overlay.add_child(container)
+	var town: Node = load("res://scripts/scenes/campaign_town.gd").new()
+	town.chapter = loaded.chapter
+	town.story_stage = true
+	town.input_blocked = func(): return true
+	town.story_dialogue = overlay
+	container.get_node("World").add_child(town)
+	return town
+
+
 ## 旧剧场由手动触发。对白版本不匹配时保留整幕，避免漏句或越界。
-func _performance(scene: Dictionary) -> Dictionary:
-	if not is_instance_valid(stage):
-		return {}
-	for entry: Dictionary in stage.chapter.get("cutscenes", []):
+func _performance(scene: Dictionary, chapter: Dictionary, cutscene := "") -> Dictionary:
+	for entry: Dictionary in chapter.get("cutscenes", []):
+		if not cutscene.is_empty() and entry.id != cutscene:
+			continue
 		var ref: Dictionary = entry.get("captions", {})
 		if ref.get("scene") != scene.id or ref.get("chapter") != _chapter_id:
 			continue

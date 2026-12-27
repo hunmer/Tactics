@@ -45,6 +45,6 @@ static func better(candidate: float, current: float, prof: Dictionary) -> bool:
 	return candidate > current
 
 
-## 无行动候选时是否追击（novice 原地待命）。
+## 无行动候选时是否追击。
 static func should_pursue(prof: Dictionary) -> bool:
 	return bool(prof[&"pursue"])

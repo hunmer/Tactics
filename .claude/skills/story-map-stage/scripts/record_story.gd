@@ -5,6 +5,11 @@ const LIMIT_SECONDS := 300
 
 
 func _record(_args: PackedStringArray) -> void:
+	if not root.is_node_ready():
+		await root.ready
+	await process_frame
+	root.mode = Window.MODE_WINDOWED
+	root.size = _size
 	for layer in root.find_children("*", "CanvasLayer", true, false):
 		if str(layer.get_path()).to_lower().begins_with("/root/panku"):
 			layer.hide()
@@ -17,11 +22,14 @@ func _record(_args: PackedStringArray) -> void:
 			push_error("剧情舞台出错或超时")
 			quit(1)
 			return
+		# macOS 窗口被遮挡时仍要为采集提供每一帧。
+		if OS.get_name() == "macOS" and not OS.has_feature("movie"):
+			RenderingServer.force_draw.call_deferred(true, 1.0 / fps)
 		if not await capture_frame():
 			return
 		if player.state != "dialogue" or not is_instance_valid(player._dialogue):
 			continue
-		var view = player._dialogue.get_child(0)
+		var view = player._dialogue._view
 		if not view.visible or not view.model.get("can_advance", true):
 			continue
 		var text := str(view.model.get("text", ""))

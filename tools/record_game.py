@@ -66,6 +66,30 @@ def verify_streams(movie, args, count, flags):
         raise SystemExit("Movie duration mismatch")
 
 
+def movie_clips(path, fps, count):
+    """Cut the engine mix on the same frame boundaries as the video, excluding scene setup."""
+    clips = json.loads(path.read_text())
+    filters, streams = [], []
+    total = previous_end = 0
+    for i, (start, length) in enumerate(clips):
+        if start < previous_end or length <= 0:
+            raise SystemExit("Invalid movie clip range")
+        previous_end = start + length
+        total += length
+        fade = min(0.45, length / fps / 2)
+        filters.extend([
+            f"[0:v]trim=start_frame={start}:end_frame={previous_end},setpts=PTS-STARTPTS[v{i}]",
+            f"[0:a]atrim=start={start/fps}:end={previous_end/fps},asetpts=PTS-STARTPTS,"
+            f"afade=in:d={fade},afade=out:st={length/fps-fade}:d={fade}[a{i}]",
+        ])
+        streams.append(f"[v{i}][a{i}]")
+    if total != count:
+        raise SystemExit("Movie clip frame count mismatch")
+    filters.append("".join(streams) + f"concat=n={len(clips)}:v=1:a=1[video][mix]")
+    filters.append("[mix]volume=6dB,alimiter=limit=0.88:level=false:latency=true[audio]")
+    return ["-filter_complex", ";".join(filters), "-map", "[video]", "-map", "[audio]", "-r", str(fps)]
+
+
 def record(args, driver, params):
     def progress(phase, frames):
         if args.progress:
@@ -113,8 +137,11 @@ def record(args, driver, params):
             raise SystemExit("Empty recording")
         if args.audio:
             # Movie Maker also captures the quit frame. Trim both streams at the driver marker.
+            clips = work / "clips.json"
+            mapping = (movie_clips(clips, args.fps, count) if clips.exists()
+                       else ["-map", "0:v:0", "-map", "0:a:0"])
             source = ["-i", str(work / "capture.avi"), "-t", str(count / args.fps),
-                      "-map", "0:v:0", "-map", "0:a:0", "-c:a", "aac", "-b:a", "192k"]
+                      *mapping, "-c:a", "aac", "-b:a", "192k"]
         else:
             if count != len(list(work.glob("*.jpg"))):
                 raise SystemExit("Incomplete frame sequence")

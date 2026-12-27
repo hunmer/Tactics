@@ -76,6 +76,7 @@ const SrpgUiScript = preload("res://ui/srpg/srpg_ui.gd")
 const SrpgBattleAdapterScript = preload("res://scripts/battle/srpg_battle_adapter.gd")
 
 ## 开战/结算演出事件；场景集成者连接这些信号驱动音效与单位视觉钩子。
+signal lesson_requested(topic: String)
 signal loot_shown(entry: Dictionary, index: int)
 signal cheer_requested(unit: Dictionary)
 signal collapse_requested(unit: Dictionary)
@@ -136,6 +137,8 @@ var srpg_hud: Control = null
 var srpg_preview_detail: bool = false
 var _intel_previous_focus: Control
 var _preview_detail_request: Dictionary = {}
+var skill_target_sprite: UnitSprite3D
+var _minimap_focus := Vector3.INF
 var _hud_signature_cache := ""
 var _srpg_forecast: Dictionary = {}
 var _end_turn_cb: Callable = Callable()
@@ -431,10 +434,11 @@ func _on_srpg_hud_action(action: String, payload: Dictionary) -> void:
 				return
 			var cell: Vector2i = payload.cell
 			if cell == SrpgMinimap.NO_CELL:
-				board.camera.preview_focus = Vector3.INF
+				_minimap_focus = Vector3.INF
 			else:
 				var level := float(level_fn.call(cell.x, cell.y)) if level_fn.is_valid() else 0.0
-				board.camera.preview_focus = IsoBoard.IsoProjection.grid_to_world(cell, level)
+				_minimap_focus = IsoBoard.IsoProjection.grid_to_world(cell, level)
+			_sync_preview_camera()
 		"battle.end_turn":
 			if _end_turn_cb.is_valid():
 				_end_turn_cb.call()
@@ -625,6 +629,7 @@ func is_unit_detail_open() -> bool:
 # ============================================================
 func open_unit_menu(u: Dictionary, at_pos: Vector2i, _from_pos: Vector2i) -> void:
 	_menu.open_unit_menu(u, at_pos, _from_pos)
+	lesson_requested.emit("action")
 
 
 func handle_action_menu_shortcut(key: Key) -> bool:
@@ -637,6 +642,22 @@ func update_unit_sprite(u: Dictionary) -> void:
 		(unit_sprites[u.id] as UnitSprite3D).update_state()
 
 
+func _clear_skill_target() -> void:
+	if skill_target_sprite != null:
+		skill_target_sprite = null
+		_sync_preview_camera()
+
+
+func _sync_preview_camera() -> void:
+	if not is_instance_valid(board) or not is_instance_valid(board.camera):
+		return
+	board.skill_preview = is_instance_valid(skill_target_sprite) and not _minimap_focus.is_finite()
+	if board.skill_preview:
+		board.camera.preview_focus = skill_target_sprite.global_position + Vector3.UP * skill_target_sprite.get_head_y() * 0.5
+	else:
+		board.camera.preview_focus = _minimap_focus
+
+
 ## 技能效果预览面板。仿 _show_preview_panel（贴侧栏左侧，避开右侧 360 宽侧栏）。
 ## 同时把 SkillSystem.preview 的权威结果翻成底部预测条。
 func _show_skill_preview(caster: Dictionary, target: Dictionary, skill_id: StringName) -> void:
@@ -645,6 +666,8 @@ func _show_skill_preview(caster: Dictionary, target: Dictionary, skill_id: Strin
 	else:
 		close_preview()
 	_preview_detail_request = { &"kind": &"skill", &"a": caster, &"b": target, &"skill": skill_id }
+	skill_target_sprite = unit_sprites.get(target.id) as UnitSprite3D
+	_sync_preview_camera()
 	srpg_set_forecast(SrpgBattleAdapterScript.forecast_skill(
 		caster, target, skill_id, SkillSystem.preview(caster, target, skill_id, grid), grid))
 
@@ -680,6 +703,7 @@ func _sync_preview_detail() -> void:
 # 通用：关闭菜单 / 关闭预览 / 预览面板
 # ============================================================
 func close_preview() -> void:
+	_clear_skill_target()
 	# 关闭预览即解除战场标记兜底数据源（取消/技能切换/结算前都会走到这里）。
 	_preview_engagement_pair = {}
 	_preview_detail_request = {}
@@ -696,6 +720,7 @@ func is_preview_open() -> bool:
 
 ## 关菜单：free 掉控件 + 若当前是 MENU 态则回到 IDLE（mode 由 battle.gd 改）。
 func close_menu() -> void:
+	_clear_skill_target()
 	_menu.clear_menu_state()
 	for c in menu_container.get_children():
 		menu_container.remove_child(c)

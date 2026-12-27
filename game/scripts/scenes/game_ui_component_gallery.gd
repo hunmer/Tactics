@@ -5,6 +5,16 @@ const Ui := preload("res://ui/srpg/srpg_ui.gd")
 const Palette := preload("res://scripts/ui/ui_theme.gd")
 const Sample := preload("res://ui/layouts/game_ui_sample.tscn")
 const Heading := preload("res://ui/layouts/gradient_heading.tscn")
+const HintRibbon := preload("res://ui/layouts/hint_ribbon.tscn")
+const KeyPrompt := preload("res://ui/layouts/key_prompt.tscn")
+const CommandTag := preload("res://ui/layouts/command_tag.tscn")
+const ItemPanel := preload("res://ui/layouts/item_panel.tscn")
+const StarMoonPortrait := preload("res://ui/layouts/star_moon_portrait.tscn")
+const PaperBorder := preload("res://ui/layouts/paper_border.tscn")
+const BORDER_NAMES := ["花纹线 A2 · 银灰花格", "花纹线 B2 · 铃花藤蔓", "花纹线 C2 · 白银绳结"]
+const PANEL_SKINS := {&"SilverleafPanel": "A2 · 银叶藏书纸", &"LaurelPanel": "B3 · 月桂窗棂"}
+const PANEL_SHAPES := [Vector2(400, 180), Vector2(560, 180), Vector2(400, 312)]
+const TAG_NAMES := ["确认", "返回", "切换", "菜单", "技能", "装备", "物品", "地图"]
 const PRESS_TIME := 0.055
 const PRESS_SCALE := Vector2.ONE * 0.96
 const SCALES := [1.0, 0.8, 1.2, 1.5]
@@ -15,25 +25,20 @@ const BACKGROUNDS := [
 	Tokens.SRPG_PANEL_BG, Tokens.SRPG_DIALOG_BG,
 ]
 const PERIODS := [24.0, 12.0, 48.0, -24.0, -12.0, 0.0]
-# 花饰不透明度、金边角饰宽度、纸影不透明度。
+# 花饰不透明度、银边角饰宽度、纸影不透明度。
 const PAPER_PRESETS := {
 	"古卷 · 标准": Vector3(0.45, 32, 0.65),
 	"手札 · 轻饰": Vector3(0.24, 20, 0.35),
 	"王室 · 重金": Vector3(0.68, 48, 0.90),
 	"暗纹花饰": Vector3(0.90, 0, 0),
-	"磨损金边": Vector3(0, 40, 0),
+	"磨损银边": Vector3(0, 40, 0),
 	"纸缘阴影": Vector3(0, 0, 0.95),
 }
 const FLORAL_VALUES := [0.0, 0.0, 0.25, 0.55, 0.90]
 const GOLD_VALUES := [0.0, 0.0, 20.0, 32.0, 48.0]
 const SHADOW_VALUES := [0.0, 0.0, 0.30, 0.60, 0.95]
-const PORTRAITS := [
-	["01", "kyle", "凯尔", "player", 100, true],
-	["03", "liya", "莉雅", "ally", 75, false],
-	["04", "hilde", "希尔德", "enemy", 25, false],
-]
 const FACTIONS := ["", "player", "ally", "enemy", "other"]
-const HEALTH := [0, 100, 75, 50, 25, 0, -1]
+const HEALTH := [-1, 100, 75, 50, 25, 0]
 const BUTTONS := {
 	Tokens.SRPG_BLADE_BUTTON: ["剑形菜单", "开始冒险", "02"],
 	Tokens.SRPG_PLAQUE_BUTTON: ["主要操作", "出击", "09"],
@@ -70,7 +75,6 @@ var _battle_presets: Array[Callable] = []
 var _buttons: Array[Button] = []
 var _press_tweens: Dictionary[BaseButton, Tween] = {}
 var _samples: Array[PanelContainer] = []
-var _portraits: Array[SrpgArtwork] = []
 var _paper_samples: Dictionary[SrpgPaperDecor, Vector3] = {}
 
 
@@ -107,9 +111,13 @@ func _ready() -> void:
 	for key: String in ICONS:
 		var file := "icon_%s.png" % key
 		_sample("图标", ICONS[key], file, Ui.icon(file, Palette.SRPG_DARK_GOLD, 48), 192, 72)
+	_sample("图标", "按键提示", KeyPrompt.resource_path, KeyPrompt.instantiate(), 192, 72)
 	var heading := Heading.instantiate() as Label
 	heading.custom_minimum_size.x = 288
 	_sample("分隔与装饰", "渐变标题栏", Heading.resource_path, heading, 320, 80)
+	var ribbon := HintRibbon.instantiate() as Label
+	ribbon.custom_minimum_size.x = 608
+	_sample("分隔与装饰", "折带提示栏", HintRibbon.resource_path, ribbon, 640, 80)
 	for id in ["01", "02", "03", "04", "05", "07", "08"]:
 		var file := "divider_%s.png" % id
 		var divider := Ui.divider(file, Palette.SRPG_DARK_GOLD, Vector2(288, 32))
@@ -118,12 +126,8 @@ func _ready() -> void:
 		var extent := Vector2(280, 72) if file.begins_with("banner") else Vector2(72, 72)
 		var art := Ui.artwork(file, extent)
 		_sample("分隔与装饰", "装饰", file, art, 320, 80)
-	for entry in PORTRAITS:
-		var file := "ring_%s.png" % entry[0]
-		var portrait := Ui.node_portrait(entry[1], file, UnitSprite3D.FACTION_COLOR[entry[3]])
-		_portraits.append(portrait)
-		_sample("星盘与法阵", "光环头像 · " + entry[2], file, portrait, 240, 192)
-	_apply_portrait_variants()
+	var star_moon := StarMoonPortrait.instantiate() as SrpgArtwork
+	_sample("星盘与法阵", "C1 · 星月绳结", star_moon.texture.resource_path, star_moon, 240, 192)
 	for id in ["01", "03", "04"]:
 		var file := "ring_%s.png" % id
 		var tint := Palette.SRPG_LEY_BLUE if id == "01" else Palette.SRPG_DARK_GOLD
@@ -146,10 +150,30 @@ func _ready() -> void:
 		elif preset.y == 0:
 			file = decor.FLORAL.resource_path
 		_sample("纸张装饰", title, file, frame, 328, 200)
+	for skin: StringName in PANEL_SKINS:
+		var panel := ItemPanel.instantiate()
+		var accent := panel.get_node("Accent") as Panel
+		accent.theme_type_variation = skin
+		var style := accent.theme.get_stylebox("panel", skin) as StyleBoxTexture
+		_sample("纸张装饰", PANEL_SKINS[skin], style.texture.resource_path, panel, 320, 144)
+	for index in BORDER_NAMES.size():
+		var border := PaperBorder.instantiate()
+		border.preset = index
+		_sample("纸张装饰", BORDER_NAMES[index], border.TILES[index].resource_path, border, 320, 64)
 	_apply_paper_variants()
 
 	_build_battle_samples()
 	_build_sheet_sample()
+	for index in TAG_NAMES.size():
+		var tag := CommandTag.instantiate() as SrpgCommandTag
+		tag.preset = index
+		var title := ("按键 · " if index < 4 else "菜单 · ") + String(TAG_NAMES[index])
+		tag.pressed.connect(_on_pressed.bind(title, &"CommandTag"))
+		_sample("指令牌", title, CommandTag.resource_path, tag, 304, 96)
+	_reset_tags()
+	for picker: ColorPickerButton in [%TagInset, %TagPlate, %TagIcon, %TagText]:
+		picker.color_changed.connect(_apply_tags.unbind(1))
+	%TagChinese.toggled.connect(_apply_tags.unbind(1))
 	%BattleStateChoice.item_selected.connect(_apply_battle_preset)
 	for choice: OptionButton in $Body/Parameters.get_children():
 		choice.item_selected.connect(_apply_variants)
@@ -279,21 +303,23 @@ func _apply_variants(_index: int = 0) -> void:
 			preview.flip_v = mirror in [2, 3]
 			if preview is SrpgMagicCircle:
 				preview.set_motion(absf(period), period >= 0, period == 0)
-	_apply_portrait_variants()
+			elif preview.scene_file_path == StarMoonPortrait.resource_path:
+				_apply_portrait_variants(preview)
+		elif preview.scene_file_path == ItemPanel.resource_path:
+			preview.custom_minimum_size = (PANEL_SHAPES[%PanelShape.selected] * SCALES[%ScaleChoice.selected]).round()
+		elif preview.scene_file_path == PaperBorder.resource_path:
+			preview.custom_minimum_size.x = roundf(PANEL_SHAPES[%PanelShape.selected].x * SCALES[%ScaleChoice.selected])
+			preview.color.a = 0.0 if BACKGROUNDS[%BackgroundChoice.selected] == Tokens.SRPG_CLEAR_BG else 1.0
 
 
-func _apply_portrait_variants() -> void:
-	for index in _portraits.size():
-		var entry: Array = PORTRAITS[index]
-		var portrait := _portraits[index]
-		var faction: String = entry[3] if %FactionChoice.selected == 0 else FACTIONS[%FactionChoice.selected]
-		var color: Color = UnitSprite3D.FACTION_COLOR[faction]
-		var hp: int = entry[4] if %HealthChoice.selected == 0 else HEALTH[%HealthChoice.selected]
-		var active: bool = entry[5] if %SelectedChoice.selected == 0 else %SelectedChoice.selected == 1
-		if %TintChoice.selected == 0:
-			portrait.self_modulate = color
-		var status := portrait.get_node("Status") as SrpgPortraitStatus
-		status.set_status(color, hp, 100 if hp >= 0 else 0, active)
+func _apply_portrait_variants(portrait: SrpgArtwork) -> void:
+	var faction: String = FACTIONS[%FactionChoice.selected]
+	var color: Color = Color.WHITE if faction.is_empty() else UnitSprite3D.FACTION_COLOR[faction]
+	if %TintChoice.selected == 0:
+		portrait.self_modulate = color
+	var hp: int = HEALTH[%HealthChoice.selected]
+	var status := portrait.get_node("Status") as SrpgPortraitStatus
+	status.set_status(color, hp, 100 if hp >= 0 else 0, %SelectedChoice.selected == 1)
 
 
 func _apply_paper_variants() -> void:
@@ -307,8 +333,28 @@ func _apply_paper_variants() -> void:
 		decor.shadow_opacity = preset.z if shadow == 0 else SHADOW_VALUES[shadow]
 
 
+func _apply_tags() -> void:
+	for card in %Tabs.get_node("指令牌/Samples").get_children():
+		var tag := card.preview as SrpgCommandTag
+		tag.inset_color = %TagInset.color
+		tag.plate_color = %TagPlate.color
+		tag.icon_color = %TagIcon.color
+		tag.text_color = %TagText.color
+		tag.caption = TAG_NAMES[tag.preset] if %TagChinese.button_pressed else ""
+
+
+func _reset_tags() -> void:
+	%TagInset.color = SrpgCommandTag.DEFAULT_INSET
+	%TagPlate.color = Color.WHITE
+	%TagIcon.color = Color.WHITE
+	%TagText.color = SrpgCommandTag.DEFAULT_INK
+	%TagChinese.set_pressed_no_signal(false)
+	_apply_tags()
+
+
 func _reset_variants() -> void:
 	%SheetSample.get_node("%Skills").pressed.emit()
+	_reset_tags()
 	for choice: OptionButton in $Body/Parameters.get_children():
 		choice.select(0)
 	_apply_battle_preset(0)
@@ -335,6 +381,8 @@ func _toggle_buttons(disabled: bool) -> void:
 
 func _on_tab_changed(index: int) -> void:
 	$Body/Parameters.visible = index != 8
+	%TagColors.visible = index == 9
+	%TintChoice.visible = index != 9
 	%DisableSamples.visible = index == 0
 	%AlignChoice.visible = index == 0
 	%BackgroundChoice.visible = index in [1, 5]
@@ -343,6 +391,7 @@ func _on_tab_changed(index: int) -> void:
 	%FactionChoice.visible = index == 4
 	%HealthChoice.visible = index == 4
 	%SelectedChoice.visible = index == 4
+	%PanelShape.visible = index == 5
 	%FloralChoice.visible = index == 5
 	%GoldChoice.visible = index == 5
 	%ShadowChoice.visible = index == 5
@@ -352,13 +401,15 @@ func _on_tab_changed(index: int) -> void:
 	elif index == 4:
 		%Status.text = "金色外圈表示选中，内圈显示剩余生命。自选色调只改变光环，血环保留阵营色。"
 	elif index == 5:
-		%Status.text = "调整任一层可对比全部样例，选择「预设」恢复该层原值。"
+		%Status.text = "横向加宽可对比底板和花纹线。选择透明底可单独查看花纹，色调控制墨色。"
 	elif index == 6:
 		%Status.text = "点击技能进入冷却，点击物品消耗一次。切换战斗预设或重置可恢复。"
 	elif index == 7:
 		%Status.text = "切换战斗预设，对比资源余量、状态回合和任务进度。"
 	elif index == 8:
 		%Status.text = "双栏卡片 · 左侧固定资料，右侧切换技能、装备和背包。布局文件 unit_detail.tscn"
+	elif index == 9:
+		%Status.text = "指令牌 · 按键和文案使用系统字体。可切换中英文、独立换色，重置恢复英文和初始配色。"
 	else:
 		%Status.text = Ui.Assets.UI_DIR
 

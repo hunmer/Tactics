@@ -1,8 +1,8 @@
 {
 	"id": "c52a779c-c28a-446f-88bb-568d2b04f0d5",
 	"name": "第一章 · 银泪河东渡口",
-	"revision": 10,
-	"updatedAt": "2026-12-26T03:19:44.696Z",
+	"revision": 15,
+	"updatedAt": "2026-12-26T16:37:16.650Z",
 	"document": {
 		"id": "ch01_silver_tear_ford",
 		"name": "第一章 · 银泪河东渡口",
@@ -10,10 +10,25 @@
 		"hosting": false,
 		"victory": {
 			"type": "defend_turns",
-			"turns": 6
+			"turns": 7
 		},
 		"defeat": {
-			"type": "all_players_dead"
+			"type": "all_players_dead",
+			"protect": [
+				"主角"
+			],
+			"escape": {
+				"zone": [
+					9,
+					4,
+					9,
+					4
+				],
+				"units": [
+					"帝国旧友"
+				],
+				"label": "东岸桥头"
+			}
 		},
 		"buildings": [
 			{
@@ -73,43 +88,23 @@
 				"level": 2,
 				"x": 10,
 				"y": 4
+			},
+			{
+				"class": "swordsman",
+				"name": "主角挚友",
+				"level": 2,
+				"x": 10,
+				"y": 3
 			}
 		],
 		"enemyUnits": [
 			{
-				"class": "lancer",
-				"name": "帝国旧友",
+				"class": "swordsman",
+				"name": "帝国先锋",
 				"level": 3,
-				"x": 3,
-				"y": 5,
-				"is_boss": true,
-				"ai": "guard",
-				"guard_radius": 2
-			},
-			{
-				"class": "knight",
-				"name": "帝国先锋重骑",
-				"level": 2,
-				"x": 4,
+				"x": 5,
 				"y": 4,
-				"asset_id": "unit_imperial_cavalry"
-			},
-			{
-				"class": "lancer",
-				"name": "帝国侧翼游骑",
-				"level": 2,
-				"x": 3,
-				"y": 2,
-				"asset_id": "unit_imperial_cavalry"
-			},
-			{
-				"class": "archer",
-				"name": "帝国西岸弓手",
-				"level": 1,
-				"x": 2,
-				"y": 6,
-				"asset_id": "unit_crossbowman",
-				"ai": "hold"
+				"asset_id": "unit_imperial_soldier"
 			}
 		],
 		"user_assets": {
@@ -1589,74 +1584,84 @@
 		},
 		"reinforcements": [
 			{
-				"turn": 2,
+				"turn": 3,
 				"units": [
-					{
-						"class": "lancer",
-						"name": "帝国增援游骑",
-						"level": 2,
-						"asset_id": "unit_imperial_cavalry",
-						"ai": "guard",
-						"guard_radius": 3
-					},
 					{
 						"class": "archer",
 						"name": "帝国增援弓手",
 						"level": 1,
-						"asset_id": "unit_crossbowman",
-						"ai": "guard",
-						"guard_radius": 3
+						"asset_id": "unit_crossbowman"
 					}
 				],
 				"positions": [
 					{
-						"x": 2,
-						"y": 8
-					},
-					{
-						"x": 1,
-						"y": 9
+						"x": 0,
+						"y": 3
 					}
 				]
 			},
 			{
 				"turn": 4,
+				"faction": "player",
 				"units": [
 					{
 						"class": "knight",
-						"name": "帝国精锐重骑",
-						"level": 2,
-						"asset_id": "unit_imperial_cavalry",
-						"ai": "guard",
-						"guard_radius": 3
-					},
-					{
-						"class": "swordsman",
-						"name": "帝国先锋剑士",
-						"level": 2,
-						"asset_id": "unit_imperial_soldier",
-						"ai": "guard",
-						"guard_radius": 3
+						"name": "骑士团副官",
+						"level": 3
 					}
 				],
 				"positions": [
 					{
-						"x": 2,
-						"y": 3
+						"x": 15,
+						"y": 4
+					}
+				]
+			},
+			{
+				"turn": 5,
+				"faction": "player",
+				"units": [
+					{
+						"class": "lancer",
+						"name": "守桥长枪兵",
+						"level": 1
 					},
 					{
-						"x": 3,
-						"y": 7
+						"class": "archer",
+						"name": "渡口弓手",
+						"level": 1
+					}
+				],
+				"positions": [
+					{
+						"x": 15,
+						"y": 5
+					},
+					{
+						"x": 15,
+						"y": 3
+					}
+				]
+			},
+			{
+				"turn": 6,
+				"units": [
+					{
+						"class": "lancer",
+						"name": "帝国旧友",
+						"level": 3,
+						"is_boss": true
+					}
+				],
+				"positions": [
+					{
+						"x": 0,
+						"y": 6
 					}
 				]
 			}
 		],
 		"initialRoster": [
-			{
-				"class": "swordsman",
-				"name": "主角挚友",
-				"level": 2
-			},
 			{
 				"class": "knight",
 				"name": "骑士团副官",
@@ -1673,33 +1678,10 @@
 				"level": 1
 			}
 		],
-		"deploymentLimit": 5,
+		"deploymentLimit": 2,
 		"difficultyUnits": {
 			"squire": {
-				"enemyHpPercent": 70,
-				"reinforcements": [
-					{
-						"turn": 3,
-						"units": [
-							{
-								"class": "lancer",
-								"name": "帝国增援游骑",
-								"level": 2,
-								"asset_id": "unit_imperial_cavalry"
-							},
-							{
-								"class": "archer",
-								"name": "帝国增援弓手",
-								"level": 1,
-								"asset_id": "unit_crossbowman"
-							}
-						],
-						"positions": [
-							{"x": 2, "y": 8},
-							{"x": 1, "y": 9}
-						]
-					}
-				],
+				"enemyHpPercent": 40,
 				"playerUnits": [
 					{
 						"class": "swordsman",
@@ -1707,35 +1689,105 @@
 						"level": 2,
 						"x": 10,
 						"y": 4
+					},
+					{
+						"class": "swordsman",
+						"name": "主角挚友",
+						"level": 2,
+						"x": 10,
+						"y": 3
 					}
 				],
 				"enemyUnits": [
 					{
 						"class": "lancer",
-						"name": "帝国旧友",
-						"level": 3,
-						"x": 3,
-						"y": 5,
-						"is_boss": true
-					},
-					{
-						"class": "lancer",
 						"name": "帝国侧翼游骑",
-						"level": 2,
-						"x": 3,
-						"y": 2,
-						"asset_id": "unit_imperial_cavalry"
-					},
-					{
-						"class": "archer",
-						"name": "帝国西岸弓手",
 						"level": 1,
-						"x": 2,
-						"y": 6,
-						"asset_id": "unit_crossbowman"
+						"x": 5,
+						"y": 4,
+						"asset_id": "unit_imperial_cavalry"
 					}
 				],
-				"deploymentLimit": 5
+				"deploymentLimit": 2,
+				"reinforcements": [
+					{
+						"turn": 3,
+						"units": [
+							{
+								"class": "lancer",
+								"name": "帝国增援游骑",
+								"level": 1,
+								"asset_id": "unit_imperial_cavalry"
+							}
+						],
+						"positions": [
+							{
+								"x": 0,
+								"y": 3
+							}
+						]
+					},
+					{
+						"turn": 4,
+						"faction": "player",
+						"units": [
+							{
+								"class": "knight",
+								"name": "骑士团副官",
+								"level": 3
+							}
+						],
+						"positions": [
+							{
+								"x": 15,
+								"y": 4
+							}
+						]
+					},
+					{
+						"turn": 5,
+						"faction": "player",
+						"units": [
+							{
+								"class": "lancer",
+								"name": "守桥长枪兵",
+								"level": 1
+							},
+							{
+								"class": "archer",
+								"name": "渡口弓手",
+								"level": 1
+							}
+						],
+						"positions": [
+							{
+								"x": 15,
+								"y": 5
+							},
+							{
+								"x": 15,
+								"y": 3
+							}
+						]
+					},
+					{
+						"turn": 6,
+						"units": [
+							{
+								"class": "lancer",
+								"name": "帝国旧友",
+								"level": 3,
+								"is_boss": true
+							}
+						],
+						"positions": [
+							{
+								"x": 0,
+								"y": 9
+							}
+						]
+					}
+				]
 			},
 			"regular": {
 				"playerUnits": [
@@ -1745,43 +1797,105 @@
 						"level": 2,
 						"x": 10,
 						"y": 4
+					},
+					{
+						"class": "swordsman",
+						"name": "主角挚友",
+						"level": 2,
+						"x": 10,
+						"y": 3
 					}
 				],
 				"enemyUnits": [
 					{
 						"class": "lancer",
-						"name": "帝国旧友",
-						"level": 3,
-						"x": 3,
-						"y": 5,
-						"is_boss": true
-					},
-					{
-						"class": "knight",
-						"name": "帝国先锋重骑",
-						"level": 2,
-						"x": 4,
-						"y": 4,
-						"asset_id": "unit_imperial_cavalry"
-					},
-					{
-						"class": "lancer",
 						"name": "帝国侧翼游骑",
-						"level": 2,
-						"x": 3,
-						"y": 2,
-						"asset_id": "unit_imperial_cavalry"
-					},
-					{
-						"class": "archer",
-						"name": "帝国西岸弓手",
 						"level": 1,
-						"x": 2,
-						"y": 6,
-						"asset_id": "unit_crossbowman"
+						"x": 4,
+						"y": 5,
+						"asset_id": "unit_imperial_cavalry"
 					}
 				],
-				"deploymentLimit": 5
+				"deploymentLimit": 2,
+				"reinforcements": [
+					{
+						"turn": 3,
+						"units": [
+							{
+								"class": "archer",
+								"name": "帝国增援弓手",
+								"level": 1,
+								"asset_id": "unit_crossbowman"
+							}
+						],
+						"positions": [
+							{
+								"x": 0,
+								"y": 6
+							}
+						]
+					},
+					{
+						"turn": 4,
+						"faction": "player",
+						"units": [
+							{
+								"class": "knight",
+								"name": "骑士团副官",
+								"level": 3
+							}
+						],
+						"positions": [
+							{
+								"x": 15,
+								"y": 4
+							}
+						]
+					},
+					{
+						"turn": 5,
+						"faction": "player",
+						"units": [
+							{
+								"class": "lancer",
+								"name": "守桥长枪兵",
+								"level": 1
+							},
+							{
+								"class": "archer",
+								"name": "渡口弓手",
+								"level": 1
+							}
+						],
+						"positions": [
+							{
+								"x": 15,
+								"y": 5
+							},
+							{
+								"x": 15,
+								"y": 3
+							}
+						]
+					},
+					{
+						"turn": 6,
+						"units": [
+							{
+								"class": "lancer",
+								"name": "帝国旧友",
+								"level": 3,
+								"is_boss": true
+							}
+						],
+						"positions": [
+							{
+								"x": 0,
+								"y": 3
+							}
+						]
+					}
+				]
 			},
 			"hero": {
 				"playerUnits": [
@@ -1791,67 +1905,26 @@
 						"level": 2,
 						"x": 10,
 						"y": 4
+					},
+					{
+						"class": "swordsman",
+						"name": "主角挚友",
+						"level": 2,
+						"x": 10,
+						"y": 3
 					}
 				],
 				"enemyUnits": [
 					{
-						"class": "lancer",
-						"name": "帝国旧友",
+						"class": "swordsman",
+						"name": "帝国先锋",
 						"level": 3,
-						"x": 3,
-						"y": 5,
-						"is_boss": true
-					},
-					{
-						"class": "knight",
-						"name": "帝国先锋重骑",
-						"level": 2,
-						"x": 4,
-						"y": 4,
-						"asset_id": "unit_imperial_cavalry"
-					},
-					{
-						"class": "lancer",
-						"name": "帝国侧翼游骑",
-						"level": 2,
-						"x": 3,
-						"y": 2,
-						"asset_id": "unit_imperial_cavalry"
-					},
-					{
-						"class": "archer",
-						"name": "帝国西岸弓手",
-						"level": 1,
-						"x": 2,
-						"y": 6,
-						"asset_id": "unit_crossbowman"
-					},
-					{
-						"class": "swordsman",
-						"name": "帝国突击步兵",
-						"level": 1,
 						"x": 5,
-						"y": 6,
-						"asset_id": "unit_imperial_soldier"
-					},
-					{
-						"class": "swordsman",
-						"name": "帝国南翼步兵",
-						"level": 1,
-						"x": 7,
-						"y": 8,
-						"asset_id": "unit_imperial_soldier"
-					},
-					{
-						"class": "knight",
-						"name": "帝国先锋重骑支援1",
-						"level": 2,
-						"x": 3,
 						"y": 4,
-						"asset_id": "unit_imperial_cavalry"
+						"asset_id": "unit_imperial_soldier"
 					}
 				],
-				"deploymentLimit": 5
+				"deploymentLimit": 2
 			},
 			"legend": {
 				"playerUnits": [
@@ -1861,75 +1934,26 @@
 						"level": 2,
 						"x": 10,
 						"y": 4
+					},
+					{
+						"class": "swordsman",
+						"name": "主角挚友",
+						"level": 2,
+						"x": 10,
+						"y": 3
 					}
 				],
 				"enemyUnits": [
 					{
-						"class": "lancer",
-						"name": "帝国旧友",
+						"class": "swordsman",
+						"name": "帝国先锋",
 						"level": 3,
-						"x": 3,
-						"y": 5,
-						"is_boss": true
-					},
-					{
-						"class": "knight",
-						"name": "帝国先锋重骑",
-						"level": 2,
-						"x": 4,
-						"y": 4,
-						"asset_id": "unit_imperial_cavalry"
-					},
-					{
-						"class": "lancer",
-						"name": "帝国侧翼游骑",
-						"level": 2,
-						"x": 3,
-						"y": 2,
-						"asset_id": "unit_imperial_cavalry"
-					},
-					{
-						"class": "archer",
-						"name": "帝国西岸弓手",
-						"level": 1,
-						"x": 2,
-						"y": 6,
-						"asset_id": "unit_crossbowman"
-					},
-					{
-						"class": "swordsman",
-						"name": "帝国突击步兵",
-						"level": 1,
 						"x": 5,
-						"y": 6,
-						"asset_id": "unit_imperial_soldier"
-					},
-					{
-						"class": "swordsman",
-						"name": "帝国南翼步兵",
-						"level": 1,
-						"x": 7,
-						"y": 8,
-						"asset_id": "unit_imperial_soldier"
-					},
-					{
-						"class": "knight",
-						"name": "帝国先锋重骑支援1",
-						"level": 2,
-						"x": 3,
 						"y": 4,
-						"asset_id": "unit_imperial_cavalry"
-					},
-					{
-						"class": "archer",
-						"name": "帝国西岸弓手支援2",
-						"level": 1,
-						"x": 2,
-						"y": 5,
-						"asset_id": "unit_crossbowman"
+						"asset_id": "unit_imperial_soldier"
 					}
 				],
-				"deploymentLimit": 5
+				"deploymentLimit": 2
 			}
 		},
 		"cutscenes": [

@@ -261,6 +261,7 @@
         {
           "speaker": "narrator",
           "emotion": "neutral",
+          "sfx": "sfx_heavy_cavalry",
           "text": "主角团全力杀入东侧裂谷，成功救出大批流亡精灵。然而神权国东翼溃散，西侧大地骤然传来山崩海啸般的黑铁马蹄轰鸣！"
         }
       ]

@@ -27,6 +27,9 @@ var show_profession_icon := false:
 ## 战场本体受光，演出代理和血条仍保持原有亮度。
 var portrait_receives_battle_light := false
 var battle_sun: DirectionalLight3D
+var battle_moon: DirectionalLight3D
+var _moon_highlight: ShaderMaterial
+var _moon_frame := Rect2()
 var battle_sky: BattleSky
 var _board: IsoBoard
 var _battle_foot_shadow: Sprite3D
@@ -35,6 +38,7 @@ var _name_label: Label3D
 var _hp_bar_y: float = 0.06
 var _head_y: float = _VISIBLE_TOP_FALLBACK
 var _pointer_hovered := false
+var _outlined := false
 var _hover_outline: Sprite3D
 var _outline_source: Texture2D
 var _hover_marker: Node3D
@@ -42,11 +46,19 @@ var _hover_material: StandardMaterial3D
 var _hover_phase := 0.0
 var _attack_preview_active := false
 var _attack_preview_phase := 0.0
+var show_low_hp_pulse := false
+var _low_hp := false
+var _low_hp_phase := 0.0
 ## 上次头顶锚点的立绘签名；换姿态后只更新伤害数字和指针位置。
 var _hp_bar_y_key := ""
 ## 常驻血条默认显示，编辑器中的单位预览可以关闭。
 var hold_death_visual := false
 var _persistent_bar_visible := true
+var hide_bar_for_dialogue := false:
+	set(value):
+		hide_bar_for_dialogue = value
+		if _hp_bar != null:
+			_refresh_hp_bar()
 var _level_fn: Callable = Callable()
 var stair_profiles: Dictionary = {}
 var _stair_camera_offset_y := 0.0
@@ -72,6 +84,7 @@ var _attack_has_aim := false
 var _native_pixel_size := 0.0
 var _studio_loop_elapsed := 0.0
 var _studio_eight_way := false
+var _studio_run_directional := false
 var _studio_hurt_faces_left := false
 var _pose: StringName = CharacterSheet.POSE_IDLE
 var _has_diagonal_atlas := false
@@ -196,6 +209,9 @@ func _sync_held_weapon() -> void:
 		_held.sync(portrait, _pose, 0, _mount, "back", Riding.direction(delta))
 	elif _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_RUN] and _ride_gait >= 0:
 		_held.sync(portrait, _pose, 0, _mount, "ride", _ride_direction)
+	elif (_pose == CharacterSheet.POSE_IDLE and _studio_eight_way
+			and unit.get("assetId") == &"unit_imperial_cavalry" and _held.equipment.kind == "lance"):
+		_held.sync(portrait, _pose, 0, "", "cavalry_" + _idle_action)
 	elif (_pose == CharacterSheet.POSE_IDLE and _animator != null
 			and portrait.texture is AtlasTexture and Sheet.layered(_character_id)):
 		# 换装待机是独立的六帧横条，直接取身体当前列。
@@ -211,6 +227,9 @@ func _equip_weapon(chapter: Dictionary) -> void:
 	if not equipment.is_empty():
 		_held = WeaponVisual.new()
 		_held.setup(equipment, portrait)
+		var frames: PackedInt32Array = _studio_frame.get("actions", {}).get("attack", {}).get("frames", PackedInt32Array())
+		if frames.size() == 6 and _studio_frame.get("cols", 0) == 6:
+			_held.bind_archer(String(unit.get("assetId", "")))
 
 
 func _add_foot_shadow(diameter: float) -> Sprite3D:
@@ -268,7 +287,7 @@ func setup_placed(placed: Dictionary, board: IsoBoard) -> void:
 		adapted.outfitId = placed.outfitId
 	setup(adapted, board)
 
-func _configure_billboard(sprite: Sprite3D) -> void:
+func _configure_billboard(sprite: SpriteBase3D) -> void:
 	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
@@ -307,6 +326,7 @@ func set_studio_frame(frame: Dictionary) -> void:
 	_studio_frame = frame if frame.get("texture", null) is Texture2D else {}
 	var actions: Dictionary = _studio_frame.get("actions", {})
 	_studio_eight_way = actions.has_all(["idle_se", "idle_ne"])
+	_studio_run_directional = actions.has_all(["run_left", "run_up", "run_down"])
 	# 六列战斗图集的第 0 帧与侧身待机同朝左，其他八向图集沿用朝右原帧。
 	var hurt: PackedInt32Array = actions.get("hurt", {}).get("frames", PackedInt32Array())
 	var idle_left: PackedInt32Array = actions.get("idle_left", {}).get("frames", PackedInt32Array())
@@ -530,6 +550,8 @@ func _process(delta: float) -> void:
 	elif (_studio_eight_way or strolling or _last_map_perspective) and _pose == CharacterSheet.POSE_IDLE and not _studio_frame.is_empty():
 		_advance_studio_loop(delta)
 	if portrait != null:
+		if _low_hp:
+			_low_hp_phase = fmod(_low_hp_phase + delta * TAU / 1.6, TAU)
 		var tint := _portrait_tint(portrait.modulate.a)
 		if _attack_preview_active and not bool(unit.get(&"isDead", false)):
 			_attack_preview_phase += delta * TAU * 4.0
@@ -537,6 +559,7 @@ func _process(delta: float) -> void:
 			tint.g *= pulse
 			tint.b *= pulse
 		portrait.modulate = tint
+		_sync_moonlight()
 	if _held != null:
 		_sync_held_weapon()
 	if _hover_outline != null and _hover_outline.visible:
@@ -552,6 +575,34 @@ func _process(delta: float) -> void:
 			_hover_marker.visible = false
 
 
+## 只叠加在战场立绘上。受击闪白临时接管 overlay，结束后恢复原材质。
+func _sync_moonlight() -> void:
+	if portrait.material_overlay != null and portrait.material_overlay != _moon_highlight:
+		return
+	if not portrait.shaded or not is_instance_valid(battle_moon) or not battle_moon.is_visible_in_tree() or portrait.texture == null:
+		if portrait.material_overlay != null:
+			portrait.material_overlay = null
+		return
+	if _moon_highlight == null:
+		_moon_highlight = ShaderMaterial.new()
+		_moon_highlight.shader = preload("res://shaders/unit_moonlight.gdshader")
+		_moon_highlight.set_shader_parameter("to_moon", battle_moon.global_basis.z)
+	if portrait.material_overlay == null:
+		portrait.material_overlay = _moon_highlight
+	var light := Color(battle_moon.light_color, battle_moon.light_energy)
+	if _moon_highlight.get_shader_parameter("moonlight") != light:
+		_moon_highlight.set_shader_parameter("moonlight", light)
+	var tex := portrait.texture
+	var rect: Rect2 = tex.region if tex is AtlasTexture else Rect2(Vector2.ZERO, tex.get_size())
+	if _moon_frame != rect:
+		_moon_frame = rect
+		_moon_highlight.set_shader_parameter("frame_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
+	if tex is AtlasTexture:
+		tex = tex.atlas
+	if _moon_highlight.get_shader_parameter("sheet") != tex:
+		_moon_highlight.set_shader_parameter("sheet", tex)
+
+
 func _portrait_tint(alpha: float) -> Color:
 	var base := 0.58 if bool(unit.get(&"hasActed", false)) else 1.0
 	if portrait.shaded and is_instance_valid(battle_sun):
@@ -562,6 +613,10 @@ func _portrait_tint(alpha: float) -> Color:
 		# 颜色变化弱于地面，避免同已行动的灰度混淆，血条和指针保持原色。
 		var shade := battle_sky.portrait_shade(portrait.global_position)
 		tint *= Color(1.0 - 0.16 * shade, 1.0 - 0.13 * shade, 1.0 - 0.09 * shade)
+	if _low_hp and not _attack_preview_active and not unit.get(&"isDead", false):
+		var pulse := 0.65 + 0.35 * cos(_low_hp_phase)
+		tint.g *= pulse
+		tint.b *= pulse
 	return tint
 
 
@@ -582,13 +637,17 @@ func is_attack_preview_active() -> bool:
 
 
 ## 独立绘制轮廓，避免占用受击闪白的 material_overlay。
-func set_pointer_hovered(value: bool) -> void:
-	value = value and not bool(unit.get(&"isDead", false))
-	if value == _pointer_hovered:
+func set_pointer_hovered(value: bool, keep_outline := false) -> void:
+	var alive := not bool(unit.get(&"isDead", false))
+	value = value and alive
+	if value != _pointer_hovered:
+		_pointer_hovered = value
+		_refresh_hp_bar()
+	var outlined := value or (keep_outline and alive)
+	if outlined == _outlined:
 		return
-	_pointer_hovered = value
-	_refresh_hp_bar()
-	if not value or portrait == null:
+	_outlined = outlined
+	if not outlined or portrait == null:
 		if _hover_outline != null:
 			_hover_outline.hide()
 		return
@@ -731,6 +790,44 @@ func _hover_anchor_y() -> float:
 		return _status_badges.top_world_y(_head_y)
 	return _head_y
 
+func play_support_heart(speed: float) -> void:
+	var previous := get_node_or_null("SupportHeart")
+	if previous != null:
+		previous.free()
+	var heart := AnimatedSprite3D.new()
+	heart.name = "SupportHeart"
+	heart.sprite_frames = preload("res://assets/fx/emote_heart/emote-heart.tres")
+	heart.pixel_size = UnitStatusBadges.PIXEL_SIZE
+	heart.position.y = _hover_anchor_y()
+	heart.offset.y = 26 # 单帧 56×64，锚点 (28, 58)。
+	_configure_billboard(heart)
+	heart.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+	heart.no_depth_test = true
+	heart.render_priority = UnitStatusBadges.ICON_RENDER_PRIORITY + 1
+	heart.speed_scale = speed
+	heart.animation_finished.connect(heart.queue_free)
+	add_child(heart)
+	heart.play()
+
+
+## 与血条同显隐，剧情演出及转为友军时收起。
+func set_recruit_mark(enabled: bool) -> void:
+	var mark := _hp_bar.get_node_or_null("RecruitMark") as Sprite3D
+	if mark == null and enabled:
+		mark = Sprite3D.new()
+		mark.name = "RecruitMark"
+		mark.texture = preload("res://assets/markers/recruit.svg")
+		_configure_billboard(mark)
+		mark.no_depth_test = true
+		mark.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		mark.render_priority = 3
+		mark.pixel_size = _hp_bar.pixel_size * 0.8
+		mark.offset.y = 14
+		_hp_bar.add_child(mark)
+	if mark != null:
+		mark.visible = enabled
+
+
 ## 常驻血条显隐开关，恢复时按当前 HP 刷新纹理。
 func set_persistent_bar_visible(visible_: bool) -> void:
 	_persistent_bar_visible = visible_
@@ -741,7 +838,11 @@ func set_persistent_bar_visible(visible_: bool) -> void:
 func _refresh_hp_bar() -> void:
 	var max_hp := maxi(1, EquipmentData.capacity_hp(unit))
 	var hp := clampi(int(unit.get(&"hp", 0)), 0, max_hp)
-	_hp_bar.visible = _persistent_bar_visible and hp > 0
+	# 与战场低血量警报一致，复用血条计算的装备后生命上限。
+	_low_hp = show_low_hp_pulse and hp > 0 and hp * 4 <= max_hp
+	if not _low_hp:
+		_low_hp_phase = 0.0
+	_hp_bar.visible = _persistent_bar_visible and not hide_bar_for_dialogue and hp > 0
 	if not _hp_bar.visible:
 		return
 	var width := _HP_BAR_W
@@ -902,6 +1003,8 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 		# 自定义 studio 帧（无动画器）也消费姿态：换代表帧 / 触发 run 轮播。
 		if _studio_frame.is_empty():
 			return
+	if _pose == CharacterSheet.POSE_DOWNED and is_riding():
+		portrait.offset = Vector2.ZERO
 	if pose != CharacterSheet.POSE_IDLE:
 		_switch_mount = ""
 	if pose == CharacterSheet.POSE_DOWNED:
@@ -982,7 +1085,9 @@ func set_attack_frame(value: float) -> void:
 func _apply_attack_frame() -> bool:
 	if not _studio_frame.is_empty():
 		var frames: PackedInt32Array = _studio_frame.get("actions", {}).get("attack", {}).get("frames", PackedInt32Array())
-		if frames.size() == 6:
+		if _held != null and not _held.bow_columns.is_empty():
+			_apply_studio_frame_index(frames[_held.bow_columns[_attack_frame]])
+		elif frames.size() == 6:
 			# 72 帧图集将攻击收在一行。沿用舞台的 16 拍时序，第 6 拍进入出击帧。
 			_apply_studio_frame_index(frames[SHORT_ATTACK_TIMELINE[_attack_frame]])
 		elif frames.size() == CharacterSheet.ATTACK_COUNT:
@@ -1001,7 +1106,8 @@ func _apply_attack_frame() -> bool:
 		portrait.texture = tex
 	var facing := _facing_world if _attack_has_aim or _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
 	var dx := CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x
-	portrait.flip_h = CharacterSheet.needs_flip(dx, CharacterSheet.FOOT_ATTACK_FACING)
+	var source := _held.attack_facing if _held != null else CharacterSheet.FOOT_ATTACK_FACING
+	portrait.flip_h = CharacterSheet.needs_flip(dx, source)
 	portrait.pixel_size = _native_pixel_size
 	# 攻击图脚底在 y=60，待机在 y=63，仅下移三像素对齐。
 	portrait.offset.y = -3.0
@@ -1039,7 +1145,7 @@ func _start_ride(delta: Vector2) -> bool:
 
 func _apply_ride_frame() -> bool:
 	var index := int(_pose_elapsed * Riding.FPS[_ride_gait])
-	if _ride_gait == 0 and _pose == CharacterSheet.POSE_IDLE:
+	if _ride_gait == 0 and _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_HURT]:
 		index = 0
 	var image := Riding.frame(_character_id, _ride_gait, _ride_direction, index, _mount)
 	if image == null:
@@ -1102,7 +1208,7 @@ func _apply_special_ride() -> bool:
 	var dx := CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x
 	portrait.flip_h = CharacterSheet.needs_flip(dx, CharacterSheet.MOUNT_ATTACK_FACING)
 	portrait.pixel_size = Sheet.pixel_size() * Sheet.FRAME_HEIGHT / Riding.SIZE
-	if action == Riding.Special.ATTACK:
+	if action in [Riding.Special.ATTACK, Riding.Special.FALL]:
 		var layout := Riding.HORSE_ATTACK_LAYOUT if Riding.is_horse(mount) else Riding.WYVERN_ATTACK_LAYOUT
 		portrait.pixel_size *= layout.x
 		portrait.offset.y = layout.y
@@ -1131,6 +1237,8 @@ func _refresh_pose_texture() -> void:
 		if _studio_frame.is_empty():
 			return
 		var directional := _studio_eight_way or strolling or _last_map_perspective
+		if _pose == CharacterSheet.POSE_RUN:
+			directional = directional or _studio_run_directional
 		if (directional and _pose == CharacterSheet.POSE_IDLE) or (_pose == CharacterSheet.POSE_RUN and (directional or _studio_loop_elapsed > 0.0)):
 			_advance_studio_loop(0.0)
 		else:
@@ -1270,13 +1378,20 @@ func _advance_studio_loop(delta: float) -> void:
 	var decl: Variant = actions.get(String(_pose), {})
 	portrait.flip_h = false
 	if _studio_eight_way:
-		decl = actions.get(_studio_directional_action(), decl)
-	elif strolling or _last_map_perspective:
+		var action := _studio_directional_action()
+		if _pose == CharacterSheet.POSE_IDLE:
+			_idle_action = action
+		decl = actions.get(action, decl)
+	elif strolling or _last_map_perspective or _studio_run_directional:
 		var camera := _active_camera()
-		var facing := _map_direction(camera, _facing_world) if _last_map_perspective else CharacterSheet.facing_screen_delta(camera, global_position, _facing_world)
+		var running := not strolling and not _last_map_perspective
+		var facing := Vector2(_facing_world.x, _facing_world.z)
+		if camera != null:
+			facing = _map_direction(camera, _facing_world) if running or _last_map_perspective else CharacterSheet.facing_screen_delta(camera, global_position, _facing_world)
 		var side := absf(facing.x) > absf(facing.y)
 		var direction := "left" if side else ("up" if facing.y < 0 else "down")
-		var action := ("idle_" if _pose == CharacterSheet.POSE_IDLE else "walk_") + direction
+		var gait := "idle" if _pose == CharacterSheet.POSE_IDLE else ("run" if running else "walk")
+		var action := gait + "_" + direction
 		portrait.flip_h = side and facing.x > 0 and actions.has(action)
 		decl = actions.get(action, decl)
 	if not (decl is Dictionary):

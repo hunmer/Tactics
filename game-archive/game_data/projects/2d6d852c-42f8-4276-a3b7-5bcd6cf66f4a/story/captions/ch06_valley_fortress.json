@@ -137,7 +137,7 @@
       "id": "ch06_mid_thief_defects",
       "title": "第二幕 · 弃子的反水",
       "trigger": "turn_2_start",
-      "location": "河谷要塞 · 外城广场",
+      "location": "河谷要塞 · 地下囚牢",
       "bgm": "bgm_fortress_assault",
       "lines": [
         {
@@ -199,6 +199,24 @@
           "voice_ja": "audio/voice/story_ja/ch06_mid_thief_defects_08_thief.ogg"
         },
         {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "sfx": "sfx_lockpick",
+          "text": "闸外还有三个搬货的，脚踝锁在同一根链子上。窃贼报完三个条件，手里的铁丝也恰好撬开了第三副脚镣。"
+        },
+        {
+          "speaker": "mercenary",
+          "emotion": "smirk",
+          "text": "喂，第一条漏了三个人吧？",
+          "text_ja": "おい、一つ目の条件、三人ほど忘れてないか？"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "serious",
+          "text": "嘘！让他听见又得扣我三份赎金。……跑啊！愣着等我给你们开工钱呢？",
+          "text_ja": "しっ！　聞かれたらまた三人分の身代金を引かれるだろ。……走れよ！　俺が給金まで払うのを待ってんのか？"
+        },
+        {
           "speaker": "hero",
           "emotion": "calm",
           "text": "暗道在哪里？带路。只要你不开后门卖我们，你的命和战利品我保了。",
@@ -219,7 +237,7 @@
       "id": "ch06_mid_vault_breach",
       "title": "第三幕 · 密室夺卷",
       "trigger": "vault_engage",
-      "location": "河谷要塞 · 内堡密室",
+      "location": "河谷要塞 · 地下金库",
       "bgm": "bgm_fortress_assault",
       "lines": [
         {
@@ -236,6 +254,18 @@
           "text": "扣了我两年半的命钱，还想让我替你喂刀？老板，今天这笔账我替碎月湾底层的兄弟们一并收了！",
           "text_ja": "二年半も命懸けの働きの給金をピンはねしといて、まだ俺に斬られろって？旦那、今日は砕月湾の下っ端仲間の分までまとめて取り立てるぜ！",
           "voice_ja": "audio/voice/story_ja/ch06_mid_vault_breach_02_thief.ogg"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "sfx": "sfx_chest_open",
+          "text": "窃贼抢先撬开头一只宝箱。满箱借据，连个铜子儿也没有。他抽出三张按着黑手印的，凑到灯上一燎。"
+        },
+        {
+          "speaker": "thief",
+          "emotion": "smirk",
+          "text": "刚才那仨，连本带利两清。剩下的……老板，借个火盆？",
+          "text_ja": "さっきの三人、利子も込みで完済だ。残りは……旦那、火鉢を借りても？"
         },
         {
           "speaker": "oligarch",

@@ -29,3 +29,24 @@ LibTV · Seed Audio 1.5 · Sound-Effect · 分组 `g-1jHsmdMoxE`
 |伙伴加入|sfx_join.wav|0.80|`a-Y2VQZaVS7Y`|
 |转职觉醒|sfx_promote.wav|1.94|`a-wU7547QarR`|
 |存档书写|sfx_save.wav|1.20|`a-gNGB6lyqiR`|
+
+## 剧场头顶表情
+
+LibTV · Seed Audio 1.5 · Sound-Effect · 画布 `5f4f9997f5a545209cbaf44252ee5fbd`
+
+|表情|文件|秒|LibTV 节点|
+|---|---|---:|---|
+|感叹（A 版）|sfx_emote_alert.wav|0.48|`a-UhmDYmWjJp`|
+|愤怒|sfx_emote_anger.wav|0.78|`a-l39pQ1UwmP`|
+|无语|sfx_emote_silence.wav|0.48|`a-O6RnNJxRn2`|
+|疑问|sfx_emote_question.wav|0.41|`a-emDibi0fyb`|
+
+## 战斗退场与结算
+
+LibTV · Seed Audio 1.5 · 画布 `0392ca9fd8854cc7bb82fe8aece8b1d2`
+
+|场景|文件|秒|LibTV 节点|
+|---|---|---:|---|
+|死亡飘散|sfx_battle_scatter.wav|1.40|`a-YVPVNSqMPL`|
+|击杀金币掉落与计数（第 40 帧起计数，30 fps）|sfx_battle_coin_reward.wav|3.53|`a-VRRTh61VzO`、`a-YGjc8vX5GG`|
+|胜利结算|sfx_battle_victory.wav|1.89|`a-RrTkmfCj13`|

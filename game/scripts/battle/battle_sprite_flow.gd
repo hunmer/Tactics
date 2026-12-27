@@ -33,7 +33,9 @@ func spawn(u: Dictionary, auto_mount := true) -> void:
 		u.mountId = "pegasus" if u.get("classId") == &"pegasusKnight" else "horse"
 	var us := UnitSprite3D.new()
 	us.portrait_receives_battle_light = true
+	us.show_low_hp_pulse = true
 	us.battle_sun = _sunlight.sun
+	us.battle_moon = _sunlight.moon
 	us.battle_sky = _renderer.atmosphere.air
 	# P3 自定义角色素材：单位带 assetId 且版本快照能解析出 character 帧 → 注入自定义立绘；
 	# 解析失败/缺失 → 不注入，安全走内置图集（新出场与增援共用此路径，读档单位由

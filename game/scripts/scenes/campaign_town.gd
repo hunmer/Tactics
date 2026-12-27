@@ -409,7 +409,7 @@ func _input(event: InputEvent) -> void:
 			else:
 				facility_requested.emit("wardrobe")
 		elif action == "costume":
-			if shifted or not _can_toggle_outfit():
+			if shifted or (event is InputEventKey and event.ctrl_pressed) or not _can_toggle_outfit():
 				return
 			get_viewport().set_input_as_handled()
 			if hero.has("rosterId") and not studio_preview:
@@ -470,7 +470,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _setup_shortcuts() -> void:
-	var available := {"journal": "任务日志（J）"}
+	var available := {"journal": "任务日志（J）", "evolution": "角色进化 · 查看职业分支与转职条件"}
 	for facility in _facilities:
 		available[facility.action] = facility.label
 	# 城镇是 Node2D，保留左右栏的直属路径并用视口尺寸适配锚点。
@@ -578,7 +578,10 @@ func _update_hint() -> void:
 			nearby = {"portal": portal, "label": portal.label}
 			if gap == 0:
 				break
-	var prompt := Bindings.label("interact") + "  " + ("靠近居民交谈" if nearby.is_empty() else str(nearby.label))
+	var key := Bindings.label("interact")
+	# 序列帧自带 E 字样，改键或手柄沿用下方的实际按键提示。
+	_markers.prompt_target = _unit_sprites.get(nearby.npc.id) if nearby.has("npc") and key == "E" else null
+	var prompt := key + "  " + ("靠近居民交谈" if nearby.is_empty() else str(nearby.label))
 	var view := "透视" if board.camera.map_perspective else "正交"
 	var movement := "左杆 / 十字键" if Bindings.using_pad else "点击 / " + "".join(["up", "left", "down", "right"].map(func(id): return Bindings.label(id)))
 	_hint.text = "  %s  ·  %s 移动  ·  %s 奔跑  ·  %s %s  ·  %s  \n  %s/%s 旋转  ·  %s 切换视角（当前%s）" % [
@@ -1099,11 +1102,15 @@ func _process(delta: float) -> void:
 	if story_stage:
 		board.camera.v_offset = -board.camera.size * STAGE_FOCUS_LIFT
 	renderer.align_town_portraits(_portrait_origins)
-	_markers.queue_redraw()
+	_markers.update_prompt(_markers.prompt_target != null and not moving and not _town_input_blocked())
+
+
+func _town_input_blocked() -> bool:
+	return _talking or _staging or has_node("Wardrobe") or (input_blocked.is_valid() and input_blocked.call())
 
 
 func poll_movement(delta := 0.0) -> void:
-	if _talking or _staging or has_node("Wardrobe") or (input_blocked.is_valid() and input_blocked.call()):
+	if _town_input_blocked():
 		return
 	_wander(delta)
 	_bubbles.tick(delta)

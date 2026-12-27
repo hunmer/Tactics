@@ -52,9 +52,10 @@ theme_override_constants/separation = 4
 script = ExtResource("3_r0hyw")
 gap = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
+[node name="BoardTitle" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
 layout_mode = 2
 theme_type_variation = &"SrpgTitle"
+unique_name_in_owner = true
 text = "技能星盘"
 
 [node name="Unit" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
@@ -75,7 +76,7 @@ theme_type_variation = &"SrpgGold"
 text = "已学技能 —"
 
 [node name="Divider01" type="TextureRect" parent="MarginContainer/VBoxContainer"]
-self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -103,7 +104,7 @@ mouse_filter = 2
 theme_type_variation = &"SrpgDialogBg"
 
 [node name="Dial" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame"]
-self_modulate = Color(0.96, 0.79, 0.47, 0.11)
+self_modulate = Color(1, 1, 1, 0.11)
 layout_mode = 1
 anchor_left = 0.04
 anchor_top = 0.04
@@ -142,7 +143,7 @@ horizontal_alignment = 1
 [node name="Line" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame/Overview"]
 custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
-self_modulate = Color(0.84, 0.66, 0.28, 0.85)
+self_modulate = Color(0.84, 0.84, 0.84, 0.85)
 mouse_filter = 2
 texture = ExtResource("6_2g26h")
 expand_mode = 1
@@ -237,7 +238,7 @@ gap = 12
 layout_mode = 2
 custom_minimum_size = Vector2(110, 110)
 size_flags_horizontal = 4
-self_modulate = Color(0.85, 0.68, 0.31, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 texture = ExtResource("ring")
 expand_mode = 1
 stretch_mode = 5
@@ -278,7 +279,7 @@ autowrap_mode = 3
 [node name="Divider" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/Frame2/MarginContainer3/DetailScroll/Details"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 14)
-self_modulate = Color(0.84, 0.66, 0.28, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 texture = ExtResource("6_2g26h")
 expand_mode = 1
 stretch_mode = 5
@@ -324,6 +325,20 @@ theme_type_variation = &"SrpgCaption"
 text = "选择星盘节点，查看技能详情"
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="ResetButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "重置"
+hotkey = "X"
+
+[node name="UnlockButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "点亮"
+hotkey = "A"
 
 [node name="BackButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
 unique_name_in_owner = true

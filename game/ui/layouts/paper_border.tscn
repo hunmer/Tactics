@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/srpg_paper_border.gd" id="border"]
+[ext_resource type="Shader" path="res://ui/srpg/paper_border.gdshader" id="ink"]
+
+[sub_resource type="ShaderMaterial" id="mask"]
+shader = ExtResource("ink")
+
+[node name="PaperBorder" type="ColorRect"]
+clip_contents = true
+custom_minimum_size = Vector2(400, 48)
+mouse_filter = 2
+script = ExtResource("border")
+
+[node name="Accent" type="TextureRect" parent="."]
+material = SubResource("mask")
+texture_filter = 4
+texture_repeat = 2
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 1

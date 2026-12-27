@@ -54,7 +54,8 @@ func prepare(token: String, candidate: Dictionary) -> Dictionary:
 	var snapshot: Dictionary = _session._attempt.snapshot
 	var inventory: Array = snapshot.inventory.duplicate(true)
 	var deployment: Dictionary = Roster.deploy(
-		chapter, snapshot.roster, inventory, state.carry_templates, str(state.get("difficulty_preset", "")))
+		chapter, snapshot.roster, inventory, state.carry_templates, str(state.get("difficulty_preset", "")),
+		[], false, state.get("recruitment", {}).keys())
 	if not deployment.get("ok", false):
 		return {"ok": false, "error": "热更重部署失败：%s" % str(deployment.error)}
 	CampaignDifficultyScript.apply_chapter(

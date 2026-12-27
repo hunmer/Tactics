@@ -34,6 +34,7 @@
 ## 返回结构（三个 resolve_* 一致的骨架）：
 ##   { combat|skill|item = <系统原始 result>,
 ##     deaths: [UnitData, ...],          # 本次行动致死（isDead 已置 true，待 grid 移除）
+##     support_ids: [单位 ID, ...],      # 普攻/技能本次增加支援点的双方，已去重
 ##     exp: { amount: int, gained: bool, levels: [{level, gains:{stat:from->to}}] } }
 ##
 ## 击杀掉落上下文（三个 resolve_* 的可选尾参，默认空 = 完全不掷落，旧行为不变）：
@@ -50,9 +51,12 @@
 class_name BattleActionResolver
 extends RefCounted
 
+const StarRules := preload("res://scripts/systems/star_rules.gd")
+
 const AttackEventBuilder = preload("res://scripts/systems/attack_event.gd")
 const FacingRules = preload("res://scripts/systems/facing_rules.gd")
 const PincerRules = preload("res://scripts/systems/pincer_rules.gd")
+const Supports = preload("res://scripts/campaign/support_graph.gd")
 
 
 ## 普攻结算。attacker/defender 为 UnitData；grid 用于取防守方地形加成。
@@ -104,10 +108,12 @@ static func resolve_attack(
 			amount += _strike_exp(player, foe, impact.hit, impact.died)
 		if pincer.died and attacker.faction == &"player":
 			amount += WeaponData.exp_for_kill(foe.level) - WeaponData.exp_for_hit(foe.level, player.level)
-	preload("res://scripts/campaign/support_graph.gd").fight(attacker, grid.units.values())
+	StarRules.inspire(attacker, deaths, grid)
+	StarRules.inspire(defender, deaths, grid)
+	var support := Supports.fight(attacker, grid.units.values())
 	var exp := gain_exp(player, amount)
 	_settle_drop_loot(deaths, drop_ctx)
-	return { combat = result, deaths = deaths, exp = exp, exp_unit = player }
+	return { combat = result, deaths = deaths, exp = exp, exp_unit = player, support_ids = support.keys() }
 
 
 static func _strike_exp(player: Dictionary, foe: Dictionary, hit: bool, killed: bool) -> int:
@@ -132,6 +138,7 @@ static func resolve_skill(
 	# 出手转身（同 resolve_attack：面向首个目标，只转施放者）。
 	FacingRules.face_toward(caster, targets[0][&"position"])
 	var result: Dictionary = SkillSystem.execute(caster, targets, skill_id, grid)
+	targets = result.get("expanded_targets", targets)
 	for target: Dictionary in targets:
 		if target.faction != caster.faction:
 			EnemyAI.alert_guard(target)
@@ -177,10 +184,11 @@ static func resolve_skill(
 		for miss: Dictionary in result.missed:
 			if miss.unit.faction == &"enemy" and not miss.unit.get(&"reinforcement", false):
 				amount += 1
-	preload("res://scripts/campaign/support_graph.gd").skill(caster, result, grid)
+	StarRules.inspire(caster, deaths, grid)
+	var support := Supports.skill(caster, result, grid)
 	var exp := gain_exp(caster, amount)
 	_settle_drop_loot(deaths, drop_ctx)
-	return { skill = result, deaths = deaths, exp = exp }
+	return { skill = result, deaths = deaths, exp = exp, support_ids = support.keys() }
 
 
 ## 物品结算。与 battle.gd._resolve_item 的结算部分逐行等价（ItemSystem 无 RNG）。

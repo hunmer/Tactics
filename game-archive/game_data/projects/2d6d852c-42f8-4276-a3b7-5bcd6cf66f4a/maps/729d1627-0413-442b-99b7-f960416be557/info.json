@@ -1,8 +1,8 @@
 {
 	"id": "729d1627-0413-442b-99b7-f960416be557",
 	"name": "第四章 · 东境密林 · 精灵奴隶营",
-	"revision": 8,
-	"updatedAt": "2026-12-26T03:19:44.689Z",
+	"revision": 9,
+	"updatedAt": "2026-12-27T08:49:26.016Z",
 	"document": {
 		"id": "ch04_elf_slave_camp",
 		"name": "第四章 · 东境密林 · 精灵奴隶营",
@@ -2636,6 +2636,22 @@
 						"line": 4
 					},
 					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "say",
+						"line": 7
+					},
+					{
+						"op": "say",
+						"line": 8
+					},
+					{
 						"op": "cinematic",
 						"on": false
 					}
@@ -2700,6 +2716,14 @@
 					{
 						"op": "say",
 						"line": 8
+					},
+					{
+						"op": "say",
+						"line": 9
+					},
+					{
+						"op": "say",
+						"line": 10
 					},
 					{
 						"op": "cinematic",

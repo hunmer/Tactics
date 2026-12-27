@@ -600,6 +600,8 @@
 			"actor": "hero",
 			"target": "thief",
 			"chapters": "06",
+			"from_turn": 2,
+			"scene": "ch06_mid_thief_defects",
 			"lines": [
 				{
 					"speaker": "hero",
@@ -667,7 +669,8 @@
 		{
 			"actor": "pegasus",
 			"target": "young_crusader",
-			"chapters": "b",
+			"chapters": "12b",
+			"exclude_choice": "route_a_crush_empire",
 			"lines": [
 				{
 					"speaker": "pegasus",
@@ -704,7 +707,9 @@
 		{
 			"actor": "best_friend",
 			"target": "imperial_friend",
-			"chapters": "10+",
+			"chapters": "11",
+			"require_choice": "allow_convoy",
+			"exclude_choice": "intercept_convoy",
 			"lines": [
 				{
 					"speaker": "best_friend",

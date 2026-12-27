@@ -107,6 +107,13 @@ func _test_component_theme() -> void:
 	var theme_b: Theme = ComponentThemeScript.create()
 	_expect(theme_a != null and theme_b != null, "ComponentTheme.create() 返回 Theme")
 	_expect(theme_a != theme_b, "ComponentTheme.create() 每次返回独立实例")
+	for variation: StringName in [&"SrpgText", &"SrpgDialogueText", &"SrpgTitle", &"SrpgGold", &"SrpgPlaqueButton"]:
+		_expect(theme_a.get_color("font_color", variation) == Color.WHITE, "白色文字 " + variation)
+	for variation: StringName in [&"SrpgPanel", &"SrpgPanelBg", &"SrpgDialogBg"]:
+		var style := theme_a.get_stylebox("panel", variation) as StyleBoxTexture
+		_expect(style != null and is_zero_approx(style.modulate_color.s), "中性色面板 " + variation)
+	var paper := ComponentThemeScript.KRAFT_PAPER.get_image()
+	_expect(is_zero_approx(paper.get_pixel(paper.get_width() / 2, paper.get_height() / 2).s), "纸纹导入为灰阶")
 
 	# 设计 token：间距 / 圆角 / 字体层级 / 内容边距全部集中在 ComponentTheme。
 	_expect(

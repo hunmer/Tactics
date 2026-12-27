@@ -116,7 +116,7 @@ func dump_rects() -> Dictionary:
 	var probe_nodes := [
 		["root", self],
 		["presentation", _presentation],
-		["center", _presentation.find_child("Center", true, false)],
+		["dialogue", _presentation.find_child("LevelUpDialogue", true, false)],
 		["panel", _presentation.find_child("LevelUpPanel", true, false)],
 		["vbox", _presentation.find_child("LevelUpVBox", true, false)],
 		["scroll", _presentation.find_child("GainsScroll", true, false)],
@@ -159,12 +159,11 @@ func _check_panel() -> void:
 	if not _presentation.is_playing():
 		last_result = "check skipped: panel already closed"
 		return
-	var center := _presentation.find_child("Center", true, false)
-	if center == null or center.get_child_count() == 0:
+	var panel := _presentation.find_child("LevelUpPanel", true, false) as Control
+	if panel == null:
 		passed = false
-		last_result = "FAIL: Center/PanelContainer 缺失"
+		last_result = "FAIL: 底部对话框缺失"
 		return
-	var panel := center.get_child(0) as Control
 	var panel_rect: Rect2 = panel.get_global_rect()
 	var vp_rect := get_viewport_rect()
 	var inside: bool = vp_rect.encloses(panel_rect)

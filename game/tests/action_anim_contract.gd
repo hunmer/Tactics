@@ -63,6 +63,43 @@ func _press_shift(pressed: bool) -> void:
 	Input.flush_buffered_events()
 
 
+func _check_enemy_archers(camera: Camera3D) -> void:
+	const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
+	for asset in ["unit_crossbowman", "unit_elf_archer"]:
+		var sheet := Resolver.load_texture("res://assets/characters/%s/sheet.webp" % asset)
+		var atlas := AtlasTexture.new()
+		atlas.atlas = sheet
+		atlas.region = Rect2(0, 0, 64, 64)
+		var actor := UnitSprite3D.new()
+		root.add_child(actor)
+		actor.set_studio_frame({"texture": atlas, "cols": 6, "frame_count": 156,
+			"actions": {"attack": {"frames": PackedInt32Array([6, 7, 8, 9, 10, 11])}}})
+		var unit := _unit(&"enemy_archer", &"enemy", Vector2i(2, 0))
+		unit.assetId = StringName(asset)
+		unit.classId = &"archer"
+		unit.weapon = {"type": &"bow"}
+		actor.setup_stage(unit, camera, Vector3.RIGHT)
+		for left in [true, false]:
+			actor.set_pose(CharacterSheet.POSE_ATTACK, Vector3.LEFT if left else Vector3.RIGHT)
+			var bow := actor._held
+			actor.set_attack_frame(actor.attack_impact() - 1)
+			var drawn := bow.texture.get_image()
+			var hand: Dictionary = bow.equipment.track.bakedFrames[actor.attack_impact() - 1]
+			var shaft := Vector2i(hand.x + 32 - 16, hand.y + 32 - 2)
+			_expect(drawn.get_pixelv(shaft).a > 0.5, "%s 拉弓时前手后方有箭杆" % asset)
+			actor.set_attack_frame(actor.attack_impact())
+			_expect(bow.texture.get_image().get_pixelv(shaft).a == 0.0, "松弦后手中不残留箭杆")
+			_expect(actor.portrait.flip_h == (not left if asset == "unit_crossbowman" else left),
+				"%s 按原图方向面向目标 left=%s" % [asset, left])
+			_expect(bow != null and bow.visible and bow.flip_h == left and bow._fx != null and bow._fx.flip_h == left,
+				"%s 弓与松弦特效面向目标" % asset)
+			_expect(atlas.region.position.y == 64 and atlas.region.position.x >= 3 * 64
+				and bow.equipment.track.bakedFrames[actor.attack_impact()].x >= 50, "%s 松弦时弓在前手" % asset)
+			actor.set_pose(CharacterSheet.POSE_IDLE)
+			_expect(not bow._fx.visible and atlas.region.position.y == 0, "射击后恢复待机")
+		actor.free()
+
+
 func _run() -> void:
 	print("== action_anim_contract ==")
 	var settings := root.get_node("Settings")
@@ -221,6 +258,7 @@ func _run() -> void:
 		await anim.play(event, 8.0, false)
 		_expect(camera.size == camera_size and attacker.global_position.is_equal_approx(attacker_position), "%s 倍速播放后状态恢复" % spec)
 
+	_check_enemy_archers(camera)
 	var archer := UnitSprite3D.new()
 	root.add_child(archer)
 	var archer_unit := attacker_unit.duplicate(true)

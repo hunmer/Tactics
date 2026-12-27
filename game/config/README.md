@@ -3,8 +3,10 @@
 | 文件 | 读取位置 | 作用 |
 | --- | --- | --- |
 | [battlefield_materials.json](battlefield_materials.json) | [战场渲染器](../scripts/iso/battlefield_renderer.gd) | 战场表面材质 |
-| [sunlight.json](sunlight.json) | [日照系统](../scripts/sunlight_system.gd) | 日照参数 |
+| [sunlight.json](sunlight.json) | [日照系统](../scripts/sunlight_system.gd) | 户外日光、月光和环境光 |
 | [startup.cfg](startup.cfg) | [StartupConfig](../scripts/scenes/startup_config.gd) | 最近场景记录及过滤 |
+
+户外白月光默认开启，随夜色渐亮。人物迎光侧的轮廓与衣甲高光跟随月光方向，受击时优先显示闪白。`moon_enabled` 控制开关，`moon_energy` 和 `moon_color` 同时控制场景月光和人物高光，`night_ambient_energy` 单独控制夜间背光面的亮度。
 
 ## 最近场景记录
 

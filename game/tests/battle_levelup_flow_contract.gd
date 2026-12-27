@@ -390,9 +390,11 @@ func _phase_c2_skill_survive() -> void:
 
 func _phase_d_no_level() -> void:
 	var chapter: Dictionary = Loader.load_battlefield_inline({
-		"id": "levelup_1v1",
+		"id": "levelup_support",
 		"rows": [".....", ".....", ".....", ".....", "....."],
-		"playerUnits": [{ "class": "swordsman", "name": "罗兰", "level": 3, "x": 1, "y": 2 }],
+		"playerUnits": [
+			{ "class": "swordsman", "name": "罗兰", "level": 3, "x": 1, "y": 2 },
+			{ "class": "soldier", "name": "同伴", "level": 3, "x": 1, "y": 1 }],
 		"enemyUnits": [{ "class": "berserker", "name": "血斧", "level": 3, "x": 3, "y": 2 }],
 	}).chapter
 	var attacker: Dictionary = chapter.playerUnits[0]
@@ -410,8 +412,20 @@ func _phase_d_no_level() -> void:
 	battle._level_up.finished.connect(func(_skipped: bool) -> void: finished.n += 1)
 	var ts0 := _sfx_last_play(&"ui_levelup")
 	var counts0 := _meta_levelup_count(battle)
+	battle.turn_director.set_pref(attacker.id, &"anim_speed", 1.0)
 	await battle._resolve_combat(attacker, defender, Callable())
 	await _flush_frames()
+	var first = battle._unit_sprites[attacker.id].get_node_or_null("SupportHeart")
+	var second = battle._unit_sprites[chapter.playerUnits[1].id].get_node_or_null("SupportHeart")
+	_expect(first is AnimatedSprite3D and second is AnimatedSprite3D
+		and first.sprite_frames.get_frame_count(&"default") == 61 and first.sprite_frames == second.sprite_frames
+		and first.frame > 0 and first.frame == second.frame,
+		"D 相邻作战双方同步播放爱心")
+	_expect(not battle._unit_sprites[defender.id].has_node("SupportHeart"), "D 敌人不显示爱心")
+	var hearts_gone := func() -> bool:
+		return not battle._unit_sprites[attacker.id].has_node("SupportHeart") \
+			and not battle._unit_sprites[chapter.playerUnits[1].id].has_node("SupportHeart")
+	_expect(await _wait_until(hearts_gone, 3000), "D 爱心播完自动释放")
 	_expect(not battle._level_up.is_playing(), "D 无升级不弹窗")
 	_expect(finished.n == 0, "D 无升级不发 finished（实际 %d）" % finished.n)
 	_expect(_sfx_last_play(&"ui_levelup") == ts0, "D 真实 Sfx(ui_levelup) 零调用")

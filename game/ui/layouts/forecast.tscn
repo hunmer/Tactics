@@ -1,9 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_ll21r"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_02.png" id="2_bdcqc"]
-[ext_resource type="Script" path="res://ui/srpg/srpg_magic_circle.gd" id="3_ql2u4"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/magic_circle_01.png" id="4_2hoh5"]
 [ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="5_3iifx"]
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="6_uccsf"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="7_rpw1e"]
@@ -29,38 +26,35 @@ anchor_bottom = 1.0
 mouse_filter = 2
 theme_type_variation = &"SrpgDialogBg"
 
-[node name="LeftCircle" type="TextureRect" parent="."]
+[node name="LeftEmblem" type="TextureRect" parent="."]
 unique_name_in_owner = true
-self_modulate = Color(0.2509804, 0.54901963, 1, 1)
-custom_minimum_size = Vector2(360, 360)
+self_modulate = Color(1, 1, 1, 0.72)
 layout_mode = 1
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -360.0
-offset_right = 360.0
-pivot_offset = Vector2(180, 180)
-texture = ExtResource("2_bdcqc")
+offset_left = 16.0
+offset_top = -320.0
+offset_right = 188.0
+offset_bottom = -148.0
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-script = ExtResource("3_ql2u4")
 
-[node name="RightCircle" type="TextureRect" parent="."]
+[node name="RightEmblem" type="TextureRect" parent="."]
 unique_name_in_owner = true
-self_modulate = Color(0.69803923, 0.13333334, 0.13333334, 1)
-custom_minimum_size = Vector2(360, 360)
+self_modulate = Color(1, 1, 1, 0.72)
 layout_mode = 1
 anchor_left = 1.0
-anchor_top = 1.0
 anchor_right = 1.0
+anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = -360.0
-offset_top = -360.0
-pivot_offset = Vector2(180, 180)
-texture = ExtResource("4_2hoh5")
+offset_left = -188.0
+offset_top = -320.0
+offset_right = -16.0
+offset_bottom = -148.0
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-script = ExtResource("3_ql2u4")
-clockwise = false
 
 [node name="ForecastPortraitLeft" type="TextureRect" parent="."]
 unique_name_in_owner = true
@@ -132,28 +126,24 @@ gap = 4
 
 [node name="ForecastHeader" type="HBoxContainer" parent="ForecastContent/HBoxContainer/Center"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 64
 
 [node name="attacker" type="HBoxContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader"]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="ForecastSkills_attacker" type="ScrollContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/attacker"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(52, 64)
-layout_mode = 2
-size_flags_horizontal = 3
-horizontal_scroll_mode = 0
-
-[node name="Icons_attacker" type="HFlowContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/attacker/ForecastSkills_attacker"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
 alignment = 2
+
+[node name="ForecastSkill" type="TextureRect" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/attacker"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Weapon_attacker" type="Button" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/attacker"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(44, 44)
+custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
 size_flags_vertical = 0
 disabled = true
@@ -161,26 +151,6 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
-
-[node name="Titles" type="VBoxContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader"]
-layout_mode = 2
-size_flags_vertical = 4
-
-[node name="ForecastSkillName" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/Titles"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgGold"
-text = "技能  俯冲突击"
-horizontal_alignment = 1
-mouse_filter = 2
-
-[node name="ForecastWeapon" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/Titles"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgForecastHp"
-text = "武器  铁枪"
-horizontal_alignment = 1
-mouse_filter = 2
 
 [node name="defender" type="HBoxContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader"]
 layout_mode = 2
@@ -188,7 +158,7 @@ size_flags_horizontal = 3
 
 [node name="Weapon_defender" type="Button" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/defender"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(44, 44)
+custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
 size_flags_vertical = 0
 disabled = true
@@ -196,19 +166,6 @@ flat = true
 icon_alignment = 1
 expand_icon = true
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
-
-[node name="ForecastSkills_defender" type="ScrollContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/defender"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(52, 64)
-layout_mode = 2
-size_flags_horizontal = 3
-horizontal_scroll_mode = 0
-
-[node name="Icons_defender" type="HFlowContainer" parent="ForecastContent/HBoxContainer/Center/ForecastHeader/defender/ForecastSkills_defender"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 0
 
 [node name="ForecastStats" type="GridContainer" parent="ForecastContent/HBoxContainer/Center"]
 unique_name_in_owner = true

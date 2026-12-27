@@ -9,6 +9,8 @@
 class_name CampaignRoster
 extends RefCounted
 
+const Stars := preload("res://scripts/core/skill_stars.gd")
+
 const TOWN_PARTY_LIMIT := 5
 const Loader := preload("res://scripts/core/battlefield_loader.gd")
 const Buildings := preload("res://scripts/core/building_layout.gd")
@@ -148,10 +150,24 @@ static func reclass_unit(unit: Dictionary, job: StringName) -> String:
 	return ""
 
 
+## 与 deploy 的增援身份匹配一致。仅排除本关延迟入场的队员，普通候补仍可整备。
+static func reinforcement_ids(chapter: Dictionary, roster: Array) -> Dictionary:
+	var ids := {}
+	for wave: Dictionary in chapter.get("reinforcements", []):
+		if wave.get("faction") != &"player":
+			continue
+		for slot: Dictionary in wave.units:
+			var index := roster.find_custom(func(member): return member.name == slot.name)
+			if index >= 0:
+				ids[str(roster[index].id)] = true
+	return ids
+
+
 ## 有上限的地图先按角色身份匹配剧情单位。缺席的剧情角色作为临时友军，
 ## 用 -1 表示，不消耗档内携带方案。旧地图继续按队伍原顺序填槽。
 static func deployment_order(chapter: Dictionary, roster: Array) -> Array[int]:
 	var order: Array[int] = []
+	var delayed := reinforcement_ids(chapter, roster)
 	if chapter.has("deploymentLimit"):
 		for slot: Dictionary in chapter.playerUnits:
 			var found := -1
@@ -171,16 +187,23 @@ static func deployment_order(chapter: Dictionary, roster: Array) -> Array[int]:
 	for i in roster.size():
 		if order.size() >= int(chapter.get("deploymentLimit", roster.size())):
 			break
-		if i not in order and roster[i].get("name", "") not in chapter.get("absent", []):
+		if i not in order and str(roster[i].get("id", "")) not in delayed and roster[i].get("name", "") not in chapter.get("absent", []):
 			order.append(i)
 	return order
 
 
-static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templates: Array, preset := "", plan: Array = [], preview := false) -> Dictionary:
+static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templates: Array, preset := "", plan: Array = [], preview := false, recruited: Array = []) -> Dictionary:
 	var selected := Loader.select_formation(chapter, preset)
 	if not selected.ok:
 		return selected
 	chapter = selected.chapter
+	# 重打旧关或载入旧档时，已入队的同一角色不能再以敌军身份登场。
+	var recruit: String = {
+		"map_06_valley_fortress_assault": "黑市窃贼", "map_09_ash_sea_altar_ruins": "烬民狂战士",
+		"map_11_cangji_rift": "帝国旧友", "map_12b_east_front_outpost": "年轻圣裁骑士",
+	}.get(chapter.get("id", ""), "")
+	if not recruit.is_empty() and (recruit in recruited or roster.any(func(member): return member.name == recruit)):
+		chapter.enemyUnits = chapter.enemyUnits.filter(func(enemy): return enemy.name != recruit)
 	var slots: Array = chapter.get("playerUnits", [])
 	for slot: Dictionary in slots:
 		if slot.get("name", "") in chapter.get("absent", []):
@@ -271,9 +294,28 @@ static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templat
 		if preview:
 			out_chapter.playerUnits = deployed
 			return {"ok": true, "chapter": out_chapter, "options": options}
+	# 延迟到场的队员沿用档内身份和成长，战后按原 id 结算。
+	var reserved := order.duplicate()
+	for wave: Dictionary in out_chapter.get("reinforcements", []):
+		if wave.get("faction") != &"player":
+			continue
+		for i in wave.units.size():
+			var slot: Dictionary = wave.units[i]
+			var index := roster.find_custom(func(member): return member.name == slot.name)
+			if index < 0:
+				slot.storyGuest = true
+				continue
+			if index in reserved:
+				return {"ok": false, "error": "我方增援重复出场：%s" % slot.name}
+			reserved.append(index)
+			var ally: Dictionary = roster[index].duplicate(true)
+			_normalize_hub_unit(ally)
+			ally.position = slot.position
+			ally.items = []
+			wave.units[i] = ally
 	var sit_out: Array = []
 	for i in roster.size():
-		if i not in order:
+		if i not in reserved:
 			sit_out.append(str(roster[i].id))
 	# 补给发放
 	for i in deployed.size():
@@ -314,8 +356,9 @@ static func _placement_options(chapter: Dictionary, roster: Array, deployed: Arr
 			if Rect2i(0, 0, chapter.width, chapter.height).has_point(cell):
 				area[cell] = true
 	var cells := {}
+	var delayed := reinforcement_ids(chapter, roster)
 	for member: Dictionary in roster:
-		if member.get("name", "") in chapter.get("absent", []):
+		if str(member.id) in delayed or member.get("name", "") in chapter.get("absent", []):
 			continue
 		var allowed: Array[Vector2i] = []
 		for cell: Vector2i in area:
@@ -451,6 +494,8 @@ static func _absorb_final(unit: Dictionary, final_unit: Dictionary) -> void:
 ## Hub 归一化（对传入单位原地生效，调用方负责传副本）：
 ## 满 HP/MP（容量=base+装备）、复活、清行动标记/增益/技能冷却。
 static func _normalize_hub_unit(unit: Dictionary) -> void:
+	Stars.sync(unit)
+	unit.erase("starCombat")
 	unit.erase("supportGains")
 	unit.erase("supportRanks")
 	var stats: Dictionary = unit.get("stats", {})

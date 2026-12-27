@@ -2,36 +2,35 @@
 
 [ext_resource type="Script" path="res://ui/srpg/srpg_ring_avatar.gd" id="card"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/portraits/kyle_bust.png" id="bust"]
-
-[ext_resource type="Texture2D" path="res://assets/ui/turn_card.svg" id="frame"]
-
-[sub_resource type="Gradient" id="light"]
-colors = PackedColorArray(0.02, 0.02, 0.04, 0, 0.02, 0.02, 0.04, 0.85)
-
-[sub_resource type="GradientTexture2D" id="halo"]
-gradient = SubResource("light")
-fill = 1
-fill_from = Vector2(0.5, 0.34)
-fill_to = Vector2(1, 0.88)
+[ext_resource type="Texture2D" path="res://assets/ui/turn_card.png" id="frame"]
 
 [sub_resource type="StyleBoxFlat" id="base"]
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_left = 8
-corner_radius_bottom_right = 8
-bg_color = Color(0.21, 0.32, 0.5, 1)
-border_width_left = 2
-border_width_right = 2
-border_width_top = 2
-border_width_bottom = 2
-border_color = Color(0.25, 0.55, 1, 1)
+bg_color = Color(0.21, 0.34, 0.5, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 2
 
-[sub_resource type="StyleBoxEmpty" id="empty"]
+[sub_resource type="StyleBoxFlat" id="focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.87, 0.49, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
 
 [node name="TurnCard" type="Button"]
-custom_minimum_size = Vector2(60, 88)
+custom_minimum_size = Vector2(80, 120)
+pivot_offset = Vector2(40, 60)
+size_flags_vertical = 8
 theme_override_styles/normal = SubResource("base")
-theme_override_styles/focus = SubResource("empty")
+theme_override_styles/focus = SubResource("focus")
 script = ExtResource("card")
 paper_enabled = false
 
@@ -40,19 +39,25 @@ clip_contents = true
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 3.0
+offset_left = 2.0
 offset_top = 3.0
-offset_right = -3.0
-offset_bottom = -4.0
+offset_right = -2.0
+offset_bottom = -2.0
 mouse_filter = 2
 
-[node name="Shade" type="TextureRect" parent="Window"]
+[node name="Emblem" type="TextureRect" parent="Window"]
+self_modulate = Color(1, 1, 1, 0.55)
 layout_mode = 1
+anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-texture = SubResource("halo")
-expand_mode = 1
+offset_left = -42.0
+offset_right = -2.0
+offset_top = 1.0
+offset_bottom = 41.0
 mouse_filter = 2
+texture_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Portrait" type="TextureRect" parent="Window"]
 layout_mode = 1
@@ -65,37 +70,49 @@ texture = ExtResource("bust")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Frame" type="TextureRect" parent="."]
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-texture_filter = 2
-texture = ExtResource("frame")
-expand_mode = 1
-
 [node name="Health" type="ColorRect" parent="Window"]
 layout_mode = 1
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 4.0
-offset_right = -4.0
-offset_top = -5.0
-offset_bottom = -1.0
-z_index = 1
+offset_left = 12.0
+offset_right = -12.0
+offset_top = -9.0
+offset_bottom = -3.0
 mouse_filter = 2
-color = Color(0.04, 0.03, 0.02, 0.9)
+color = Color(0.04, 0.03, 0.02, 0.95)
 
 [node name="Fill" type="ColorRect" parent="Window/Health"]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = -1.0
 mouse_filter = 2
 color = Color(0.25, 0.55, 1, 1)
 
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 4
+texture = ExtResource("frame")
+expand_mode = 1
+
+[node name="Profession" type="TextureRect" parent="Frame"]
+layout_mode = 1
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 19.0
+offset_bottom = 19.0
+mouse_filter = 2
+texture_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="SelectionArrow" type="Polygon2D" parent="."]
 visible = false
-position = Vector2(12, 4)
+position = Vector2(40, 120)
 color = Color(1, 0.84, 0.28, 1)
-polygon = PackedVector2Array(-3, 0, 3, 0, 3, 5, 8, 5, 0, 13, -8, 5, -3, 5)
+polygon = PackedVector2Array(-8, 7, 0, 0, 8, 7)

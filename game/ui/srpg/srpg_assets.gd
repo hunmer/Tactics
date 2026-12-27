@@ -8,6 +8,20 @@ const UI_DIR: String = "res://srpg-ui-prototype/assets/ui/"
 const PORTRAIT_DIR: String = "res://srpg-ui-prototype/assets/portraits/"
 const RIGHT_FACING_PORTRAITS: Array[String] = ["elwin"]
 const SeedResolver := preload("res://scripts/studio/seed_content_resolver.gd")
+const NATION_COLORS := {
+	"neutral": Color("365780"),
+	"empire": Color("8a3541"),
+	"theocracy": Color("584573"),
+}
+static var _emblems: Dictionary = {}
+
+
+static func nation_emblem(nation: String) -> Texture2D:
+	if not NATION_COLORS.has(nation):
+		return null
+	if not _emblems.has(nation):
+		_emblems[nation] = SeedResolver.load_texture("res://assets/ui/emblems/%s.webp" % nation)
+	return _emblems[nation]
 
 
 static func ui_path(file_or_path: String) -> String:

@@ -79,8 +79,9 @@ func _run() -> void:
 	_expect(b2.board.camera is Camera3D and b2.board.camera.current, "B2 未启用 Camera3D")
 	_expect(b2.renderer._terrain_3d != null, "B2 未创建共享真实 3D 地形")
 	_expect(b2._sunlight != null, "B2 未创建静态白昼 SunlightSystem")
-	_expect(_lighting_counts(b2) == Vector2i(1, 1), "B2 应有且只有一个方向光和一个环境节点")
+	_expect(_lighting_counts(b2) == Vector2i(2, 1), "B2 应只有日光、月光和一个环境节点")
 	var b2_sun: DirectionalLight3D = b2._sunlight.sun
+	var moon: DirectionalLight3D = b2._sunlight.moon
 	_expect(b2_sun != null and b2_sun.light_energy > 0.0, "B2 静态白昼没有有效直射光")
 	_expect(b2_sun.global_basis.z.y > 0.0, "B2 太阳位于地平线以下")
 	_expect(b2_sun.shadow_enabled, "B2 地形太阳未启用真实阴影")
@@ -102,6 +103,8 @@ func _run() -> void:
 	b2._on_tile_click(first_unit.position.x, first_unit.position.y)
 	b2._refresh_pointer_hover(Vector2(-100, -100))
 	_expect_profession_icon(first_sprite, b2.board.camera)
+	if b2.battle_ui.has_open_menu():
+		b2._on_cancel()
 	b2._on_cancel()
 	b2._refresh_pointer_hover(Vector2(-100, -100))
 	_expect(not first_sprite.show_profession_icon, "取消选中应隐藏职业图标")
@@ -109,11 +112,36 @@ func _run() -> void:
 	b2.set_lighting_cycle_progress(0.5)
 	first_sprite.update_state()
 	var day_brightness := first_sprite.portrait.modulate.r
+	var day_ambient := b2_environment.ambient_light_energy
+	_expect(not moon.visible and is_zero_approx(moon.light_energy), "正午月光应关闭")
+	b2.set_lighting_cycle_progress(0.75)
+	var dusk_energy := moon.light_energy
 	b2.set_lighting_cycle_progress(0.0)
 	first_sprite.update_state()
+	_expect(moon.is_visible_in_tree() and moon.global_basis.z.y > 0.0 and moon.light_color.r > 0.9 and moon.light_color.b >= moon.light_color.r
+		and moon.light_energy > dusk_energy and dusk_energy > 0.0 and is_zero_approx(b2_sun.light_energy),
+		"户外白月光应随夜色渐亮，午夜日光熄灭")
+	await process_frame
+	await process_frame
+	var highlight := first_sprite.portrait.material_overlay as ShaderMaterial
+	_expect(highlight != null and highlight.shader == preload("res://shaders/unit_moonlight.gdshader")
+		and highlight.get_shader_parameter("to_moon").is_equal_approx(moon.global_basis.z)
+		and highlight.get_shader_parameter("moonlight").is_equal_approx(Color(moon.light_color, moon.light_energy))
+		and first_sprite._hp_bar.material_overlay == null, "月光只照亮立绘，保留血条原色")
+	var flash := StandardMaterial3D.new()
+	first_sprite.portrait.material_overlay = flash
+	await process_frame
+	_expect(first_sprite.portrait.material_overlay == flash, "月光不能覆盖受击闪白")
+	first_sprite.portrait.material_overlay = highlight
+	_expect(b2_environment.ambient_light_energy > 0.38 and b2_environment.ambient_light_energy < day_ambient,
+		"夜间背光面应比原来明亮，仍暗于白天")
 	_expect(day_brightness < first_sprite.portrait.modulate.r and first_sprite.portrait.shaded,
 		"B2 角色应在有太阳直射时压低亮度，并保留光照")
 	b2.set_lighting_cycle_progress(lighting_progress)
+	await process_frame
+	await process_frame
+	_expect(not moon.visible and first_sprite.portrait.material_overlay == null and is_equal_approx(b2_environment.ambient_light_energy, day_ambient),
+		"切回白天应关闭月光并恢复环境光")
 	first_sprite.update_state()
 	var expected_world := IsoProjection.grid_to_world(
 		first_unit.position, float(b2.renderer.visual_top_level(first_unit.position.x, first_unit.position.y))

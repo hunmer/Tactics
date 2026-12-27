@@ -1,8 +1,8 @@
 {
 	"id": "4b1bb868-d2e8-4950-9c03-902b662f8ffd",
 	"name": "第十二章 B · 铁蹄东向",
-	"revision": 1,
-	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"revision": 2,
+	"updatedAt": "2026-12-27T11:04:10.645Z",
 	"document": {
 		"id": "map_12b_east_front_outpost",
 		"name": "第十二章 B · 铁蹄东向",
@@ -187,6 +187,14 @@
 				"ai": "support",
 				"x": 14,
 				"y": 4
+			},
+			{
+				"class": "lancer",
+				"name": "年轻圣裁骑士",
+				"level": 13,
+				"x": 13,
+				"y": 15,
+				"ai": "hold"
 			}
 		],
 		"user_assets": {
@@ -779,6 +787,14 @@
 						"ai": "support",
 						"x": 14,
 						"y": 4
+					},
+					{
+						"class": "lancer",
+						"name": "年轻圣裁骑士",
+						"level": 13,
+						"x": 13,
+						"y": 15,
+						"ai": "hold"
 					}
 				],
 				"deploymentLimit": 9,
@@ -860,6 +876,14 @@
 						"ai": "hunt",
 						"x": 16,
 						"y": 5
+					},
+					{
+						"class": "lancer",
+						"name": "年轻圣裁骑士",
+						"level": 13,
+						"x": 13,
+						"y": 15,
+						"ai": "hold"
 					}
 				],
 				"deploymentLimit": 9,

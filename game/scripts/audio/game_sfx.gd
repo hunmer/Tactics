@@ -13,6 +13,10 @@ const UI_ATTACH_META := &"_sfx_ui_attached"
 
 ## cue -> [相对路径, 音量dB, 音高随机半音, 可选起播秒数, 可选基础音高]
 const CUES := {
+	&"emote_alert": ["tactics/sfx_emote_alert.wav", -12.0, 0.0],
+	&"emote_anger": ["tactics/sfx_emote_anger.wav", -13.0, 0.0],
+	&"emote_silence": ["tactics/sfx_emote_silence.wav", -6.0, 0.0],
+	&"emote_question": ["tactics/sfx_emote_question.wav", -15.0, 0.0],
 	&"ui_grid": ["tactics/sfx_grid.wav", -15.0, 0.25],
 	&"ui_route": ["tactics/sfx_route.wav", -17.0, 0.0],
 	&"zero": ["tactics/sfx_zero.wav", -11.0, 0.3],
@@ -45,7 +49,10 @@ const CUES := {
 	&"ui_turn_end": ["ui/sfx_ui_turn_end.mp3", -8.0, 0.0],
 	&"turn_player": ["system/sfx_turn_start_player.mp3", -8.0, 0.0],
 	&"turn_enemy": ["system/sfx_turn_start_enemy.mp3", -8.0, 0.0],
-	&"victory": ["system/sfx_victory.wav", -4.0, 0.0],
+	&"victory": ["tactics/sfx_battle_victory.wav", -4.0, 0.0],
+	&"chapter_end": ["system/sfx_victory.wav", -4.0, 0.0],
+	&"battle_coin_reward": ["tactics/sfx_battle_coin_reward.wav", -7.0, 0.0],
+	&"death_scatter": ["tactics/sfx_battle_scatter.wav", -7.0, 0.0],
 	&"defeat": ["system/sfx_defeat.mp3", -6.0, 0.0],
 	&"promote": ["tactics/sfx_promote.wav", -6.0, 0.0],
 	&"save": ["tactics/sfx_save.wav", -10.0, 0.0],
@@ -223,9 +230,18 @@ func _on_node_added(node: Node) -> void:
 	button.pressed.connect(func() -> void:
 		if not button.disabled:
 			play(&"ui_confirm"))
-	button.mouse_entered.connect(func() -> void:
-		if not button.disabled and button.is_visible_in_tree():
-			play(&"ui_focus" if button.is_in_group(&"ui_press_feedback") else &"ui_hover", 0.05))
+	if button.is_in_group(&"ui_focus_feedback"):
+		# 鼠标进入也会触发聚焦。按列表记住上一次选项，首次自动聚焦和重复聚焦静音。
+		button.focus_entered.connect(func() -> void:
+			var list := button.get_parent()
+			var previous: int = list.get_meta(&"_sfx_last_focus", 0)
+			list.set_meta(&"_sfx_last_focus", button.get_instance_id())
+			if previous != 0 and previous != button.get_instance_id():
+				play(&"ui_focus"))
+	else:
+		button.mouse_entered.connect(func() -> void:
+			if not button.disabled and button.is_visible_in_tree():
+				play(&"ui_focus" if button.is_in_group(&"ui_press_feedback") else &"ui_hover", 0.05))
 	button.button_down.connect(func() -> void:
 		if button.is_in_group(&"ui_press_feedback") and not button.disabled and button.is_visible_in_tree():
 			play(&"ui_press"))

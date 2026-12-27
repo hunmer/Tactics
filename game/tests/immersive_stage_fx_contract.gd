@@ -200,7 +200,6 @@ func _check_damage_feedback() -> void:
 	var show: Callable = player._text_cue(impact, cues, stage._anim._present_float_text)
 	show.call("damage", 1)
 	show.call("damage", 2)
-	player.free()
 	var numbers := feedback.get_children()
 	_expect(numbers.size() == 2 and numbers[0].text == "-3" and numbers[1].text == "-2"
 		and numbers[1].get_theme_font_size("font_size") > numbers[0].get_theme_font_size("font_size")
@@ -211,6 +210,43 @@ func _check_damage_feedback() -> void:
 	_expect(body.material_overlay == original and Vector2(camera.h_offset, camera.v_offset) == rest,
 		"命中后自动恢复材质和镜头")
 	_expect(numbers.size() == 2 and numbers[0].position.x < numbers[1].position.x, "多段数字向两侧散开")
+	var normal_size: int = numbers[0].get_theme_font_size("font_size")
+	_expect(numbers[1].self_modulate.is_equal_approx(Color("#ff574b")), "普通连击末段仍为红色")
+	feedback.clear()
+	await process_frame
+	stage._set_skill_view(true)
+	stage._set_bars(0.16)
+	stage._anim._present_float_text(impact.merged({critical = true}))
+	var crit := feedback.get_child(0) as Label
+	_expect(crit.text == "-5" and crit.get_theme_font_size("font_size") > normal_size
+		and crit.self_modulate.is_equal_approx(Color("#ffd43b")) and crit.scale.x < 1.0,
+		"暴击数字应从较小比例弹出，基础字号更大且为金黄色")
+	await create_timer(0.085).timeout
+	_expect(crit.scale.x > 1.25 and crit.get_child(0).get_global_rect().position.y > feedback.top_inset,
+		"暴击弹出峰值应明显放大且避开黑条")
+	await create_timer(0.20).timeout
+	_expect(crit.scale.is_equal_approx(Vector2.ONE) and crit.self_modulate.is_equal_approx(Color("#ffd43b")),
+		"弹出后回到正常比例并保持金黄色")
+	feedback.clear()
+	await process_frame
+	var heal := {target_id = id, hit = true, healing = 7, damage = 0}
+	var heal_cue := player._text_cue(heal, {events = [{type = "heal"}, {type = "heal"}]}, stage._anim._present_float_text)
+	heal_cue.call("heal", 1)
+	heal_cue.call("heal", 2)
+	player.free()
+	await create_timer(0.15).timeout
+	numbers = feedback.get_children()
+	_expect(numbers.size() == 2 and numbers[0].text == "+4" and numbers[1].text == "+3"
+		and numbers[0].position.x < numbers[1].position.x and heal.healing == 7, "多段治疗应分开展示实际回复总量")
+	for number in numbers:
+		_expect(number.is_visible_in_tree() and number.self_modulate.g > number.self_modulate.r
+			and number.get_global_rect().position.y > feedback.top_inset, "绿色治疗数字应在黑条下方可见")
+	_expect(body.material_overlay == original and Vector2(camera.h_offset, camera.v_offset) == rest,
+		"治疗数字不触发受击闪白或震动")
+	stage._anim._present_float_text({source_id = stage._sprites.keys()[1], target_id = id, hit = true, damage = 5, drain = 2})
+	numbers = feedback.get_children()
+	_expect(numbers.size() == 4 and numbers[2].text == "+2" and numbers[3].text == "-5"
+		and numbers[2].position.x != numbers[3].position.x, "吸血应分别在出手者和目标处显示回复与伤害")
 	stage.request_skip()
 	await process_frame
 	_expect(feedback.get_child_count() == 0, "跳过后立即清除数字")

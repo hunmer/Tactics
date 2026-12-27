@@ -1,8 +1,8 @@
 {
 	"id": "2d53b9ef-b741-4bea-af51-2bd2022ddfe8",
 	"name": "第六章 · 河谷要塞与第一片拼图",
-	"revision": 1,
-	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"revision": 2,
+	"updatedAt": "2026-12-27T11:04:10.645Z",
 	"document": {
 		"id": "map_06_valley_fortress_assault",
 		"name": "第六章 · 河谷要塞与第一片拼图",
@@ -580,6 +580,14 @@
 				"ai": "support",
 				"x": 10,
 				"y": 6
+			},
+			{
+				"class": "assassin",
+				"name": "黑市窃贼",
+				"level": 6,
+				"x": 10,
+				"y": 20,
+				"ai": "hold"
 			}
 		],
 		"user_assets": {
@@ -2349,26 +2357,10 @@
 				"class": "priest",
 				"name": "随军司祭",
 				"level": 6
-			},
-			{
-				"class": "assassin",
-				"name": "黑市窃贼",
-				"level": 6
 			}
 		],
 		"deploymentLimit": 8,
 		"battle_events": [
-			{
-				"id": "thief",
-				"trigger": {
-					"type": "turn",
-					"turn": 2
-				},
-				"action": {
-					"type": "story",
-					"act": "ch06_mid_thief_defects"
-				}
-			},
 			{
 				"id": "vault",
 				"trigger": {
@@ -2497,6 +2489,14 @@
 						"ai": "support",
 						"x": 10,
 						"y": 6
+					},
+					{
+						"class": "assassin",
+						"name": "黑市窃贼",
+						"level": 6,
+						"x": 10,
+						"y": 20,
+						"ai": "hold"
 					}
 				],
 				"deploymentLimit": 8,
@@ -2606,6 +2606,14 @@
 						"ai": "support",
 						"x": 10,
 						"y": 6
+					},
+					{
+						"class": "assassin",
+						"name": "黑市窃贼",
+						"level": 6,
+						"x": 10,
+						"y": 20,
+						"ai": "hold"
 					}
 				],
 				"deploymentLimit": 8,

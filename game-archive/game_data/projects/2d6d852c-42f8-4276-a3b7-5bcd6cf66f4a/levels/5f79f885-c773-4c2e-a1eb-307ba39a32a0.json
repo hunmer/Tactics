@@ -1,9 +1,10 @@
 {
 	"id": "5f79f885-c773-4c2e-a1eb-307ba39a32a0",
 	"name": "第六章 · 河谷要塞与第一片拼图",
-	"revision": 1,
-	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"revision": 2,
+	"updatedAt": "2026-12-27T11:04:10.645Z",
 	"document": {
+		"backdrop": "valley_fortress",
 		"name": "第六章 · 河谷要塞与第一片拼图",
 		"published": true,
 		"weather": "fog",
@@ -20,12 +21,6 @@
 				]
 			}
 		},
-		"recruits": [
-			{
-				"name": "黑市窃贼",
-				"when": "first_clear"
-			}
-		],
 		"mapId": "2d53b9ef-b741-4bea-af51-2bd2022ddfe8"
 	}
 }

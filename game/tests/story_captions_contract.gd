@@ -68,7 +68,9 @@ func _run() -> void:
 	_group_d_bindings()
 	_group_e_parse_tolerance()
 	await _test_typewriter()
+	await _test_dialogue_wrap()
 	_test_auto_advance()
+	await _test_stage_sfx()
 	await _group_f_overlay_flow()
 	await _background_changes()
 	await _expression_changes()
@@ -144,7 +146,7 @@ func _group_a_parse_real_ch01() -> void:
 	if scenes.size() == 4:
 		var expect_trigger := ["pre_battle", "turn_2_start", "boss_engage_or_turn_4", "post_battle"]
 		var expect_id := ["ch01_pre_battle", "ch01_mid_rally", "ch01_mid_old_friend", "ch01_post_battle"]
-		var expect_lines := [13, 7, 8, 6]
+		var expect_lines := [13, 9, 8, 6]
 		for i in range(4):
 			var scene: Dictionary = scenes[i]
 			_expect(str(scene.get("trigger", "")) == expect_trigger[i], "A6 幕 %d trigger=%s" % [i, expect_trigger[i]])
@@ -199,6 +201,12 @@ func _group_b_scheduler() -> void:
 	_expect(seen.pre_battle_act().is_empty(), "B13 已看战前幕不再播")
 	_expect(seen.post_battle_act().is_empty(), "B14 已看战后幕不再播")
 	_expect(not seen.act_for_boss_or_turn(2).is_empty(), "B15 未标记的战中幕照常播")
+	var ford := SchedulerScript.new()
+	ford.setup(_captions, Bindings.match({}, SAMPLE_LEVEL_CH01).trigger_overrides)
+	for turn in range(1, 8):
+		var expected := {5: "ch01_mid_rally", 7: "ch01_mid_old_friend"}
+		_expect(ford.act_for_boss_or_turn(turn).get("id", "") == expected.get(turn, ""),
+			"银泪河援军到场后才播对应剧情（第 %d 回合）" % turn)
 
 
 # ---------------------------------------------------------------------------
@@ -310,7 +318,7 @@ func _group_e_parse_tolerance() -> void:
 		var lines: Array = ((captions.get("scenes", []) as Array)[0] as Dictionary).get("lines", [])
 		_expect(str((lines[0] as Dictionary).get("emotion", "")).length() == Captions.EMOTION_MAX_LEN, "E5 超长 emotion 截断 32")
 	# display name：旁白与角色姓名
-	_expect(Captions.speaker_display_name({"name": ""}) == "旁白", "E6 空名显示旁白")
+	_expect(Captions.speaker_display_name({"name": ""}) == "", "E6 空名不署名")
 	_expect(Captions.speaker_display_name({"name": "[主角]"}) == "洛伊德", "E7 旧称谓显示实名")
 	var names := Captions.CharacterNames
 	_expect(names.template("[精灵同伴]与[主角]") == "{elf_companion}与{hero}", "旧称谓转角色 ID")
@@ -381,7 +389,7 @@ func _test_typewriter() -> void:
 	await process_frame
 	await process_frame
 	_expect(view._history.is_visible_in_tree() and view._history_close.has_focus(), "H 打开历史并聚焦返回")
-	_expect(view._history_text.get_parsed_text() == "旁白\n这一句台词应该逐字显示。\n\n旁白\n第", "历史按顺序记录，当前句不剧透")
+	_expect(view._history_text.get_parsed_text() == "这一句台词应该逐字显示。\n\n第", "历史按顺序记录，当前句不剧透")
 	view._process(1.0)
 	_expect(view._text.visible_characters == 1 and overlay._index == 1, "回看时暂停打字和推进")
 	key.keycode = KEY_ESCAPE
@@ -404,6 +412,29 @@ func _test_typewriter() -> void:
 	overlay.stop()
 
 
+func _test_dialogue_wrap() -> void:
+	var overlay := OverlayScript.new()
+	root.add_child(overlay)
+	overlay.play({}, {"lines": [{"text": "雪落在城墙上。".repeat(12)}]})
+	var view = overlay._view
+	view.set_process(false)
+	await process_frame
+	await process_frame
+	var body: Label = view._text
+	var width := body.size.x
+	var lines := body.get_line_count()
+	_expect(lines >= 2 and view._typing, "长句在打字前已按全文换行")
+	view._process((body.text.length() - 2.0) / view._text_speed)
+	await process_frame
+	await process_frame
+	_expect(view._typing and body.size.x == width and body.get_line_count() == lines, "跨行打字保持正文宽度与换行")
+	view._process(1.0)
+	await process_frame
+	await process_frame
+	_expect(not view._typing and body.size.x == width and body.get_line_count() == lines, "推进标记出现时不挤压正文")
+	overlay.stop()
+
+
 func _test_auto_advance() -> void:
 	var overlay := OverlayScript.new()
 	root.add_child(overlay)
@@ -413,17 +444,22 @@ func _test_auto_advance() -> void:
 	var button := view.find_child("DialogueAuto", true, false) as Button
 	view._process(3.0)
 	_expect(button.text == "自动·关" and not view.is_processing(), "默认手动推进")
+	var mark: Label = view._advance_mark
 	button.pressed.emit()
+	_expect(mark.visible and mark.visible_characters == 1, "开启自动时显示一个推进标记")
+	for count in [2, 1, 2]:
+		view._process(0.5)
+		_expect(mark.visible_characters == count, "自动等待时每半秒交替显示一个、两个标记")
 	view._open_history()
 	view._process(3.0)
 	_expect(overlay._index == 0, "自动模式回看历史时暂停")
 	view._close_history()
-	view._process(2.1)
+	view._process(0.5)
 	_expect(overlay._index == 1 and button.text == "自动·开", "自动推进后保留开关状态")
 	view._process(3.0)
 	_expect(overlay._index == 1 and view._text.visible_characters == -1, "自动等待打字完成后再计时")
 	button.pressed.emit()
-	_expect(not view.is_processing(), "关闭自动取消等待")
+	_expect(not view.is_processing() and mark.visible_characters == -1 and mark.text == "»»", "关闭自动取消等待并恢复静态双标记")
 	button.pressed.emit()
 	view._advance.pressed.emit()
 	view._process(3.0)
@@ -431,6 +467,29 @@ func _test_auto_advance() -> void:
 	_expect(root.get_node("Settings").dialogue_auto, "对话开关应同步系统偏好")
 	button.pressed.emit()
 	overlay.stop()
+
+
+func _test_stage_sfx() -> void:
+	if _captions.is_empty():
+		return
+	var overlay := OverlayScript.new()
+	overlay.staged = true
+	root.add_child(overlay)
+	var scene: Dictionary = _captions.scenes[0]
+	overlay.play(_captions, scene)
+	var sound := overlay._line_sfx
+	_expect(not sound.playing, "舞台就绪时不抢播首句音效")
+	overlay.say({"line": 2, "speaker_key": "narrator", "speaker": {}})
+	_expect(sound.playing and sound.bus == &"Effects" and sound.stream.resource_path.ends_with("/sfx_alarm.wav"),
+		"第一幕警钟旁白进入时播放对应音效")
+	overlay._on_action("dialogue.advance", {})
+	_expect(not sound.playing, "推进停止本句音效")
+	overlay.say({"line": 7, "speaker_key": "narrator", "speaker": {}})
+	_expect(sound.playing and sound.stream.resource_path.ends_with("/sfx_street.wav"), "西街口火声和剑鞘敲击")
+	overlay._on_action("dialogue.skip", {})
+	_expect(not sound.playing, "跳幕立即停音")
+	overlay.stop()
+	await process_frame
 
 
 func _group_f_overlay_flow() -> void:
@@ -448,7 +507,7 @@ func _group_f_overlay_flow() -> void:
 	var view = overlay._view
 	var model: Dictionary = view.model
 	_expect(str(model.get("text", "")) == str((scene.get("lines", []) as Array)[0].get("text", "")), "F1 首行文本进入 model.text")
-	_expect(str(model.get("speaker", "")) == "旁白", "F2 旁白说话人显示名")
+	_expect(model.get("speaker") == "" and not view._speaker_row.visible, "F2 旁白隐藏名牌")
 	_expect(not model.has("active_side"), "F3 旁白居中无 active_side")
 	_expect(str(model.get("advance_text", "")) == "继续", "F4 非末行推进文案=继续")
 	# hero（左，立绘走 seed 内容通道）与 messenger（右，无立绘声明）在第一幕中：
@@ -481,16 +540,20 @@ func _group_f_overlay_flow() -> void:
 	overlay._on_action("dialogue.advance", {})
 	await process_frame
 	_expect(done[0], "F10 播完最后一行发 finished（BGM 缺失不阻断）")
-	# 战斗中不显示立绘，但保留左右站位，换句时不能沿用上一行的方向。
+	# 战场复用剧情头像框，无图角色接话时清空头像。
 	var battle := OverlayScript.new()
 	battle.battle_mode = true
 	root.add_child(battle)
-	battle.play(_captions, {"lines": [lines[right_index], lines[hero_index]]})
+	battle.play(_captions, {"lines": [lines[right_index], lines[hero_index], lines[right_index]]})
 	await _check_speaker_plaque(battle._view, true)
 	battle._on_action("dialogue.advance", {})
 	await _check_speaker_plaque(battle._view, false)
-	_expect(not battle._view.model.has("left_texture") and not battle._view.find_child("Stage", true, false).visible,
-		"战斗对话保留名牌且不加载立绘")
+	var frame = battle._view._stage.get_node("Diamond")
+	_expect(frame.is_visible_in_tree() and battle._view._left.texture is AtlasTexture
+		and battle._view._body.offset_right == battle._view._portrait_inset, "战场显示表情头像框，正文留出头像位置")
+	battle._on_action("dialogue.advance", {})
+	_expect(not frame.visible and battle._view._left.texture == null and battle._view._right.texture == null
+		and battle._view._body.offset_right == -battle._view._body.offset_left, "无图角色接话清空头像并恢复正文宽度")
 	battle._view._open_history()
 	_expect(battle._view.history_lines[0].avatar == null and battle._view.history_lines[1].avatar != null,
 		"战场历史按发言人加载头像，缺图不继承上一位")
@@ -698,6 +761,7 @@ func _group_h_all_chapters() -> void:
 			_expect(ids.has(scene_id), "H4 必播幕存在 " + scene_id)
 		var picks: Array = []
 		for scene: Dictionary in loaded.captions.scenes:
+			_check_scene_sfx(scene)
 			for choice: Dictionary in scene.get("choices", []):
 				picks.append(choice.id)
 		var scheduler = SchedulerScript.new()
@@ -717,8 +781,21 @@ func _group_h_all_chapters() -> void:
 			_expect(scheduler.has_played(scene_id), "H5 %s 有播放时机" % scene_id)
 	var epilogue := Loader.load_for_binding({"captions_file": "ch16_epilogue_endings.json"}, archive)
 	_expect(bool(epilogue.get("ok", false)), "H6 尾声可解析")
+	for scene: Dictionary in epilogue.get("captions", {}).get("scenes", []):
+		_check_scene_sfx(scene)
 	for bad: String in ["turn_x_start", "choice_", "camp_scene_0", "post_battle_nonsense"]:
 		_expect(not Captions.trigger_is_valid(bad), "H7 仍拒绝 " + bad)
+
+
+func _check_scene_sfx(scene: Dictionary) -> void:
+	var sound := preload("res://scripts/story/story_sfx.gd").new()
+	root.add_child(sound)
+	for line: Dictionary in scene.lines:
+		if line.has("sfx"):
+			sound.play_cue(line.sfx, line.has("voice_ja"))
+			_expect(sound.playing and sound.stream.get_length() > 0, scene.id + " 音效可播放 " + line.sfx)
+			sound.stop()
+	sound.free()
 
 
 func _drain(next_scene: Callable) -> void:
@@ -752,7 +829,18 @@ func _group_i_choice_flow() -> void:
 	_expect(choices.size() == 2, "I1 跳过停在两个选项上")
 	overlay._on_action("dialogue.advance", {})
 	_expect(not overlay._done, "I2 未选择不能推进")
-	overlay._on_action("dialogue.choice", {"choice_id": "intercept_convoy"})
+	var view = overlay._view
+	view.set_text_reveal(-1)
+	await process_frame
+	await process_frame
+	var first: Button = view._choice_list.get_child(0)
+	var second: Button = view._choice_list.get_child(1)
+	_expect(first.has_focus(), "抉择弹窗默认聚焦第一项")
+	_expect(first.get_global_rect().end.y <= second.get_global_rect().position.y
+		and second.get_global_rect().end.y < view._text_scroll.get_global_rect().position.y,
+		"抉择弹窗在对白上方纵向排列")
+	second.pressed.emit()
+	_expect(not view._choices.visible, "选择后收起弹窗")
 	await process_frame
 	var branch = flow.get_child(flow.get_child_count() - 1)
 	_expect(str(branch._scene.get("id", "")) == "ch10_branch_intercept", "I3 接播所选分支")
@@ -834,7 +922,7 @@ func _group_p_prologue() -> void:
 		var overlay = flow.get_child(flow.get_child_count() - 1)
 		played.append(String(overlay._scene.get("id", "")))
 		var view = overlay._view
-		_expect(overlay._background == null and not view._stage.visible, "战场不创建背景、隐藏立绘")
+		_expect(overlay._background == null and not view._title.visible, "战场不创建背景、隐藏章节标题")
 		_expect(not view._back.visible and view._skip.text == "退出对话" and view._skip.is_visible_in_tree(), "战场显示退出对话按钮")
 		_expect(view._skip.get_global_rect().get_center().y > root.size.y * 0.5, "退出按钮位于地图下方")
 		view._skip.pressed.emit()

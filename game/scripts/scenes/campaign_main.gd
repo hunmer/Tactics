@@ -92,6 +92,30 @@ func _show_transfer(stage: String, current: int, total: int) -> void:
 
 ## 只有按需安装需要异步准备。离线包、本地同步和内置关卡保持原有同步路径。
 func _ensure_content(level_id: String, kind := "battle") -> String:
+	var failure := await _ensure_map_content(level_id, kind)
+	if not failure.is_empty() or kind != "battle":
+		return failure
+	# 战中没有下载界面。按当前章节预取未演出的舞台，同图多幕只准备一次。
+	var sess := session()
+	if not has_node("/root/WebCampaign") and CampaignFormatScript.call_raw_dict(sess, "studio_download_source", [false]).is_empty():
+		return ""
+	var group := CampaignFormatScript.call_raw_dict(sess, "battle_story_group", [level_id])
+	if group.is_empty():
+		return ""
+	var seen: Array = sess.story_seen_scenes(group.id)
+	var stages: Dictionary = sess.campaign_opening().get("stages", {})
+	var levels := {}
+	for node: Dictionary in group.get("nodes", []):
+		if node.kind == "scene" and node.refId not in seen and stages.has(node.refId):
+			levels[stages[node.refId].level] = true
+	for id: String in levels:
+		var error := await _ensure_map_content(id, "scene")
+		if not error.is_empty():
+			push_warning("[story] %s" % error)
+	return ""
+
+
+func _ensure_map_content(level_id: String, kind: String) -> String:
 	var web := get_node_or_null("/root/WebCampaign")
 	if web != null:
 		return await web.ensure_content(level_id, kind, _loading_screen)
@@ -274,6 +298,8 @@ func _use_facility(action: String) -> void:
 			go_levels()
 		"shop":
 			go_shop()
+		"evolution":
+			show_srpg("evolution")
 		"units", "inventory", "deploy", "skilltree":
 			_town_prep = true
 			_srpg_state.active_tab = "units" if action in ["skilltree", "deploy"] else action
@@ -527,6 +553,12 @@ func go_hub() -> void:
 
 func go_levels() -> void:
 	if srpg_ui:
+		# 多出口没有唯一可选的战场，出城时再让玩家选剧情分支。
+		var sess := session()
+		var position := CampaignFormatScript.call_raw_dict(sess, "story_position")
+		if position.get("stage") == "after" and position.get("level_id", "") == "" and not position.has("error"):
+			await _enter_adventure(sess, sess.campaign_opening())
+			return
 		show_srpg("worldmap")
 		return
 	_switch_screen(_levels)
@@ -546,6 +578,7 @@ func go_skilltree(unit_id: String) -> void:
 	if not srpg_ui:
 		return
 	_srpg_state.selected_unit_id = unit_id
+	_srpg_state.skilltree_node = ""
 	show_srpg("skilltree")
 
 
@@ -612,7 +645,7 @@ func _refresh_srpg() -> void:
 		return
 	if _srpg_screen_id in ["shop", "new_adventure"] and modal_open():
 		return
-	_srpg.call("show_screen", _srpg_screen_id, _build_srpg_model(_srpg_screen_id), _srpg_screen_id in ["prep", "shop", "settings", "skilltree"])
+	_srpg.call("show_screen", _srpg_screen_id, _build_srpg_model(_srpg_screen_id), _srpg_screen_id in ["prep", "evolution", "shop", "settings", "skilltree"])
 
 
 ## 屏 id → 真实模型（全部来自 SrpgCampaignAdapter，不含原型示例值）。
@@ -642,6 +675,8 @@ func _build_srpg_model(screen_id: String) -> Dictionary:
 			var shop := SrpgAdapter.shop_model(sess)
 			shop["back_text"] = {"prep": "返回整备", "town": "返回营地"}.get(_srpg_state.shop_return, "返回地图")
 			return shop
+		"evolution":
+			return SrpgAdapter.evolution_model(sess, _srpg_state.selected_unit_id)
 		"prep":
 			var prep := SrpgAdapter.prep_model(
 				sess, "" if _town_prep else String(_srpg_state.chapter_id),
@@ -788,8 +823,14 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 		"skilltree.select":
 			_srpg_state.skilltree_node = String(payload.get("node_id", ""))
 			_refresh_srpg()
-		"skilltree.unlock", "skilltree.reset", "skilltree.promote":
-			# 技能树只读，转职由整备处理：明示占位，绝不消费任何资源。
+		"skilltree.unlock", "skilltree.reset":
+			if _srpg_screen_id != "skilltree" or modal_open():
+				return
+			var result := CampaignFormatScript.call_dict(sess, "edit_stars", [
+				_srpg_state.selected_unit_id, str(payload.get("node_id", "")), action == "skilltree.reset"])
+			if not result.get("ok", false):
+				open_error("技能星盘", result.get("error", "调整失败"))
+		"skilltree.promote":
 			open_error("技能树", SrpgAdapter.NOTICE_SKILLTREE)
 		"skilltree.back":
 			show_srpg("prep")
@@ -929,16 +970,17 @@ func _load_profile(sess: Node, profile_id: String) -> bool:
 
 
 func _continue_results(sess: Node) -> void:
-	var result := CampaignFormatScript.call_raw_dict(sess, "get_last_result")
 	CampaignFormatScript.call_void(sess, "clear_last_result")
 	var position := CampaignFormatScript.call_raw_dict(sess, "story_position")
-	if result.get("result") == "win" and position.get("stage") == "after":
-		await _enter_adventure(sess, sess.campaign_opening())
-	elif position.has("error"):
+	if position.has("error"):
 		show_srpg("worldmap")
 		open_error("剧情未发布", position.error)
+	elif position.get("stage") == "after":
+		_srpg_state.chapter_id = position.level_id
+		if not await _enter_home():
+			await go_levels()
 	else:
-		_home_or_map()
+		await _home_or_map()
 
 
 func _prepare_story_group(flow: String, new_branch: bool) -> String:
@@ -978,6 +1020,8 @@ func _play_story(sess: Node, opening: Dictionary, new_branch := false) -> Dictio
 		player.connect("scene_finished", func(chapter: String, scene: String): seen.append([chapter, scene]))
 		player.connect("choice_made", func(chapter: String, choice: String): choices.append([chapter, choice]))
 	else:
+		if sess.has_method("story_party"):
+			player.set("party_names", sess.story_party())
 		player.set("save_step", sess.save_story_position)
 		player.connect("first_group_finished", sess.mark_story_scene_seen.bind("@opening", "done"))
 		player.connect("scene_finished", sess.mark_story_scene_seen)
@@ -1398,11 +1442,11 @@ func _open_deployment(sess: Node) -> void:
 		return
 	var profile: Dictionary = sess.get_profile()
 	var preset := str(profile.get("difficulty_preset", ""))
-	var preview := CampaignRoster.deploy(probe.chapter, profile.roster, [], [], preset, _deployment_plan, true)
+	var preview := CampaignRoster.deploy(probe.chapter, profile.roster, [], [], preset, _deployment_plan, true, profile.get("recruited", []))
 	if not preview.ok and not _deployment_plan.is_empty():
 		_deployment_plan = []
 		_refresh_srpg()
-		preview = CampaignRoster.deploy(probe.chapter, profile.roster, [], [], preset, [], true)
+		preview = CampaignRoster.deploy(probe.chapter, profile.roster, [], [], preset, [], true, profile.get("recruited", []))
 	if not preview.ok:
 		open_error("编队配置", preview.error)
 		return
@@ -1630,6 +1674,8 @@ func _srpg_back() -> void:
 				return
 			CampaignFormatScript.call_void(session(), "leave_profile")
 			show_srpg("title")
+		"evolution":
+			_show_town()
 		"prep":
 			if _town_prep:
 				_show_town()

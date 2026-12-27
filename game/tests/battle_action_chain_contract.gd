@@ -489,6 +489,110 @@ func _exercise_f1_tutorial_replay(battle: Node) -> void:
 				break
 		_expect(startup._tutorial_overlay == null, "重开卡可再关闭")
 	_expect(int(battle.mode) == 0 and battle.battle_ui.visible, "重开关闭后战斗状态恢复")
+	await _exercise_lessons(battle)
 	# 还原夹具（章节注入清空），继续原行动链断言。
 	startup._tutorial_chapter = ""
 	_expect(startup._tutorial_overlay == null, "夹具还原：无卡残留")
+
+
+func _exercise_lessons(battle: Node) -> void:
+	var startup = battle._startup
+	await startup._show_tutorial_opening()
+	_expect(startup._guide_enabled and startup._tutorial_overlay == null, "第一章按机制触发，不连播全部教学")
+	var unit := _first_unit(battle, &"player")
+	var played: Dictionary = root.get_node("Sfx")._last_play_at
+	played.erase(&"ui_page")
+	battle._select_unit(unit)
+	var slide_time: float = played.get(&"ui_page", -1.0)
+	_expect(slide_time >= 0.0, "教学卡片滑入时播放翻页音效")
+	_expect(startup._tip != null and startup._tip.position.x < 0 and battle.mode == battle.Mode.UNIT_SELECTED, "教学从左侧滑入且不改变选中状态")
+	await create_timer(0.38).timeout
+	_expect(startup._tip != null and is_zero_approx(startup._tip.position.x), "提示停靠左上角")
+	_close_lesson(battle, "选择落脚点")
+	_expect(battle.mode == battle.Mode.UNIT_SELECTED and battle.selected_unit == unit, "教学后保留选中角色")
+	battle._select_unit(unit)
+	_expect(startup._tutorial_overlay == null and not startup._tip.visible, "再次选人不重复教学")
+	_expect(played.get(&"ui_page") == slide_time, "卡片停留、查看详情和再次选人不重复播放滑入音效")
+	battle._movement.open_in_place()
+	await process_frame
+	_close_lesson(battle, "决定这一步做什么")
+	_expect(battle.mode == battle.Mode.MENU and battle.battle_ui.has_open_menu(), "教学后恢复行动菜单")
+	battle.battle_ui._menu._open_skill_picker(unit)
+	await process_frame
+	_close_lesson(battle, "普通攻击与战技")
+	battle.battle_ui._menu._open_weapons(unit, &"")
+	await process_frame
+	_close_lesson(battle, "装备与耐久")
+	var enemy := _first_unit(battle, &"enemy")
+	battle.battle_ui.preview_attack(unit, enemy)
+	await process_frame
+	_close_lesson(battle, "职业与武器克制")
+	battle.battle_ui.cancel_action_preview()
+	battle.battle_ui.close_menu()
+	battle._movement.clear()
+	battle._clear_selection()
+	battle._clear_range_highlight()
+	battle.mode = battle.Mode.ENEMY_TURN
+	startup.teach_reinforcements([{"faction": &"enemy", "is_boss": true}])
+	_expect(battle.mode == battle.Mode.ENEMY_TURN and not startup._tip.visible and startup._tutorial_overlay == null,
+		"敌方行动继续，教学等到可以操作时再展示")
+	battle.mode = battle.Mode.IDLE
+	startup.update_tip(0.0)
+	_close_lesson(battle, "拦住帝国旧友")
+	startup._guide_enabled = false
+	startup._tutorial_chapter = ""
+	startup._campaign_level_id = "later"
+	startup.teach_terrain(TerrainData.get_tile(&"plain"))
+	_expect(startup._tutorial_overlay == null, "普通平地不触发地形教学")
+	startup.teach_terrain(TerrainData.get_tile(&"forest"))
+	_close_lesson(battle, "地形与站位")
+	var original_weather = battle.chapter.get("weather")
+	battle.chapter.weather = "clear"
+	startup.teach_weather()
+	_expect(startup._tutorial_overlay == null, "晴天不弹天气教学")
+	battle.chapter.weather = "rain"
+	startup.teach_weather()
+	_expect(startup._tip.visible and startup._tip.get_node("%TipTitle").text == "天气与战场视野", "降雨展示提示")
+	startup.update_tip(7.0)
+	_expect(not startup._tip.visible and startup._tutorial_overlay == null and battle.mode == battle.Mode.IDLE, "忽略卡片后自动收起，战斗保持空闲")
+	battle.chapter.weather = "fog"
+	startup.teach_weather()
+	_expect(startup._tutorial_overlay == null and not startup._tip.visible, "天气变化不重复教学")
+	if original_weather == null:
+		battle.chapter.erase("weather")
+	else:
+		battle.chapter.weather = original_weather
+	startup.try_replay_tutorial()
+	var guide = startup._tutorial_overlay
+	_expect(guide != null and guide.get_page_count() == 4, "后续战役可回看四项通用机制")
+	if guide != null:
+		guide._close()
+	startup._common_enabled = false
+	startup._campaign_level_id = ""
+	await process_frame
+
+
+func _close_lesson(battle: Node, title: String) -> void:
+	var tip = battle._startup._tip
+	var previous_mode = battle.mode
+	_expect(tip != null and tip.visible and battle.battle_ui.visible and battle._startup._tutorial_overlay == null
+		and tip.focus_mode == Control.FOCUS_NONE and tip.get_node("%TipTitle").text == title
+		and not tip.get_node("%TipText").text.is_empty() and tip.get_node("Alert").text == "!", title + " 首次仅展示左侧提示")
+	if tip == null:
+		return
+	if title == "选择落脚点":
+		for down in [true, false]:
+			var click := InputEventMouseButton.new()
+			click.button_index = MOUSE_BUTTON_LEFT
+			click.position = tip.get_global_rect().get_center()
+			click.pressed = down
+			root.push_input(click, true)
+	else:
+		tip.pressed.emit()
+	var card = battle._startup._tutorial_overlay
+	_expect(card != null and battle.mode == battle.Mode.ANIMATING and not battle.battle_ui.visible, title + " 弹出时锁定战场")
+	if card == null:
+		return
+	_expect(card.get_page_count() == 1 and card.find_child("TutorialPageTitle", true, false).text == title, title + " 只讲当前机制")
+	card.find_child("TutorialFinishButton", true, false).pressed.emit()
+	_expect(battle._startup._tutorial_overlay == null and battle.battle_ui.visible and battle.mode == previous_mode and not tip.visible, title + " 关闭后恢复 HUD")

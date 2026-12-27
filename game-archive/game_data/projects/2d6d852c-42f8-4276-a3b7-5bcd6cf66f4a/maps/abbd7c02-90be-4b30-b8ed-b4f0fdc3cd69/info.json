@@ -1,8 +1,8 @@
 {
 	"id": "abbd7c02-90be-4b30-b8ed-b4f0fdc3cd69",
 	"name": "第十一章 · 吞噬彼此的巨兽",
-	"revision": 2,
-	"updatedAt": "2026-12-26T03:15:13.953Z",
+	"revision": 3,
+	"updatedAt": "2026-12-27T11:04:10.645Z",
 	"document": {
 		"id": "map_11_cangji_rift",
 		"name": "第十一章 · 吞噬彼此的巨兽",
@@ -189,6 +189,14 @@
 				"ai": "hunt",
 				"x": 15,
 				"y": 15
+			},
+			{
+				"class": "knight",
+				"name": "帝国旧友",
+				"level": 12,
+				"x": 11,
+				"y": 18,
+				"ai": "hold"
 			}
 		],
 		"user_assets": {
@@ -864,6 +872,14 @@
 						"ai": "hunt",
 						"x": 15,
 						"y": 15
+					},
+					{
+						"class": "knight",
+						"name": "帝国旧友",
+						"level": 12,
+						"x": 11,
+						"y": 18,
+						"ai": "hold"
 					}
 				],
 				"deploymentLimit": 9,
@@ -969,6 +985,14 @@
 						"x": 15,
 						"y": 15,
 						"guard_radius": 2
+					},
+					{
+						"class": "knight",
+						"name": "帝国旧友",
+						"level": 12,
+						"x": 11,
+						"y": 18,
+						"ai": "hold"
 					}
 				],
 				"deploymentLimit": 9,

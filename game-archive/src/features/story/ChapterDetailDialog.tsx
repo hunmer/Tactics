@@ -1,4 +1,4 @@
-// ChapterDetailDialog.tsx — 章节详情（双击列表章节 / 画布幕节点打开）：自取数展示
+// ChapterDetailDialog.tsx — 章节详情（双击画布章节或幕节点打开）：自取数展示
 // story/captions/<chapter>.json 的完整对话（说话人配色 / 旁白斜体 / 情绪与音效徽标 /
 // 选项与去向），focusSceneId 让对应幕滚动到视野并高亮。条件挂载：每次打开重新拉取。
 import { useEffect, useState } from "react"

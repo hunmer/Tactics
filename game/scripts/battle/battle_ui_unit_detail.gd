@@ -9,6 +9,7 @@ const Tokens = preload("res://ui/theme/component_theme.gd")
 
 var _ui = null
 var _panel: Control = null
+var _page_counts: Dictionary[StringName, int] = {}
 const FACTION_NAME := {player = "我方", enemy = "敌方", ally = "友军", other = "中立"}
 
 func setup(p_ui) -> void:
@@ -88,7 +89,9 @@ func _select_page(index: int) -> void:
 	var pages := _panel.get_node("%Pages")
 	for page: Control in pages.get_children():
 		page.visible = page.get_index() == index
-	_panel.get_node("%Section").text = "◆   " + tabs.get_child(index).text
+	var current := tabs.get_child(index) as Button
+	var count := " · %d" % _page_counts[current.name] if _page_counts.has(current.name) else ""
+	_panel.get_node("%Section").text = "◆   " + current.text + count
 	_panel.get_node("%UnitDetailScroll").scroll_vertical = 0
 
 
@@ -124,15 +127,15 @@ func _set_bar(key: String, current: int, maximum: int) -> void:
 
 
 func _build_skills(u: Dictionary) -> void:
-	var skills: Array = u.get(&"skills", [])
+	var skills := SkillData.owned_skills(u)
 	var slot := _panel.get_node("%UnitSkillsCard")
-	_panel.get_node("%Skills").text = "技能 · %d" % skills.size()
+	_page_counts[&"Skills"] = skills.size()
 	if skills.is_empty():
 		_add_entry(slot, "未习得技能")
 		return
 	var cooldowns: Dictionary = u.get(&"skillCooldowns", {})
-	for sid in skills:
-		var definition: Dictionary = SkillData.get_skill(StringName(sid))
+	for definition: Dictionary in skills:
+		var sid: StringName = definition.id
 		var remaining := int(cooldowns.get(sid, 0))
 		var cost := int(definition.get(&"mpCost", 0))
 		var availability := "冷却 %d 回合" % remaining if remaining > 0 else "MP 不足" if int(u.get(&"mp", 0)) < cost else "就绪"
@@ -144,7 +147,7 @@ func _build_skills(u: Dictionary) -> void:
 func _build_bag(u: Dictionary) -> void:
 	var items: Array = u.get(&"items", [])
 	var bag := _panel.get_node("%BattleBagCard")
-	_panel.get_node("%Items").text = "背包 · %d" % items.size()
+	_page_counts[&"Items"] = items.size()
 	if items.is_empty():
 		_add_entry(bag, "背包为空")
 	for index in items.size():

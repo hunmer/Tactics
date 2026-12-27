@@ -129,7 +129,7 @@ def seed_group(name, riding):
         return "battle_" + chapter[2] if chapter else None
     if name.startswith("characters/riding/"):
         key = Path(name).stem.removeprefix("special_")
-        return "battle_common" if key in riding or key.endswith("_arm") else "wardrobe"
+        return "battle_common" if key in riding or key.endswith(("_horse_sword", "_horse_lance", "_wyvern_lance")) else "wardrobe"
     if name.startswith(("characters/outfits/", "bg/battle_", "weapons/", "tiles/")):
         return "battle_common"
     return "base"
@@ -152,10 +152,7 @@ def package(directory, site):
             name = clip["path"].removeprefix("res://assets/")
             groups["battle_common"]["archive_content/" + name] = Path(SEED_CONTENT_DIR, name)
     groups["base"]["archive_content/weapons/catalog.json"] = Path(SEED_CONTENT_DIR, "weapons/catalog.json")
-    # 骑战轨迹及持械手臂未列入旧媒体清单，必须与默认骑乘图层同时可用。
-    for name in ("weapons/mounted.json", "characters/riding/horse_lance_arm.webp",
-                 "characters/riding/horse_sword_arm.webp", "characters/riding/wyvern_lance_arm.webp"):
-        groups["battle_common"]["archive_content/" + name] = Path(SEED_CONTENT_DIR, name)
+    groups["battle_common"]["archive_content/weapons/mounted.json"] = Path(SEED_CONTENT_DIR, "weapons/mounted.json")
     for name, group in media.items():
         target = name if name.startswith("web_data/") else "archive_content/" + name
         if target not in groups.get(group, {}):

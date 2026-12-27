@@ -143,8 +143,8 @@ func _hint(message: String) -> void:
 	var hint := Label.new()
 	hint.text = message if _texture != null else "无法读取世界地图底图 · Esc 退出"
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hint.add_theme_color_override("font_color", Color("ffedbf"))
-	hint.add_theme_color_override("font_outline_color", Color("23180e"))
+	hint.add_theme_color_override("font_color", Color.WHITE)
+	hint.add_theme_color_override("font_outline_color", Color("181818"))
 	hint.add_theme_constant_override("outline_size", 6)
 	add_child(hint)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)

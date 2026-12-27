@@ -101,11 +101,33 @@ func _run() -> void:
 	_expect(player_status.text.contains("测试勇者 未行动 HP%d/%d" % [player.hp, initial_hp]),
 		"HP变化后顶部状态没有自动刷新：%s" % player_status.text)
 
+	battle.cursor_pos = player.position
+	_tap_key(KEY_J)
+	await process_frame
+	_expect(battle.mode == battle.Mode.UNIT_SELECTED and battle.selected_unit.get(&"id") == player.id
+		and not battle.battle_ui.has_open_menu() and not battle._movement.has_pending(), "J 选人不打开行动菜单")
+	for key: Key in [KEY_D, KEY_S, KEY_A, KEY_W]:
+		var before: Vector2i = battle.cursor_pos
+		_tap_key(key)
+		_expect(battle.cursor_pos != before and player.position == Vector2i.ZERO and not player.hasMoved,
+			"确认落点前 %s 只移动光标" % OS.get_keycode_string(key))
+	_tap_key(KEY_K)
+	_expect(battle.mode == battle.Mode.IDLE and battle.selected_unit.is_empty()
+		and battle.current_move_range.is_empty() and not battle.battle_ui.has_open_menu(), "选人后一次 K 即取消")
+
 	_tap_key(KEY_E)
 	_expect(battle.selected_unit.get(&"id") == ally.id and battle.cursor_pos == ally.position,
 		"无选中时 E 应选中第一位可移动友军")
+	battle._refresh_pointer_hover(Vector2(-100, -100))
+	var selected_sprite: UnitSprite3D = battle._unit_sprites[ally.id]
+	_expect(not selected_sprite._pointer_hovered and selected_sprite._hover_outline != null
+		and selected_sprite._hover_outline.is_visible_in_tree()
+		and selected_sprite._hover_outline.texture.get_image().get_used_rect().has_area(),
+		"指针移出地图后，选中人物仍有轮廓且不触发悬停")
 	_tap_key(KEY_Q)
 	_expect(battle.selected_unit.get(&"id") == player.id, "Q 应跨过敌军回绕到上一位可移动友军")
+	battle._refresh_pointer_hover(Vector2(-100, -100))
+	_expect(not selected_sprite._outlined and battle._unit_sprites[player.id]._outlined, "切换选中人物时转移描边")
 	_tap_key(KEY_E)
 	_expect(battle.selected_unit.get(&"id") == ally.id, "E 应回绕到下一位可移动友军")
 	var movement: int = player.stats.mov
@@ -119,11 +141,20 @@ func _run() -> void:
 	player.hasMoved = false
 
 	# 先移动并从新版菜单撤销，再从原地打开新版菜单执行等待。
-	battle._select_unit(player)
-	battle._on_tile_click(1, 0)
+	_tap_key(KEY_W)
+	_tap_key(KEY_J)
+	_expect(battle.selected_unit.get(&"id") == player.id and not battle.battle_ui.has_open_menu(),
+		"用 J 切到另一名友军时也继续选落点")
+	_tap_key(KEY_D)
+	_tap_key(KEY_J)
 	await create_timer(0.35).timeout
 	var cancel_button := battle.battle_ui.menu_container.find_child("BattleActionCancel", true, false) as Button
 	_expect(player.position == Vector2i(1, 0) and cancel_button != null and cancel_button.text == "撤销移动", "移动后应打开新版行动菜单")
+	var first_action := root.gui_get_focus_owner()
+	_tap_key(KEY_UP)
+	_expect(root.gui_get_focus_owner() == cancel_button, "首条行动按 ↑ 应跳到撤销移动")
+	_tap_key(KEY_DOWN)
+	_expect(first_action != null and root.gui_get_focus_owner() == first_action, "撤销移动按 ↓ 应回到首条行动")
 	_tap_key(KEY_E)
 	_expect(battle.selected_unit.get(&"id") == player.id and battle.battle_ui.has_open_menu(),
 		"行动菜单打开时 E 应保留当前角色和待确认移动")
@@ -172,6 +203,8 @@ func _run() -> void:
 	_expect(player_status.text.contains("测试勇者 已行动 HP"), "行动结束后顶部仍显示未行动")
 	battle._hud_wait(ally)
 	_expect(ally.hasActed and battle.selected_unit.is_empty(), "最后一位友军待命后应清空选择")
+	battle._refresh_pointer_hover(Vector2(-100, -100))
+	_expect(not ally_sprite._outlined, "清空选择后移除人物描边")
 
 	var enemy_seen := false
 	var second_round_seen := false
@@ -179,6 +212,8 @@ func _run() -> void:
 		await create_timer(0.05).timeout
 		if battle.turn.phase == &"enemy" and not enemy_seen:
 			enemy_seen = true
+			# 测试守卫原地待命，模拟镜头停在最后行动的敌军身上。
+			camera.focus_position = enemy_sprite.global_position
 			_expect(battle.battle_ui.phase_label.text == "第 1 轮 · 敌方行动", "敌方阶段顶部轮数/阵营错误")
 			_expect_living_visible(battle, "敌方阶段")
 		if battle.turn.phase == &"player" and battle.turn.turn_number == 2:
@@ -194,6 +229,12 @@ func _run() -> void:
 		_expect(battle.battle_ui.phase_label.text == "第 2 轮 · 我方行动", "第二轮顶部轮数未刷新")
 		_expect(player_status.text.contains("测试勇者 未行动 HP"), "第二轮我方行动状态未刷新")
 		_expect(enemy_status.text.contains("测试守卫 已行动 HP"), "第二轮敌方上一阶段行动状态未保留")
+		_expect(battle.mode == battle.Mode.UNIT_SELECTED and battle.selected_unit.get(&"id") == ally.id
+			and battle.cursor_pos == ally.position and battle.cursor_visible and ally_sprite._outlined,
+			"镜头开始移动时同步选中首位可行动友军，显示光标与描边")
+		await create_timer(battle.HandoffFlow.FOCUS_DURATION + 0.08).timeout
+		_expect(camera.focus_position.is_equal_approx(ally_sprite.global_position)
+			and battle.selected_unit.get(&"id") == ally.id, "镜头落点与当前选中人物一致")
 		await _test_skill_map_target(battle, player, ally)
 
 	battle.queue_free()
@@ -223,6 +264,7 @@ func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary
 	_expect(ui.is_picking_skill_target() and caster.mp == 20, "唯一合法技能目标也应等待点选")
 	var sprite: UnitSprite3D = battle._unit_sprites[target.id]
 	var camera := sprite._active_camera()
+	var original_zoom: float = camera.zoom
 	var target_pos := camera.unproject_position(sprite.global_position + Vector3.UP * sprite.get_head_y() * 0.5)
 	var caster_sprite: UnitSprite3D = battle._unit_sprites[caster.id]
 	var caster_pos := camera.unproject_position(caster_sprite.global_position + Vector3.UP * caster_sprite.get_head_y() * 0.5)
@@ -232,7 +274,23 @@ func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary
 	await process_frame
 	var picker := ui.menu_container.find_child("BattleMenuList", true, false) as VBoxContainer
 	_expect(picker.is_ancestor_of(root.gui_get_focus_owner()), "技能目标列表应自动聚焦")
+	await create_timer(0.35).timeout
+	battle._refresh_pointer_hover(Vector2.ZERO)
+	var center := sprite.global_position + Vector3.UP * sprite.get_head_y() * 0.5
+	_expect(camera._view_focus().is_equal_approx(center) and camera.zoom > original_zoom, "技能预览应聚焦目标并拉近镜头")
+	_expect(sprite._hover_marker != null and sprite._hover_marker.visible and sprite._outlined, "技能目标应显示头顶光标和描边")
+	_expect(caster_sprite._hover_marker == null or not caster_sprite._hover_marker.visible, "选目标时施法者不重复显示光标")
+	ui._show_skill_preview(caster, caster, &"haste")
+	await create_timer(0.3).timeout
+	battle._refresh_pointer_hover(camera.unproject_position(center))
+	_expect(camera._view_focus().is_equal_approx(caster_sprite.global_position + Vector3.UP * caster_sprite.get_head_y() * 0.5)
+		and caster_sprite._outlined and caster_sprite._hover_marker.visible and not sprite._outlined and not sprite._hover_marker.visible,
+		"切换技能预览时镜头、描边和光标应一起转移，鼠标停在旧角色上也不重复描边")
 	_tap_key(KEY_K)
+	await create_timer(0.65).timeout
+	battle._refresh_pointer_hover(Vector2.ZERO)
+	_expect(camera.preview_focus == Vector3.INF and absf(camera.zoom - original_zoom) < 0.01 and not sprite._outlined,
+		"取消目标后应还原镜头和描边")
 	battle._on_tile_click_at_screen(target_pos)
 	_expect(not ui.is_picking_skill_target() and caster.mp == 20, "取消后地图点击不能提交旧技能")
 	_expect(ui.has_action_submenu() and ui.has_open_menu(), "K 应先从技能目标返回武器列表")
@@ -243,11 +301,33 @@ func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary
 	_expect(skill_action != null, "再按 K 应从技能列表返回行动菜单")
 	if skill_action == null:
 		return
+	for x in [1, 2]:
+		var ally := target.duplicate(true)
+		ally.id = StringName("extra_ally_%d" % x)
+		battle.grid.place_unit(ally, x, 0)
+		battle._sprites.spawn(ally)
 	skill_action.pressed.emit()
 	skill = ui.menu_container.find_child("PlanSkill_haste", true, false) as Button
 	skill.pressed.emit()
 	ui.menu_container.find_child("PlanWeapon_fire", true, false).pressed.emit()
-	await process_frame
+	var sfx := root.get_node("Sfx")
+	for key: Key in [KEY_A, KEY_RIGHT, KEY_D, KEY_LEFT]:
+		var before: int = sfx._pool_cursor
+		sfx._last_play_at.erase(&"ui_focus")
+		_tap_key(key)
+		_expect(sfx._last_play_at.has(&"ui_focus") and sfx._pool_cursor == (before + 1) % sfx._pool.size(),
+			"每次切换技能目标只播放一次焦点音效")
+		var expected: StringName = {KEY_A: &"extra_ally_2", KEY_RIGHT: target.id, KEY_D: &"extra_ally_1", KEY_LEFT: target.id}[key]
+		_expect(ui.skill_target_sprite == battle._unit_sprites[expected] and root.gui_get_focus_owner().get_meta("hover_target_id") == expected,
+			"%s 应同步切换目标列表与角色预览" % OS.get_keycode_string(key))
+	var other := ui.menu_container.find_child("AttackTarget_extra_ally_1", true, false) as Button
+	var before_hover: int = sfx._pool_cursor
+	other.mouse_entered.emit()
+	other.mouse_entered.emit()
+	_expect(sfx._pool_cursor == (before_hover + 1) % sfx._pool.size(), "鼠标切换目标不叠加悬停声，重复进入同一目标静音")
+	_tap_key(KEY_LEFT)
+	await create_timer(0.35).timeout
+	target_pos = camera.unproject_position(center)
 	_expect(battle._unit_sprite_at_screen(target_pos) == sprite, "目标点必须命中角色立绘")
 	_expect(not ui.is_over_ui(target_pos), "测试目标立绘应位于可点击战场区域")
 	battle._refresh_pointer_hover(target_pos)
@@ -263,7 +343,7 @@ func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary
 	_expect(hover_card.visible and hover_name.text == target.name, "悬停立绘应在左下角显示该角色信息")
 	battle._refresh_pointer_hover(Vector2(1, 1))
 	_expect(absf(sprite._hp_bar.texture.get_image().get_pixel(0, 0).a - 0.65) < 0.005, "移开血条应恢复 65% 不透明度")
-	_expect(outline != null and not outline.visible, "移开鼠标应隐藏描边")
+	_expect(outline != null and outline.visible, "鼠标移开后仍应保留当前技能目标描边")
 	_expect(not hover_card.visible, "鼠标离开立绘后应收起角色信息")
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT

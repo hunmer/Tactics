@@ -76,7 +76,8 @@ func open_unit_menu(u: Dictionary, at_pos: Vector2i, _from_pos: Vector2i) -> voi
 		summary += " · 步兵" if on_foot else " · 乘骑"
 	var list := _action_list(title, summary, u) if _ui.srpg_ui else _menu_list(title, summary + " · %s 撤销 / 关闭" % Bindings.label("cancel"), 5)
 
-	if not _ui.attack_targets_for(u, at_pos).is_empty():
+	var targets: Array = _ui.attack_targets_for(u, at_pos)
+	if not targets.is_empty():
 		_add_action(list, "Attack", "攻击", "icon_swords.png", KEY_1,
 			"战技 / 魔法", true, _open_skill_picker.bind(u))
 	elif has_usable_skill(u):
@@ -86,9 +87,9 @@ func open_unit_menu(u: Dictionary, at_pos: Vector2i, _from_pos: Vector2i) -> voi
 		_add_action(list, "Item", "随身物品", "icon_potion.png", KEY_3,
 			"%d 可用" % usable_items.size(), has_items, _open_item_picker.bind(u, true))
 	if _ui.talk_options.is_valid():
-		for option in _ui.talk_options.call(u):
-			_add_action(list, "Talk", "交谈", "icon_crystal.png", KEY_NONE,
-				String(option.target.name), true, _ui.on_talk.bind(u, option))
+		for option in _ui.talk_options.call(u, targets):
+			_add_action(list, "Talk", "招降", "icon_crystal.png", KEY_NONE,
+				CharacterNames.display(String(option.target.name)), true, _ui.on_talk.bind(u, option))
 	if not trade_targets.is_empty():
 		var trade := _add_action(list, "Trade", "交换", "icon_crystal.png", KEY_NONE,
 			"%d 友军" % trade_targets.size(), true, func() -> void:
@@ -167,7 +168,7 @@ func _add_action(list: VBoxContainer, id: String, caption: String, icon: String,
 			"Item":
 				button.text = "背包（%s）" % note
 			"Talk":
-				button.text = "交谈（%s）" % note
+				button.text = "招降（%s）" % note
 			"Trade":
 				button.text = "交换（%s）" % note
 	if handler.is_valid():
@@ -179,6 +180,11 @@ func _add_action(list: VBoxContainer, id: String, caption: String, icon: String,
 func handle_action_shortcut(key: Key) -> bool:
 	if _ui.menu_container == null:
 		return false
+	if _skill_target_action.is_valid():
+		if key in [KEY_LEFT, KEY_A]:
+			key = KEY_UP
+		elif key in [KEY_RIGHT, KEY_D]:
+			key = KEY_DOWN
 	if submenu_open and is_instance_valid(_active_list) and key in [KEY_UP, KEY_DOWN, KEY_W, KEY_S, KEY_ENTER, KEY_KP_ENTER, KEY_J]:
 		var buttons := _active_list.find_children("*", "Button", true, false).filter(func(b): return not b.disabled)
 		if buttons.is_empty():
@@ -308,6 +314,7 @@ func _skill_details() -> Callable:
 
 
 func _open_skill_picker(u: Dictionary, selected := &"") -> void:
+	_ui.lesson_requested.emit("skill")
 	_ui.close_menu()
 	_ui.cancel_action_preview()
 	if _ui.srpg_ui:
@@ -374,6 +381,7 @@ func _open_weapons(u: Dictionary, skill: StringName) -> void:
 		_plan = {unit = u, target = u, skill = skill, gear = options[0]}
 		submit_plan()
 		return
+	_ui.lesson_requested.emit("equipment")
 	_open_skill_picker(u, skill)
 	var title := "普通攻击" if skill == &"" else SkillData.skill_name(skill)
 	var chosen := _active_list.get_viewport().gui_get_focus_owner() as Button
@@ -419,11 +427,12 @@ func _open_targets(u: Dictionary, skill: StringName, gear: int) -> void:
 	_ui.close_menu()
 	var title := "普通攻击" if skill == &"" else SkillData.skill_name(skill)
 	var list := _picker_list(title + " · " + String(WeaponData.unit_weapon(actor).name), "选择目标", targets.size(),
-		"icon_swords.png", _open_weapons.bind(u, skill))
+		"icon_swords.png", _open_weapons.bind(u, skill), 0, skill != &"")
 	_skill_target_action = _select_target.bind(u, skill, gear)
 	for t in targets:
 		var b := _picker_button()
 		b.name = "AttackTarget_%s" % t.id
+		b.add_to_group(&"ui_focus_feedback")
 		var row := SrpgUiScript.hbox()
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(row)
@@ -599,6 +608,8 @@ func _open_item_picker(u: Dictionary, beside_menu := false) -> void:
 	for entry in u.get(&"items", []):
 		usable.append({&"entry": entry, &"def": ItemData.get_item(entry.get(&"id", &""))})
 	var weapons: Array = u.get(&"weaponBag", []) if beside_menu and _ui.srpg_ui else []
+	if not weapons.is_empty():
+		_ui.lesson_requested.emit("equipment")
 	var count := usable.size() + weapons.size()
 	if count == 0:
 		return
@@ -805,6 +816,9 @@ func preview_attack(attacker: Dictionary, defender: Dictionary) -> void:
 	var allies: Array = _ui.grid.units.values()
 	var prev := CombatSystem.preview_at(attacker, defender, _ui.grid, allies)
 	_ui._show_preview_panel(attacker, defender, prev)
+	var matchup := WeaponData.triangle_modifier(WeaponData.unit_weapon(attacker).type, WeaponData.unit_weapon(defender).type)
+	if matchup.damage != 0:
+		_ui.lesson_requested.emit("matchup")
 
 
 func _open_support_plan(u: Dictionary, target: Dictionary, skill: StringName, gear: int) -> void:
@@ -814,7 +828,7 @@ func _open_support_plan(u: Dictionary, target: Dictionary, skill: StringName, ge
 	var actor := _with_weapon(u, gear)
 	var title := SkillData.skill_name(skill)
 	var list := _picker_list(title + " · " + String(WeaponData.unit_weapon(actor).name), _target_text(target), 1,
-		"icon_swords.png", _open_targets.bind(u, skill, gear) if target != u else _open_weapons.bind(u, skill))
+		"icon_swords.png", _open_targets.bind(u, skill, gear) if target != u else _open_weapons.bind(u, skill), 0, true)
 	_plan = {unit = u, target = target, skill = skill, gear = gear}
 	var commit := _picker_button()
 	commit.name = "PlanConfirm"
@@ -943,7 +957,7 @@ func _fit_attack_panels(host: Control, menu: Control) -> void:
 		details.position = Vector2(upper.get_rect().end.x + inset, minf(upper.position.y, margin + available - details.size.y))
 
 
-func _picker_list(title: String, description: String, item_count: int, icon_file: String, back := Callable(), section := 0) -> VBoxContainer:
+func _picker_list(title: String, description: String, item_count: int, icon_file: String, back := Callable(), section := 0, align_left := false) -> VBoxContainer:
 	submenu_open = true
 	_submenu_back = back
 	if not _ui.srpg_ui:
@@ -981,7 +995,7 @@ func _picker_list(title: String, description: String, item_count: int, icon_file
 			panel.size.x = maxf(width, 0.0)
 			_fit_attack_panels(host, host.get_node("SrpgBattleActionMenu"))
 			return
-		panel.position = Vector2(left, top)
+		panel.position = Vector2(margin if align_left else left, top)
 		panel.size = Vector2(maxf(width, 0.0), maxf(0.0, minf(header_height + rows_height, available)))
 	fit.call()
 	host.resized.connect(fit)

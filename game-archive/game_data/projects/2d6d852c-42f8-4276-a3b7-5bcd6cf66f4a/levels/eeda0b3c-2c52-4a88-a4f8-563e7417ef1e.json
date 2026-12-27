@@ -4,6 +4,7 @@
 	"revision": 4,
 	"updatedAt": "2026-12-26T03:05:43.415Z",
 	"document": {
+		"backdrop": "pine_wind_village",
 		"mapId": "206f0f10-98e8-48dd-abdf-ebf6a63e54b4",
 		"weather": "clear",
 		"time_of_day": 7,

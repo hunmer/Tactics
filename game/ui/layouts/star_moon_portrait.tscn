@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/layouts/node_portrait.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/ui/portrait_frames/star_moon_c1.png" id="frame"]
+
+[node name="StarMoonPortrait" instance=ExtResource("base")]
+custom_minimum_size = Vector2(180, 180)
+texture_filter = 4
+texture = ExtResource("frame")
+
+[node name="Portrait" parent="." index="0"]
+anchor_left = 0.12
+anchor_top = 0.12
+anchor_right = 0.88
+anchor_bottom = 0.88

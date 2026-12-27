@@ -58,6 +58,11 @@ static func _grant(state: Dictionary, member: String, chapter: Dictionary) -> Di
 	var built := Roster.build_initial_from_chapter(filtered)
 	if not built.ok:
 		return {"error": built.error}
+	return _append(state, member, built)
+
+
+static func _append(state: Dictionary, member: String, built: Dictionary) -> Dictionary:
+	var record: Dictionary = state.recruitment[member]
 	var unit: Dictionary = built.roster[0]
 	var old_id := str(unit.id)
 	while state.roster.any(func(existing): return str(existing.id) == "r_%d" % record.index):
@@ -71,6 +76,29 @@ static func _grant(state: Dictionary, member: String, chapter: Dictionary) -> Di
 	state.inventory.append_array(built.inventory)
 	record.erase("pending")
 	return {"id": str(unit.id), "class": str(unit.classId), "name": member, "level": unit.level}
+
+
+## 招降随终局单位一起保存和回溯。只在胜利事务内分配永久编号，继承战中成长。
+static func settle_recruits(state: Dictionary, chapter: Dictionary, before: Array, permanent_losses: bool) -> Dictionary:
+	var receipts := []
+	for unit: Dictionary in chapter.playerUnits:
+		if not unit.get("recruited", false) or unit.faction != &"player" or state.recruitment.has(unit.name):
+			continue
+		_reserve(state, unit.name, "battle", before)
+		var record: Dictionary = state.recruitment[unit.name]
+		if not record.has("pending"):
+			continue
+		if permanent_losses and unit.isDead:
+			record.erase("pending")
+			continue
+		var recruit := unit.duplicate(true)
+		for key in ["storyGuest", "recruited", "is_boss", "drop_table", "reinforcement", "alerted"]:
+			recruit.erase(key)
+		var built := Roster.build_initial_from_chapter({"playerUnits": [recruit]})
+		if not built.ok:
+			return {"error": built.error}
+		receipts.append(_append(state, unit.name, built))
+	return {"receipts": receipts}
 
 
 ## 当前关卡首胜可从下一关提取角色。断网时保留资格，下次进入来源关卡再兑现。

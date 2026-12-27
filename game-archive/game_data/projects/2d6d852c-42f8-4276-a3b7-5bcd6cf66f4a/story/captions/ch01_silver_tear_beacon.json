@@ -61,6 +61,7 @@
         {
           "speaker": "narrator",
           "emotion": "neutral",
+          "sfx": "sfx_wind_dust",
           "text": "黎明前的风带着干涩的石粉味。二十年来，东南方的灰潮从未停歇，一年比一年离银泪河更近。",
           "background": "bg_ch01_border_watchtower"
         },
@@ -109,8 +110,8 @@
         {
           "speaker": "narrator",
           "emotion": "neutral",
-          "sfx": "sfx_fire_burst",
-          "text": "西街口已化为火海。正当帝国铁骑压近之际，一骑银蓝轻甲破火杀入，长剑挑飞流矢！"
+          "sfx": "sfx_street_fire_knocks",
+          "text": "西街口火光冲天。浓烟里响起两声剑鞘敲墙的脆响。[主角]像儿时练剑那样低头，一骑银蓝轻甲擦肩杀出，长剑挑飞了他脑后的流矢。"
         },
         {
           "speaker": "best_friend",
@@ -164,6 +165,17 @@
           "background": "bg_ch01_silver_tear_ford",
           "text_ja": "左翼、踏ん張れ！長槍を低く構えろ！敵騎を橋に上げるな！上官が逃げても軍紀は生きてるぞ。民が全員渡り切る前に一歩でも退く奴は私が斬る！",
           "voice_ja": "audio/voice/story_ja/ch01_mid_rally_01_adjutant.ogg"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "话音刚落，一个抬担架的小兵脚下一滑，连退了三步。副官的长枪从他腋下穿过，稳稳托住了担架底。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "谁让你退了？……再退两步。对，踩我靴子上，那块板是空的。",
+          "text_ja": "誰が下がれと言った？　……あと二歩だ。そう、私の靴を踏め。そこは板が抜けてる。"
         },
         {
           "speaker": "best_friend",

@@ -503,7 +503,7 @@ func _check_shortcuts(town: Node, main: Node, bgm: AudioStreamPlayer) -> bool:
 	_click_at(music.get_global_rect().get_center())
 	var switched: bool = first != bgm.stream and bgm.playing and bgm.stream.loop
 	print("快捷入口=%s 点击穿透=%s 切歌=%s" % [actions, map_clicks, switched])
-	return actions == ["units", "units", "deploy", "skilltree", "journal", "shop", "inventory", "exit"] \
+	return actions == ["units", "units", "deploy", "skilltree", "evolution", "journal", "shop", "inventory", "exit"] \
 			and map_clicks.is_empty() and town._route.is_empty() and switched
 
 

@@ -5,6 +5,14 @@ const Visual := preload("res://scripts/studio/studio_unit_visual.gd")
 const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
 const FLOWER := preload("res://shaders/flower_meadow_wind.gdshader")
 const FOREST := preload("res://shaders/forest_stage_wind.gdshader")
+const ATMOSPHERE := {
+	"pine_wind_village": preload("res://shaders/stage/village_mist.gdshader"),
+	"elf_slave_camp": preload("res://shaders/stage/camp_fire.gdshader"),
+	"cangji_rift": preload("res://shaders/stage/rift_storm.gdshader"),
+	"black_iron_bastion": preload("res://shaders/stage/bastion_sparks.gdshader"),
+	"aelsa_cathedral": preload("res://shaders/stage/cathedral_light.gdshader"),
+	"ash_snow_road": preload("res://shaders/stage/road_snow.gdshader"),
+}
 const BG := "res://assets/bg/"
 
 var ally_cells: Array[Vector2i] = []
@@ -35,6 +43,14 @@ func configure(preset: Dictionary, config: Dictionary, chapter: Dictionary = {})
 		background.texture = Resolver.load_texture(BG + preset.image)
 	if config.get("static", false):
 		return
+	# 与底图共用纹理和裁切坐标。火源、门洞等定位只适用于内置原图。
+	if not textures.has("background") and ATMOSPHERE.has(preset.id):
+		var layer := $Atmosphere as TextureRect
+		var effect := ShaderMaterial.new()
+		effect.shader = ATMOSPHERE[preset.id]
+		layer.texture = background.texture
+		layer.material = effect
+		layer.show()
 	var wind := ShaderMaterial.new()
 	background.material = wind
 	if preset.id == "flower_meadow":

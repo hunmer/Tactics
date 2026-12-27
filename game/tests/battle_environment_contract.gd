@@ -778,11 +778,32 @@ func _check_portrait_cloud(battle: Node) -> void:
 		check(absf(air.portrait_shade(repeat) - sample) < 0.0001, "立绘跨云图边界连续")
 	check(shade > 0.8 and sunlit < 0.1 and dark.r < bright.r and dark.r >= bright.r * 0.83
 		and dark.b > dark.r and dark.a == 0.5, "云影保留立绘透明度和亮度下限")
+	var hp := int(actor.unit.hp)
+	var max_hp := EquipmentData.capacity_hp(actor.unit)
+	actor.unit.hp = floori(max_hp / 4.0)
+	actor._refresh_hp_bar()
+	actor._process(0.0)
+	var normal := actor.portrait.modulate
+	actor._process(0.8)
+	var red := actor.portrait.modulate
+	check(red.g < normal.g * 0.35 and red.b < normal.b * 0.35 and red.r == normal.r
+		and red.a == normal.a and actor._hp_bar.modulate == hp_color, "低血量半周期泛红，保留透明度和血条颜色")
+	actor._process(0.8)
+	check(actor.portrait.modulate.is_equal_approx(normal), "低血量呼吸一周期恢复原色")
+	actor._process(0.8)
 	actor.set_attack_preview(true)
 	actor._process(0.0)
 	check(actor.portrait.modulate.r > actor.portrait.modulate.g and actor._hp_bar.modulate == hp_color,
 		"云下攻击预览仍为红色，血条不受云影影响")
+	check(is_equal_approx(actor.portrait.modulate.g, normal.g * 0.52), "攻击预览优先于低血量呼吸")
 	actor.set_attack_preview(false)
+	check(actor.portrait.modulate.is_equal_approx(red), "关闭预览恢复低血量呼吸")
+	actor.unit.hp = floori(max_hp / 4.0) + 1
+	actor._refresh_hp_bar()
+	actor._process(0.8)
+	check(actor.portrait.modulate.is_equal_approx(normal), "回血超过四分之一后停止泛红")
+	actor.unit.hp = hp
+	actor._refresh_hp_bar()
 	air.travel = start
 	field.advance(0.0)
 

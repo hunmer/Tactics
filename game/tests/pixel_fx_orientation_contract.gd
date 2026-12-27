@@ -57,8 +57,9 @@ func _run() -> void:
 	_check_miss_and_idempotent_skip()
 	_check_drain_once()
 	await _check_real_library()
+	await _check_star_effects()
 	_teardown()
-	await process_frame
+	_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "退出前释放音效播放实例")
 	if _failures.is_empty():
 		print("PIXEL_FX_ORIENTATION_CONTRACT_OK checks=%d" % _checks)
 		quit(0)
@@ -420,6 +421,94 @@ func _check_drain_once() -> void:
 	_expect(heals == ["+4"], "多目标吸血只合计显示一次：%s" % str(heals))
 	_expect(int(event.impacts[0].drain) == 2 and int(event.impacts[1].drain) == 2, "吸血合计不改原结算事件")
 	anim.queue_free()
+
+
+func _check_star_effects() -> void:
+	var presenter = load("res://scripts/battle/battle_action_presentation.gd").new()
+	var live := []
+	var notifications := []
+	var audio_count := 0
+	for id in SkillData.Stars.ACTIONS:
+		var skill := SkillData.get_skill(id)
+		var fx: Dictionary = presenter.skill_atlas(id)
+		if not _expect(fx.get("ok", false), "%s 星盘特效能解析" % id):
+			continue
+		_expect(fx.get("script_fx") == "fx_" + id and not fx.has("texture"), "%s 实时绘制" % id)
+		var kind := "status" if skill.type in [&"buff", &"debuff"] else String(skill.type)
+		_expect(fx.events.size() == 1 and fx.events[0].type == kind, "%s 每次实际命中只发一个事件" % id)
+		if not fx.sound_id.is_empty():
+			audio_count += 1
+			_expect(fx.audio is AudioStream and fx.audio_frame == fx.events[0].frame and fx.audio.get_length() <= float(fx.frame_count - fx.audio_frame) / fx.fps, "%s 音效对齐且尾音完整" % id)
+		if id in ["star_volley", "star_sunder", "star_missile", "star_charge", "star_dive", "star_fire", "star_ride"]:
+			_expect(fx.directional, "%s 弹道跟随攻击方向" % id)
+		var cue := func(type, ordinal): notifications.append([type, ordinal])
+		var node = _player.play_at(Vector2(120, 80), fx, &"ally", Vector2.ONE, cue, fx.directional)
+		if _expect(node is PixelFxPlayerScript.StarFx, "%s 创建脚本特效" % id):
+			node.set_process(false)
+			node._process(0.10)
+			live.append(node)
+	_expect(live.size() == 54 and notifications.is_empty(), "54 个脚本起手阶段不提前飘字")
+	_expect(audio_count == 29, "本批 29 个技能均保留原音效")
+	await process_frame
+	for node in live:
+		node._process(0.30)
+	_expect(notifications.size() == live.size(), "跨事件时刻只触发一次")
+	await process_frame
+	for node in live:
+		node._process(3.2)
+	_expect(_player.active_count() == 0 and notifications.size() == live.size(), "脚本结束回收且不重复发事件")
+	_check_star_cues(presenter)
+	presenter.free()
+	var missile := PixelFxPlayerScript.StarFx.describe(SkillData.get_skill(&"star_missile"))
+	var impact := {source_id = &"ally", target_id = &"enemy", source_cell = LEFT_CELL, target_cell = RIGHT_CELL, hit = true, damage = 17}
+	var shown := []
+	for board in [true, false]:
+		_player.setup(_unit_nodes, _camera, board)
+		shown.clear()
+		var deferred: bool = _player.play_impact(impact, missile, func(hit): shown.append(hit.damage))
+		_expect(deferred and shown.is_empty(), "脚本飞弹在命中前不显示伤害")
+		var deadline := Time.get_ticks_msec() + 2500
+		while _player.active_count() > 0 and Time.get_ticks_msec() < deadline:
+			await process_frame
+		_expect(shown == [17] and _player.active_count() == 0, "战棋和舞台均按时播放一次、回收飞弹")
+	_player.setup(_unit_nodes, _camera, true)
+	var sample := PixelFxPlayerScript.StarFx.describe(SkillData.get_skill(&"star_mark"))
+	_player.play_at(Vector2(120, 80), sample, &"ally")
+	_player.clear()
+	_expect(_player.active_count() == 0, "跳过时清除脚本特效")
+
+
+func _check_star_cues(presenter: Node) -> void:
+	var hit := {source_id = &"ally", target_id = &"enemy", source_cell = LEFT_CELL, target_cell = RIGHT_CELL, hit = true, damage = 8}
+	var parts: Array = presenter._script_impacts([hit, hit, hit.merged({target_id = &"other"}, true)])
+	_expect(not hit.has("strike_index") and parts[0].strike_index == 0 and parts[1].strike_index == 1 and parts[2].strike_index == 0, "连击序号按目标独立计算，保留原始事件")
+	var shown := []
+	var flurry: Dictionary = presenter.skill_atlas(&"star_flurry")
+	for i in 2:
+		_player.play_impact(parts[i], flurry, func(part): shown.append(part.damage), false)
+	for node in _player.active_sprites():
+		node._process(0.16)
+	_expect(shown == [8], "战棋首刀只显示第一段")
+	for node in _player.active_sprites():
+		node._process(0.12)
+	_expect(shown == [8, 8], "战棋次刀按时追加且不重复首段")
+	_player.clear()
+	for id in [&"star_heal", &"star_mass"]:
+		shown.clear()
+		var healing := hit.merged({healing = 19, damage = 0, support_action = true}, true)
+		var deferred: bool = _player.play_impact(healing, presenter.skill_atlas(id), func(part): shown.append(part.healing), false)
+		_expect(deferred and shown.is_empty(), "%s 恢复量等待治疗事件" % id)
+		for node in _player.active_sprites():
+			node._process(0.40)
+			node._process(0.20)
+		_expect(shown == [19], "%s 按实际治疗量只飘字一次" % id)
+		_player.clear()
+	for amount in [0, 6]:
+		_player.play_impact(hit.merged({drain = amount}), presenter.skill_atlas(&"star_drain"), Callable(), false)
+		_player._process(0.01)
+		var nodes: Array = _player.active_sprites()
+		_expect(nodes.size() == 1 and (nodes[0].source_offset != Vector2.ZERO) == (amount > 0), "仅实际吸血时回流至施术者")
+		_player.clear()
 
 
 func _check_real_library() -> void:

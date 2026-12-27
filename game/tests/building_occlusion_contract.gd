@@ -49,6 +49,23 @@ func _run() -> void:
 			row.append(&"plain")
 		map.append(row)
 	renderer.setup(GridSystem.new(6, 6, map))
+	var overlay := RangeOverlay.new()
+	root.add_child(overlay)
+	overlay.setup_world(overlay, renderer.grid, [], IsoCoords.to_screen, func(_x, _y): return 0)
+	overlay.cursor_changed.connect(renderer.set_battle_cursor)
+	overlay.create_cursor_particles()
+	for pos in [Vector2i(3, 3), Vector2i(2, 1), Vector2i(4, 2), Vector2i(-1, 0)]:
+		overlay.update_cursor_particles(pos.x, pos.y, true)
+		renderer._process(1.0)
+		var expected := 0.2 if pos.x in [2, 3] else 1.0
+		_expect(is_equal_approx(renderer._terrain_3d.get_prop_fade_alpha(Vector2i(1, 1)), expected),
+			"光标%s按整栋建筑占地淡化或恢复" % pos)
+	overlay.update_cursor_particles(0, 0, true)
+	renderer._process(1.0)
+	overlay.update_cursor_particles(0, 0, false)
+	renderer._process(1.0)
+	_expect(renderer._terrain_3d._prop_fades.is_empty(), "隐藏光标后恢复建筑")
+	overlay.free()
 	var unit: UnitSprite3D = _unit()
 	unit.unit = {&"faction": &"player"}
 	var npc: UnitSprite3D = _unit()

@@ -53,7 +53,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 
 [node name="Divider01" type="TextureRect" parent="MarginContainer/VBoxContainer"]
-self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 size_flags_horizontal = 3

@@ -24,6 +24,7 @@ func _run() -> void:
 	_test_loader_reject()
 	_test_loader_compat()
 	_test_map_markers()
+	_test_player_wave()
 	_test_spawner_timing()
 	_test_spawner_displaced()
 	_test_runner_e2e()
@@ -161,6 +162,37 @@ func _test_map_markers() -> void:
 
 ## ---- ReinforcementSpawner：时点与幂等 ---------------------------------------
 
+func _test_player_wave() -> void:
+	var d := _base()
+	d.deploymentLimit = 1
+	d.initialRoster = [{"class": "archer", "name": "后卫", "level": 2}]
+	d.reinforcements = [{"turn": 4, "faction": "player", "units": d.initialRoster, "positions": [{"x": 2, "y": 2}]}]
+	var loaded := Loader.load_battlefield_inline(d)
+	var team := CampaignRoster.build_initial_from_chapter(loaded.chapter)
+	var extra := (team.roster[0] as Dictionary).duplicate(true)
+	extra.id = &"reserve"
+	extra.name = "普通候补"
+	var roster := [team.roster[1], team.roster[0], extra]
+	var model := SrpgCampaignAdapter._prep_for_chapter({"roster": roster}, {
+		"deployment_order": CampaignRoster.deployment_order(loaded.chapter, roster),
+		"reinforcement_ids": CampaignRoster.reinforcement_ids(loaded.chapter, roster),
+	}, str(roster[0].id), "units", "")
+	_expect(model.units.size() == 2 and model.units[0].deployed and not model.units[1].deployed
+		and model.selected_unit_id == str(roster[1].id), "备战隐藏援军，保留普通候补并按原队列索引标记出征")
+	var preview := CampaignRoster.deploy(loaded.chapter, roster, [], [], "", [], true)
+	_expect(preview.ok and str(roster[0].id) not in preview.options.cells, "编队不可提前部署援军")
+	var ch: Dictionary = CampaignRoster.deploy(loaded.chapter, team.roster, [], []).chapter
+	var grid := GridSystem.new(ch.width, ch.height, ch.map)
+	var tm := TurnManager.new(ch.playerUnits + ch.enemyUnits)
+	_expect(Spawner.pending_units(ch).is_empty() and SrpgBattleAdapter.map_markers(ch, 4).warning.is_empty(),
+		"我方援军不计入待到敌人，也不触发敌军预警")
+	_expect(Spawner.spawn_due(ch, grid, tm, 3).is_empty() and ch.playerUnits.size() == 1, "我方援军不提前出场")
+	var wave := Spawner.spawn_due(ch, grid, tm, 4)
+	_expect(wave.size() == 1 and wave[0].faction == &"player" and wave[0].id == team.roster[1].id
+		and ch.playerUnits.size() == 2 and ch.enemyUnits.size() == 1 and tm.units.size() == 3,
+		"我方援军沿用队伍身份并加入我方")
+
+
 func _test_spawner_timing() -> void:
 	print("[spawner timing]")
 	var d := _base()
@@ -228,7 +260,7 @@ func _test_spawner_displaced() -> void:
 ## ---- BattleRunner：端到端 ---------------------------------------------------
 
 func _run_reinforce_scenario() -> Dictionary:
-	# 初始敌 1 人（hp 覆盖为 1，一刀即死）；第 2 轮敌方回合刷 1 个增援。
+	# 初始敌 1 人（hp 覆盖为 1，一刀即死）；原定第 2 轮的增援应在清场时提前出现。
 	# 胜利条件 defend_turns=3：T1 歼灭初始敌后若漏判 pending 会提前判胜；
 	# 第 3 轮结束正常防守胜。增援全程存活 → 结果快照应包含它（链路④）。
 	var bf := {
@@ -273,7 +305,7 @@ func _test_runner_e2e() -> void:
 		return
 	_expect(true, "增援场景运行 ok")
 	var events: Array = run["events"]
-	# 事件流：T2 敌方相位前有 reinforce 事件；初始快照不含未入场增援
+	# 事件流：T1 清场后立即有 reinforce 事件；初始快照不含未入场增援
 	var reinforce_turn := 0
 	var in_initial_snapshot := false
 	var in_final_units := false
@@ -285,7 +317,7 @@ func _test_runner_e2e() -> void:
 			for u in (ev.get("units", []) as Array):
 				if String((u as Dictionary).get("id", "")) == "u_r0_0":
 					in_initial_snapshot = true
-	_expect(reinforce_turn == 2, "第 2 轮敌方相位发出 reinforce 事件")
+	_expect(reinforce_turn == 1, "首轮提前清场，立即发出 reinforce 事件")
 	_expect(not in_initial_snapshot, "battle_start 快照不含未入场增援")
 	var out: Dictionary = run["result"]["outcome"]
 	_expect(String(out["winner"]) == "player" and String(out["stop_reason"]) == "victory",

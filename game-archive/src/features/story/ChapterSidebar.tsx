@@ -1,5 +1,5 @@
-// ChapterSidebar.tsx — 左侧章节列表侧栏：单击定位画布到对应章节（高亮当前项），双击
-// 打开详情，hover 铅笔编辑章节源信息；底部为章节 JSON 导入（onImport 触发工作区
+// ChapterSidebar.tsx — 左侧章节列表侧栏：单击定位画布到对应章节（高亮当前项），
+// 点击铅笔图标编辑章节源信息；底部为章节 JSON 导入（onImport 触发工作区
 // 共享的隐藏 file input）与「适配全部章节」入口（onFitAll 同时清除高亮）。
 import { BookOpen, Film, Map, Maximize2, MessageSquare, Pencil, Upload, type LucideIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -11,25 +11,55 @@ import type { StoryChapter } from "./api"
 import { writeFlowItem, type FlowDropItem } from "./flowDrag"
 import { chapterLane, LANE_STYLE } from "./layout"
 
-function PaletteItem({ item, title, subtitle, icon: Icon, canAdd, onAdd }: {
+const byName = new Intl.Collator("zh-CN", { numeric: true })
+const digits = "零一二三四五六七八九"
+
+function storyOrder(title: string) {
+  if (title.startsWith("序章")) return 0
+  if (/^(终章|尾声)/.test(title)) return Number.MAX_SAFE_INTEGER - 1
+  const number = title.match(/^第(\d+|[一二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九])[章幕]/)?.[1]
+  if (!number) return Number.MAX_SAFE_INTEGER
+  if (/^\d+$/.test(number)) return Number(number)
+  if (!number.includes("十")) return digits.indexOf(number)
+  const [tens, ones] = number.split("十")
+  return digits.indexOf(tens || "一") * 10 + (ones ? digits.indexOf(ones) : 0)
+}
+
+function EditButton({ label, onEdit }: { label: string; onEdit: () => void }) {
+  return (
+    <button
+      type="button"
+      title={label}
+      aria-label={label}
+      className="absolute right-2 top-2 flex size-5 items-center justify-center rounded-md text-slate-400 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-400/15 dark:hover:text-indigo-300"
+      onClick={onEdit}
+    >
+      <Pencil className="size-3" />
+    </button>
+  )
+}
+
+function PaletteItem({ item, title, subtitle, icon: Icon, canAdd, onSelect, onEdit }: {
   item: FlowDropItem
   title: string
   subtitle: string
   icon: LucideIcon
   canAdd: boolean
-  onAdd: (item: FlowDropItem, title: string) => void
+  onSelect: () => void
+  onEdit?: () => void
 }) {
   return (
-    <li>
+    <li className="relative">
       <button
         type="button"
-        disabled={!canAdd}
+        disabled={!canAdd && !onEdit}
         draggable={canAdd}
         onDragStart={(event) => writeFlowItem(event.dataTransfer, item)}
-        onClick={() => onAdd(item, title)}
+        onClick={onSelect}
         title={subtitle}
         className={cn(
           "flex w-full items-center gap-2 rounded-lg border border-transparent p-2 text-left text-xs",
+          onEdit && "pr-8 hover:border-border hover:bg-background",
           canAdd && "cursor-grab hover:border-border hover:bg-background active:cursor-grabbing",
         )}
       >
@@ -39,6 +69,7 @@ function PaletteItem({ item, title, subtitle, icon: Icon, canAdd, onAdd }: {
           <span className="block truncate text-[10px] text-muted-foreground">{subtitle}</span>
         </span>
       </button>
+      {onEdit && <EditButton label="编辑对话" onEdit={onEdit} />}
     </li>
   )
 }
@@ -49,7 +80,9 @@ export function ChapterSidebar({
   mapsLoading,
   mapsError,
   onRetryMaps,
-  onSelectMap,
+  onLocate,
+  onEditMap,
+  onEditScene,
   videos,
   videosError,
   videosLoading,
@@ -60,7 +93,6 @@ export function ChapterSidebar({
   canImport,
   draggableItems,
   onSelect,
-  onOpenDetail,
   onEditChapter,
   onImport,
   onFitAll,
@@ -70,7 +102,9 @@ export function ChapterSidebar({
   mapsLoading: boolean
   mapsError: string | null
   onRetryMaps: () => void
-  onSelectMap: (mapId: string) => void
+  onLocate: (kind: "map" | "scene", id: string) => void
+  onEditScene: (sceneId: string) => void
+  onEditMap: (mapId: string) => void
   videos: ResourceFileNode[] | null
   videosError: string | null
   videosLoading: boolean
@@ -82,22 +116,25 @@ export function ChapterSidebar({
   draggableItems: boolean
   /** 单击章节：定位画布并设为高亮当前项。 */
   onSelect: (chapterId: string) => void
-  /** 双击章节：打开详情。 */
-  onOpenDetail: (chapterId: string) => void
-  /** hover 铅笔：编辑章节源信息（标题 / 舞台名）。 */
+  /** 点击铅笔：编辑章节源信息（标题 / 舞台名）。 */
   onEditChapter: (chapter: StoryChapter) => void
   /** 导入章节 JSON：触发工作区共享的隐藏 file input。 */
   onImport: () => void
   /** 适配全部章节：重置缩放并清除章节高亮。 */
   onFitAll: () => void
 }) {
+  const sortedMaps = [...maps].sort((a, b) =>
+    storyOrder(a.name) - storyOrder(b.name) || byName.compare(a.name, b.name))
   // 流程的 scene 只存幕 ID；重复 ID 统一展示并使用服务端实际解析的首项。
   const seenScenes = new Set<string>()
   const dialogues = chapters.flatMap((chapter) => chapter.scenes.flatMap((scene) => {
     if (seenScenes.has(scene.id)) return []
     seenScenes.add(scene.id)
     return [{ chapter, scene }]
-  }))
+  })).sort((a, b) =>
+    storyOrder(a.chapter.title ?? "") - storyOrder(b.chapter.title ?? "")
+    || byName.compare(a.chapter.id, b.chapter.id)
+    || storyOrder(a.scene.title ?? "") - storyOrder(b.scene.title ?? ""))
   return (
     <aside className="flex h-full w-60 shrink-0 flex-col border-r border-slate-200 bg-slate-50/70 dark:border-white/[0.08] dark:bg-white/[0.03]">
       <Tabs defaultValue="chapters" className="min-h-0 flex-1 gap-0">
@@ -117,13 +154,12 @@ export function ChapterSidebar({
             const lineCount = chapter.scenes.reduce((sum, scene) => sum + scene.lineCount, 0)
             const active = activeChapterId === chapter.id
             return (
-              <li key={chapter.id} className="group/item relative">
+              <li key={chapter.id} className="relative">
                 <button
                   type="button"
                   draggable={draggableItems}
                   onDragStart={(event) => writeFlowItem(event.dataTransfer, { kind: "chapter", refId: chapter.id })}
                   onClick={() => onSelect(chapter.id)}
-                  onDoubleClick={() => onOpenDetail(chapter.id)}
                   className={cn(
                     "w-full rounded-lg border px-2.5 py-2 pr-7 text-left transition-colors",
                     draggableItems && "cursor-grab active:cursor-grabbing",
@@ -144,18 +180,7 @@ export function ChapterSidebar({
                     {chapter.title ?? chapter.id}
                   </div>
                 </button>
-                <button
-                  type="button"
-                  title="编辑章节信息"
-                  aria-label="编辑章节信息"
-                  className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-md text-slate-400 opacity-0 transition-opacity hover:bg-indigo-50 hover:text-indigo-600 focus-visible:opacity-100 group-hover/item:opacity-100 dark:text-slate-500 dark:hover:bg-indigo-400/15 dark:hover:text-indigo-300"
-                  onClick={(event) => {
-                    event.stopPropagation()
-                    onEditChapter(chapter)
-                  }}
-                >
-                  <Pencil className="h-3 w-3" />
-                </button>
+                <EditButton label="编辑章节信息" onEdit={() => onEditChapter(chapter)} />
               </li>
             )
           })}
@@ -171,15 +196,15 @@ export function ChapterSidebar({
           )}
           {!mapsLoading && !mapsError && maps.length === 0 && <p className="p-2 text-xs text-muted-foreground">档案里还没有地图。</p>}
           <ul className="space-y-1">
-            {maps.map((map) => (
-              <li key={map.id}>
+            {sortedMaps.map((map) => (
+              <li key={map.id} className="relative">
                 <button
                   type="button"
                   draggable={draggableItems}
-                  onClick={() => onSelectMap(map.id)}
+                  onClick={() => onLocate("map", map.id)}
                   onDragStart={(event) => writeFlowItem(event.dataTransfer, { kind: "map", refId: map.id })}
                   className={cn(
-                    "flex w-full items-center gap-2 rounded-lg border border-transparent p-2 text-left text-xs font-medium hover:border-slate-200 hover:bg-white dark:hover:border-white/[0.08] dark:hover:bg-white/[0.05]",
+                    "flex w-full items-center gap-2 rounded-lg border border-transparent p-2 pr-8 text-left text-xs font-medium hover:border-slate-200 hover:bg-white dark:hover:border-white/[0.08] dark:hover:bg-white/[0.05]",
                     draggableItems && "cursor-grab active:cursor-grabbing",
                   )}
                 >
@@ -188,6 +213,7 @@ export function ChapterSidebar({
                   ) : <Map className="h-8 w-10 shrink-0 rounded bg-muted p-2 text-muted-foreground" />}
                   <span className="min-w-0 truncate">{map.name}</span>
                 </button>
+                <EditButton label="编辑地图" onEdit={() => onEditMap(map.id)} />
               </li>
             ))}
           </ul>
@@ -208,18 +234,18 @@ export function ChapterSidebar({
           <ul className="space-y-1">
             {videos?.map((video) => (
               <PaletteItem key={video.path} item={{ kind: "video", refId: video.path }} title={video.description || video.name} subtitle={video.path}
-                icon={Film} canAdd={draggableItems} onAdd={onAddItem} />
+                icon={Film} canAdd={draggableItems} onSelect={() => onAddItem({ kind: "video", refId: video.path }, video.description || video.name)} />
             ))}
           </ul>
         </TabsContent>
         <TabsContent value="dialogues" className="scroll-area min-h-0 p-2">
           {dialogues.length === 0 && <p className="p-2 text-xs text-muted-foreground">导入含有对话幕的章节 JSON 后，可将对话加入流程。</p>}
-          {draggableItems && dialogues.length > 0 && <p className="p-2 text-xs text-muted-foreground">拖入流程，或点击选择流程。</p>}
+          {draggableItems && dialogues.length > 0 && <p className="p-2 text-xs text-muted-foreground">单击定位对话，拖入流程添加。</p>}
           <ul className="space-y-1">
             {dialogues.map(({ chapter, scene }) => (
               <PaletteItem key={scene.id} item={{ kind: "scene", refId: scene.id }} title={scene.title ?? scene.id}
                 subtitle={`${chapter.title ?? chapter.id} · ${scene.lineCount} 台词`} icon={MessageSquare}
-                canAdd={draggableItems} onAdd={onAddItem} />
+                canAdd={draggableItems} onSelect={() => onLocate("scene", scene.id)} onEdit={() => onEditScene(scene.id)} />
             ))}
           </ul>
         </TabsContent>

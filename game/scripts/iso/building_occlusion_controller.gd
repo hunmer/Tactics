@@ -8,8 +8,8 @@ var _occluded: Dictionary = {}
 var _images: Dictionary = {}
 
 
-func update(delta: float, terrain: Node3D, camera: Camera3D, targets: Array[Sprite3D]) -> void:
-	var current: Dictionary = {}
+func update(delta: float, terrain: Node3D, camera: Camera3D, targets: Array[Sprite3D], nearby := {}) -> void:
+	var current := nearby.duplicate()
 	if not targets.is_empty() and is_instance_valid(camera):
 		var viewport_height: float = camera.get_viewport().get_visible_rect().size.y
 		var pixels_per_world: float = viewport_height / maxf(camera.size, 0.0001)
@@ -22,6 +22,8 @@ func update(delta: float, terrain: Node3D, camera: Camera3D, targets: Array[Spri
 				positions.append(target.global_position)
 				rects.append(rect)
 		for cell: Vector2i in terrain.get_prop_cells():
+			if current.has(cell):
+				continue
 			for entry: Dictionary in terrain.get_prop_block_occlusion_data(cell):
 				if not bool(entry.get("building", false)):
 					continue

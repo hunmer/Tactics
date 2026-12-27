@@ -4,7 +4,7 @@
 ##   1) AIDifficulty 元数据与难度权重
 ##   2) normal 档默认与托管一致，验证分工、移动施法、命中率和自身地形
 ##   3) 集火残血：hard 选残血目标，normal 选高伤目标，novice 选最差
-##   4) 追击：normal 朝最近敌移动，novice 原地待命
+##   4) 追击：normal 和 novice 均主动追击
 ##   5) 击杀意识：normal/hard 收割可杀目标，novice 选最差
 ##   6) PlayerAI 托管路径对称（auto 透传 + 非 auto 策略叠加 focus/worst）
 ##   7) 声明式场景 ai_pref.difficulty 注入（runner 进程内 + CLI 子进程 + loader 校验）
@@ -12,7 +12,7 @@
 ##   10) 类型安全：loader difficulty 非字符串报错；Settings._clamp_difficulty 任意类型宽容
 ##   11) 优先目标语义：显式 priorityTargetId 在任何难度（含 novice worst）下都胜出
 ##   12) focus 集火统一：伤害型技能/物品评分与普攻同款残血加分
-##   13) 非 auto 策略 fallback：novice 不追击（pursue=false）
+##   13) 非 auto 策略 fallback：novice 主动追击
 ##
 ## 局面用手工 UnitData 构造（数值完全可控，不依赖职业表），技能/物品置空
 ## 以隔离出普攻评分路径；runner 链路用标准职业（覆盖真实数据面）。
@@ -195,9 +195,9 @@ func _test_profile_metadata() -> void:
 		and n.pursue and n.mobile_skills and n.hit_weight > 0 and n.terrain_weight > 0, "normal 追击、移动施法与地形命中权重")
 	var nov: Dictionary = AIDifficulty.profile(&"novice")
 	_expect(int(nov[&"kill_bonus"]) == 0 and float(nov[&"counter_weight"]) == 0.0
-		and nov[&"selection"] == &"worst" and not nov.pursue and not nov.mobile_skills
+		and nov[&"selection"] == &"worst" and nov.pursue and not nov.mobile_skills
 		and nov.hit_weight == 0 and nov.terrain_weight == 0,
-		"novice 档：无击杀意识/无视反击/选最差/不追击")
+		"novice 档：无击杀意识/无视反击/选最差/主动追击")
 	var hard: Dictionary = AIDifficulty.profile(&"hard")
 	_expect(float(hard[&"focus_wounded"]) == 3.0 and int(hard[&"kill_bonus"]) == 12000, "hard 集火与击杀权重")
 
@@ -315,7 +315,8 @@ func _test_mobile_skills() -> void:
 		var decision := EnemyAI.decide(host, grid, [enemy], difficulty)
 		_expect(decision.moveTarget == Vector2i(3, 2) and decision.action.get("skillId") == &"fireball"
 			and decision.attackTarget == enemy and host.position == Vector2i(2, 2), "移动后施法不预先改动单位")
-	_expect(EnemyAI.decide(host, grid, [enemy], &"novice").moveTarget == null, "简易保持原地施法")
+	var novice := EnemyAI.decide(host, grid, [enemy], &"novice")
+	_expect(novice.moveTarget == Vector2i(3, 2) and novice.attackTarget.is_empty(), "简易追击但不移动施法")
 	grid.place_unit(enemy, 2, 1)
 	var ally := _mk_unit(&"ally", &"player", 3, 2, _wpn("sword", 2, 80, 0), {}, 10, [1, 1])
 	grid.place_unit(ally, 3, 2)
@@ -375,7 +376,11 @@ func _test_pursue() -> void:
 	var d_normal: Dictionary = EnemyAI.decide(king, grid, [far], &"normal")
 	_expect(d_normal[&"moveTarget"] != null, "normal：够不着也朝最近敌移动")
 	var d_novice: Dictionary = EnemyAI.decide(king, grid, [far], &"novice")
-	_expect(d_novice[&"moveTarget"] == null, "novice：原地待命（pursue=false）")
+	_expect(d_novice.moveTarget == Vector2i(3, 4), "novice：主动接近远处目标")
+	grid.place_unit(king, 4, 4)
+	var attack := EnemyAI.decide(king, grid, [far], &"novice")
+	_expect(attack.moveTarget == Vector2i(5, 4) and attack.attackTarget == far, "novice：进入移动攻击范围后出手")
+	grid.place_unit(king, 2, 4)
 	# 直线受阻，必须先向上绕行。死路不能朝墙反复待命。
 	for y in range(2, 9):
 		grid.tiles[y][3] = TerrainData.get_tile(&"wall")
@@ -674,7 +679,7 @@ func _test_focus_unified() -> void:
 
 
 # ============================================================
-# 组 13：非 auto 策略 fallback 追击（novice 不追）
+# 组 13：非 auto 策略 fallback 追击
 # ============================================================
 
 func _test_nonauto_fallback_pursue() -> void:
@@ -692,8 +697,8 @@ func _test_nonauto_fallback_pursue() -> void:
 
 	var d_nov: Dictionary = PlayerAI.decide(king, grid, [far],
 		{&"strategy": &"aggressive", &"difficulty": &"novice"})
-	_expect(d_nov[&"moveTarget"] == null,
-		"aggressive+novice：够不着 → 原地待命（不追击）")
+	_expect(d_nov[&"moveTarget"] == Vector2i(3, 4),
+		"aggressive+novice：够不着 → 主动接近敌人")
 	var d_nrm: Dictionary = PlayerAI.decide(king, grid, [far],
 		{&"strategy": &"aggressive", &"difficulty": &"normal"})
 	_expect(d_nrm[&"moveTarget"] != null,

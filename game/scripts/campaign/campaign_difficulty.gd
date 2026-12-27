@@ -72,12 +72,14 @@ static func apply_chapter(chapter: Dictionary, preset_id: String, overrides: Dic
 	for unit: Dictionary in chapter.get("enemyUnits", []):
 		_adjust_enemy(unit, level_delta, hp_percent)
 	for wave: Dictionary in chapter.get("reinforcements", []):
+		if wave.get("faction") == &"player":
+			continue
 		wave["turn"] = maxi(1, int(wave["turn"]) - int(entry.get("reinforcement_advance", 0)))
 		for unit: Dictionary in wave.get("units", []):
 			_adjust_enemy(unit, level_delta, hp_percent)
 	# 条件增援沿用敌军成长和生命修正。触发时点由战场事件决定。
 	for event: Dictionary in chapter.get("battle_events", []):
-		if event.action.type == "reinforcement":
+		if event.action.type == "reinforcement" and event.action.wave.get("faction") != &"player":
 			for unit: Dictionary in event.action.wave.units:
 				_adjust_enemy(unit, level_delta, hp_percent)
 	var turn_limit := int(entry.get("turn_limit", 0))

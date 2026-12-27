@@ -134,6 +134,36 @@
           "text": "有了水晶定位阵，他很快就会找到圣林，找到「灵语残卷」。"
         },
         {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "斥候朝栅外吹了两声短哨。十几匹卸了甲的圣裁军马驮着伤员停在壕边。带队的人把长枪平放在地，走到最前面。"
+        },
+        {
+          "speaker": "young_inquisitor",
+          "emotion": "serious",
+          "text": "松风村，第三户。那扇门是我下令踹的。老人伤了腿，今天才肯让我送他回来。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "serious",
+          "text": "他肯坐你的马？"
+        },
+        {
+          "speaker": "young_inquisitor",
+          "emotion": "sad",
+          "text": "他肯坐。他说，等腿好了，要我去把门安回去。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "斥候吹了一声长哨，守兵移开拒马。老人经过时，把一枚弯了的门铰链塞回骑士手里。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "calm",
+          "text": "先把马牵进来。铰链收好，别想赖掉。"
+        },
+        {
           "speaker": "hero",
           "emotion": "determined",
           "sfx": "sfx_war_horn",
@@ -194,6 +224,26 @@
           "speaker": "young_inquisitor",
           "emotion": "sad",
           "text": "……阁下，我懂那种感觉。信仰碎掉的时候，比中剑还疼。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "最后一辆伤兵车卡在缺口里。兄长跳下马，肩膀抵住车辕，抬头冲弟弟喊了一声。"
+        },
+        {
+          "speaker": "brother",
+          "emotion": "serious",
+          "text": "还差几个人？"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "serious",
+          "text": "怎么，今天肯数了？灰石关那两百多人，你管他们叫吃白饭的。"
+        },
+        {
+          "speaker": "brother",
+          "emotion": "sad",
+          "text": "……是我说的。你数仔细了。少一个，我回去接。"
         },
         {
           "speaker": "hero",

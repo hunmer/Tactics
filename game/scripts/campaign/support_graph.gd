@@ -26,7 +26,7 @@ static func _role(unit: Dictionary) -> String:
 
 
 # 战斗内增量跟随行动者进入续战存档。胜利时才按图谱过滤、合并双向关系。
-static func _award(actor: Dictionary, ally: Dictionary, amount: int) -> void:
+static func _award(actor: Dictionary, ally: Dictionary, amount: int, participants: Dictionary) -> void:
 	if actor.get("faction") != &"player" or ally.get("faction") != &"player" or ally.get("isDead", false):
 		return
 	var id := _role(ally)
@@ -34,24 +34,31 @@ static func _award(actor: Dictionary, ally: Dictionary, amount: int) -> void:
 		return
 	var gains: Dictionary = actor.get_or_add("supportGains", {})
 	gains[id] = int(gains.get(id, 0)) + amount
+	# 一次行动可能同时支援多人，表现按战场单位去重。
+	participants[actor.id] = true
+	participants[ally.id] = true
 
 
-static func fight(actor: Dictionary, units: Array) -> void:
+static func fight(actor: Dictionary, units: Array) -> Dictionary:
+	var participants := {}
 	if actor.get("faction") != &"player" or actor.get("isDead", false):
-		return
+		return participants
 	for ally: Dictionary in units:
 		if GridSystem.distance(actor.position, ally.position) == 1:
-			_award(actor, ally, FIGHT)
+			_award(actor, ally, FIGHT, participants)
+	return participants
 
 
-static func skill(actor: Dictionary, result: Dictionary, grid: GridSystem) -> void:
+static func skill(actor: Dictionary, result: Dictionary, grid: GridSystem) -> Dictionary:
+	var participants := {}
 	for heal: Dictionary in result.healed:
 		if heal.hp_delta > 0:
-			_award(actor, heal.unit, ASSIST)
+			_award(actor, heal.unit, ASSIST, participants)
 	for buff: Dictionary in result.buffed:
-		_award(actor, buff.unit, ASSIST)
+		_award(actor, buff.unit, ASSIST, participants)
 	if grid != null and (not result.hits.is_empty() or not result.missed.is_empty()):
-		fight(actor, grid.units.values())
+		participants.merge(fight(actor, grid.units.values()))
+	return participants
 
 
 static func key(a: String, b: String) -> String:

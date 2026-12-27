@@ -14,7 +14,7 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.9098, 0.851, 0.69, 0.18)
+border_color = Color(0.91, 0.91, 0.91, 0.18)
 
 [node name="BattleSettingsCard" type="PanelContainer"]
 layout_mode = 3

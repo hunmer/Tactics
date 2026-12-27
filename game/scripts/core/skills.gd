@@ -12,6 +12,8 @@
 class_name SkillData
 extends RefCounted
 
+const Stars := preload("res://scripts/core/skill_stars.gd")
+
 const AREA_NAMES := {"diamond": "菱形", "line": "直线", "cone": "扇形", "rectangle": "矩形", "ring": "环形"}
 
 static var _config: Dictionary = {}
@@ -134,6 +136,8 @@ static func condition_text(condition: Dictionary) -> String:
 
 static func get_skill(skill_id: StringName) -> Dictionary:
 	_ensure_loaded()
+	if Stars.ACTIONS.has(skill_id):
+		return _normalize(Stars.action(skill_id))
 	return _skills.get(skill_id, {})
 
 
@@ -145,6 +149,8 @@ static var SKILL_LIST: Array:
 
 static func skill_name(skill_id: StringName) -> String:
 	_ensure_loaded()
+	if Stars.ACTIONS.has(skill_id):
+		return Stars.action(skill_id).name
 	if _skills.has(skill_id):
 		return _skills[skill_id][&"name"]
 	return String(skill_id)
@@ -154,6 +160,11 @@ static func skill_name(skill_id: StringName) -> String:
 ## 未知技能返回 null（不冒充默认技能）；已知技能经 SkillIcons 取纹理，iconId 层兜底默认图标。
 static func skill_icon(skill_id: StringName) -> Texture2D:
 	_ensure_loaded()
+	if Stars.ACTIONS.has(skill_id):
+		for board: Dictionary in Stars.BOARDS.values():
+			var i: int = board.active.find(String(skill_id))
+			if i >= 0:
+				return Stars.icon(board, i * 3 + 1)
 	if not _skills.has(skill_id):
 		return null
 	var icon_id: StringName = _skills[skill_id].get(&"iconId", &"")
@@ -163,7 +174,22 @@ static func skill_icon(skill_id: StringName) -> Texture2D:
 
 
 static func mp_cost(unit: Dictionary, skill: Dictionary) -> int:
-	return 0 if unit.get(&"_test_mp", false) else int(skill.get(&"mpCost", 0))
+	if unit.get(&"_test_mp", false):
+		return 0
+	if skill.get("id") == &"star_missile" and Stars.depths(unit)[2] >= 2:
+		return 4
+	return int(skill.get(&"mpCost", 0))
+
+
+static func for_unit(unit: Dictionary, id: StringName) -> Dictionary:
+	var sk := get_skill(id)
+	if Stars.ACTIONS.has(id):
+		sk.mpCost = mp_cost(unit, sk)
+		if id == &"star_snipe" and Stars.depths(unit)[0] >= 2:
+			sk.range = [2,5]
+		if id == &"star_volley" and Stars.depths(unit)[0] >= 2:
+			sk.cooldown -= 1
+	return sk
 
 
 ## 该单位已学技能中「当前可用」的（MP 足、冷却为 0）。
@@ -175,10 +201,8 @@ static func usable_skills(unit: Dictionary) -> Array:
 	var out: Array = []
 	var cd: Dictionary = unit.get(&"skillCooldowns", {})
 	var mp: int = int(unit.get(&"mp", 0))
-	for sid in unit.get(&"skills", []):
-		if not _skills.has(sid):
-			continue
-		var sk: Dictionary = _skills[sid]
+	for sk: Dictionary in owned_skills(unit):
+		var sid: StringName = sk.id
 		if int(cd.get(sid, 0)) > 0:
 			continue
 		if mp_cost(unit, sk) > mp:
@@ -192,8 +216,16 @@ static func owned_skills(unit: Dictionary) -> Array:
 	_ensure_loaded()
 	var out: Array = []
 	for sid in unit.get(&"skills", []):
-		if _skills.has(sid):
-			out.append(_skills[sid])
+		if Stars.replaced(unit, sid) or (Stars.ACTIONS.has(sid) and not Stars.learned(unit, sid)):
+			continue
+		var sk := for_unit(unit, sid)
+		if not sk.is_empty():
+			if Stars.ACTIONS.has(sid):
+				var b := Stars.board(unit)
+				var branch: int = b.active.find(String(sid))
+				for tier in range(1, Stars.depths(unit)[branch]):
+					sk.desc += "\n" + b.nodes[1 + branch*3 + tier][1]
+			out.append(sk)
 	return out
 
 

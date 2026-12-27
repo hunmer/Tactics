@@ -86,7 +86,11 @@ func commit(chapter: Dictionary, result: StringName = &"") -> void:
 		"chapter": chapter.duplicate(true),
 		"state": capture(result),
 	}
-	flush()
+	# 普通行动只在主线程冻结数据。终局仍须在演出前确认写入。
+	if result != &"" or (_commit_fn.is_valid() and _commit_fn.get_argument_count() < 3):
+		flush()
+	elif not dormant:
+		_write(_on_saved)
 
 
 ## 落盘最近一次完整快照（幂等；battle.gd _exit_tree 用它补防半途退出）。
@@ -95,10 +99,20 @@ func flush() -> void:
 		return
 	if (identity.is_empty() and not _commit_fn.is_valid()) or last_committed.is_empty():
 		return
+	_write(Callable())
+
+
+func _write(completed: Callable) -> void:
+	var write := _commit_fn if _commit_fn.is_valid() else GameSession.commit
 	var res: Dictionary
-	if _commit_fn.is_valid():
-		res = _commit_fn.call(last_committed["chapter"], last_committed["state"])
+	if completed.is_valid():
+		res = write.call(last_committed.chapter, last_committed.state, completed)
 	else:
-		res = GameSession.commit(last_committed["chapter"], last_committed["state"])
-	if not res.get("ok", false):
+		res = write.call(last_committed.chapter, last_committed.state)
+	if not res.get("queued", false):
+		_on_saved(res)
+
+
+func _on_saved(res: Dictionary) -> void:
+	if not retired and not res.get("ok", false) and _toast_fn.is_valid():
 		_toast_fn.call("保存失败：%s" % String(res.get("error", "")))

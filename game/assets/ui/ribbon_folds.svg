@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="52" viewBox="0 0 320 52">
+  <defs>
+    <linearGradient id="tail" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e2e2e2"/>
+      <stop offset=".5" stop-color="#c4c4c4"/>
+      <stop offset=".92" stop-color="#aaa"/>
+      <stop offset="1" stop-color="#838383"/>
+    </linearGradient>
+    <linearGradient id="silk" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ededed"/>
+      <stop offset=".12" stop-color="#fff"/>
+      <stop offset=".72" stop-color="#dedede"/>
+      <stop offset=".95" stop-color="#f2f2f2"/>
+      <stop offset="1" stop-color="#888"/>
+    </linearGradient>
+  </defs>
+  <path d="M3 7H52V40H3L7 24ZM317 7H268V40H317L313 24Z" fill="#000" opacity=".35"/>
+  <path d="M2 5H52V37H2L6 21ZM318 5H268V37H318L314 21Z" fill="url(#tail)" stroke="#535353"/>
+  <path d="M52 5V15H32ZM268 5V15H288Z" fill="#252525"/>
+  <path d="M5 6H48M272 6H315" stroke="#fff" stroke-opacity=".45"/>
+  <rect x="30" y="15" width="260" height="31" rx="1" fill="#000" opacity=".45"/>
+  <rect x="31" y="13" width="258" height="30" rx="1" fill="url(#silk)" stroke="#373737" stroke-width="1.5"/>
+</svg>

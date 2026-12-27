@@ -11,8 +11,8 @@ const Ui = preload("res://ui/srpg/srpg_ui.gd")
 
 var model: Dictionary = {}
 var reduce_motion: bool = false
-var _left_circle: SrpgMagicCircle
-var _right_circle: SrpgMagicCircle
+var _left_emblem: TextureRect
+var _right_emblem: TextureRect
 var _left_portrait: TextureRect
 var _right_portrait: TextureRect
 var _left_wing: PixelVBox
@@ -31,8 +31,8 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var layout := preload("res://ui/layouts/forecast.tscn").instantiate()
 	add_child(layout)
-	_left_circle = layout.get_node("%LeftCircle")
-	_right_circle = layout.get_node("%RightCircle")
+	_left_emblem = layout.get_node("%LeftEmblem")
+	_right_emblem = layout.get_node("%RightEmblem")
 	_left_portrait = layout.get_node("%ForecastPortraitLeft")
 	_right_portrait = layout.get_node("%ForecastPortraitRight")
 	_content = layout.get_node("%ForecastContent")
@@ -50,8 +50,6 @@ func _change_weapon() -> void:
 func show_forecast(value: Dictionary) -> void:
 	model = value
 	reduce_motion = bool(model.get("reduce_motion", false))
-	_left_circle.reduce_motion = reduce_motion
-	_right_circle.reduce_motion = reduce_motion
 	visible = not model.is_empty()
 	if not visible:
 		return
@@ -59,8 +57,8 @@ func show_forecast(value: Dictionary) -> void:
 	var defender: Dictionary = model.get("defender", {})
 	var left_color := _team_color(attacker, "ally")
 	var right_color := _team_color(defender, "enemy")
-	_left_circle.self_modulate = left_color
-	_right_circle.self_modulate = right_color
+	_left_emblem.texture = Assets.nation_emblem(str(attacker.get("nation", "")))
+	_right_emblem.texture = Assets.nation_emblem(str(defender.get("nation", "")))
 	_update_portrait(_left_portrait, attacker, "left")
 	_update_portrait(_right_portrait, defender, "right")
 	_rebuild_wing(_left_wing, attacker, true, left_color)
@@ -114,10 +112,15 @@ func _rebuild_wing(box: PixelVBox, unit: Dictionary, attacker: bool, team_color:
 	box.add_child(Ui.label(terrain_text, ComponentThemeScript.SRPG_CAPTION, true))
 	if unit.has("position_bonus"):
 		box.add_child(Ui.label(unit.position_bonus, ComponentThemeScript.SRPG_CAPTION, true))
-	_update_icons(unit, attacker)
+	if not attacker:
+		heading.alignment = BoxContainer.ALIGNMENT_END
+		for row in box.get_children():
+			if row is Label:
+				row.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_update_weapon(unit, attacker)
 
 
-func _update_icons(unit: Dictionary, attacker: bool) -> void:
+func _update_weapon(unit: Dictionary, attacker: bool) -> void:
 	var side := "attacker" if attacker else "defender"
 	var weapon := _center.get_node("%Weapon_" + side) as Button
 	weapon.icon = unit.get("weapon_icon")
@@ -125,70 +128,13 @@ func _update_icons(unit: Dictionary, attacker: bool) -> void:
 		weapon.icon = Assets.ui_texture("icon_swords.png")
 	weapon.disabled = not attacker or not bool(model.get("can_change_weapon", false))
 	weapon.tooltip_text = str(unit.get("weapon", "武器未接入")) + ("" if weapon.disabled else " · 切换武器")
-	var list := _center.get_node("%Icons_" + side) as HFlowContainer
-	Ui.clear_children(list)
-	(list.get_parent() as ScrollContainer).scroll_vertical = 0
-	var skills: Array = unit.get("skills", [])
-	if skills.is_empty():
-		var empty := Ui.label("—", ComponentThemeScript.SRPG_MUTED)
-		empty.tooltip_text = str(unit.get("skills_empty_text", "暂无战技"))
-		empty.mouse_filter = Control.MOUSE_FILTER_PASS
-		empty.name = "ForecastSkillsEmpty_%s" % side
-		list.add_child(empty)
-		return
-	for value: Variant in skills:
-		if not value is Dictionary:
-			continue
-		var skill: Dictionary = value
-		var skill_id := str(skill.get("id", ""))
-		var icon: Variant = skill.get("icon_texture")
-		if icon == null:
-			icon = skill.get("icon", "icon_crystal.png")
-		var slot := Ui.button("", icon, ComponentThemeScript.SRPG_ICON_BUTTON)
-		slot.flat = true
-		slot.expand_icon = true
-		slot.icon_size = 40
-		slot.custom_minimum_size = Vector2(44, 44)
-		slot.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		slot.name = "ForecastSkill_%s_%s" % [side, skill_id]
-		var usable := bool(skill.get("usable", true))
-		var selectable := bool(skill.get("selectable", false))
-		slot.disabled = not usable or not selectable or skill_id.is_empty()
-		var disabled_reason := str(skill.get("disabled_reason", ""))
-		var select_hint := str(skill.get("select_hint", "确认预览阶段不可切换战技：请取消后经左侧战技菜单选择"))
-		slot.tooltip_text = disabled_reason if not usable and not disabled_reason.is_empty() else select_hint
-		if not slot.disabled:
-			slot.tooltip_text = str(skill.get("desc", "选择战技"))
-			slot.pressed.connect(func() -> void:
-				action_requested.emit("battle.select_skill", {"screen_id": "battle", "unit_id": str(unit.get("id", "")), "skill_id": skill_id})
-			)
-		slot.tooltip_text = str(skill.get("name", skill_id)) + "\n" + slot.tooltip_text
-		if usable:
-			slot.add_theme_color_override("icon_disabled_color", Color.WHITE)
-		var row := Ui.vbox(0)
-		list.add_child(row)
-		row.add_child(slot)
-		var cost := "MP %d" % int(skill.get("mp_cost", 0))
-		var detail := Ui.label(cost, ComponentThemeScript.SRPG_CAPTION)
-		detail.name = "SkillCost"
-		detail.custom_minimum_size.x = 48
-		detail.clip_text = true
-		detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		if not usable:
-			var remaining := int(skill.get("cooldown_left", 0))
-			var reason := "冷却 %d" % remaining if remaining > 0 else disabled_reason.get_slice("（", 0)
-			detail.text = cost + "\n" + (reason if not reason.is_empty() else "不可用")
-			detail.theme_type_variation = ComponentThemeScript.SRPG_CAPTION
-			detail.add_theme_color_override("font_color", Color("f1a48b"))
-			detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		detail.tooltip_text = slot.tooltip_text
-		detail.mouse_filter = Control.MOUSE_FILTER_PASS
-		row.add_child(detail)
 
 
 func _update_center(attacker: Dictionary, defender: Dictionary, left_color: Color, right_color: Color) -> void:
-	_center.get_node("%ForecastSkillName").text = "技能  %s" % model.get("skill_title", "普通攻击")
-	_center.get_node("%ForecastWeapon").text = "武器  %s" % attacker.get("weapon", "—")
+	var skill := _center.get_node("%ForecastSkill") as TextureRect
+	skill.texture = model.get("skill_icon")
+	skill.visible = skill.texture != null
+	skill.tooltip_text = model.get("skill_title", "")
 	_center.get_node("%LeftCrit").text = "必杀 %s%%" % attacker.get("crit", "—")
 	_center.get_node("%RightCrit").text = "必杀 %s%%" % defender.get("crit", "—")
 	_center.get_node("%Advantage").text = str(model.get("advantage_text", "战斗预测"))

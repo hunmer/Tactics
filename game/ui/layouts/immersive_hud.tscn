@@ -8,7 +8,7 @@
 bg_color = Color(0.035, 0.092, 0.17, 0.94)
 border_width_top = 2
 border_width_bottom = 2
-border_color = Color(0.88, 0.72, 0.42, 1)
+border_color = Color(0.84, 0.84, 0.84, 1)
 shadow_color = Color(0, 0, 0, 0.32)
 shadow_size = 5
 
@@ -16,7 +16,7 @@ shadow_size = 5
 bg_color = Color(0.17, 0.05, 0.065, 0.94)
 border_width_top = 2
 border_width_bottom = 2
-border_color = Color(0.88, 0.72, 0.42, 1)
+border_color = Color(0.84, 0.84, 0.84, 1)
 shadow_color = Color(0, 0, 0, 0.32)
 shadow_size = 5
 
@@ -26,7 +26,7 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.97, 0.8, 0.48, 1)
+border_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
@@ -42,7 +42,7 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.86, 0.65, 0.34, 0.75)
+border_color = Color(0.84, 0.84, 0.84, 0.75)
 corner_radius_top_left = 9
 corner_radius_top_right = 9
 corner_radius_bottom_right = 9
@@ -102,7 +102,7 @@ offset_bottom = 110.0
 mouse_filter = 2
 texture = ExtResource("2")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 5
 
 [node name="Accent" type="ColorRect" parent="Left"]
 layout_mode = 1
@@ -115,7 +115,7 @@ offset_top = 2.0
 offset_right = 111.0
 offset_bottom = 110.0
 mouse_filter = 2
-color = Color(0.88, 0.72, 0.42, 1)
+color = Color(0.84, 0.84, 0.84, 1)
 
 [node name="Name" type="Label" parent="Left"]
 layout_mode = 1
@@ -128,7 +128,7 @@ offset_top = 9.0
 offset_right = 274.0
 offset_bottom = 45.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.94, 0.79, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 23
 text = "主角"
 horizontal_alignment = 0
@@ -218,7 +218,7 @@ offset_bottom = 110.0
 mouse_filter = 2
 texture = ExtResource("3")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 5
 
 [node name="Accent" type="ColorRect" parent="Right"]
 layout_mode = 1
@@ -231,7 +231,7 @@ offset_top = 2.0
 offset_right = 292.0
 offset_bottom = 110.0
 mouse_filter = 2
-color = Color(0.88, 0.72, 0.42, 1)
+color = Color(0.84, 0.84, 0.84, 1)
 
 [node name="Name" type="Label" parent="Right"]
 layout_mode = 1
@@ -244,7 +244,7 @@ offset_top = 9.0
 offset_right = 274.0
 offset_bottom = 45.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.94, 0.79, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 23
 text = "敌军枪兵"
 horizontal_alignment = 2
@@ -329,7 +329,7 @@ self_modulate = Color(0.09, 0.43, 0.74, 1)
 texture = SubResource("Wash")
 expand_mode = 1
 
-[node name="SkillPortrait" type="TextureRect" parent="SkillBanner"]
+[node name="WeaponIcon" type="TextureRect" parent="SkillBanner"]
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = 12.0
@@ -337,9 +337,9 @@ offset_top = 6.0
 offset_right = 96.0
 offset_bottom = 90.0
 mouse_filter = 2
-texture = ExtResource("2")
+texture_filter = 1
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 5
 
 [node name="Divider" type="ColorRect" parent="SkillBanner"]
 layout_mode = 1
@@ -348,7 +348,7 @@ offset_top = 6.0
 offset_right = 98.0
 offset_bottom = 90.0
 mouse_filter = 2
-color = Color(0.96, 0.78, 0.42, 1)
+color = Color(1, 1, 1, 1)
 
 [node name="InnerBorder" type="Panel" parent="SkillBanner"]
 layout_mode = 1
@@ -369,7 +369,7 @@ anchor_bottom = 1.0
 offset_left = 112.0
 offset_right = -22.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.025, 0.02, 1)
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 32
@@ -381,10 +381,10 @@ text_overrun_behavior = 3
 
 [node name="Crest" type="Polygon2D" parent="SkillBanner/SkillName"]
 position = Vector2(133, 16)
-color = Color(1, 0.82, 0.47, 1)
+color = Color(1, 1, 1, 1)
 polygon = PackedVector2Array(-96, 0, -8, -1, 0, -5, 8, -1, 96, 0, 8, 1, 0, 5, -8, 1)
 
 [node name="Base" type="Polygon2D" parent="SkillBanner/SkillName"]
 position = Vector2(133, 80)
-color = Color(1, 0.82, 0.47, 1)
+color = Color(1, 1, 1, 1)
 polygon = PackedVector2Array(-96, 0, -8, -1, 0, -5, 8, -1, 96, 0, 8, 1, 0, 5, -8, 1)

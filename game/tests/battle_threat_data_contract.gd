@@ -35,8 +35,16 @@ func _test_ranges() -> void:
 	grid.place_unit(ally, 2, 0)
 	enemy.stats.mov = 5
 	ranges = Threat.unit_ranges(grid, enemy)
-	_check(not ranges.moveRange.has("2,0") and not ranges.moveRange.has("3,0"), "友军应阻断单格通道，即使剩余移动力足够")
-	_check(not ranges.attackTiles.has("3,0"), "威胁范围不能从被友军阻断的格子扩展")
+	_check(not ranges.moveRange.has("2,0") and ranges.moveRange.has("3,0"), "可穿过友军但不能停在友军格")
+	_check(ranges.attackTiles.has("4,0"), "威胁范围应从穿过友军后的可达格扩展")
+	BuffSystem.apply_buff(enemy, &"mov", -5, 2, "警戒射击")
+	ranges = Threat.unit_ranges(grid, enemy)
+	_check(ranges.moveRange == {"0,0": 0} and ranges.attackTiles.size() == 1 and ranges.attackTiles.has("1,0"), "警戒射击只保留原地攻击威胁")
+	enemy.buffs.clear()
+	ally.faction = &"player"
+	ranges = Threat.unit_ranges(grid, enemy)
+	_check(not ranges.moveRange.has("2,0") and not ranges.moveRange.has("3,0"), "敌对单位应阻断单格通道")
+	_check(not ranges.attackTiles.has("3,0"), "威胁范围不能从被敌对单位阻断的格子扩展")
 	var archer: Dictionary = _unit(&"archer", &"enemy", Vector2i(0, 0), &"ironBow", 0)
 	grid.remove_unit(enemy)
 	grid.place_unit(archer, 0, 0)

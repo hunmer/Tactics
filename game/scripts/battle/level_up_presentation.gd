@@ -27,6 +27,18 @@ extends Control
 
 const CharacterNames := preload("res://scripts/story/character_names.gd")
 
+const COIN_DROP := preload("res://assets/ui/coins/coin-drop.png")
+const COIN_COLLECT := preload("res://assets/ui/coins/coin-collect.png")
+const COLLECT_START := 40  # 落地后立即衔接，跳过原素材末尾的消失段。
+const GATHER_FRAMES := 12
+# 掉落图集第 40～51 帧中，中央金币两侧各两组金币的横向像素范围。
+const COIN_SPANS := [Vector2i(14, 45), Vector2i(46, 66), Vector2i(88, 109), Vector2i(112, 146)]
+const COLLECT_FRAMES := 66  # 后九帧全透明。
+const COIN_FPS := 30.0
+# battle_coin_reward 的连响与收尾提示，按收集动画的相对帧计。
+const COUNT_START := 15
+const COUNT_END := 49
+
 signal finished(skipped: bool)
 signal sound_requested(cue: StringName)
 signal voice_requested(unit: Dictionary)
@@ -48,13 +60,14 @@ const _STAT_ORDER: Array[StringName] = [
 
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 
-## 标题字号 18 = FONT_BODY(16) + SPACE_XS/2（正文上沿，中间档 token 换算）。
+const BattleAdapter := preload("res://scripts/battle/srpg_battle_adapter.gd")
+const Assets := preload("res://ui/srpg/srpg_assets.gd")
 const _TITLE_FONT_SIZE: int = ComponentThemeScript.FONT_BODY + ComponentThemeScript.SPACE_XS / 2
 
 var _phase_label: Label
 var _generation := 0
 var _active := false
-var _center: CenterContainer = null
+var _dialogue: Control = null
 var _title_label: Label = null
 var _level_label: Label = null
 var _gains_label: Label = null
@@ -113,8 +126,8 @@ func _finish(skipped: bool) -> void:
 	if not _active:
 		return  # 幂等：skip/超时/按钮多路径只收尾一次
 	_active = false
-	if _center != null and is_instance_valid(_center):
-		_center.visible = false
+	if _dialogue != null and is_instance_valid(_dialogue):
+		_dialogue.visible = false
 	finished.emit(skipped)
 	_session_closed.emit(skipped)
 
@@ -135,16 +148,17 @@ func _input(event: InputEvent) -> void:
 
 
 func _ensure_widgets() -> void:
-	if is_instance_valid(_center):
+	if is_instance_valid(_dialogue):
 		return
-	_center = preload("res://ui/layouts/level_up.tscn").instantiate()
-	_title_label = _center.get_node("%LevelTitle")
-	_level_label = _center.get_node("%LevelRange")
-	_gains_scroll = _center.get_node("%GainsScroll")
-	_gains_label = _center.get_node("%GainsText")
-	_center.get_node("%ContinueButton").pressed.connect(skip)
-	_center.hide()
-	add_child(_center)
+	_dialogue = preload("res://ui/layouts/level_up.tscn").instantiate()
+	_dialogue.theme = ComponentThemeScript.create()
+	_title_label = _dialogue.get_node("%LevelTitle")
+	_level_label = _dialogue.get_node("%LevelRange")
+	_gains_scroll = _dialogue.get_node("%GainsScroll")
+	_gains_label = _dialogue.get_node("%GainsText")
+	_dialogue.get_node("%ContinueButton").pressed.connect(skip)
+	_dialogue.hide()
+	add_child(_dialogue)
 
 
 func _show(unit: Dictionary, levels: Array) -> void:
@@ -152,21 +166,15 @@ func _show(unit: Dictionary, levels: Array) -> void:
 	var display_name := CharacterNames.display(String(unit.get(&"name", unit.get(&"id", "未知单位"))))
 	_title_label.text = "%s 升级！" % display_name
 	_level_label.text = level_range_text(levels)
-	_gains_label.text = "\n".join(gain_lines(levels))
-	# 高度上限随视口自适应（1024x640~1920x1080 预留标题/按钮/边距），
-	# 内容不足上限时贴合内容，超出则纵向滚动。
-	var needed: int = int(_gains_label.get_combined_minimum_size().y)
-	var viewport_h := int(get_viewport_rect().size.y)
-	var cap: int = maxi(
-		viewport_h - ComponentThemeScript.SPACE_LG * 10,
-		ComponentThemeScript.FONT_TITLE)
-	var want: int = mini(needed + ComponentThemeScript.SPACE_XS, cap)
-	# 4.7 实测：custom_maximum_size 的 0 分量会被当作真实上限把宽度钳成 0
-	# （运行态 dump 实证 scroll size.x=0 → 内容全裁 → 黑屏）。横向须显式 INF。
+	var portrait := BattleAdapter.portrait_for(unit, true)
+	_dialogue.get_node("%LevelPortrait").texture = Assets.portrait(portrait.portrait, true)
+	var rows: Array[String] = []
+	for entry in levels:
+		var prefix := "Lv.%d　" % entry.level if levels.size() > 1 else ""
+		rows.append(prefix + "　　".join(gain_lines([entry])))
+	_gains_label.text = "\n".join(rows)
 	_gains_scroll.scroll_vertical = 0
-	_gains_scroll.custom_minimum_size = Vector2(0.0, float(want))
-	_gains_scroll.custom_maximum_size = Vector2(INF, float(cap))
-	_center.visible = true
+	_dialogue.visible = true
 	_active = true
 
 
@@ -261,40 +269,87 @@ func _strip(node_name: String, tint: Color, center_y: float, height: float) -> L
 	return strip
 
 
-## 从倒下单位的投影点飞向奖励栏。所有轨迹只用局部坐标，不消耗战斗随机数。
-func _fly_coins(strip: Label, origins: Array[Vector2], target: Vector2) -> void:
-	var face := StyleBoxFlat.new()
-	face.bg_color = Color("f3a522")
-	face.border_color = Color("fff195")
-	face.set_border_width_all(2)
-	face.set_corner_radius_all(9)
-	face.shadow_color = Color("6b3718")
-	face.shadow_size = 2
-	for origin in origins:
-		for i in 3:
-			var coin := Panel.new()
-			coin.name = "FlyingCoin"
-			coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			coin.size = Vector2(16, 16)
-			coin.pivot_offset = coin.size / 2
-			coin.add_theme_stylebox_override("panel", face)
-			strip.add_child(coin)
-			var start := origin - strip.position - coin.pivot_offset
-			var finish := target - coin.pivot_offset
-			var peak := start.lerp(finish, 0.4) + Vector2((i - 1) * 45, -100)
-			coin.position = start
-			var flight := coin.create_tween()
-			flight.tween_interval(0.06 * i)
-			flight.tween_method(func(t: float) -> void:
-				coin.position = start.lerp(peak, t).lerp(peak.lerp(finish, t), t)
-				coin.scale = Vector2(0.25 + 0.75 * absf(cos(t * TAU)), 1.0)
-			, 0.0, 1.0, 0.48)
-			flight.tween_callback(coin.queue_free)
+## 独立于奖励栏播放，镜头移动时仍跟随阵亡格。两张图集均为 8 列，末行有空格。
+func play_coin_drop(screen_position: Callable, gold: int) -> void:
+	var fx := Sprite2D.new()
+	fx.name = "CoinDrop"
+	fx.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	fx.centered = false
+	fx.texture = COIN_DROP
+	fx.hframes = 8
+	fx.vframes = 12
+	fx.offset = Vector2(-80, -78)
+	fx.position = screen_position.call()
+	add_child(fx)
+
+	# 收集图集的第 3～64 帧自带示例数字，覆盖为这名敌人的真实掉落。
+	var count := Label.new()
+	count.name = "CoinAmount"
+	count.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	count.text = "×0"
+	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	count.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	count.position = Vector2(68, -88)
+	count.size = Vector2(46, 22)
+	var backing := StyleBoxFlat.new()
+	backing.bg_color = Color("211d31")
+	backing.set_corner_radius_all(3)
+	count.add_theme_stylebox_override("normal", backing)
+	count.hide()
+	fx.add_child(count)
+
+	# 落地后的四组侧边金币继续用原图集闪烁，中央金币接入收集光效。
+	var sides: Array[Sprite2D] = []
+	for _span in COIN_SPANS:
+		var group := Sprite2D.new()
+		group.texture = COIN_DROP
+		group.region_enabled = true
+		group.show_behind_parent = true
+		group.hide()
+		fx.add_child(group)
+		sides.append(group)
+
+	var tween := fx.create_tween()
+	var total := COLLECT_START + COLLECT_FRAMES
+	tween.tween_method(func(t: float) -> void:
+		fx.position = screen_position.call()
+		var frame := mini(int(t), total - 1)
+		if frame < COLLECT_START:
+			fx.frame = frame
+			return
+		if fx.texture != COIN_COLLECT:
+			fx.texture = COIN_COLLECT
+			fx.vframes = 10
+			fx.offset = Vector2(-60, -102)
+		fx.frame = frame - COLLECT_START
+		count.visible = fx.frame >= 3 and fx.frame <= 64
+		if count.visible:
+			var progress := clampf(inverse_lerp(COUNT_START, COUNT_END, t - COLLECT_START), 0.0, 1.0)
+			count.text = "×%d" % floori(gold * progress)
+		if fx.frame < GATHER_FRAMES:
+			_gather_coins(sides, frame, (t - COLLECT_START) / GATHER_FRAMES)
+		elif not sides.is_empty():
+			for group in sides:
+				group.queue_free()
+			sides.clear()
+	, 0.0, float(total), total / COIN_FPS)
+	tween.tween_callback(fx.queue_free)
+
+
+func _gather_coins(sides: Array[Sprite2D], frame: int, progress: float) -> void:
+	var tile := Vector2(frame % 8, floori(frame / 8.0)) * Vector2(160, 88)
+	for i in sides.size():
+		var span: Vector2i = COIN_SPANS[i]
+		var group := sides[i]
+		group.region_rect = Rect2(tile + Vector2(span.x, 64), Vector2(span.y - span.x, 24))
+		var start := Vector2((span.x + span.y) * 0.5 - 80, -2)
+		group.position = start.lerp(Vector2(0, -16), progress * progress)
+		group.position.y -= sin(progress * PI) * 9.0
+		group.show()
 
 
 ## 单次交战合并展示，跨级时先填满旧等级再从零推进。
-func show_rewards(unit: Dictionary, info: Dictionary, gold: int,
-		origins: Array[Vector2] = [], items: Dictionary = {}) -> void:
+func show_rewards(unit: Dictionary, info: Dictionary, gold: int, items: Dictionary = {}) -> void:
 	var amount := int(info.get("amount", 0))
 	if amount <= 0 and gold <= 0:
 		return
@@ -302,6 +357,7 @@ func show_rewards(unit: Dictionary, info: Dictionary, gold: int,
 	var strip := _strip("CombatRewards", Color("14273c"), 0.72, height)
 	strip.add_theme_font_size_override("font_size", _TITLE_FONT_SIZE)
 	if gold > 0:
+		sound_requested.emit(&"battle_coin_reward")
 		var coins := Label.new()
 		coins.name = "GoldReward"
 		coins.text = "金币 +%d" % gold
@@ -310,7 +366,6 @@ func show_rewards(unit: Dictionary, info: Dictionary, gold: int,
 		strip.add_child(coins)
 		coins.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 		coins.position.y = 5 if amount > 0 else height * 0.5 - 14
-		_fly_coins(strip, origins, coins.position + coins.size * 0.5)
 	if not items.is_empty():
 		var lines := PackedStringArray()
 		for id in items:

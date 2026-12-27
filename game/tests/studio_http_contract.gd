@@ -394,9 +394,19 @@ func _test_on_demand(stub: StubServer, base: String, temp_dir: String) -> void:
 	battle = session.prepare_battle("first")
 	_expect(battle.ok and session.settle_battle(battle.token, &"win", battle.chapter).ok
 		and session.story_position().stage == "after", "首战胜利将剧情出口和结算一同保存")
+	var town = load("res://scripts/scenes/campaign_town.gd").new()
+	town.chapter = BattlefieldLoader.load_battlefield_inline({
+		"mapType": "scene", "rows": ["...", "...", "..."],
+		"playerUnits": [{"class": "swordsman", "x": 1, "y": 1}],
+	}).chapter
+	campaign_scene._town = town
+	campaign_scene._screens.add_child(town)
+	await campaign_scene.call("_continue_results", session)
+	_expect(campaign_scene.srpg_screen_id() == "town" and town.visible and not campaign_scene.modal_open()
+		and session.story_position().stage == "after", "胜利返回营地，不自动播放分支剧情")
 	session.leave_profile()
 	_expect(session.load_profile(profile_id).ok and session.story_position().stage == "after", "结算后读档恢复到章节出口")
-	campaign_scene.call("_enter_adventure", session, session.campaign_opening())
+	campaign_scene.call("go_levels")
 	for i in 10:
 		await process_frame
 		if session.story_position().flow == "fork":
@@ -412,6 +422,8 @@ func _test_on_demand(stub: StubServer, base: String, temp_dir: String) -> void:
 				break
 	_expect(session.story_position().flow == "again" and session.story_position().stage == "battle"
 		and not FileAccess.file_exists(dir.path_join(second)), "按所选章节再次进入同一战场，未选关卡不下载")
+	campaign_scene.call("_drop_town")
+	await process_frame
 	session.leave_profile()
 	_expect(session.load_profile(profile_id).ok and session.story_position().flow == "again", "同地图不同章节独立存档")
 	battle = session.prepare_battle("first")
@@ -444,8 +456,11 @@ func _test_on_demand(stub: StubServer, base: String, temp_dir: String) -> void:
 	repaired = await client.ensure_level(base, reloaded, second)
 	_expect(repaired.ok and stub.requests == [image_url] and FileAccess.get_sha256(target) == sha, "同大小损坏也能识别并单独重下")
 	await campaign_scene.call("_continue_results", session)
+	_expect(campaign_scene.srpg_screen_id() == "worldmap" and session.story_position().stage == "after"
+		and session.get_last_result().is_empty(), "未配置营地时结算停在选关，不自动推进剧情")
+	await campaign_scene.call("_enter_chapter", session, campaign_scene.get("_srpg_state").chapter_id)
 	_expect(campaign_scene.srpg_screen_id() == "prep" and campaign_scene.get("_srpg_state").chapter_id == "second"
-		and session.story_position().flow == "last", "结算继续沿连线进入后续战场")
+		and session.story_position().flow == "last", "主动选择下一关才沿连线进入后续战场")
 	battle = session.prepare_battle("first")
 	_expect(battle.ok and session.settle_battle(battle.token, &"win", battle.chapter).ok
 		and session.story_position().flow == "last" and session.story_position().stage == "battle", "重打已通关地图不改变主线")

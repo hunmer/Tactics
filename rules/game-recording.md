@@ -20,6 +20,9 @@ python tools/record_game.py .tmp/campaign.mp4 --scene res://scenes/Campaign.tscn
 # 沉浸式战斗，战场切入、火球术命中、受击和经验结算
 python tools/record_game.py .tmp/fireball.mp4 --driver res://tools/record_battle.gd --arg fireball
 
+# 原速游玩介绍，含游戏音效和三段配乐，最长 90 秒。
+python tools/record_game.py ".tmp/showcase.mp4" --driver "res://tools/record_showcase.gd" --resolution 1920x1080 --fps 60 --audio --progress
+
 # 灰石关驿站，按剧场结束信号自动收尾
 python tools/record_cutscene.py .tmp/inn.mp4
 
@@ -41,6 +44,25 @@ ffmpeg -v error -n -ss 2 -i .tmp/muster.mp4 -frames:v 1 .tmp/muster-2s.png
 record_battle.gd 使用 Battle.tscn 和 building_demo 测试战场，临时配置主角的魔法武器、技能和属性，固定两格距离，自动确认战斗目标。通过 _resolve_skill 执行单次技能，检查沉浸舞台命中、特效自然播完、HP 和 MP 下降，再交给通用工具编码。日志中的命中帧除以帧率可定位命中时间。
 
 默认技能为 fireball。替换 --arg 时仅适用于有特效、消耗 MP、能对两格外单个敌人造成伤害的技能。选格范围技、治疗、菜单操作或整回合托管需另配驱动和断言。
+
+## 原速游玩介绍
+
+从内置项目读取地图和角色图集。仅在独立录制进程调整站位、动物、镜头和对白，战斗不带存档标识。暖石阶镇用默认移动速度，沿街转向并切换 V 透视。街卫盘查后直接接松风村动物与战棋天气，战前底部对白截取第三章两句号令及对应原声。全片 1 倍速，90 秒只作上限。
+
+松风村完整选择一次火球术。后三场每次都走格后再出招，省略重复菜单。通商古道演示十字连斩后悔棋，检查位置、敌方生命、我方魔力和行动状态恢复。黑松峡谷把录制副本的猎手初始经验设在升级前 4 点，命中后由游戏结算经验与等级。风蚀荒谷展示天马突击和敌方回合。
+
+录制时不要操作游戏窗口。光标和点击声由 `game/tools/record_showcase.gd` 驱动，通知样式见 `game/tools/ShowcaseOverlay.tscn`。`--audio` 录制引擎混音和项目内置 BGM，编码按相同帧区间裁去加载、结算画面及声音。macOS 可在录制命令末尾加 `--godot "/Applications/Godot.app/Contents/MacOS/Godot"`。
+
+### 复用与替换
+
+单独重录时使用 `--arg town`、`--arg field`、`--arg parley` 或 `--arg combat`，选择新文件名。也可以用 `--arg fireball`、`--arg sword`、`--arg bow`、`--arg rider` 分别录制对应战斗。无参数录制整片。分段合并使用 1080p60 有声原片。
+
+~~~sh
+python3 "tools/record_game.py" ".tmp/town-new.mp4" --driver "res://tools/record_showcase.gd" --arg town --resolution 1920x1080 --fps 60 --audio
+python3 "tools/assemble_showcase.py" "outputs/showcase-v7"
+~~~
+
+合并前在目录下 `edit.json` 按播放顺序填写每个片段的来源、起始帧（从零开始）和帧数，例如 `{"01-street":["../../.tmp/town-new.mp4",0,203]}`。录制日志 `SHOWCASE_CLIPS` 每组第二个数是帧数。成片起始帧取前面片段的累计帧数。脚本将有变化的片段写入 `clips/`，用视频流复制和一次 AAC 编码合并到 `Tactics.mp4`，可用 `--output` 指定另一文件名。保留缓存和清单即可在原片清理后重排、删减和合并。
 
 ## 需要操作才能展示的场景
 

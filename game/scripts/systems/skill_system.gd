@@ -17,6 +17,8 @@
 class_name SkillSystem
 extends RefCounted
 
+const StarRules := preload("res://scripts/systems/star_rules.gd")
+
 const AttackEventBuilder = preload("res://scripts/systems/attack_event.gd")
 const FacingRules = preload("res://scripts/systems/facing_rules.gd")
 
@@ -54,7 +56,9 @@ static func cleanse_debuffs(unit: Dictionary) -> int:
 ## 单位当前能否使用某技能（MP 足 + 冷却 0）。不检查目标可达性。
 static func can_use(caster: Dictionary, skill_id: StringName) -> bool:
 	var sk: Dictionary = SkillData.get_skill(skill_id)
-	if sk.is_empty():
+	if sk.is_empty() or StarRules.Stars.replaced(caster, skill_id):
+		return false
+	if StarRules.Stars.ACTIONS.has(skill_id) and not StarRules.Stars.learned(caster, skill_id):
 		return false
 	if BuffSystem.silenced(caster) or WeaponData.remaining(caster) <= 0:
 		return false
@@ -118,7 +122,7 @@ static func area_options(caster: Dictionary, skill_id: StringName, grid: GridSys
 ## grid 可为 null（self/无目标场景），需要距离判断时必须传。
 ## heal 类型额外剔除满血单位（含 self：自己满血则无合法目标）。
 static func targets_for(caster: Dictionary, skill_id: StringName, grid: GridSystem, center := Vector2i(-1, -1), candidates: Array = []) -> Array:
-	var sk: Dictionary = SkillData.get_skill(skill_id)
+	var sk := SkillData.for_unit(caster, skill_id)
 	if sk.is_empty():
 		return []
 	var tt: StringName = sk[&"targetType"]
@@ -175,7 +179,7 @@ static func targets_for(caster: Dictionary, skill_id: StringName, grid: GridSyst
 
 ## 预期效果。返回 { type, hp_delta, mp_delta, buff_desc, hit }
 static func preview(caster: Dictionary, target: Dictionary, skill_id: StringName, grid: GridSystem = null) -> Dictionary:
-	var sk: Dictionary = SkillData.get_skill(skill_id)
+	var sk := StarRules.skill(caster, SkillData.for_unit(caster, skill_id))
 	if sk.is_empty():
 		return {}
 	var res: Dictionary = { id = skill_id, name = sk[&"name"], type = sk[&"type"] }
@@ -185,8 +189,12 @@ static func preview(caster: Dictionary, target: Dictionary, skill_id: StringName
 			if not mods.is_empty():
 				res.modifiers = mods
 			res[&"hit"] = _skill_hit(caster, target, sk, grid)
-			res[&"hp_delta"] = -_skill_damage(caster, target, sk)
+			res[&"hp_delta"] = -_skill_damage(caster, target, sk, grid)
 			res[&"desc"] = "伤害 ~%d" % int(res[&"hp_delta"] * -1)
+			if sk.has("strikes"):
+				res.desc += " · %d 段" % sk.strikes
+			if sk.has("crit"):
+				res.desc += " · 暴击 %d%%" % sk.crit
 			var resistance := _resistance(target, sk)
 			if resistance > 0:
 				res.desc += " · 抗性%d%%" % resistance
@@ -198,7 +206,7 @@ static func preview(caster: Dictionary, target: Dictionary, skill_id: StringName
 				res.desc += describe_effects(extra)
 		&"heal":
 			var max_hp: int = EquipmentData.capacity_hp(target)
-			var heal_amt: int = int(sk[&"power"]) + _heal_bonus(caster)
+			var heal_amt: int = int(sk[&"power"]) + _heal_bonus(caster) + StarRules.healing(caster, target)
 			res[&"hp_delta"] = mini(heal_amt, max_hp - int(target[&"hp"]))
 			res[&"desc"] = "治疗 ~%d" % heal_amt
 		&"buff", &"debuff":
@@ -206,6 +214,12 @@ static func preview(caster: Dictionary, target: Dictionary, skill_id: StringName
 			res[&"desc"] = res[&"buff_desc"]
 	if not sk.condition.is_empty() and int(target.hp) + int(res.get("hp_delta", 0)) > 0:
 		res.desc += " · " + _condition_result(target, sk.condition).text
+	if skill_id in [&"star_retreat", &"star_rescue"]:
+		var cell := StarRules.destination(caster, target, skill_id, grid)
+		res.desc += " · 原地增益" if cell == target.position else " · 移至 %s" % str(cell)
+	var affected := StarRules.expand(caster, [target], skill_id, grid)
+	if affected.size() > 1:
+		res.desc += " · 共 %d 人" % affected.size()
 	return res
 
 
@@ -217,13 +231,19 @@ static func preview(caster: Dictionary, target: Dictionary, skill_id: StringName
 ## 返回 { hits:[{unit,hp_delta,died}], healed:[{unit,hp_delta}], buffed:[{unit,desc,status}], missed:[unit], mp_cost, skill_id, attack_event }
 ## HP/MP/冷却/状态在本函数内先落地；attack_event 仅供随后演出回放。
 static func execute(caster: Dictionary, targets: Array, skill_id: StringName, grid: GridSystem = null) -> Dictionary:
-	var sk: Dictionary = SkillData.get_skill(skill_id)
+	var sk := StarRules.skill(caster, SkillData.for_unit(caster, skill_id))
 	if sk.is_empty():
 		return {}
 	var result: Dictionary = {
 		hits = [], healed = [], buffed = [], missed = [],
 		mp_cost = SkillData.mp_cost(caster, sk), skill_id = skill_id,
 	}
+	if StarRules.Stars.replaced(caster, skill_id) or (StarRules.Stars.ACTIONS.has(skill_id) and not can_use(caster, skill_id)):
+		targets = []
+	var expanded := StarRules.expand(caster, targets, skill_id, grid)
+	if expanded.size() > targets.size():
+		result.expanded_targets = expanded
+		targets = expanded
 	if targets.is_empty() or BuffSystem.silenced(caster) or WeaponData.remaining(caster) <= 0:
 		result.mp_cost = 0
 		result.attack_event = {}
@@ -240,7 +260,7 @@ static func execute(caster: Dictionary, targets: Array, skill_id: StringName, gr
 		&"heal":
 			for t in targets:
 				var max_hp: int = EquipmentData.capacity_hp(t)
-				var amt: int = int(sk[&"power"]) + _heal_bonus(caster)
+				var amt: int = int(sk[&"power"]) + _heal_bonus(caster) + StarRules.healing(caster, t)
 				var before: int = int(t[&"hp"])
 				t[&"hp"] = mini(max_hp, before + amt)
 				result[&"healed"].append({ unit = t, hp_delta = int(t[&"hp"]) - before })
@@ -254,9 +274,16 @@ static func execute(caster: Dictionary, targets: Array, skill_id: StringName, gr
 				result[&"buffed"].append({
 					unit = t, desc = "%s%+d" % [String(sk[&"stat"]), int(sk[&"buffValue"])], status = status,
 				})
+	StarRules.after(caster, sk, result, grid)
 	WeaponData.spend(caster)
 	result[&"attack_event"] = AttackEventBuilder.from_skill(caster, sk, result)
 	# 先冻结命中位置和背击，再移动逻辑单位。附加效果复用原 impact，不新增攻击。
+	if skill_id in [&"star_retreat", &"star_rescue"] and grid != null:
+		var moving: Dictionary = targets[0]
+		var cell := StarRules.destination(caster, moving, skill_id, grid)
+		if cell != moving.position:
+			grid.place_unit(moving, cell.x, cell.y)
+			result.attack_event.impacts[0].destination = cell
 	if not sk.onHit.is_empty():
 		_apply_hit_effects(sk, caster, result, grid)
 	if not sk.condition.is_empty():
@@ -268,7 +295,7 @@ static func execute(caster: Dictionary, targets: Array, skill_id: StringName, gr
 static func _condition_result(target: Dictionary, condition: Dictionary) -> Dictionary:
 	var kind := StringName(condition.kind)
 	var label := String(BuffSystem.CONDITIONS[kind])
-	if target.get("immunities", []).has(String(kind)):
+	if target.get("immunities", []).has(String(kind)) or (kind != &"regen" and StarRules.labeled(target, "异常抵抗")):
 		return {text = "免疫" + label, status = {}}
 	var stacks := 1
 	var limit := int(condition.get("maxStacks", 1))
@@ -320,7 +347,7 @@ static func hit_effects(config: Dictionary, caster: Dictionary, target: Dictiona
 		return result
 	result.status = config.get("status", {})
 	var aim: Vector2i = cell - caster.position
-	if grid == null or aim == Vector2i.ZERO or not config.has("knockback"):
+	if grid == null or aim == Vector2i.ZERO or not config.has("knockback") or StarRules.labeled(target, "不动要塞") or StarRules.labeled(target, "寸土不让"):
 		return result
 	var step := Vector2i(signi(aim.x), 0) if absi(aim.x) >= absi(aim.y) else Vector2i(0, signi(aim.y))
 	for i in mini(int(config.knockback), maxi(grid.width, grid.height)):
@@ -385,14 +412,18 @@ static func _resistance(target: Dictionary, sk: Dictionary) -> int:
 	return clampi(int(target.get("resistances", {}).get(sk.element, 0)), 0, 100)
 
 
-static func _skill_damage(caster: Dictionary, target: Dictionary, sk: Dictionary) -> int:
+static func _skill_damage(caster: Dictionary, target: Dictionary, sk: Dictionary, grid: GridSystem = null) -> int:
 	var is_magic: bool = _is_magic_element(sk[&"element"])
 	var atk: int = _skill_atk(caster, sk) + WeaponData.power_bonus(caster)
 	var def: int = effective_stat(target, &"res") if is_magic else effective_stat(target, &"def")
-	var base := maxi(0, atk + int(sk[&"power"]) - def)
+	var modifier := StarRules.attack_modifier(grid, caster, target, sk, def)
+	var base := maxi(0, atk + int(sk[&"power"]) - def + modifier + StarRules.damage_bonus(caster, target, sk.element))
 	# 背击增幅在公式内部统一施加：preview/execute/AI/无头 runner 自动共用。
 	var damage := FacingRules.apply_backstab(caster[&"position"], target, base)
-	return floori(damage * (100 - _resistance(target, sk)) / 100.0)
+	var per_hit := floori(damage * (100 - _resistance(target, sk)) / 100.0)
+	if sk.has("strikes"):
+		return roundi(per_hit * float(sk.ratio)) * int(sk.strikes)
+	return per_hit
 
 
 static func _skill_hit(caster: Dictionary, target: Dictionary, sk: Dictionary, grid: GridSystem = null) -> int:
@@ -400,7 +431,7 @@ static func _skill_hit(caster: Dictionary, target: Dictionary, sk: Dictionary, g
 	var skl: int = effective_stat(caster, &"skl")
 	var avoid: int = effective_stat(target, &"spd") + int(floorf(effective_stat(target, &"luk") / 2.0))
 	var mods := CombatSystem.Position.between(grid, caster, target)
-	return clampi(base + skl - avoid + WeaponData.rank_for(caster) * 3 + int(mods.get("atk_hit", 0)), 5, 100)
+	return clampi(base + StarRules.hit_bonus(caster, target) + skl - avoid + WeaponData.rank_for(caster) * 3 + int(mods.get("atk_hit", 0)), 5, 100)
 
 
 static func _heal_bonus(caster: Dictionary) -> int:
@@ -419,11 +450,20 @@ static func _apply_damage_to_targets(caster: Dictionary, targets: Array, sk: Dic
 			continue
 		var hit_roll: int = _skill_hit(caster, t, sk, grid)
 		if randf() * 100.0 < hit_roll:
-			var dmg: int = _skill_damage(caster, t, sk)
+			var dmg: int = _skill_damage(caster, t, sk, grid)
+			if sk.id == &"star_focus":
+				StarRules.state(caster).layers = 0
+			var critical := sk.has("crit") and randf() * 100.0 < int(sk.crit)
+			if critical:
+				dmg *= 2
+			StarRules.record(caster, t, true)
 			var before: int = int(t[&"hp"])
 			BuffSystem.deal_direct_damage(t, dmg)
 			var delta: int = int(t[&"hp"]) - before   # 负数
 			var died: bool = int(t[&"hp"]) <= 0
-			result[&"hits"].append({ unit = t, hp_delta = delta, dmg = dmg, died = died, resisted = dmg == 0 and _resistance(t, sk) > 0 })
+			result[&"hits"].append({ unit = t, hp_delta = delta, dmg = dmg, died = died, critical = critical, resisted = dmg == 0 and _resistance(t, sk) > 0 })
 		else:
+			if sk.id == &"star_focus":
+				StarRules.state(caster).layers = 0
+			StarRules.record(caster, t, false)
 			result[&"missed"].append({ unit = t })

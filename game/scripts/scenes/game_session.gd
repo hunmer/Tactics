@@ -16,6 +16,7 @@ const BattleSaveStoreScript := preload("res://scripts/core/battle_save_store.gd"
 const BattleSaveCodecScript := preload("res://scripts/core/battle_save_codec.gd")
 
 var store := BattleSaveStoreScript.new()
+var _battle_writes := preload("res://scripts/core/battle_save_queue.gd").new()
 
 ## 本进程内是否已开过战旗（Game 入口据此决定自动续玩还是显示列表）。
 var in_session := false
@@ -39,12 +40,14 @@ var _reset_target_consumed := false
 ## - fresh：chapter 来自战场 JSON；state 为空
 ## - list：无法决策出可玩战场（如存档版本更新），交回列表 UI
 func prepare_entry() -> Dictionary:
+	_battle_writes.flush()
 	var reset_target := _consume_reset_target()
 	return _decide_entry(_resolve_launch(), reset_target)
 
 
 ## 列表点选某个战场进入（reset=true 时先清档）。返回结构同 prepare_entry。
 func prepare_entry_for(identity: String, reset: bool = false) -> Dictionary:
+	_battle_writes.flush()
 	for info in _battlefield_infos():
 		if identity_for_battlefield(info) == identity:
 			var fields := _fields_from_info(info)
@@ -191,6 +194,7 @@ func identity_for_battlefield(info: Dictionary) -> String:
 
 ## 世界就地战旗身份：种子 + 起点（同一世界同一位置 = 同一战旗）。
 func open_battle(identity: String, kind: String, source: String, initial_chapter: Dictionary) -> void:
+	_battle_writes.flush()
 	in_session = true
 	_current = {
 		"identity": identity,
@@ -202,18 +206,29 @@ func open_battle(identity: String, kind: String, source: String, initial_chapter
 
 
 ## battle.gd 在完整行动边界调用：组装记录 + 原子落盘 + 刷新最近索引。
-func commit(chapter: Dictionary, state: Dictionary) -> Dictionary:
+func commit(chapter: Dictionary, state: Dictionary, completed := Callable()) -> Dictionary:
 	if _current.is_empty() or String(_current["identity"]).is_empty():
 		return {"ok": false, "error": "no_active_battle"}
+	if completed.is_valid():
+		_battle_writes.submit(_write_record.bind(store, _current, chapter, state), completed)
+		return {"ok": true, "queued": true}
+	_battle_writes.flush()
+	return _write_record(store, _current, chapter, state)
+
+
+static func _write_record(target: BattleSaveStoreScript, current: Dictionary, chapter: Dictionary, state: Dictionary) -> Dictionary:
 	var cap: Dictionary = BattleSaveCodecScript.capture(
-		_current["identity"], _current["kind"], _current["source"],
-		_current["initial"], chapter, state, _current["initial_signature"])
+		current.identity, current.kind, current.source, current.initial, chapter, state, current.initial_signature)
 	if not cap.get("ok", false):
 		return cap
-	var sv: Dictionary = store.save_record(_current["identity"], cap["record"])
+	var sv: Dictionary = target.save_record(current.identity, cap.record)
 	if sv.get("ok", false):
-		store.set_latest(_current["identity"])
+		target.set_latest(current.identity)
 	return sv
+
+
+func _exit_tree() -> void:
+	_battle_writes.flush()
 
 
 func current_identity() -> String:
@@ -222,6 +237,7 @@ func current_identity() -> String:
 
 ## 列表 UI 的手动重置：只删这一份档案。
 func reset_battlefield(identity: String) -> Dictionary:
+	_battle_writes.flush()
 	return store.delete_record(identity)
 
 
@@ -231,6 +247,7 @@ func reset_battlefield(identity: String) -> Dictionary:
 
 ## 战场列表 + 每项存档摘要，供 Game 入口列表 UI。
 func list_battlefields_checked() -> Array:
+	_battle_writes.flush()
 	var out: Array = []
 	for info in _battlefield_infos():
 		var idn := identity_for_battlefield(info)

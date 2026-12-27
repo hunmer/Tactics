@@ -12,6 +12,7 @@ const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const TurnCard = preload("res://ui/layouts/turn_card.tscn")
 
 var model: Dictionary = {}
+var _map_minute := -1
 var forecast: SrpgCombatForecast
 var _turn_order: PixelHBox
 var _turn_order_bar: Control
@@ -71,6 +72,14 @@ func _bind_layout() -> void:
 	%HostButton.pressed.connect(func() -> void:
 		action_requested.emit("battle.host", {"screen_id": "battle", "enabled": not bool(model.get("hosting", false))})
 	)
+
+
+func set_map_time(progress: float) -> void:
+	var minute := floori(progress * 1440.0 + 0.000001) % 1440
+	if minute == _map_minute:
+		return
+	_map_minute = minute
+	%MapTime.text = "%02d:%02d" % [floori(minute / 60.0), minute % 60]
 
 
 func set_model(value: Dictionary) -> void:
@@ -153,7 +162,8 @@ func _layout_corners() -> void:
 	if forecast.visible:
 		bottom_limit -= ComponentThemeScript.SRPG_FORECAST_HEIGHT + ComponentThemeScript.SPACE_SM
 	var map_space := bottom_limit - _side_frame.get_rect().end.y - 3.0 * ComponentThemeScript.SPACE_SM
-	_minimap_frame.visible = not _intel_open and map_space > 0.0
+	_turn_order_bar.visible = not forecast.visible
+	_minimap_frame.visible = not forecast.visible and not _intel_open and map_space > 0.0
 	_minimap.fit_to_edge(clampf(map_space, 1.0, 160.0))
 	_minimap_frame.reset_size()
 	_minimap_frame.position = Vector2(size.x - margin - _minimap_frame.size.x, bottom_limit - _minimap_frame.size.y)
@@ -205,6 +215,7 @@ func _rebuild() -> void:
 	%ReinforcementWarning.text = warning
 	%ReinforcementWarning.visible = not warning.is_empty()
 	%Divider.visible = warning.is_empty()
+	%RoundNumber.text = "第 %s 轮" % str(model.get("turn", "—"))
 	%BattleSidePhase.text = "回合 %s · %s" % [str(model.get("turn", "—")), str(model.get("phase", "未接入"))]
 	%BattleSideObjective.text = str(model.get("objective", "胜利条件未接入"))
 	%BattleSideObjective.tooltip_text = %BattleSideObjective.text
@@ -264,6 +275,7 @@ func _rebuild_turn_order() -> void:
 	for unit: Dictionary in units:
 		var unit_id := str(unit.get("id", ""))
 		var avatar: SrpgRingAvatar = TurnCard.instantiate()
+		avatar.reduce_motion = bool(model.get("reduce_motion", false))
 		avatar.custom_minimum_size.x = ComponentThemeScript.SRPG_TURN_CARD_WIDTH
 		avatar.name = "TurnUnit_%s" % unit_id
 		avatar.set_unit(unit, unit_id == selected_id)

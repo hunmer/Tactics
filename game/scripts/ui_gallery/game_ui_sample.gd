@@ -4,7 +4,7 @@ extends PanelContainer
 var preview: Control
 var _extent: Vector2
 var _tint: Color
-var _accent: TextureRect
+var _accent: CanvasItem
 var _alignment: HorizontalAlignment
 var _background: StringName
 
@@ -21,10 +21,15 @@ func setup(title: String, file: String, component: Control, area: Vector2) -> vo
 		_alignment = preview.alignment
 	elif preview is SrpgFrame:
 		_background = preview.background_variation
-	elif preview is SrpgActionSlot or preview is SrpgResourceMeter or preview is SrpgInfoRow:
+	elif preview.has_node("Accent"):
 		_accent = preview.get_node("Accent")
-		_tint = _accent.self_modulate
 	$Body/Preview.add_child(preview)
+
+
+func _ready() -> void:
+	# 子组件可能在入树时才应用导出的初始墨色。
+	if _accent != null:
+		_tint = _accent.self_modulate
 
 
 func apply_style(factor: float, tint: Color, opacity: float) -> void:

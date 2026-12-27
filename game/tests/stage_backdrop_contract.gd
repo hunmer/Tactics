@@ -2,7 +2,7 @@
 ##
 ## 覆盖：
 ##   A. BattleBackdrop.scene_index_for_id 白名单闭环：SCENES 每项 id 非空且唯一；
-##      五个内置 id（flower_meadow/original/pine_clearing/broadleaf_path/ancient_grove）
+##      内置预设 ID
 ##      各返回自身索引；空串 / 未知 ID / 路径形态一律回退默认 0（花海）。
 ##   B. battlefield_loader 透传：战场文档带合法 backdrop → chapter.backdrop 原样透传；
 ##      无字段 → chapter 不含 backdrop 键（旧图行为不变）；非法值（空串 / 含 "://" /
@@ -20,7 +20,18 @@ const ArchivePaths := preload("res://scripts/studio/archive_paths.gd")
 
 const EXPECTED_IDS := [
 	"flower_meadow", "original", "pine_clearing", "broadleaf_path", "ancient_grove",
+	"silver_tear_ford", "wind_eroded_valley", "valley_fortress", "ash_sea_altar",
+	"pine_wind_village", "elf_slave_camp", "cangji_rift",
+	"black_iron_bastion", "aelsa_cathedral", "ash_snow_road",
 ]
+const ATMOSPHERES := {
+	"pine_wind_village": "village_mist",
+	"elf_slave_camp": "camp_fire",
+	"cangji_rift": "rift_storm",
+	"black_iron_bastion": "bastion_sparks",
+	"aelsa_cathedral": "cathedral_light",
+	"ash_snow_road": "road_snow",
+}
 
 var failures := 0
 var checks := 0
@@ -98,7 +109,7 @@ func _test_loader_backdrop_passthrough() -> void:
 	orphan.backdrop = "pine_clearing"
 	check(not BattlefieldLoaderScript.load_battlefield_inline(orphan).ok, "无快照时拒绝同名预设 ID")
 	# 合法 id 原样透传。
-	for id in ["pine_clearing", "ancient_grove", "original"]:
+	for id in EXPECTED_IDS:
 		var res := _load_with_backdrop(id)
 		check(res.get("ok", false), "backdrop=%s 应加载成功（error=%s）" % [id, res.get("error", "")])
 		check(String(res.get("chapter", {}).get("backdrop", "")) == id, "chapter.backdrop == %s" % id)
@@ -144,6 +155,18 @@ func _test_studio_whitelist_parity() -> void:
 		check(is_equal_approx(scene.camera_focus_height, 2.45), "读取相机参数：" + id)
 		check(scene.ally_cells.size() == config.allyCells.size(), "读取站位：" + id)
 		check(scene.use_stage_floor or scene.get_node("Background").texture != null, "加载背景：" + id)
+		var layer := scene.get_node("Atmosphere") as TextureRect
+		check(layer.visible == ATMOSPHERES.has(id), "独立环境层开关：" + id)
+		if ATMOSPHERES.has(id):
+			var bg := scene.get_node("Background") as TextureRect
+			var material := layer.material as ShaderMaterial
+			check(layer.texture == bg.texture and layer.stretch_mode == bg.stretch_mode, "环境层与背景裁切一致：" + id)
+			check(material != null and material.shader.resource_path ==
+				"res://shaders/stage/%s.gdshader" % ATMOSPHERES[id], "环境着色器：" + id)
+			var still = BattleBackdropScript.STAGE.instantiate()
+			still.configure(BattleBackdropScript.SCENES[BattleBackdropScript.scene_index_for_id(id)], {"static": true})
+			check(not still.get_node("Atmosphere").visible, "静态模式关闭环境层：" + id)
+			still.free()
 		scene.free()
 
 
@@ -206,5 +229,10 @@ func _test_uploaded_textures() -> void:
 	check(is_equal_approx(wind.get_shader_parameter("canopy_sway"), 0.019), "应用风场覆盖")
 	check(is_zero_approx(wind.get_shader_parameter("sunlight")), "光照可设为零")
 	scene.free()
+	var custom = BattleBackdropScript.STAGE.instantiate()
+	custom.configure(BattleBackdropScript.SCENES[BattleBackdropScript.scene_index_for_id("elf_slave_camp")],
+		{"textures": {"background": sha}}, {"studio_asset_root": base})
+	check(not custom.get_node("Atmosphere").visible, "替换底图后不在自定义场景上叠加囚营篝火")
+	custom.free()
 	for path in [folder + "/" + sha, folder, base + "/blobs", base]:
 		DirAccess.remove_absolute(path)

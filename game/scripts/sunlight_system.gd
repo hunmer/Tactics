@@ -1,9 +1,10 @@
 extends Node3D
-## sunlight_system.gd — 将 DayNightSystem 的时钟映射为真实 DirectionalLight3D 与环境光。
+## sunlight_system.gd — 根据昼夜时钟调节日光、月光与环境光。
 
 const CONFIG_PATH := "res://config/sunlight.json"
 
 var sun: DirectionalLight3D
+var moon: DirectionalLight3D
 var world_environment: WorldEnvironment
 
 var _clock: Node
@@ -74,6 +75,8 @@ func apply_time(progress: float, night_amount: float) -> void:
 		_parameters["day_color"], color_blend
 	)
 	sun.light_energy = lerpf(0.0, float(_parameters["day_energy"]), daylight)
+	moon.light_energy = float(_parameters["moon_energy"]) * night_amount if _parameters["moon_enabled"] else 0.0
+	moon.visible = moon.light_energy > 0.0
 
 	var environment := world_environment.environment
 	environment.ambient_light_color = (_parameters["night_ambient_color"] as Color).lerp(
@@ -112,6 +115,14 @@ func _build_lighting() -> void:
 	sun.shadow_normal_bias = float(_parameters["shadow_normal_bias"])
 	sun.shadow_opacity = float(_parameters["shadow_opacity"])
 	add_child(sun)
+
+	# 从侧上方照射，人物高光共用这个方向，避免昼夜交替时重复绘制阴影。
+	moon = DirectionalLight3D.new()
+	moon.name = "Moon"
+	moon.rotation_degrees = Vector3(-48.0, -10.0, 0.0)
+	moon.light_color = _parameters["moon_color"]
+	moon.shadow_enabled = false
+	add_child(moon)
 	_apply_immediately()
 
 
@@ -126,8 +137,11 @@ func _load_config() -> Dictionary:
 	var values := {
 		"sun_azimuth_degrees": 32.0,
 		"day_energy": 0.75,
+		"moon_enabled": true,
+		"moon_energy": 0.24,
+		"moon_color": Color("f1f5ff"),
 		"day_ambient_energy": 0.55,
-		"night_ambient_energy": 0.38,
+		"night_ambient_energy": 0.48,
 		"day_color": Color(1.0, 0.94, 0.82),
 		"twilight_color": Color(1.0, 0.55, 0.28),
 		"day_ambient_color": Color(0.92, 0.96, 1.0),
@@ -152,14 +166,16 @@ func _load_config() -> Dictionary:
 	if int(config.get("version", 0)) != 1:
 		push_warning("日照配置版本无效，使用默认值")
 		return values
-	for key in ["day_color", "twilight_color", "day_ambient_color", "night_ambient_color"]:
+	values["moon_enabled"] = config.get("moon_enabled", values["moon_enabled"])
+	for key in ["day_color", "moon_color", "twilight_color", "day_ambient_color", "night_ambient_color"]:
 		values[key] = Color.from_string(str(config.get(key, values[key])), values[key])
 	for key in [
-		"sun_azimuth_degrees", "day_energy", "day_ambient_energy", "night_ambient_energy",
+		"sun_azimuth_degrees", "day_energy", "moon_energy", "day_ambient_energy", "night_ambient_energy",
 		"shadow_max_distance", "shadow_bias", "shadow_normal_bias", "shadow_opacity",
 	]:
 		values[key] = float(config.get(key, values[key]))
 	values["day_energy"] = maxf(0.0, values["day_energy"])
+	values["moon_energy"] = maxf(0.0, values["moon_energy"])
 	values["day_ambient_energy"] = maxf(0.0, values["day_ambient_energy"])
 	values["night_ambient_energy"] = maxf(0.0, values["night_ambient_energy"])
 	values["shadow_max_distance"] = clampf(values["shadow_max_distance"], 8.0, 256.0)

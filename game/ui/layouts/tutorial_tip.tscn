@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="Ink"]
+bg_color = Color(0.095, 0.085, 0.115, 0.96)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.84, 0.84, 0.84, 1)
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(0.15, 0.15, 0.15, 0.98)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="Gold"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+
+[node name="TutorialTip" type="Button"]
+layout_mode = 3
+offset_top = 24.0
+offset_right = 368.0
+offset_bottom = 112.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("Ink")
+theme_override_styles/hover = SubResource("Hover")
+theme_override_styles/pressed = SubResource("Hover")
+
+[node name="Alert" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 28.0
+offset_right = 48.0
+offset_bottom = 60.0
+theme_override_styles/normal = SubResource("Gold")
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 23
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TipTitle" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 60.0
+offset_top = 9.0
+offset_right = 276.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 19
+text = "选择落脚点"
+vertical_alignment = 1
+
+[node name="Details" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -85.0
+offset_top = 10.0
+offset_right = -14.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "查看详情 ›"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TipText" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 60.0
+offset_top = 38.0
+offset_right = -12.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "点击蓝格移动，再点角色可原地行动。"
+autowrap_mode = 3

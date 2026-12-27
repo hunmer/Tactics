@@ -46,6 +46,13 @@ const NO_FX_LABEL := "无特效"
 
 
 func _ready() -> void:
+	# 和正式战斗共用出手语音，预览每次重建角色时原地更新舞台代理字典。
+	var audio := BattleSfx.new()
+	add_child(audio)
+	var grid := GridSystem.new(0, 0, [])
+	grid.units = stage._stage_units
+	audio.setup(grid)
+	stage.strike_voice = audio.play_strike_voice
 	_characters = CharacterSheet.character_ids()
 	var toolbar := BackdropScript.add_debug_controls(self, _show_scene, _initialize_characters)
 	_controls = toolbar.get_parent() as CanvasLayer

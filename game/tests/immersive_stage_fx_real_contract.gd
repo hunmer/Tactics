@@ -11,7 +11,7 @@
 extends SceneTree
 
 const ATTACK_EVENT_SCRIPT := preload("res://scripts/systems/attack_event.gd")
-const PREVIEW_SCENE := preload("res://scenes/test/ImmersiveStagePreview.tscn")
+const PREVIEW_SCENE := "res://scenes/test/ImmersiveStagePreview.tscn"
 const PIXEL_FX_LIBRARY := preload("res://scripts/studio/pixel_effect_library.gd")
 
 ## 六个 demo 技能与 library.json 声明的一致参数（帧数/fps/帧尺寸/列数/pivot）。
@@ -144,7 +144,8 @@ func _library_checks() -> void:
 
 ## B. 场景级：真实预览场景 + 组件合规 + 工具栏不遮挡两侧队伍面板。
 func _scene_checks() -> void:
-	preview = PREVIEW_SCENE.instantiate()
+	# 等 autoload 就绪后再加载依赖 Sfx 的战斗预览场景。
+	preview = load(PREVIEW_SCENE).instantiate()
 	root.add_child(preview)
 	await process_frame
 	await process_frame

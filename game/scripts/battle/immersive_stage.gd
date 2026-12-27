@@ -19,9 +19,12 @@ class_name ImmersiveStage
 extends SubViewport
 
 const PixelFxPlayerScript = preload("res://scripts/battle/pixel_fx_player.gd")
+const SeedResolver = preload("res://scripts/studio/seed_content_resolver.gd")
+const CHARGE_SECONDS := 100.0 / 30.0
 
 var _fx_player: Node
 var _fx_waiting := false
+var enter_transition: Callable
 var strike_voice: Callable
 var _voice: AudioStreamPlayer
 
@@ -79,6 +82,15 @@ var _backdrop_config: Dictionary = {}
 var _ui_layer: CanvasLayer = null
 var _float_container: Control = null
 var _hud: Control
+var _critical_portrait: Control
+var _critical_aura: Sprite3D
+var _charge_sound: AudioStreamPlayer
+var _charge_backdrop: Transform2D
+var _charge_rest: Vector2
+var _letterbox: Control
+var _shot_tween: Tween
+var _rest_backdrop: Transform2D
+var _rest_offset: Vector3
 var _fade_rect: ColorRect = null
 var _anim: ActionAnim = null
 var _fx: Node = null
@@ -204,13 +216,23 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 	_build_stage(event)
 	if not event.get("impacts", []).is_empty():
 		_hud.show_pair(_stage_units, event.impacts[0])
+		var skill: bool = event.get(&"kind") == &"skill" or (
+			event.get(&"kind") == &"preview" and not event.get("pixel_fx", {}).is_empty())
+		if skill and not skipped and not _skip_requested:
+			_set_skill_view(true)
+		else:
+			_hud.show()
 	if not skipped and event.has(&"pixel_fx") and not event[&"pixel_fx"].is_empty():
 		_anim.pixel_player = _ensure_fx_player()
-	await get_tree().process_frame
-	if not is_inside_tree():
-		_teardown()
-		return
-	await _play_enter()
+	if enter_transition.is_valid() and not skipped:
+		_fade_rect.color.a = 0.0
+		await enter_transition.call(event, _speed)
+	else:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			_teardown()
+			return
+		await _play_enter()
 	if _cancelled:
 		return
 	# 出手序列：严格原 impacts 顺序；每个 impact 一次完整出手循环。
@@ -226,33 +248,37 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 			var pseudo := _build_strike_event(event, impact, i)
 			var striker: UnitSprite3D = _sprites.get(pseudo[&"attacker_id"])
 			if is_instance_valid(striker):
-				striker.set_hovered(true)
+				striker.set_hovered(not _anim.cinematic)
 				if striker.has_weapon_audio():
 					pseudo[&"weapon_audio"] = true
 			_hud.show_pair(_stage_units, impact)
-			_hud.announce(pseudo)
+			_hud.announce(pseudo, not _anim.cinematic)
 			strike_scheduled.emit(pseudo)
-			if not _skip_requested and strike_voice.is_valid():
-				_voice = strike_voice.call(pseudo)
-				# stop() 不会发出 finished，逐帧检查以支持跳过和退出。
-				while is_instance_valid(_voice) and _voice.playing and not _skip_requested:
-					await get_tree().process_frame
-				# 音频线程先结束播放，主线程随后才派发 finished。让出本帧再起手。
-				if is_instance_valid(_voice) and not _skip_requested and not _cancelled:
-					await get_tree().process_frame
-				_voice = null
+			# 物理技能可共用斩击特效，远程施放者仍留在自己的站位。
+			var slash := ActionAnimScript.template_for(pseudo) == &"slash"
+			var hold_position: bool = pseudo.kind == &"skill" and is_instance_valid(striker) \
+				and WeaponData.unit_weapon(striker.unit).get(&"type") in [&"bow", &"anima", &"dark", &"staff"]
+			var approach: bool = slash and not hold_position and is_instance_valid(striker) \
+				and not striker.uses_bow() and not striker.uses_staff()
+			var follow := Callable()
+			# 远程群攻只拍一次特写，近战每次接敌后都随角色退回原位。
+			if _anim.cinematic and is_instance_valid(striker) and (approach or i == 0 or impacts[i - 1].source_id != impact.source_id):
+				follow = await _focus_caster(striker, approach)
+			# 等行动卡滑入后再起手。跳过时 reset 会终止动画，不等待被杀掉的 Tween 信号。
+			while not _skip_requested and not _cancelled and _hud.is_announcing():
+				await get_tree().process_frame
 			if _cancelled:
 				return
 			if _skip_requested:
 				_apply_impact_state(impact)
 				continue
-			# 物理技能可共用斩击特效，远程施放者仍留在自己的站位。
-			var slash := ActionAnimScript.template_for(pseudo) == &"slash"
-			var hold_position: bool = pseudo.kind == &"skill" and is_instance_valid(striker) \
-				and WeaponData.unit_weapon(striker.unit).get(&"type") in [&"bow", &"anima", &"dark", &"staff"]
-			if not slash:
+			var charge := Callable()
+			if _is_critical_strike(pseudo):
+				charge = _play_critical_aura.bind(striker)
+				_critical_portrait.play(_stage_units[pseudo.attacker_id], _anim.cinematic, _speed)
+			elif not slash:
 				strike_audio.emit(pseudo)
-			await _anim.run_strike(pseudo, slash and not hold_position, hold_position)
+			await _anim.run_strike(pseudo, approach, hold_position, follow, charge)
 			_current_impact_index = -1
 			if not is_inside_tree():
 				_teardown()
@@ -266,9 +292,11 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 					var sprite: UnitSprite3D = _sprites.get(unit_id)
 					if is_instance_valid(sprite) and not bool(sprite.unit.get(&"isDead", false)):
 						sprite.set_pose(CharacterSheet.POSE_IDLE, _slots[unit_id][&"facing"])
-				await _hold_after_strike()
+				var end_skill := _anim.cinematic and i == impacts.size() - 1
 				if impact.get("died", false) and not _cancelled and not _skip_requested:
-					await _fade_defeated_target(impact.target_id)
+					await _fade_defeated_target(impact.target_id, end_skill)
+				else:
+					await _hold_after_strike(null, end_skill)
 			if is_instance_valid(striker):
 				striker.set_hovered(false)
 			if _cancelled:
@@ -294,8 +322,12 @@ func present_units(event: Dictionary, units: Dictionary, anim_speed: float = 1.0
 
 ## 整体跳过请求（宿主 skip 输入）：当前出手立即收尾，剩余 impact 只推进状态不再演出。
 func request_skip() -> void:
+	_clear_critical_aura()
+	_set_skill_view(false)
 	if is_instance_valid(_voice):
 		_voice.stop()
+	if is_instance_valid(_critical_portrait):
+		_critical_portrait.reset()
 	if is_instance_valid(_hud):
 		_hud.reset()
 	_skip_requested = true
@@ -400,6 +432,12 @@ func _ensure_nodes() -> void:
 	_ui_layer.name = "StageUI"
 	_ui_layer.layer = 11  # 舞台转场覆盖受击数字。
 	add_child(_ui_layer)
+	_critical_portrait = preload("res://ui/layouts/critical_portrait.tscn").instantiate()
+	_ui_layer.add_child(_critical_portrait)
+	_charge_sound = AudioStreamPlayer.new()
+	_charge_sound.bus = &"Effects"
+	_charge_sound.stream = SeedResolver.load_audio("res://assets/audio/sfx/combat/sfx_critical_charge.ogg")
+	add_child(_charge_sound)
 	_hud = preload("res://ui/layouts/immersive_hud.tscn").instantiate()
 	_ui_layer.add_child(_hud)
 	_float_container = Control.new()
@@ -407,6 +445,10 @@ func _ensure_nodes() -> void:
 	_float_container.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_float_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui_layer.add_child(_float_container)
+	_letterbox = preload("res://ui/layouts/town_letterbox.tscn").instantiate()
+	_ui_layer.add_child(_letterbox)
+	_letterbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_letterbox.hide()
 	_fade_rect = ColorRect.new()
 	_fade_rect.name = "StageFade"
 	_fade_rect.color = Color(0.02, 0.02, 0.04, 1.0)
@@ -418,9 +460,11 @@ func _ensure_nodes() -> void:
 	add_child(_anim)
 	_anim.setup(_sprites, _camera, Callable(self, "_on_float_text"))
 	_anim.phase_started.connect(func(phase, strike):
+		if phase == ActionAnimScript.PHASE_WINDUP and not _skip_requested and strike_voice.is_valid():
+			_voice = strike_voice.call(strike)
 		if phase == ActionAnimScript.PHASE_STRIKE:
 			_hud.finish_announcement()
-			if ActionAnimScript.template_for(strike) == &"slash":
+			if ActionAnimScript.template_for(strike) == &"slash" or _is_critical_strike(strike):
 				strike_audio.emit(strike))
 	_anim.impact_presented.connect(_on_impact_presented)
 	_fx = BattleFxScript.new()
@@ -428,7 +472,76 @@ func _ensure_nodes() -> void:
 	add_child(_fx)
 
 
+func _is_critical_strike(strike: Dictionary) -> bool:
+	var hit: Dictionary = strike.impacts[0]
+	return hit.get("critical", false) and hit.get("hit", true) and hit.get("damage", 0) > 0
+
+
+func _play_critical_aura(tween: Tween, actor: UnitSprite3D) -> void:
+	_clear_critical_aura()
+	var aura := Sprite3D.new()
+	_critical_aura = aura
+	aura.texture = preload("res://assets/fx/critical_aura/przemiana-w-blekitna-aure.png")
+	aura.hframes = 9
+	aura.vframes = 14
+	# PixelFX 单帧 320×180，脚底在 (60, 150)，气焰中心的人形约高 50 像素。
+	aura.offset = Vector2(100, 60)
+	aura.pixel_size = actor.visible_body_height() / (50.0 * actor.scale.y)
+	aura.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	aura.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	aura.shaded = false
+	aura.render_priority = -1
+	actor.add_child(aura)
+	# 原速播放第 10–109 帧，抵达透明帧后才进入接敌阶段。
+	aura.frame = 10
+	tween.tween_property(aura, "frame", 110, CHARGE_SECONDS)
+	if _charge_sound.stream != null:
+		# 起手给暴击语音留出空间，随后抬高气流声。
+		_charge_sound.volume_db = -9.0
+		_charge_sound.pitch_scale = _speed
+		_charge_sound.play()
+		tween.parallel().tween_property(_charge_sound, "volume_db", -3.0, 0.6).set_delay(1.0)
+	_charge_rest = Vector2(_camera.h_offset, _camera.v_offset)
+	_charge_backdrop = _backdrop.transform
+	if get_node("/root/Settings").battle_shake_flash:
+		tween.parallel().tween_method(_shake_charge, 0.0, 1.0, CHARGE_SECONDS)
+	tween.tween_callback(_clear_critical_aura)
+
+
+func _shake_charge(t: float) -> void:
+	if not is_instance_valid(_critical_aura):
+		return
+	# 气流增强时加重震动，冲锋前收稳。倍速时限制频率，避免快速闪跳。
+	var strength := smoothstep(0.0, 0.06, t) * (1.0 - smoothstep(0.90, 1.0, t))
+	var phase := TAU * (23.0 * t + 6.0 * t * t) / maxf(_speed, 1.0)
+	var wave := Vector2(sin(phase) + 0.32 * sin(phase * 1.71), 0.85 * cos(phase * 1.23))
+	var shift := wave * strength * lerpf(0.002, 0.007, t)
+	var span := _camera.size / _charge_backdrop.get_scale().x
+	_camera.h_offset = _charge_rest.x - shift.x * span
+	_camera.v_offset = _charge_rest.y + shift.y * span
+	# 底图在独立画布上，同向移动并略放大遮住边缘，立绘和黑条保持稳定。
+	var view := get_visible_rect().size
+	var margin := strength * 0.016
+	var offset := shift * view.y - view * margin * 0.5
+	_backdrop.transform = Transform2D(0.0, Vector2.ONE * (1.0 + margin), 0.0, offset) * _charge_backdrop
+
+
+func _clear_critical_aura() -> void:
+	if is_instance_valid(_critical_aura):
+		_charge_sound.stop()
+		_camera.h_offset = _charge_rest.x
+		_camera.v_offset = _charge_rest.y
+		_backdrop.transform = _charge_backdrop
+		_critical_aura.hide()
+		_critical_aura.queue_free()
+		_critical_aura = null
+
+
 func _teardown_dynamic() -> void:
+	_clear_critical_aura()
+	_set_skill_view(false)
+	if is_instance_valid(_critical_portrait):
+		_critical_portrait.reset()
 	if is_instance_valid(_hud):
 		_hud.reset()
 	if is_instance_valid(_anim):
@@ -467,12 +580,87 @@ func _teardown() -> void:
 ## ————— 演出流程 —————
 
 
+func _set_skill_view(active: bool) -> void:
+	if not is_instance_valid(_anim) or _anim.cinematic == active:
+		return
+	_anim.cinematic = active
+	if active:
+		_rest_backdrop = _backdrop.transform
+		_rest_offset = _camera.presentation_offset
+		_set_bars(0.0)
+	else:
+		if _shot_tween != null and _shot_tween.is_valid():
+			_shot_tween.kill()
+		_backdrop.transform = _rest_backdrop
+		_camera.presentation_offset = _rest_offset
+		_camera.call("frame_perspective")
+		_set_bars(0.0)
+	_letterbox.visible = active
+	_hud.visible = not active
+	for sprite: UnitSprite3D in _sprites.values():
+		sprite.set_persistent_bar_visible(not active)
+		sprite.get_node("StatusBadges").visible = not active
+
+
+func _set_bars(height: float) -> void:
+	_anim.hit_feedback.top_inset = height * get_visible_rect().size.y
+	_letterbox.get_node("Top").anchor_bottom = height
+	_letterbox.get_node("Bottom").anchor_top = 1.0 - height
+
+
+func _focus_caster(caster: UnitSprite3D, approach: bool) -> Callable:
+	# 保持视角和焦距，沿纵深移近施法者。立绘面向镜头，按它的实际像高取景。
+	var view := get_visible_rect().size
+	var body := _camera.global_basis.y * caster.visible_body_height()
+	var origin := caster.global_position
+	var center := origin + body * 0.5
+	var start := _camera.unproject_position(center)
+	var pixels := 2.0 * absf(_camera.unproject_position(caster.global_position).y - start.y)
+	# 近战构图同时容纳目标和头顶伤害数字。
+	var fill := 0.38 if approach else 0.56
+	var magnification := clampf(view.y * fill / maxf(pixels, 1.0), 1.0, 4.25)
+	var framing := view * Vector2(0.36 if start.x < view.x * 0.5 else 0.64, 0.57 if approach else 0.5)
+	var depth := -_camera.to_local(center).z
+	var travel := center - _camera.project_position(framing, depth / magnification)
+	var frame := func(weight: float):
+		if not _anim.cinematic or _cancelled or _skip_requested:
+			return
+		if is_zero_approx(weight):
+			_camera.presentation_offset = _rest_offset
+			_backdrop.transform = _rest_backdrop
+			return
+		var factor := lerpf(1.0, magnification, weight)
+		var movement := caster.global_position - origin
+		_camera.presentation_offset = _rest_offset + travel * (weight * magnification / factor) + movement
+		# 舞台底图和环境特效在独立 CanvasLayer，按同一透视平面跟随镜头，边缘不露底。
+		var offset := (_camera.unproject_position(center) - start * factor).clamp(view * (1.0 - factor), Vector2.ZERO)
+		_backdrop.transform = Transform2D(0.0, Vector2.ONE * factor, 0.0, offset) * _rest_backdrop
+	_shot_tween = create_tween().set_speed_scale(_speed)
+	_shot_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_shot_tween.tween_method(frame, 0.0, 1.0, 0.52)
+	_shot_tween.parallel().tween_method(_set_bars, _letterbox.get_node("Top").anchor_bottom, 0.16, 0.28)
+	_shot_tween.tween_interval(0.36)
+	if not approach:
+		_shot_tween.tween_method(frame, 1.0, 0.0, 0.42)
+	while _shot_tween.is_valid() and not _skip_requested and not _cancelled:
+		await get_tree().process_frame
+	return frame if approach else Callable()
+
+
 ## 每次出手至少停留原有时长，再等本次图集和粒子自然结束。播放器按素材时长兜底。
-func _hold_after_strike() -> void:
+func _hold_after_strike(fall: Tween = null, end_skill := false) -> void:
 	var until := Time.get_ticks_msec() + POST_STRIKE_HOLD_MS
 	while not _skip_requested and not _cancelled:
 		_fx_waiting = is_instance_valid(_fx_player) and _fx_player.active_count() > 0
-		if not _fx_waiting and Time.get_ticks_msec() >= until:
+		# 利用最后一击的停留时间收起黑条，留出查看结算后血量的时间。
+		if end_skill and not _fx_waiting and _anim.cinematic:
+			_shot_tween = create_tween().set_speed_scale(_speed)
+			_shot_tween.tween_method(_set_bars, 0.16, 0.0, 0.28).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			while _shot_tween.is_valid() and not _cancelled and not _skip_requested:
+				await get_tree().process_frame
+			_set_skill_view(false)
+			until = maxi(until, Time.get_ticks_msec() + int(450 / _speed))
+		if not _fx_waiting and Time.get_ticks_msec() >= until and (fall == null or not fall.is_valid()):
 			break
 		await get_tree().process_frame
 	_fx_waiting = false
@@ -560,14 +748,26 @@ func _apply_impact_state(impact: Dictionary) -> void:
 		sprite.update_state()
 
 
-func _fade_defeated_target(target_id: StringName) -> void:
+func _fade_defeated_target(target_id: StringName, end_skill := false) -> void:
 	var sprite: UnitSprite3D = _sprites.get(target_id)
-	if not is_instance_valid(sprite):
+	# 骑兵在命中后的特效停留期间倒地，保留末帧直到特效结束。
+	var fall: Tween
+	if is_instance_valid(sprite) and sprite.is_riding():
+		sprite.set_pose(CharacterSheet.POSE_DOWNED)
+		fall = sprite.create_tween()
+		_death_tweens.append(fall)
+		sprite.tween_mount_fall(fall, _speed)
+	await _hold_after_strike(fall, end_skill)
+	if fall != null:
+		if fall.is_valid():
+			fall.kill()
+		_death_tweens.erase(fall)
+	if _cancelled or _skip_requested or not is_instance_valid(sprite):
 		return
-	sprite.set_pose(CharacterSheet.POSE_DOWNED)
+	if fall == null:
+		sprite.set_pose(CharacterSheet.POSE_DOWNED)
 	var tween := sprite.create_tween()
 	_death_tweens.append(tween)
-	sprite.tween_mount_fall(tween, _speed)
 	tween.tween_method(sprite.fade_alpha, 1.0, 0.0, DEATH_FADE / _speed)
 	while tween.is_valid() and not _skip_requested and not _cancelled and is_inside_tree():
 		await get_tree().process_frame
@@ -607,6 +807,10 @@ func _on_impact_presented(impact: Dictionary) -> void:
 		_apply_impact_state(impact)
 		_hud.show_pair(_stage_units, impact)
 		_impact_applied = true
+		_critical_portrait.finish(_speed)
+		if _anim.cinematic:
+			var strength := 0.008 if impact.get("critical", false) else 0.005
+			_anim.hit_feedback.shake(_camera, _camera.size * strength, _speed)
 	impact_presented.emit(impact)
 
 

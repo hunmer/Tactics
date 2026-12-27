@@ -10,7 +10,7 @@ func _record(args: PackedStringArray) -> void:
 	await super._record(args)
 
 
-func capture_frame() -> bool:
+func capture_frame(_wait_for_draw := true) -> bool:
 	_prepare_frame()
 	var stage := town
 	if story != null:

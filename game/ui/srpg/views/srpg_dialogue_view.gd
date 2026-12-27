@@ -12,6 +12,7 @@ const PORTRAIT_FADE_OUT := 0.10
 const PORTRAIT_FADE_IN := 0.15
 
 const AUTO_DELAY := 2.0
+const AUTO_MARK_INTERVAL := 0.5
 
 var voice_player: AudioStreamPlayer
 var _auto_button: SrpgButton
@@ -34,7 +35,8 @@ var _speaker_row: HBoxContainer
 var _back: SrpgButton
 var _text_scroll: PixelScroll
 var _text: Label
-var _choices: HFlowContainer
+var _choices: PixelScroll
+var _choice_list: VBoxContainer
 var _hint: Label
 var _advance: SrpgButton
 var _skip: SrpgButton
@@ -56,6 +58,7 @@ func _init() -> void:
 	_body = layout.get_node("%Body")
 	_portrait_inset = _body.offset_right
 	_advance_mark = layout.get_node("%AdvanceMark")
+	_advance_mark.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	_left = layout.get_node("%DialogueLeftPortrait")
 	_right = layout.get_node("%DialogueRightPortrait")
 	_right.texture = null # 清除编辑器预览立绘
@@ -67,7 +70,8 @@ func _init() -> void:
 	_text = layout.get_node("%DialogueText")
 	_text.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	set_process(false)
-	_choices = layout.get_node("%Choices")
+	_choices = layout.get_node("%ChoicePopup")
+	_choice_list = layout.get_node("%Choices")
 	_hint = layout.get_node("%DialogueHint")
 	_advance = layout.get_node("%DialogueAdvance")
 	_auto_button = layout.get_node("%DialogueAuto")
@@ -177,15 +181,14 @@ func _rebuild() -> void:
 	if _history.visible:
 		_close_history()
 	var battle_mode := bool(model.get("battle_mode", false))
-	_stage.visible = not battle_mode
 	_title.visible = not battle_mode
-	if not battle_mode:
-		_rebuild_portraits()
+	_rebuild_portraits()
 	_title.text = str(model.get("chapter_title", "剧情"))
 	var speaker := CharacterNames.display(str(model.get("speaker", "未知"))).strip_edges().replace("\n", " ")
-	var speaker_title := str(model.get("speaker_title", "")).strip_edges().replace("\n", " ")
-	_heading.text = speaker if speaker_title.is_empty() else "%s · %s" % [speaker, speaker_title]
-	_speaker_row.visible = not speaker.is_empty()
+	if speaker.begins_with("[") and speaker.ends_with("]"):
+		speaker = speaker.substr(1, speaker.length() - 2).strip_edges()
+	_heading.text = "" if speaker == "旁白" else speaker
+	_speaker_row.visible = not _heading.text.is_empty()
 	_layout_portraits()
 	var color: Variant = model.get("speaker_color")
 	if color is Color:
@@ -199,7 +202,7 @@ func _rebuild() -> void:
 		# 按本句的发言侧记录，淡出中的立绘可能仍是上一位角色。
 		var side := str(model.get("active_side", "left"))
 		history_lines.append({
-			"speaker": _heading.text if not speaker.is_empty() else "旁白",
+			"speaker": _heading.text,
 			"text": _text.text,
 			"avatar": model.get(side + "_texture"),
 			"portrait": str(model.get("history_portrait", model.get(side + "_portrait", ""))),
@@ -213,20 +216,28 @@ func _rebuild() -> void:
 	_skip.visible = bool(model.get("show_skip", true))
 	_skip.disabled = not bool(model.get("can_skip", false))
 	var choices: Array = model.get("choices", [])
-	Ui.clear_children(_choices)
+	Ui.clear_children(_choice_list)
+	_choices.scroll_vertical = 0
 	for value: Variant in choices:
 		var choice: Dictionary = value if value is Dictionary else {"id": str(value), "label": str(value)}
 		var choice_id := str(choice.get("id", ""))
 		var button := Ui.button(str(choice.get("label", choice_id)))
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size.y = 56
+		button.add_theme_font_size_override("font_size", 20)
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.disabled = not bool(choice.get("enabled", true))
-		button.pressed.connect(func() -> void: emit_action("dialogue.choice", {"choice_id": choice_id}))
-		_choices.add_child(button)
+		button.pressed.connect(_select_choice.bind(choice_id))
+		_choice_list.add_child(button)
 	_sync_reveal_controls()
 
 
+func _select_choice(choice_id: String) -> void:
+	_choices.hide()
+	emit_action("dialogue.choice", {"choice_id": choice_id})
+
+
 func _history_avatar(line: Dictionary) -> Texture2D:
-	# 战场对话不显示立绘，等打开记录时才加载对应头像。
+	# 本句没有传入贴图时，按立绘路径加载历史头像。
 	if line.avatar == null and not line.portrait.is_empty():
 		line.avatar = Assets.portrait(line.portrait)
 	var texture: Texture2D = line.avatar
@@ -260,9 +271,10 @@ func _open_history() -> void:
 			_history_text.add_image(avatar, HISTORY_AVATAR_SIZE, HISTORY_AVATAR_SIZE)
 			_history_text.pop()
 			_history_text.push_cell()
-		_history_text.push_color(_title.get_theme_color("font_color"))
-		_history_text.add_text(line.speaker + "\n")
-		_history_text.pop()
+		if not line.speaker.is_empty():
+			_history_text.push_color(_title.get_theme_color("font_color"))
+			_history_text.add_text(line.speaker + "\n")
+			_history_text.pop()
 		var content: String = line.text
 		if index == history_lines.size() - 1 and _text.visible_characters >= 0:
 			content = content.left(_text.visible_characters)
@@ -297,6 +309,7 @@ func _process(delta: float) -> void:
 		if not _auto_enabled or _advance.disabled or _choices.visible:
 			return
 		_auto_elapsed += delta
+		_advance_mark.visible_characters = 1 + floori(_auto_elapsed / AUTO_MARK_INTERVAL) % 2
 		if _auto_elapsed >= AUTO_DELAY and (voice_player == null or not voice_player.playing):
 			set_process(false)
 			_request("dialogue.advance")
@@ -319,15 +332,13 @@ func set_text_reveal(count: int) -> void:
 
 func _sync_reveal_controls() -> void:
 	var typing := _typing
-	var has_choices := _choices.get_child_count() > 0
-	var focus_choice := not typing and has_choices and _advance.has_focus()
+	var has_choices := _choice_list.get_child_count() > 0
 	_choices.visible = not typing and has_choices
 	_advance.text = "显示全文" if typing else str(model.get("advance_text", "继续"))
 	_advance.disabled = not typing and not bool(model.get("can_advance", not has_choices))
-	_advance_mark.visible = not typing and not _advance.disabled
 	_reset_auto_delay()
-	if focus_choice:
-		_focus_if_visible.call_deferred(_first_focusable(_choices))
+	if _choices.visible:
+		focus_first()
 
 
 func _toggle_auto() -> void:
@@ -339,6 +350,11 @@ func _toggle_auto() -> void:
 
 func _reset_auto_delay() -> void:
 	_auto_elapsed = 0.0
+	# 始终为双标记留出宽度，避免打字结束时挤压正文、改变换行。
+	if _typing or _advance.disabled:
+		_advance_mark.visible_characters = 0
+	else:
+		_advance_mark.visible_characters = 1 if _auto_enabled else -1
 	set_process(_typing or (_auto_enabled and not _advance.disabled and not _choices.visible))
 
 
@@ -352,7 +368,7 @@ func pause_advance() -> void:
 
 func focus_first() -> void:
 	if _choices.visible:
-		_focus_if_visible.call_deferred(_first_focusable(_choices))
+		_focus_if_visible.call_deferred(_first_focusable(_choice_list))
 	elif not _advance.disabled:
 		_focus_if_visible.call_deferred(_advance)
 	else:

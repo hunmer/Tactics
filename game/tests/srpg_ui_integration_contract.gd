@@ -5,7 +5,7 @@
 ## 从默认入口 Campaign.tscn（srpg_ui 默认 true）出发，**按真实新路径按钮的 payload** 驱动：
 ## ①无档标题 → 新建档案 → 战略地图（真实 6 关 / 解锁状态 / 胜利条件 / 战场简报）
 ## ②整备：真实名册 / 背包网格 + 选中条目 / 背包装备槽弹层「装备」payload(entry_id) 真实落盘 / 「卸下」
-## ③整备 → 商店（兼容旧屏）→ ESC 回整备；技能树占位不消费资源
+## ③整备 → 商店（兼容旧屏）→ ESC 回整备；星盘点亮、重置不消耗金币
 ## ④整备出击 → 直接出征（battle_requested + 真实出征快照，不经战前简报）→ B2 战场
 ## ⑤战场：全幅 HUD 模型 / 侧栏默认隐藏 / 相机不预留 / 头像真实立绘 / 预测条权威序列 /
 ##   详情卡可展开 / HUD 待机指令走真实状态机 / 放弃出征幂等结算 → 回冒险「结算」屏 → 继续
@@ -346,7 +346,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 	if prep_view != null and not units.is_empty():
 		var first_id := String(units[0].id)
 		var roster_preview := prep_view.find_child("PrepRosterPreview_" + first_id, true, false)
-		_expect(roster_preview is TextureRect and roster_preview.texture != null and roster_preview.texture.get_width() == 128,
+		_expect(roster_preview is TextureRect and roster_preview.texture != null and roster_preview.texture.get_width() == 256,
 			"名册应显示角色表情缩略图")
 		var deploy_button := prep_view.find_child("PrepDeployButton", true, false) as Button
 		_expect(deploy_button != null and not prep.tabs.has("deploy"), "编队应使用独立按钮")
@@ -423,29 +423,33 @@ func _test_campaign_to_battle(session: Node) -> void:
 		deployment_map.column.get_node("Cancel").pressed.emit()
 		await process_frame
 		_expect(campaign._deployment_plan[0].position == destination, "取消保留上次确认结果")
-		var jobs := prep_view.find_child("JobList", true, false) as OptionButton
-		_expect(jobs != null and jobs.item_count == 5, "单位页提供五个转职方向")
-		if jobs != null:
-			for index in jobs.item_count:
-				_expect(jobs.is_item_disabled(index), "新角色未练习武器时不可转职")
-		prep_view._select_tab("promotions")
-		_expect(prep_view.find_child("JobList", true, false) == null, "转职下拉框仅在单位页显示")
+		_expect(not prep.tabs.has("promotions") and not prep.selected_unit.has("promotions")
+			and prep_view.find_child("JobList", true, false) == null and prep_view.find_child("ChangeJob", true, false) == null,
+			"战前整备移除进化和转职")
+		_expect(prep_view.find_children("PrepStat_*", "Control", true, false).size() == 10, "展示十项属性")
+		for cell in prep_view.find_children("PrepStat_*", "Control", true, false):
+			var art := cell.find_children("*", "TextureRect", true, false)
+			_expect(art.size() == 2 and art[0].texture is AtlasTexture and art[1].texture is AtlasTexture
+				and art[1].tooltip_text.ends_with("级"), "属性图标与评级 " + str(cell.name))
+		_expect(prep_view.find_child("PrepPortrait", true, false).texture == prep_view.find_child("PrepRosterPreview_" + first_id, true, false).texture, "右栏与名册使用相同角色")
+		campaign.show_srpg("evolution")
+		var evolution: Control = campaign._srpg.get_view("evolution")
 		await process_frame
 		await process_frame
-		var branches := prep_view.find_child("PromotionBranches", true, false) as VBoxContainer
+		var branches := evolution.find_child("PromotionBranches", true, false) as VBoxContainer
 		_expect(branches.get_child_count() == 5, "进化树应展示五条分支")
 		var advanced := branches.get_node("Path_swordmaster") as Button
 		advanced.button_pressed = true
 		advanced.pressed.emit()
 		await process_frame
-		var locked_promotion := prep_view.find_child("ConfirmPromotion", true, false) as Button
+		var locked_promotion := evolution.find_child("ConfirmPromotion", true, false) as Button
 		_expect(locked_promotion.disabled and locked_promotion.text.contains("30"), "锁定分支展示熟练度缺口")
-		_expect(prep_view.find_child("PromotionStats", true, false).get_child_count() == 10, "允许提前比较十项能力")
-		var tree_panel := prep_view.find_child("PromotionTree", true, false) as Control
+		_expect(evolution.find_child("PromotionStats", true, false).get_child_count() == 10, "允许提前比较十项能力")
+		var tree_panel := evolution.find_child("PromotionTree", true, false) as Control
 		_expect(tree_panel.get_global_rect().encloses(locked_promotion.get_global_rect()) and tree_panel.get_global_rect().encloses(advanced.get_global_rect()), "进化树节点和确认按钮在面板内")
 		locked_promotion.pressed.emit()
 		_expect(session.get_profile().roster[0].classId == roster[0].classId, "锁定分支不可转职")
-		prep_view._select_tab("units")
+		campaign.show_srpg("prep")
 		await process_frame
 		session.get("_state").roster[0].weaponMastery = {&"sword": 30, &"bow": 30}
 		prep_view._select_tab("wardrobe")
@@ -474,31 +478,26 @@ func _test_campaign_to_battle(session: Node) -> void:
 			prep_view.find_child("ApplyWardrobe", true, false).pressed.emit()
 			await process_frame
 			await process_frame
-			prep_view._select_tab("promotions")
+			campaign.show_srpg("evolution")
 			await process_frame
-			var promote := prep_view.find_child("ConfirmPromotion", true, false) as Button
+			var promote := evolution.find_child("ConfirmPromotion", true, false) as Button
 			_expect(not promote.disabled and promote.text.contains("剑圣"), "满熟练度默认聚焦高级兵种")
 			promote.pressed.emit()
 			await process_frame
 			await process_frame
 			_expect(session.get_profile().roster[0].classId == &"swordmaster", "从进化树晋升")
-			prep_view._select_tab("units")
 			for target in [&"archer", &"swordsman", &"recruitKnight"]:
-				jobs = prep_view.find_child("JobList", true, false) as OptionButton
-				for i in jobs.item_count:
-					if jobs.get_item_metadata(i) == target:
-						_expect(not jobs.is_item_disabled(i), "熟练度达标后路线解锁")
-						jobs.select(i)
-						jobs.item_selected.emit(i)
-						break
-				var confirm := prep_view.find_child("ChangeJob", true, false) as Button
+				var branch := evolution.find_child("Path_" + str(target), true, false) as Button
+				branch.button_pressed = true
+				branch.pressed.emit()
+				var confirm := evolution.find_child("ConfirmPromotion", true, false) as Button
 				_expect(not confirm.disabled, "选中其他职业后应可转职")
 				confirm.pressed.emit()
 				await process_frame
 				await process_frame
 				changed = session.get_profile().roster[0]
 				_expect(changed.classId == target and changed.jobOutfit, "转职后职业皮应跟随新职业")
-			prep_view._select_tab("wardrobe")
+			campaign.show_srpg("prep")
 			dialog = prep_view.find_child("Wardrobe", true, false)
 			dialog.outfits.item_selected.emit(0)
 			prep_view.find_child("ApplyWardrobe", true, false).pressed.emit()
@@ -519,6 +518,11 @@ func _test_campaign_to_battle(session: Node) -> void:
 		if second_unit != null:
 			second_unit.click_sfx_enabled = false
 			second_unit.pressed.emit()
+			_expect(prep_view.find_child("PrepName", true, false).text == units[1].name
+				and prep_view.find_child("PrepHpBar", true, false).value == units[1].hp
+				and prep_view.find_child("PrepMpBar", true, false).value == units[1].mp
+				and prep_view.find_child("PrepPortrait", true, false).texture == prep_view.find_child("PrepRosterPreview_" + second_id, true, false).texture,
+				"背包页切换队员同步更新右侧头像、生命和法力")
 			_expect(String(_srpg_state(campaign).get("selected_unit_id", "")) == second_id, "点击名册后应切换角色")
 			_expect(prep_view.modulate.a == 1.0 and tab_body.modulate.a == 0.0,
 				"切换角色应只渐显中栏内容")
@@ -634,7 +638,14 @@ func _test_campaign_to_battle(session: Node) -> void:
 		await process_frame
 		_expect(campaign.call("srpg_screen_id") == "prep" and campaign._srpg.visible and shop != null and not shop.visible,
 			"商店按 K 应回到整备屏（shop_return），实际 %s" % str(campaign.call("srpg_screen_id")))
-	# 技能树占位：入口可达、解锁不消费资源。
+	# 主角是见习骑士，选取已开放星盘的队员。
+	var member_id := _star_member(session.get_profile().roster)
+	var star_member := prep_view.find_child("PrepUnit_" + member_id, true, false) as Button
+	_expect(star_member != null, "名册应有星盘职业")
+	if star_member != null:
+		star_member.pressed.emit()
+		await process_frame
+	# 星盘入口、点亮、重置。
 	var gold_before := int(session.get_profile().get("gold", 0))
 	var skilltree_btn: Button = null
 	for label: String in ["星盘", "技能树"]:
@@ -647,8 +658,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 		await process_frame
 		_expect(campaign.call("srpg_screen_id") == "skilltree", "应进入技能树屏")
 		var st: Dictionary = campaign.call("_build_srpg_model", "skilltree")
-		_expect(bool(st.get("placeholder", false)) and not bool(st.get("can_unlock", true)) and not bool(st.get("can_reset", true)),
-			"技能树应为占位（不可解锁/重置）")
+		_expect(not st.placeholder and st.can_unlock and not st.can_reset, "初始星盘有可用星点")
 		var stars := campaign._srpg.get_view("skilltree") as Control
 		var graph := stars.find_child("SkillGraph", true, false) as SrpgSkillGraph
 		for node: Dictionary in st.nodes:
@@ -659,19 +669,19 @@ func _test_campaign_to_battle(session: Node) -> void:
 				_expect(stars.modulate.a == 1.0 and graph.selected_node_id == node.id, "选择星盘节点不重复淡入")
 				_expect(stars.find_child("Cost", true, false).text.contains(str(node.mp_cost)), "星盘详情显示法力消耗")
 				break
-		campaign.call("_on_srpg_action", "skilltree.unlock", {"screen_id": "skilltree", "node_id": String((st.get("nodes", [{}]) as Array)[0].get("id", "")) if not (st.get("nodes", []) as Array).is_empty() else "", "unit_id": unit_id})
+		var unlock := stars.find_child("UnlockButton", true, false) as Button
+		_expect(unlock.visible and not unlock.disabled, "第一层可点亮")
+		unlock.pressed.emit()
 		await process_frame
-		var warn: Control = campaign.find_child("CampaignModal", true, false)
-		_expect(warn != null, "占位技能树解锁应明示未接入而非静默")
-		if warn != null:
-			var close_btn: Button = warn.find_child("Action_close", true, false)
-			if close_btn == null:
-				close_btn = warn.find_child("Action_ok", true, false)
-			_expect(close_btn != null, "占位提示弹层应有关闭按钮")
-			if close_btn != null:
-				close_btn.pressed.emit()
-			await process_frame
-		_expect(int(session.get_profile().get("gold", 0)) == gold_before, "占位技能树不得消费金币")
+		var learned: Dictionary = campaign.call("_build_srpg_model", "skilltree")
+		_expect(learned.points == st.points - 1 and learned.nodes[0].state == "unlocked", "点亮扣除一星点")
+		var reset := stars.find_child("ResetButton", true, false) as Button
+		_expect(reset.visible and not reset.disabled, "已点亮后可重置")
+		reset.pressed.emit()
+		await process_frame
+		var cleared: Dictionary = campaign.call("_build_srpg_model", "skilltree")
+		_expect(cleared.points == st.points and not cleared.can_reset, "重置返还星点")
+		_expect(int(session.get_profile().get("gold", 0)) == gold_before, "星盘不消费金币")
 		campaign.call("_on_srpg_action", "skilltree.back", {"screen_id": "skilltree", "unit_id": unit_id})
 		await process_frame
 		_expect(campaign.call("srpg_screen_id") == "prep", "技能树返回应回整备")
@@ -796,25 +806,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 	_expect(int(f_atk.get("remaining_hp", -1)) >= 0 and int(f_atk.get("remaining_hp", -1)) <= int(player.get(&"hp", 0)), "攻方剩余 HP 应在 [0, hp]")
 	_expect(int(f_def.get("remaining_hp", -1)) >= 0 and int(f_def.get("remaining_hp", -1)) <= int(enemy.get(&"hp", 0)), "目标剩余 HP 应在 [0, hp]")
 	_expect(String(forecast.get("advantage_text", "")).begins_with("假定命中"), "预测应标明假定命中")
-	# 战技槽：真实已拥有技能（SkillData.owned_skills）展示映射；可用性沿用 usable_skills 口径；不可在此切换。
-	var wing_skills: Array = f_atk.get("skills", [])
-	var owned_ids: Array = []
-	for sk: Variant in SkillData.owned_skills(player):
-		owned_ids.append(String((sk as Dictionary).get(&"id", "")))
-	var usable_ids: Array = []
-	for sk: Variant in SkillData.usable_skills(player):
-		usable_ids.append(String((sk as Dictionary).get(&"id", "")))
-	var wing_ids: Array = []
-	for slot: Variant in wing_skills:
-		var slot_dict: Dictionary = slot
-		wing_ids.append(String(slot_dict.get("id", "")))
-		_expect(slot_dict.has("name") and slot_dict.has("icon") and slot_dict.has("mp_cost") and slot_dict.has("cooldown_left") and slot_dict.has("disabled_reason"),
-			"战技槽应含 name/icon/mp_cost/cooldown_left/disabled_reason（%s）" % str(slot_dict.get("id", "")))
-		_expect(bool(slot_dict.get("usable", false)) == usable_ids.has(String(slot_dict.get("id", ""))), "战技可用性应与 SkillData.usable_skills 一致")
-		_expect(not bool(slot_dict.get("selectable", true)), "确认预览阶段战技槽不得可切换")
-	_expect(wing_ids == owned_ids, "战技槽应等于真实已拥有技能（%s vs %s）" % [str(wing_ids), str(owned_ids)])
-	if wing_skills.is_empty():
-		_expect(String(f_atk.get("skills_empty_text", "")) != "", "无战技时应明示待接入")
+	_expect(not forecast.has("skill_icon") and not f_atk.has("skills") and not f_def.has("skills"), "普攻预测不附带技能图标或技能列表")
 	# 首击击倒 → 无反击：攻方余量不变、目标 0。
 	var ko_enemy := enemy.duplicate(true)
 	ko_enemy[&"hp"] = 1
@@ -1172,6 +1164,53 @@ func _free_cell_in_reach(grid, unit: Dictionary, reach: Array) -> Vector2i:
 # ============================================================
 # 战斗预测的权威结算
 # ============================================================
+func _check_troop_portraits(panel: SrpgCombatForecast, attacker: Dictionary, target: Dictionary) -> void:
+	var card := preload("res://ui/layouts/turn_card.tscn").instantiate()
+	var rect := panel.find_child("ForecastPortraitRight", true, false) as TextureRect
+	var enemy := target.duplicate(true)
+	var preview := CombatSystem.preview(attacker, enemy, 0, 0)
+	# 同一职业换用不同兵种图集，不应沿用上一张立绘或职业默认角色。
+	for asset in ["unit_bandit_raider", "unit_crossbowman", "unit_elf_archer", "unit_heavy_knight",
+			"unit_imperial_cavalry", "unit_imperial_halberdier", "unit_imperial_soldier",
+			"unit_theocracy_cleric", "unit_theocracy_lancer", "unit_wyvern_rider"]:
+		enemy.assetId = StringName(asset)
+		var path := "res://assets/characters/busts/%s.webp" % asset
+		card.set_unit(SrpgBattleAdapter.unit_hud_model(enemy))
+		var bust: Texture2D = card.get_node("Window/Portrait").texture
+		_expect(bust != null and bust.resource_path == path, "行动栏加载专属半身像 " + asset)
+		if bust != null:
+			var bounds := bust.get_image().get_used_rect()
+			_expect(bounds.position.x > 0 and bounds.end.x < bust.get_width() and bounds.end.y == bust.get_height(),
+				"半身像两侧透明且底部贴边 " + asset)
+		var combat := SrpgBattleAdapter.forecast_combat(attacker, enemy, preview, null)
+		var skill := SrpgBattleAdapter.forecast_skill(attacker, enemy, &"fireball", {}, null)
+		for prediction in [combat, skill]:
+			panel.show_forecast(prediction)
+			_expect(prediction.defender.portrait == path and rect.texture != null and rect.texture.resource_path == path,
+				"普攻和技能预测显示对应兵种 " + asset)
+	card.free()
+
+
+func _check_cavalry_forecast(panel: SrpgCombatForecast, attacker: Dictionary) -> void:
+	const Paths := preload("res://scripts/studio/archive_paths.gd")
+	const MAP := "maps/c52a779c-c28a-446f-88bb-568d2b04f0d5/info.json"
+	const BUST := "res://assets/characters/busts/unit_imperial_cavalry.webp"
+	var project := Paths.data_root().path_join("projects/" + Paths.BUILTIN_PROJECT_ID)
+	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(project.path_join(MAP))).document
+	var rect := panel.find_child("ForecastPortraitRight", true, false) as TextureRect
+	for difficulty in ["squire", "regular"]:
+		var raw: Dictionary = doc.difficultyUnits[difficulty].enemyUnits.front()
+		var prof := ProfessionData.get_profession(StringName(raw["class"]))
+		var rider := UnitFactory.create_random_unit(&"rider", raw.name, &"enemy", int(raw.level), Vector2i(2, 1), prof)
+		rider.assetId = StringName(raw.asset_id)
+		var combat := SrpgBattleAdapter.forecast_combat(attacker, rider, CombatSystem.preview(attacker, rider, 0, 0), null)
+		var skill := SrpgBattleAdapter.forecast_skill(attacker, rider, &"fireball", {}, null)
+		for prediction in [combat, skill]:
+			panel.show_forecast(prediction)
+			_expect(prediction.defender.portrait == BUST and rect.texture != null and rect.texture.get_height() == 1344,
+				"帝国侧翼游骑的普攻和技能预测使用专属半身像 " + difficulty)
+
+
 func _test_forecast_authority() -> void:
 	var prof: Dictionary = ProfessionData.get_profession(&"swordsman")
 	var attacker: Dictionary = UnitFactory.create_random_unit(&"t_atk", "攻方", &"player", 5, Vector2i(1, 1), prof)
@@ -1194,6 +1233,22 @@ func _test_forecast_authority() -> void:
 	_expect(int(prev_low[&"atkDmg"]) > 0 and int(prev_high[&"atkDmg"]) == 0, "低防目标应可造成伤害、高防目标伤害为 0（真实 preview）")
 	var fc_low: Dictionary = SrpgBattleAdapter.forecast_combat(attacker, low_def, prev_low, null)
 	var fc_high: Dictionary = SrpgBattleAdapter.forecast_combat(attacker, high_def, prev_high, null)
+	_expect(fc_low.attacker.nation == "neutral" and fc_low.defender.nation == "empire", "预测按敌我回退到碎月和双剑")
+	var sacred := low_def.duplicate(true)
+	sacred.assetId = "unit_theocracy_lancer"
+	var fc_sacred := SrpgBattleAdapter.forecast_combat(attacker, sacred, prev_low, null)
+	_expect(fc_sacred.defender.nation == "theocracy", "神权国敌军使用圣日")
+	var panel := SrpgCombatForecast.new()
+	panel.show_forecast(fc_low)
+	var left := panel.find_child("LeftEmblem", true, false) as TextureRect
+	var right := panel.find_child("RightEmblem", true, false) as TextureRect
+	var swords := right.texture
+	panel.show_forecast(fc_sacred)
+	_expect(left.texture != null and swords != null and right.texture != null and swords != right.texture, "三国纹章可加载并随目标切换")
+	_expect(left.get_index() < panel.find_child("ForecastPortraitLeft", true, false).get_index() and right.get_index() < panel.find_child("ForecastPortraitRight", true, false).get_index(), "两侧纹章都在立绘后方")
+	_check_troop_portraits(panel, attacker, low_def)
+	_check_cavalry_forecast(panel, attacker)
+	panel.free()
 	print("[diag] forecast low atkDmg=%d double=%s defDmg=%d defDouble=%s shown=%d remaining=%d | high atkDmg=%d shown=%d" % [
 		int(prev_low[&"atkDmg"]), str(prev_low[&"doubleAttack"]), int(prev_low[&"defDmg"]), str(prev_low[&"defenderDouble"]),
 		int((fc_low.get("defender", {}) as Dictionary).get("damage", -1)), int((fc_low.get("defender", {}) as Dictionary).get("remaining_hp", -1)),
@@ -1308,6 +1363,13 @@ func _test_forecast_authority() -> void:
 # ============================================================
 # ⑨ 星盘几何：非方形 graph 宽高下节点在界内、同层等像素半径、根节点在圆心
 # ============================================================
+func _star_member(roster: Array) -> String:
+	for u in roster:
+		if not SrpgCampaignAdapter.Stars.board(u).is_empty():
+			return str(u.id)
+	return ""
+
+
 func _test_skilltree_geometry(session: Node) -> void:
 	session.create_profile("星盘", AIDifficultyScript.DEFAULT)
 	var profile: Dictionary = session.get_profile()
@@ -1315,7 +1377,7 @@ func _test_skilltree_geometry(session: Node) -> void:
 	_expect(not roster.is_empty(), "星盘测试需要真实名册")
 	if roster.is_empty():
 		return
-	var unit_id := String((roster[0] as Dictionary).get("id", ""))
+	var unit_id := _star_member(roster)
 	var model: Dictionary = SrpgCampaignAdapter.skilltree_model(session, unit_id, "")
 	var nodes: Array = model.get("nodes", [])
 	_expect(nodes.size() == SrpgCampaignAdapter.SKILLTREE_BRANCHES.size() * SrpgCampaignAdapter.SKILLTREE_TIERS.size() + 1, "星盘应为三支×三层 + 根节点")
@@ -1323,7 +1385,7 @@ func _test_skilltree_geometry(session: Node) -> void:
 	for n: Variant in nodes:
 		if String((n as Dictionary).get("kind", "")) == "skill":
 			real_skills += 1
-	_expect(real_skills == ((roster[0] as Dictionary).get("skills", []) as Array).size(), "真实已学技能应全部映射为已解锁节点")
+	_expect(real_skills == 3 and not model.placeholder, "三条独立职业分支各含一个主动技能")
 	_expect(real_skills > 0 and (model.get("links", []) as Array).size() == SrpgCampaignAdapter.SKILLTREE_BRANCHES.size() * SrpgCampaignAdapter.SKILLTREE_TIERS.size(), "连线应为每支 根→层1→层2→层3")
 	for size_value: Vector2 in [Vector2(640, 300), Vector2(300, 640), Vector2(520, 520)]:
 		var graph: Control = SrpgSkillGraph.new()

@@ -35,6 +35,7 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	_check(town.cutscenes().size() == 2, "地图挂了两个剧场")
+	await _check_emotes(town)
 	await _check_council(town)
 	await _check_refugees(town)
 	_check(not await town.play_cutscene("missing"), "不存在的剧场返回 false")
@@ -46,6 +47,63 @@ func _run() -> void:
 	if _fails == 0:
 		print("TOWN_CUTSCENE_CONTRACT_OK")
 	quit(1 if _fails > 0 else 0)
+
+
+func _check_emotes(town: Node) -> void:
+	var overlay := CaptionsOverlay.new()
+	overlay.staged = true
+	town.add_child(overlay)
+	overlay.play({}, {"lines": []})
+	var line := {"handle": town.actor, "speaker": {}, "speaker_key": "hero",
+		"text": "走吧。", "line": -1, "emotion": "neutral"}
+	overlay.say(line)
+	await process_frame
+	var marker := overlay.get_node_or_null("SpeakerMarker") as Node2D
+	var dots := overlay.find_child("Speaking", true, false) as Sprite2D
+	_check(marker != null and marker.visible and dots != null, "普通台词显示头顶三点")
+	if dots != null:
+		_check(dots.get_rect().size == Vector2(64, 44) and dots.global_scale == Vector2.ONE, "发言气泡原尺寸")
+		var first := dots.frame
+		dots._process(1.0)
+		_check(dots.frame == (first + 10) % 30, "三点每秒播放十帧")
+		dots._process(2.0)
+		_check(dots.frame == first, "三秒后循环")
+	overlay._on_action("dialogue.advance", {})
+	_check(not is_instance_valid(marker), "推进台词清除发言标记")
+	line.handle = null
+	for key in ["narrator", "absent"]:
+		line.speaker_key = key
+		overlay.say(line)
+		_check(overlay.find_child("Speaking", true, false) == null, "旁白或缺席角色无发言标记")
+		overlay.cancel_line()
+	var kinds := ["alert", "question", "silence", "anger"]
+	for kind in kinds:
+		var sfx = root.get_node("Sfx")
+		var cue := StringName("emote_" + kind)
+		sfx._last_play_at.erase(cue)
+		overlay.say({"handle": town.actor, "speaker": {"name": "测试"}, "speaker_key": "hero",
+			"text": "…", "line": -1, "emotion": "neutral", "emote": kind})
+		await process_frame
+		var icon := overlay.get_node_or_null("SpeakerMarker") as Sprite2D
+		_check(icon != null and icon.visible and icon.position.y < town.board.camera.unproject_position(
+			town.actor.global_position + Vector3.UP * town.actor.get_head_y()).y, kind + " 显示在演员头顶")
+		_check(sfx._last_play_at.has(cue), kind + " 表情出现时播放音效")
+		sfx._last_play_at.erase(cue)
+		if icon != null:
+			var start := kinds.find(kind) * 54
+			_check(icon.texture != null and icon.get_rect().size == Vector2(72, 72)
+				and icon.frame == start, kind + " 从对应表情首帧开始")
+			icon._age = 0.25
+			icon._process(47.0 / 30.0)
+			_check(icon.frame == start + 7, kind + " 入场后播放浮动序列")
+			icon._process(0.0)
+			_check(icon.frame == start + 7, kind + " 循环不重复入场")
+		await process_frame
+		_check(not sfx._last_play_at.has(cue), kind + " 表情持续显示不重复播放")
+		overlay.cancel_line()
+		_check(not is_instance_valid(icon), "中断台词立即清除表情")
+	overlay.stop()
+	await process_frame
 
 
 func _check_council(town: Node) -> void:
@@ -72,7 +130,7 @@ func _check_council(town: Node) -> void:
 			box._view.emit_action("dialogue.advance", {})
 		var bubble: Node = town.get_node_or_null("CutsceneBubble")
 		if bubble != null and bubble.displayed and bubble.speaker == town._unit_sprites[envoy.id]:
-			saw_bubble = true
+			saw_bubble = bubble.get_node_or_null("Speaking") != null
 			var hero_sprite: UnitSprite3D = town.actor
 			var envoy_sprite: UnitSprite3D = town._unit_sprites[envoy.id]
 			bubble_faced = GridSystem.distance(hero.position, envoy.position) == 1 \

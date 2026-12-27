@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://ui/srpg/footer_button.gd" id="1_button"]
 
 [sub_resource type="StyleBoxFlat" id="keycap"]
-bg_color = Color(0.949, 0.914, 0.839, 1)
+bg_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 11
 corner_radius_top_right = 11
 corner_radius_bottom_right = 11

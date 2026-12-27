@@ -4,6 +4,7 @@ extends Node
 
 signal player_defeated(unit: Dictionary)
 
+const StarFx := preload("res://scripts/battle/star_skill_fx.gd")
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 
 var _unit_sprites: Dictionary
@@ -17,6 +18,7 @@ var _grid: GridSystem
 var _cell_to_screen: Callable
 var _pixel_library: Dictionary = {}
 var _skill_atlases: Dictionary = {}
+var _star_sounds: Dictionary = {}
 var _death_atlas: Dictionary = {}
 
 
@@ -71,6 +73,8 @@ func present_skill(caster: Dictionary, targets: Array, skill_id: StringName, cen
 			if atlas.get("ok", false):
 				event = event.duplicate()
 				event[&"pixel_fx"] = atlas
+				if atlas.has("script_fx") and impacts.size() > 1:
+					event.impacts = _script_impacts(impacts)
 		# 选格技能共享一次地图演出，自身技能也留在地图上。
 		if center.x >= 0:
 			event = event.duplicate()
@@ -89,6 +93,17 @@ func present_skill(caster: Dictionary, targets: Array, skill_id: StringName, cen
 	await _finish_attack_deaths(outcome.deaths, staged, options)
 	if is_inside_tree():
 		await present_rewards(caster, outcome, options)
+
+
+## 只在演出副本标记同一目标的第几次命中，范围技各目标独立计数。
+static func _script_impacts(impacts: Array) -> Array:
+	var strikes := {}
+	var parts := []
+	for hit: Dictionary in impacts:
+		var index := int(strikes.get(hit.target_id, 0))
+		parts.append(hit.merged({strike_index = index}, true))
+		strikes[hit.target_id] = index + 1
+	return parts
 
 
 func _refresh(unit: Dictionary) -> void:
@@ -148,6 +163,17 @@ func skill_atlas(skill_id: StringName) -> Dictionary:
 	var skill := SkillData.get_skill(skill_id)
 	if String(skill.get("effectId", "")).is_empty():
 		return {}
+	var scripted := StarFx.describe(skill)
+	if not scripted.is_empty():
+		var sound_id: String = scripted.sound_id
+		if not sound_id.is_empty():
+			if not _star_sounds.has(sound_id):
+				var audio = _effects().get(sound_id, {}).get("audio", {})
+				_star_sounds[sound_id] = PixelEffectLibrary.decode_audio(audio) if audio is Dictionary else null
+			scripted.audio = _star_sounds[sound_id]
+			scripted.audio_frame = scripted.events[0].frame
+		_skill_atlases[skill_id] = scripted
+		return scripted
 	var effect := PixelEffectLibrary.resolve_effect(skill, _effects())
 	if effect.is_empty():
 		return {}
@@ -238,15 +264,18 @@ func present_rewards(unit: Dictionary, outcome: Dictionary, options: Dictionary)
 	var info: Dictionary = outcome.get(&"exp", {})
 	var gold := BattleActionResolver.dropped_gold(outcome.deaths)
 	if not options.skip:
-		var origins: Array[Vector2] = []
+		for id in outcome.get("support_ids", []):
+			var sprite: UnitSprite3D = _unit_sprites.get(id)
+			if is_instance_valid(sprite):
+				sprite.play_support_heart(options.get("anim_speed", 1.0))
 		var items := {}
 		for victim: Dictionary in outcome.deaths:
-			if victim.get(&"gold_drop", 0) > 0:
-				origins.append(_cell_to_screen.call(victim.position.x, victim.position.y))
+			if victim.faction == &"enemy" and victim.get(&"gold_drop", 0) > 0:
+				_level_up.play_coin_drop(_cell_to_screen.bind(victim.position.x, victim.position.y), victim.gold_drop)
 			var drop: Dictionary = victim.get(&"item_drop", {})
 			if not drop.is_empty():
 				items[drop.id] = int(items.get(drop.id, 0)) + int(drop.count)
-		await _level_up.show_rewards(unit, info, gold, origins, items)
+		await _level_up.show_rewards(unit, info, gold, items)
 	await _present_level_up(unit, info, options)
 
 

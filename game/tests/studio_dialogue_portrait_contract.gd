@@ -270,15 +270,15 @@ func _group_c_view_textures() -> void:
 	_expect(view._left.texture == texture, "C1 left_texture 直通到左立绘槽")
 	_expect(view._right.texture == null, "C1 未声明右侧时右槽为空")
 	_expect(view._left.flip_h == false, "C2 自定义贴图默认不镜像")
+	var right_texture := ImageTexture.create_from_image(
+		Image.create(16, 16, false, Image.FORMAT_RGBA8))
+	var pair := {"left_texture": texture, "right_texture": right_texture, "active_side": "left"}
+	view.set_model(pair)
 	_expect(is_equal_approx(view._left.modulate.a, 1.0)
 		and is_equal_approx(view._right.modulate.a, 0.42), "C4 active_side=left 时左亮右暗")
 
-	var right_texture := ImageTexture.create_from_image(
-		Image.create(16, 16, false, Image.FORMAT_RGBA8))
-	view.set_model({
-		"chapter_title": "契约", "speaker": "守卫", "text": "台词",
-		"right_texture": right_texture, "active_side": "right",
-	})
+	pair.active_side = "right"
+	view.set_model(pair)
 	_expect(view._right.texture == right_texture, "C3 right_texture 直通到右立绘槽")
 	_expect(view._right.flip_h == false, "C3 自定义右贴图默认不镜像")
 	_expect(is_equal_approx(view._right.modulate.a, 1.0)
@@ -291,7 +291,7 @@ func _group_c_view_textures() -> void:
 	})
 	_expect(view._left.texture == Assets.portrait("elwin", true), "C5 内置名回退 Assets.portrait")
 	_expect(view._left.texture != null, "C5 内置立绘存在")
-	_expect(view._left.flip_h == Assets.should_flip("elwin", "left"), "C5 内置回退保持镜像语义")
+	_expect(view._left.flip_h == Assets.should_flip("elwin", "right"), "C5 单人内置头像按右侧头像框镜像")
 	view.queue_free()
 
 
@@ -328,7 +328,9 @@ func _group_d_overlay_flow() -> void:
 		_expect(not overlay2._view.model.has("left_texture"), "D2 无左立绘时 model 无 left_texture 键")
 		_expect(String(overlay2._view.model.get("active_side", "")) == "right",
 			"D2 仅右侧立绘 → active_side=right")
-		_expect(overlay2._view._speaker_row.alignment == BoxContainer.ALIGNMENT_END, "战前对话名牌右对齐")
+		_expect(overlay2._view._speaker_row.alignment == BoxContainer.ALIGNMENT_BEGIN
+			and overlay2._view._stage.get_node("Diamond").is_visible_in_tree()
+			and overlay2._view._right.texture == overlay2._view.model.right_texture, "战前单人头像显示在右侧框内，名牌靠左")
 		_expect(overlay2._view.history_lines[0].avatar == overlay2._view.model.right_texture, "右侧发言人的头像进入历史")
 		overlay2._view.emit_action("dialogue.skip")
 		await process_frame

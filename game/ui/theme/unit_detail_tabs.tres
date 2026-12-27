@@ -1,0 +1,53 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/unit_tab.svg" id="idle"]
+[ext_resource type="Texture2D" path="res://assets/ui/unit_tab_active.png" id="active"]
+
+[sub_resource type="StyleBoxTexture" id="idle"]
+texture = ExtResource("idle")
+expand_margin_left = -36.0
+expand_margin_right = -36.0
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+modulate_color = Color(1, 1, 1, 0.42)
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+texture = ExtResource("idle")
+expand_margin_left = -36.0
+expand_margin_right = -36.0
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+modulate_color = Color(1, 1, 1, 0.8)
+
+[sub_resource type="StyleBoxTexture" id="selected"]
+texture = ExtResource("active")
+expand_margin_left = -27.0
+expand_margin_right = -27.0
+expand_margin_top = 13.0
+expand_margin_bottom = 13.0
+modulate_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+draw_center = false
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+expand_margin_left = -40.0
+expand_margin_right = -40.0
+content_margin_bottom = 0.0
+
+[resource]
+SrpgTab/base_type = &"Button"
+SrpgTab/colors/font_color = Color(1, 1, 1, 1)
+SrpgTab/colors/font_focus_color = Color(1, 1, 1, 1)
+SrpgTab/colors/font_hover_color = Color(1, 1, 1, 1)
+SrpgTab/colors/font_pressed_color = Color(1, 1, 1, 1)
+SrpgTab/colors/font_outline_color = Color(0.05, 0.05, 0.05, 1)
+SrpgTab/constants/outline_size = 4
+SrpgTab/styles/normal = SubResource("idle")
+SrpgTab/styles/hover = SubResource("hover")
+SrpgTab/styles/pressed = SubResource("selected")
+SrpgTab/styles/hover_pressed = SubResource("selected")
+SrpgTab/styles/focus = SubResource("focus")
+SrpgTabActive/base_type = &"SrpgTab"
+SrpgTabActive/styles/normal = SubResource("selected")
+SrpgTabActive/styles/hover = SubResource("selected")

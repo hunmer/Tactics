@@ -162,7 +162,6 @@ mouse_filter = 2
 texture = ExtResource("gold")
 expand_mode = 1
 stretch_mode = 5
-self_modulate = Color(1, 0.78, 0.38, 1)
 
 [node name="Caption" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/Stats/Gold"]
 layout_mode = 2
@@ -173,7 +172,7 @@ text = "金币"
 [node name="GoldValue" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/Stats/Gold"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.72, 0.4, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 28
 text = "0"
 custom_minimum_size = Vector2(72, 0)
@@ -194,7 +193,7 @@ size_flags_horizontal = 3
 [node name="LootTitle" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.97, 0.81, 0.48, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "战利品"
 
@@ -207,7 +206,7 @@ gap = 4
 [node name="GrowthTitle" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.97, 0.81, 0.48, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "角色升级"
 
@@ -228,7 +227,7 @@ gap = 4
 
 [node name="ChapterTitle" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/ChapterCard/VBox/ContentSlot/Chapter"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.72, 0.4, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 28
 text = "章节完成"
 horizontal_alignment = 1

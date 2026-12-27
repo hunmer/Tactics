@@ -5,7 +5,7 @@ const Loader := preload("res://scripts/core/battlefield_loader.gd")
 const Player := preload("res://scripts/story/cutscene_player.gd")
 const Bindings := preload("res://scripts/story/story_bindings.gd")
 const PROJECT := "../game-archive/game_data/projects/" + Bindings.DEFAULT_PROJECT_ID
-const STAGES := ["ch01", "ch02", "ch03", "ch04", "ch05", "ch07", "ch09", "ch10", "ch12a"]
+const STAGES := ["ch01", "ch02", "ch03", "ch04", "ch05", "ch06", "ch07", "ch09", "ch10", "ch12a"]
 
 var failures := 0
 var staged := 0
@@ -17,9 +17,16 @@ var walked: Array[String] = []
 class Source:
 	extends Node
 	var document: Dictionary
+	var level: Dictionary = {}
 
 	func campaign_opening() -> Dictionary:
-		return {"chapters": [document]}
+		var stages := {}
+		for cut: Dictionary in level.get("cutscenes", []):
+			stages[cut.captions.scene] = {"level": level.id, "cutscene": cut.id}
+		return {"chapters": [document], "stages": stages}
+
+	func load_scene_map(id: String) -> Dictionary:
+		return Loader.load_battlefield_inline(level.duplicate(true)) if level.get("id") == id else {}
 
 
 func _initialize() -> void:
@@ -76,9 +83,23 @@ func _map(id: String, map_id: String) -> void:
 	var source := Source.new()
 	battle.add_child(source)
 	source.document = _read("story/captions/" + Bindings.load_bindings().bindings[id].captions_file)
+	if id == "ch06":
+		var folder := "maps/1f6a0c52-7b0e-4d0a-9c1e-5a3d00c0a106/"
+		source.level = _read(folder + "info.json").document
+		source.level.merge(_read(folder + "blocks.json"), true)
 	flow._session_override = source
 	flow.setup_captions(battle.chapter, "contract")
 	_check(flow.chapter_code() == id, id + " 章回绑定")
+	if id == "ch06":
+		await flow.turn_act(2)
+		_check(not flow.dialogue_active(), "内闸落下时等待玩家招降")
+		var hero: Dictionary = battle.chapter.playerUnits.front()
+		var options: Array = flow.talk.options(hero, battle.chapter.enemyUnits, 2)
+		_check(options.size() == 1, "第 2 回合能招降窃贼")
+		if not options.is_empty():
+			flow.talk.resolve(options[0], battle.grid)
+			await _vault(battle, 2, options[0].scene)
+		await _vault(battle, 5, "ch06_mid_vault_breach")
 	for scene: Dictionary in battle.chapter.get("cutscenes", []):
 		if scene.get("captions", {}).get("chapter") == id:
 			await _play(battle, scene)
@@ -86,9 +107,48 @@ func _map(id: String, map_id: String) -> void:
 	await process_frame
 
 
+func _vault(battle: Node, turn: int, id: String) -> void:
+	var flow: Node = battle._story_flow
+	var occupied: Array = battle.grid.cell_to_unit.duplicate(true)
+	var mode: int = battle.mode
+	var visible: bool = battle.battle_ui.visible
+	var focus: Vector3 = battle.board.camera.focus_position
+	if turn == 2:
+		flow.event_act(id)
+	else:
+		flow.turn_act(turn)
+	var overlay: Node = flow._active_act
+	_check(overlay != null and overlay.staged and overlay._scene.id == id and not battle.battle_ui.visible, id + " 战中切入")
+	if overlay == null:
+		return
+	var world := overlay.get_node_or_null("StoryStage/World") as SubViewport
+	_check(world != null and world.own_world_3d and world.get_child(0).is_staging(), id + " 独立舞台演出")
+	overlay._on_action("dialogue.skip", {})
+	for frame in 60:
+		await process_frame
+		if not flow.dialogue_active():
+			break
+	_check(not flow.dialogue_active() and battle.mode == mode and battle.battle_ui.visible == visible, id + " 跳过后恢复操作")
+	_check(occupied == battle.grid.cell_to_unit and focus == battle.board.camera.focus_position, id + " 战局与镜头不变")
+	flow.turn_act(turn)
+	_check(not flow.dialogue_active(), id + " 不重复触发")
+
+
 func _play(battle: Node, scene: Dictionary) -> void:
 	var flow: Node = battle._story_flow
 	var id: String = scene.captions.scene
+	var surrender := {}
+	if id == "ch07_mid_capture":
+		var options: Array = flow.talk.options(battle.chapter.playerUnits.front(), battle.chapter.enemyUnits, 1)
+		_check(options.size() == 1, "降将在场可劝降")
+		if not options.is_empty():
+			surrender = options[0]
+		# 此次未招降窃贼，核对副官替代与生擒镜头。
+		battle.chapter.playerUnits = battle.chapter.playerUnits.filter(func(u): return flow.talk.role(u) != "thief")
+	if id == "ch01_mid_old_friend":
+		# 银泪河的副官和旧友从敌方阶段入场，按实际波次补齐演员。
+		for unit in ReinforcementSpawner.spawn_due(battle.chapter, battle.grid, battle.turn, 6):
+			battle._sprites.spawn(unit)
 	var occupied: Array = battle.grid.cell_to_unit.duplicate(true)
 	var before := {}
 	for sprite: UnitSprite3D in battle._unit_sprites.values():
@@ -96,11 +156,20 @@ func _play(battle: Node, scene: Dictionary) -> void:
 	var mode: int = battle.mode
 	var visible: bool = battle.battle_ui.visible
 	var focus: Vector3 = battle.board.camera.focus_position
-	flow.event_act(id)
+	if id == "ch01_mid_old_friend":
+		flow.turn_act(7)
+	elif not surrender.is_empty():
+		flow.surrender_act(surrender.target)
+	else:
+		flow.event_act(id)
 	_check(flow.dialogue_active() and not battle.battle_ui.visible, id + " 未进入剧情")
 	if not flow.dialogue_active():
 		return
+	for sprite: UnitSprite3D in before:
+		_check(not sprite._hp_bar.visible, id + " 剧情中隐藏地图血条")
 	var overlay: Node = flow._active_act
+	if id == "ch07_mid_capture":
+		_check(overlay._scene.lines[0].text.contains("放下武器") and overlay._scene.lines[3].speaker == "adjutant", "交剑与缺席台词")
 	if id == "ch10_pre_choice":
 		overlay._on_action("dialogue.skip", {})
 		_check(not overlay.staged and overlay._view.model.get("choices", []).size() == 2,
@@ -123,6 +192,16 @@ func _play(battle: Node, scene: Dictionary) -> void:
 					moved = true
 			if player._box_open:
 				lines.append(overlay._index)
+				var said := Player.CutsceneScript.expand_say(scene, scene.steps[player.steps_done], player._captions)
+				var speaker := player._handles.get(said.actor_key) as UnitSprite3D
+				var dots := overlay.get_node_or_null("SpeakerMarker/Speaking") as Sprite2D
+				if speaker == null or said.speaker_key == "narrator":
+					_check(dots == null, id + " 无演员时不显示三点")
+				else:
+					_check(dots != null and dots.get_parent()._speaker == speaker, id + " 三点跟随 " + said.actor_key)
+				if speaker != null and speaker.visible:
+					_check(battle.board.camera.focus_position.is_equal_approx(speaker.global_position),
+						id + " 镜头居中发言人 " + said.actor_key)
 				overlay._on_action("dialogue.advance", {})
 			elif player._bubble_open:
 				lines.append(scene.steps[player.steps_done].line)
@@ -146,6 +225,7 @@ func _play(battle: Node, scene: Dictionary) -> void:
 	_check(not flow.dialogue_active() and battle.mode == mode and visible == battle.battle_ui.visible, id + " 模式还原")
 	_check(occupied == battle.grid.cell_to_unit and focus == battle.board.camera.focus_position, id + " 占格和镜头还原")
 	for sprite: UnitSprite3D in before:
+		_check(sprite._hp_bar.visible == (sprite.unit.hp > 0), id + " 剧情后恢复地图血条")
 		_check(before[sprite] == [sprite.unit.position, sprite.global_transform, sprite.visible], id + " 演员还原")
 	flow.event_act(id)
 	_check(not flow.dialogue_active(), id + " 不应重复播放")

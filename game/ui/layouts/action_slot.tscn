@@ -31,7 +31,6 @@ mouse_filter = 2
 color = Color(0.04, 0.03, 0.03, 0.72)
 
 [node name="Accent" type="TextureRect" parent="."]
-self_modulate = Color(0.93, 0.76, 0.39, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

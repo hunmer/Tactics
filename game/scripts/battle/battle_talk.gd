@@ -7,15 +7,31 @@ var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 var _chapter: Dictionary
 var _code: String
 var _seen: Dictionary
+var _rules := {}
 var _roles := {"帝国降将": "captive_general", "神权国圣座": "hierarch"}
 
 
-func setup(chapter: Dictionary, code: String) -> void:
+func setup(chapter: Dictionary, code: String, choices: Array = []) -> void:
 	_chapter = chapter
 	_code = code.trim_prefix("ch").to_lower()
 	_seen = chapter.get_or_add("battle_talk_seen", {})
 	for id in data.names:
 		_roles[data.names[id]] = id
+	_rules.clear()
+	for rule: Dictionary in data.recruit:
+		if not _matches(rule.chapters):
+			continue
+		if rule.has("require_choice") and rule.require_choice not in choices:
+			continue
+		if rule.has("exclude_choice") and rule.exclude_choice in choices:
+			continue
+		_rules[rule.target] = rule
+	# 守护灰母、护送伤员和等候接应的角色不主动攻击。
+	for target: Dictionary in chapter.get("enemyUnits", []):
+		target.erase("awaitingRecruit")
+		var key := role(target)
+		if _rules.has(key) and key != "captive_general":
+			target.awaitingRecruit = true
 
 
 func role(unit: Dictionary) -> String:
@@ -91,29 +107,31 @@ func fallen(unit: Dictionary) -> Array:
 	return entries
 
 
-func options(actor: Dictionary, allowed_convoy: bool) -> Array:
+## 标记、行动菜单与执行前复核共用同一套章节、分支及回合条件。
+func rule_for(target: Dictionary, turn_number: int) -> Dictionary:
+	if _rules.is_empty() or target.faction != &"enemy" or target.isDead:
+		return {}
+	var rule: Dictionary = _rules.get(role(target), {})
+	if turn_number < int(rule.get("from_turn", 1)):
+		return {}
+	return rule
+
+
+func options(actor: Dictionary, targets: Array, turn_number: int) -> Array:
 	var result := []
 	if actor.faction != &"player" or actor.isDead or actor.hasActed:
 		return result
-	for rule in data.recruit:
-		if role(actor) != rule.actor or not _matches(rule.chapters):
+	var speaker := role(actor)
+	for target: Dictionary in targets:
+		var rule := rule_for(target, turn_number)
+		if rule.is_empty() or rule.actor != speaker or target not in _chapter.enemyUnits:
 			continue
-		for target in _chapter.enemyUnits:
-			if target.isDead or role(target) != rule.target:
-				continue
-			var offset: Vector2i = target.position - actor.position
-			if absi(offset.x) + absi(offset.y) != 1:
-				continue
-			var success: bool = rule.target != "imperial_friend" or allowed_convoy
-			var lines: Array = rule.lines if success else [data.failure]
-			result.append({target = target, success = success, surrender = rule.target == "captive_general",
-				entries = _exchange(actor, target, lines, "交谈")})
+		result.append({target = target, surrender = rule.target == "captive_general",
+			scene = rule.get("scene", ""), entries = _exchange(actor, target, rule.lines, "招降")})
 	return result
 
 
 func resolve(option: Dictionary, grid: GridSystem) -> void:
-	if not option.success:
-		return
 	var target: Dictionary = option.target
 	if option.surrender:
 		# 与战败共用离场标志，避免发放击杀奖励或播放死亡演出。
@@ -124,7 +142,11 @@ func resolve(option: Dictionary, grid: GridSystem) -> void:
 	_chapter.enemyUnits.erase(target)
 	_chapter.playerUnits.append(target)
 	target.faction = &"player"
+	target.erase("awaitingRecruit")
+	target.erase("ai")
+	target.erase("gold_drop")
 	target.is_boss = false
+	target.recruited = true
 	target.storyGuest = true
 	target.hasActed = true
 	target.hasMoved = true

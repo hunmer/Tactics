@@ -107,7 +107,7 @@ static func decide(unit: Dictionary, grid: GridSystem, enemies: Array, pref: Dic
 			&"action": { &"type": &"normal", &"targets": [best[&"target"]] },
 		}
 
-	# novice 档不追击：无攻击目标时原地待命（与 EnemyAI fallback 的 pursue 语义一致）
+	# 与敌方 AI 共用追击配置。
 	if not AIDifficultyScoring.should_pursue(prof):
 		return { &"moveTarget": null, &"attackTarget": {}, &"action": { &"type": &"normal" } }
 

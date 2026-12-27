@@ -12,14 +12,14 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.698, 0.584, 0.376, 1)
+border_color = Color(0.62, 0.62, 0.62, 1)
 corner_radius_top_left = 9
 corner_radius_top_right = 9
 corner_radius_bottom_left = 9
 corner_radius_bottom_right = 9
 
 [sub_resource type="StyleBoxFlat" id="Selected"]
-bg_color = Color(1, 0.89, 0.627, 1)
+bg_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_left = 5
@@ -112,7 +112,7 @@ layout_mode = 2
 
 [node name="Clock" type="Label" parent="Rows/Row"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.89, 0.627, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 custom_minimum_size = Vector2(90, 0)
 text = "时间  12:00"
 
@@ -153,7 +153,7 @@ theme_override_constants/separation = 8
 [node name="Caption" type="Label" parent="Rows/Lantern/WeatherLevel"]
 layout_mode = 2
 custom_minimum_size = Vector2(88, 0)
-theme_override_colors/font_color = Color(1, 0.89, 0.627, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "迷雾 3 级"
 
 [node name="Slider" type="HSlider" parent="Rows/Lantern/WeatherLevel"]
@@ -173,7 +173,7 @@ layout_mode = 2
 
 [node name="Caption" type="Label" parent="Rows/Lantern"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.89, 0.627, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "夜间随身灯"
 
 [node name="Color" type="ColorPickerButton" parent="Rows/Lantern"]

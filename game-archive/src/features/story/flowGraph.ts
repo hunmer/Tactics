@@ -61,6 +61,7 @@ export interface FlowItemData extends Record<string, unknown> {
   title: string
   thumbnail?: string | null
   missing: boolean
+  onEdit?: () => void
   dimmed: boolean
   play?: { disabledReason: string | null; launching: boolean; onPlay: FlowGroupData["onPlay"] }
 }
@@ -182,6 +183,12 @@ export function buildFlowGroups(
   selectedBranches: Record<string, string>,
   onSelectBranch: FlowGroupData["onSelectBranch"],
   onDelete: FlowGroupData["onDelete"],
+  edit: {
+    chapter: (chapter: StoryChapter) => void
+    scene: (id: string) => void
+    map: (id: string) => void
+    video: (target: { flowId: string; nodeId: string; path: string }) => void
+  },
   play: {
     disabledReason: string | null
     launching: { flowId: string; nodeId?: string } | null
@@ -244,6 +251,11 @@ export function buildFlowGroups(
             ?? (node.kind === "video" ? video?.description?.trim() || video?.name || node.refId.split("/").at(-1) || node.refId : node.refId),
           thumbnail: map?.thumbnail,
           missing,
+          onEdit: chapter ? () => edit.chapter(chapter)
+            : scene ? () => edit.scene(node.refId)
+            : map ? () => edit.map(node.refId)
+            : node.kind === "video" ? () => edit.video({ flowId: flow.id, nodeId: node.id, path: node.refId })
+            : undefined,
           dimmed: !!route && !route.routeNodes.has(node.id),
           play: node.kind === "video" || node.kind === "scene" ? {
             disabledReason: play.disabledReason ?? (missing ? "此节点的来源不可用。"

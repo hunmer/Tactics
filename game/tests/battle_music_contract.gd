@@ -45,7 +45,7 @@ func _check_tracks() -> void:
 			var track := Player.story_track(scene.bgm)
 			_expect(not track.is_empty(), scene.id)
 			tracks[track] = true
-	_expect(scenes == 83, "应覆盖全部 83 幕，实际 %d" % scenes)
+	_expect(scenes == 84, "应覆盖全部 84 幕，实际 %d" % scenes)
 	for track in ["bgm_battle_player_adv", "bgm_battle_player_dis", "bgm_battle_enemy",
 			"bgm_battle_boss", "bgm_result_victory", "bgm_result_defeat"]:
 		tracks[track] = true

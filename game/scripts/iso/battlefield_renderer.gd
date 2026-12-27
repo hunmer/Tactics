@@ -101,6 +101,8 @@ var _buildings_by_origin := {}
 var _passage_cells := {}
 var _building_ground := {}
 var _model_origins := {}
+var _building_origins := {}
+var _battle_cursor := Vector2i(-1, -1)
 var _building_models := preload("res://scripts/iso/building_models.gd").new()
 var _camera_quadrant := 0
 var building_fade_enabled := true
@@ -138,6 +140,23 @@ func _exit_tree() -> void:
 		stream.shutdown()
 
 
+func set_battle_cursor(cell: Vector2i) -> void:
+	_battle_cursor = cell
+
+
+## 按实际占地查光标周围九格，多格建筑只淡化一次。
+func _cursor_buildings() -> Dictionary:
+	var nearby := {}
+	if not building_fade_enabled or grid == null or not grid.in_bounds(_battle_cursor.x, _battle_cursor.y):
+		return nearby
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			var cell := _battle_cursor + Vector2i(x, y)
+			if _building_origins.has(cell):
+				nearby[_building_origins[cell]] = true
+	return nearby
+
+
 ## 中立居民在建筑旁漫步时不触发淡化。
 func _process(delta: float) -> void:
 	if stream != null and grid != null and _terrain_3d != null:
@@ -152,9 +171,14 @@ func _process(delta: float) -> void:
 			if node.get_viewport() == get_viewport() and is_instance_valid(node.portrait):
 				targets.append(node.portrait)
 	var camera := _active_camera()
-	_building_occlusion.update(delta, _terrain_3d, camera, targets)
+	var nearby := _cursor_buildings()
+	_building_occlusion.update(delta, _terrain_3d, camera, targets, nearby)
 	if not _building_models.instances.is_empty():
-		_building_models.advance(delta, camera, targets, atmosphere)
+		var nearby_models := {}
+		for origin in nearby:
+			for entry: Dictionary in _buildings_by_origin[origin]:
+				nearby_models[entry.get("instance_id", "")] = true
+		_building_models.advance(delta, camera, targets, atmosphere, nearby_models)
 
 
 func _ensure_terrain_3d() -> void:
@@ -470,6 +494,7 @@ func _model_surface(cell: Vector2i, allow_water: bool) -> float:
 func set_building_visuals(entries: Array, refresh_existing := true) -> void:
 	_building_models.clear()
 	_model_origins.clear()
+	_building_origins.clear()
 	var affected := _passage_cells.duplicate()
 	for cell in _buildings_by_origin:
 		affected[cell] = true
@@ -505,8 +530,10 @@ func _append_building_visuals(entries: Array) -> void:
 				"rotation": new_entry.get("rotation", 0), "scale": new_entry.get("scale", 1.0),
 			}
 			for cell in BuildingLayout.occupied_cells(placement, {id: {"render": visual}}):
-				if not visual.get("bridge_deck", false) and not visual.get("water_surface", false) and not visual.has("alpha_shadow") and not visual.has("tree_root"):
-					_building_ground[cell] = true
+				if not visual.get("bridge_deck", false) and not visual.get("water_surface", false) and not visual.has("tree_root"):
+					_building_origins[cell] = origin
+					if not visual.has("alpha_shadow"):
+						_building_ground[cell] = true
 				if _building_models.mapping.has(new_entry.get("instance_id", "")):
 					_model_origins[cell] = origin
 	if _terrain_3d != null:
@@ -531,6 +558,7 @@ func _remove_stream_buildings(expired: Dictionary) -> void:
 		for cell in BuildingLayout.occupied_cells(placement, {entry.asset_id: {"render": entry.visual}}):
 			_building_ground.erase(cell)
 			_model_origins.erase(cell)
+			_building_origins.erase(cell)
 			_terrain_3d.set_modelled(cell, false)
 	_terrain_3d.set_building_ground(_building_ground)
 

@@ -18,13 +18,12 @@ async function buildServer(contentRoot) {
 	return { base: `http://127.0.0.1:${server.address().port}`, stop: () => new Promise(done => server.close(done)) }
 }
 
-test("目录端点返回五舞台与站位语义", async () => {
+test("目录端点返回全部舞台与站位语义", async () => {
 	const { base, stop } = await buildServer()
 	try {
 		const response = await fetch(`${base}/api/v1/stages/`)
 		const payload = await response.json()
 		assert.equal(response.status, 200)
-		assert.equal(payload.backdrops.length, 5)
 		assert.deepEqual(payload.backdrops.map(stage => stage.id), STAGE_BACKDROP_IDS)
 		const grove = payload.backdrops.find(stage => stage.id === "ancient_grove")
 		assert.deepEqual(grove.allyCells[0], [-3, 0])
@@ -80,7 +79,7 @@ test("缺图目录给 404 而不是 500；createApp 全链路可拉目录", asyn
 	try {
 		const response = await fetch(`http://127.0.0.1:${server.address().port}/api/v1/stages/`)
 		assert.equal(response.status, 200)
-		assert.equal((await response.json()).backdrops.length, 5)
+		assert.equal((await response.json()).backdrops.length, STAGE_BACKDROP_IDS.length)
 	} finally {
 		await new Promise(done => server.close(done))
 	}

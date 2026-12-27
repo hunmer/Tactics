@@ -239,8 +239,6 @@ func on_presentation_sound(cue: StringName) -> void:
 ## 演出 cue → Sfx cue 映射（胜利/失败/拾取/名牌/Boss 横幅）。
 func _cue_to_sfx(cue: StringName) -> StringName:
 	match cue:
-		&"victory", &"chapter_end":
-			return &"victory"
 		&"defeat":
 			return &"defeat"
 		&"loot":

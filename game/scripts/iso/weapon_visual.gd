@@ -106,6 +106,36 @@ func mounted_track(action: String) -> Dictionary:
 	return _mounted_tracks.get(action, {})
 
 
+# 六帧兵种图的前手握点，统一换算到向右的 64px 武器坐标。
+const ARCHER_GRIPS := {
+	"unit_crossbowman": [Vector2i(37, 49), Vector2i(30, 49), Vector2i(42, 47), Vector2i(56, 46), Vector2i(55, 46), Vector2i(54, 46)],
+	"unit_elf_archer": [Vector2i(39, 48), Vector2i(35, 48), Vector2i(44, 45), Vector2i(53, 45), Vector2i(52, 44), Vector2i(52, 44)],
+}
+var attack_facing := CharacterSheet.FOOT_ATTACK_FACING
+var bow_columns: Array[int] = []
+
+
+func bind_archer(asset: String) -> void:
+	if equipment.action != "bow_shoot" or not ARCHER_GRIPS.has(asset):
+		return
+	var crossbow := asset == "unit_crossbowman"
+	if crossbow:
+		attack_facing = CharacterSheet.Facing.LEFT
+	# 跳过弓弩手的跃起出拳，举弓、稳住前手、松弦后收弓。
+	bow_columns = [0, 0, 0, 2, 3, 3, 3, 3, 4, 5, 5, 5, 3, 2, 0, 0]
+	if crossbow:
+		bow_columns[3] = 0
+		bow_columns[13] = 0
+	var poses: Array = equipment.track.bakedFrames.duplicate(true)
+	for i in bow_columns.size():
+		var hand: Vector2i = ARCHER_GRIPS[asset][bow_columns[i]]
+		poses[i].x = hand.x
+		poses[i].y = hand.y
+		poses[i].rot = 0 if bow_columns[i] >= 3 else poses[i].rot
+	# 目录轨迹由所有单位共享，不能原地修改。
+	equipment.track = {"bakedFrames": poses, "archer": true}
+
+
 func setup(data: Dictionary, actor: Sprite3D) -> void:
 	equipment = data
 	impact = clampi(int(data.cue.get("frame", IMPACT.get(data.action, 6))), 1, 14)
@@ -138,7 +168,7 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 	var ride_track := mounted_track(action) if not action.is_empty() else {}
 	if attacking:
 		# 从角色还原屏幕朝向，握点轨迹和特效各按自己的原图判断镜像。
-		var source := CharacterSheet.MOUNT_ATTACK_FACING if mounted else CharacterSheet.FOOT_ATTACK_FACING
+		var source := CharacterSheet.MOUNT_ATTACK_FACING if mounted else attack_facing
 		var dx := -source if actor.flip_h else source
 		var track_facing := CharacterSheet.Facing.RIGHT if ride_track.is_empty() else CharacterSheet.Facing.LEFT
 		flip_h = CharacterSheet.needs_flip(dx, track_facing)
@@ -180,7 +210,7 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 		if idle == "back":
 			_cache[key] = ImageTexture.create_from_image(_back_layer(equipment, body, direction, not mount.is_empty()))
 		else:
-			_cache[key] = ImageTexture.create_from_image(render_layer(equipment, body, frame, attacking, grip, idle, use_far_hand))
+			_cache[key] = ImageTexture.create_from_image(render_layer(data, body, frame, attacking, grip, idle, use_far_hand))
 	texture = _cache[key]
 
 
@@ -233,6 +263,16 @@ static func idle_grip(look: String, back: bool, far: bool, frame: int) -> Vector
 	return point + Vector2(sway if not far and not back else 0, sway)
 
 
+# 帝国重骑的人马共用 64px 原帧。按未镜像的手位和枪尖角度定位，背面由披风遮挡。
+const CAVALRY_LANCE := {
+	"cavalry_idle_left": Vector3(29, 37, -48),
+	"cavalry_idle_se": Vector3(35, 38, 48),
+	"cavalry_idle_ne": Vector3(39, 34, 34),
+	"cavalry_idle_down": Vector3(25, 37, -20),
+	"cavalry_idle_up": Vector3(41, 35, 20),
+}
+
+
 ## Inverse nearest-neighbour sampling matches the editor's canvas transform.
 ## Mask only opaque actor pixels, so a glove never cuts a hole in empty space.
 static func render_layer(data: Dictionary, body: Image, frame: int, attacking: bool, grip := Vector2.ZERO, idle := "", use_far_hand := false) -> Image:
@@ -245,6 +285,10 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 		return layer
 	var pos := Vector2(tf.x, tf.y)
 	var factor := float(tf.scale)
+	if CAVALRY_LANCE.has(idle):
+		var hand: Vector3 = CAVALRY_LANCE[idle]
+		var placement := Transform2D(deg_to_rad(hand.z), Vector2.ONE * factor, 0, Vector2(hand.x, hand.y))
+		return _draw_weapon(layer, data, body, placement, idle == "cavalry_idle_up", {}, true)
 	var angle := float(tf.rot)
 	var behind: bool = tf.zOrder == "behind"
 	var tracked := not idle.is_empty()
@@ -287,7 +331,20 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 	if absf(factor) < 0.01:
 		return layer
 	var transform := Transform2D(deg_to_rad(angle), axes, 0, pos)
-	return _draw_weapon(layer, data, body, transform, behind, mask, not tracked and (not attacking or grip != Vector2.ZERO))
+	var archer := attacking and bool(data.track.get("archer", false))
+	if archer and frame >= 4 and frame < int(data.cue.get("frame", 8)):
+		# 扣箭时弓弦逐帧拉向脸侧，松弦帧交给飞行箭矢。
+		var hand := Vector2i(pos) + Vector2i(PAD, PAD)
+		var draw := mini(20, 11 + (frame - 4) * 3)
+		var nock := hand - Vector2i(draw, 2)
+		for tip_y in [1, data.image.get_height() - 2]:
+			var tip := Vector2i(transform * (Vector2(1, tip_y) - Vector2(data.pivot))) + Vector2i(PAD, PAD)
+			var steps := maxi(absi(tip.x - nock.x), absi(tip.y - nock.y))
+			for step in steps:
+				layer.set_pixelv(Vector2i(Vector2(nock).lerp(tip, float(step) / steps)), Color("b3a486"))
+		layer.fill_rect(Rect2i(nock, Vector2i(26, 1)), Color("d5b580"))
+		layer.fill_rect(Rect2i(nock + Vector2i(24, -1), Vector2i(2, 3)), Color("c5cbd0"))
+	return _draw_weapon(layer, data, body, transform, behind, mask, archer or (not tracked and (not attacking or grip != Vector2.ZERO)))
 
 
 # 方向 0 朝镜头，4 背向镜头。以武器中心贴背，避免长枪与短剑因握点不同而悬空。

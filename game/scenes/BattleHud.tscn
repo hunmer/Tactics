@@ -21,24 +21,24 @@ content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
 content_margin_bottom = 8.0
-bg_color = Color(0.105, 0.077, 0.06, 0.93)
+bg_color = Color(0.08, 0.08, 0.08, 0.93)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.78824, 0.63529, 0.15294, 1)
+border_color = Color(0.84, 0.84, 0.84, 1)
 
 [sub_resource type="StyleBoxFlat" id="Hover"]
 content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
 content_margin_bottom = 8.0
-bg_color = Color(0.105, 0.077, 0.06, 0.93)
+bg_color = Color(0.08, 0.08, 0.08, 0.93)
 border_width_left = 3
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.78824, 0.63529, 0.15294, 1)
+border_color = Color(0.84, 0.84, 0.84, 1)
 
 [sub_resource type="ShaderMaterial" id="Portrait"]
 shader = ExtResource("portrait")
@@ -66,15 +66,12 @@ mouse_filter = 1
 
 [node name="Background" type="Panel" parent="BattleTurnOrderBar"]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 128.0
 mouse_filter = 2
 theme_type_variation = &"SrpgDialogBg"
 
-[node name="PaperTrim" type="Control" parent="BattleTurnOrderBar"]
+[node name="PaperTrim" type="Control" parent="BattleTurnOrderBar/Background"]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -84,21 +81,22 @@ floral_opacity = 0.2
 shadow_depth = 22.0
 gold_corner = 24.0
 
-[node name="Selection" type="VBoxContainer" parent="BattleTurnOrderBar"]
+[node name="Selection" type="VBoxContainer" parent="BattleTurnOrderBar/Background"]
 layout_mode = 1
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 20.0
-offset_right = 120.0
+offset_left = 14.0
+offset_right = -14.0
 mouse_filter = 2
 alignment = 1
 
-[node name="Caption" type="Label" parent="BattleTurnOrderBar/Selection"]
+[node name="Caption" type="Label" parent="BattleTurnOrderBar/Background/Selection"]
 layout_mode = 2
 theme_type_variation = &"SrpgCaption"
 text = "行动顺序"
 horizontal_alignment = 1
 
-[node name="SelectedName" type="Label" parent="BattleTurnOrderBar/Selection"]
+[node name="SelectedName" type="Label" parent="BattleTurnOrderBar/Background/Selection"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
@@ -106,15 +104,26 @@ text = "未选择"
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
+[node name="RoundNumber" type="Label" parent="BattleTurnOrderBar/Background/Selection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "第 1 轮"
+horizontal_alignment = 1
+
+[node name="MapTime" type="Label" parent="BattleTurnOrderBar/Background/Selection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "--:--"
+horizontal_alignment = 1
+
 [node name="TurnScroll" type="ScrollContainer" parent="BattleTurnOrderBar"]
 unique_name_in_owner = true
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 128.0
-offset_top = 20.0
-offset_right = -20.0
-offset_bottom = -20.0
+offset_left = 136.0
 follow_focus = true
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 0
@@ -178,7 +187,7 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 8)
-self_modulate = Color(0.87, 0.69, 0.29, 0.9)
+self_modulate = Color(0.84, 0.84, 0.84, 0.9)
 mouse_filter = 2
 texture = ExtResource("divider")
 expand_mode = 1

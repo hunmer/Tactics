@@ -10,7 +10,7 @@ content_margin_right = 22.0
 content_margin_bottom = 10.0
 bg_color = Color(0.032, 0.04, 0.08, 0.94)
 border_width_top = 2
-border_color = Color(0.88, 0.72, 0.42, 1)
+border_color = Color(0.84, 0.84, 0.84, 1)
 
 [node name="ImmersiveStagePreview" type="SubViewportContainer"]
 anchors_preset = 15
@@ -44,7 +44,7 @@ theme_override_constants/separation = 12
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 0.88, 0.64, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 17
 text = "第 1 / 8 帧  ·  0 ms  ·  命中"
 autowrap_mode = 2

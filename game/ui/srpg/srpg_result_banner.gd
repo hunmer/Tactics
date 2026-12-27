@@ -4,7 +4,7 @@ extends HBoxContainer
 func show_outcome(outcome: String, title: String = "") -> void:
 	var emblem := "icon_flags.png"
 	var caption := "战斗结算"
-	var tint := Color("e8d7af")
+	var tint := Color.WHITE
 	match outcome:
 		"win", "victory":
 			emblem = "icon_trophy.png"

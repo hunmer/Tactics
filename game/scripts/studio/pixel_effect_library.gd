@@ -118,6 +118,18 @@ static func resolve_effect(skill: Dictionary, effects: Dictionary) -> Dictionary
 	return {}
 
 
+## 脚本特效可独立复用音轨，无需解码 PNG 或创建纹理。
+static func decode_audio(audio: Dictionary) -> AudioStream:
+	var encoded = audio.get("base64")
+	if not encoded is String or encoded.is_empty() or encoded.length() > 480 * 1024:
+		return null
+	var data := Marshalls.base64_to_raw(encoded)
+	match audio.get("format"):
+		"wav": return AudioStreamWAV.load_from_buffer(data)
+		"mp3": return AudioStreamMP3.load_from_buffer(data)
+	return null
+
+
 ## 特效描述符 → 可播放图集：{ok, error, texture, frame_width, frame_height,
 ## columns, frame_count, fps, pivot: Vector2i}。逐项校验声明字段（含边界），
 ## 再校验声明 atlas 上限（边/面积）；base64 长度先行拒绝，解码后校验 PNG 魔数，
@@ -211,10 +223,7 @@ static func build_atlas(effect: Dictionary) -> Dictionary:
 		audio_frame = _require_int(audio, "frame", 0, frame_count - 1)
 		if audio_frame < 0 or audio.base64.length() + b64.length() > 480 * 1024:
 			return _fail("音效帧或大小超限")
-		var data := Marshalls.base64_to_raw(audio.base64)
-		match audio.get("format"):
-			"wav": stream = AudioStreamWAV.load_from_buffer(data)
-			"mp3": stream = AudioStreamMP3.load_from_buffer(data)
+		stream = decode_audio(audio)
 		if stream == null:
 			return _fail("音效解码失败")
 	var params = effect.get("params", {})

@@ -50,7 +50,7 @@ static func normalize(name) -> StringName:
 ##   counter_weight    反击风险惩罚权重（novice=0 → 无视反击）
 ##   focus_wounded     残血集火权重（× 目标已损血量；0=不集火）
 ##   selection         候选选择策略：best（最高分）/ worst（最低分，简易呆滞）
-##   pursue            无行动候选时是否朝最近敌人移动（novice=原地待命）
+##   pursue            无行动候选时是否朝最近敌人移动
 ##   hit_weight / terrain_weight   预期命中率及自身防御地形的权重
 ##   mobile_skills    是否检查移动后可施放的技能
 static func profile(name) -> Dictionary:
@@ -59,7 +59,7 @@ static func profile(name) -> Dictionary:
 			return {
 				&"kill_bonus": 0, &"skill_kill_bonus": 0, &"item_kill_bonus": 0,
 				&"counter_weight": 0.0, &"focus_wounded": 0.0,
-				&"selection": &"worst", &"pursue": false,
+				&"selection": &"worst", &"pursue": true,
 				&"hit_weight": 0.0, &"terrain_weight": 0.0, &"mobile_skills": false,
 			}
 		HARD:

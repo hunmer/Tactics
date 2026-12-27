@@ -18,7 +18,7 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.7882353, 0.63529414, 0.15294118, 1)
+border_color = Color(0.84, 0.84, 0.84, 1)
 
 [node name="ModalLayout" type="Control"]
 layout_mode = 3
@@ -75,7 +75,7 @@ gap = 8
 
 [node name="ModalIcon" type="TextureRect" parent="ModalCenter/SrpgModalPanel/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
-self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 mouse_filter = 2
@@ -104,7 +104,7 @@ script = ExtResource("6_dkcje")
 skin = &"SrpgTab"
 
 [node name="Divider02" type="TextureRect" parent="ModalCenter/SrpgModalPanel/VBoxContainer"]
-self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 size_flags_horizontal = 3

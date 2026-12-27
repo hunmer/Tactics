@@ -11,6 +11,8 @@ const Ui = preload("res://ui/srpg/srpg_ui.gd")
 var nodes: Array = []
 var links: Array = []
 var selected_node_id: String = ""
+var _accent := Color.WHITE
+var _pulse: Tween
 var _entries: Dictionary = {}
 var _path: Dictionary = {}
 
@@ -24,6 +26,10 @@ func set_model(value: Dictionary) -> void:
 	nodes = value.get("nodes", [])
 	links = value.get("links", [])
 	selected_node_id = str(value.get("selected_node_id", ""))
+	_accent = value.get("tint", UIThemeScript.SRPG_BONE)
+	if _pulse:
+		_pulse.kill()
+	_pulse = null
 	Ui.clear_children(self)
 	_entries.clear()
 	for value_node: Variant in nodes:
@@ -49,8 +55,10 @@ func set_model(value: Dictionary) -> void:
 		var art := Ui.artwork("", Vector2.ZERO, Color.WHITE)
 		art.name = "Art"
 		art.texture = node_texture(node)
-		art.material = ShaderMaterial.new()
-		art.material.shader = Ui.PortraitShader
+		# 图集使用整张纹理的 UV，头像的圆形遮罩会误裁边缘格。
+		if not art.texture is AtlasTexture:
+			art.material = ShaderMaterial.new()
+			art.material.shader = Ui.PortraitShader
 		if state == "locked":
 			art.self_modulate = Color(UIThemeScript.SRPG_PARCHMENT, 0.55)
 		elif not node.get("icon_texture") and state == "unlocked":
@@ -63,8 +71,18 @@ func set_model(value: Dictionary) -> void:
 		var tint := UIThemeScript.SRPG_LEY_BLUE if state == "available" else UIThemeScript.SRPG_DARK_GOLD
 		if state == "locked":
 			tint = Color(UIThemeScript.SRPG_PARCHMENT, 0.35)
-		var halo := Ui.icon("ring_01.png", tint, 0)
+		if value.has("tint"):
+			if state == "available":
+				tint = Color("ffda73")
+			elif state == "unlocked":
+				tint = _accent
+		var halo := Ui.icon("ring_03.png" if node.get("kind") == "ultimate" else "ring_01.png", tint, 0)
 		button.add_child(Ui.full_rect(halo))
+		if state == "available" and value.has("tint"):
+			if not _pulse:
+				_pulse = create_tween().set_loops().set_parallel()
+			_pulse.tween_property(halo, "modulate:a", 0.45, 0.85)
+			_pulse.tween_property(halo, "modulate:a", 1.0, 0.85).set_delay(0.85)
 		if node_id == selected_node_id:
 			var selected_ring := Ui.icon("ring_03.png", Color("ffda73"), 0)
 			selected_ring.name = "Selection"
@@ -173,7 +191,7 @@ func _draw() -> void:
 		var color := Color(UIThemeScript.SRPG_PARCHMENT, 0.38)
 		var to_node: Dictionary = _entries[str(value.get("to", ""))]["node"]
 		if str(to_node.get("state", "locked")) == "unlocked":
-			color = UIThemeScript.SRPG_BONE
+			color = _accent
 		elif str(to_node.get("state", "locked")) == "available":
 			color = UIThemeScript.SRPG_LEY_BLUE
 		var highlighted := _path.has(str(value.get("from", ""))) and _path.has(str(value.get("to", "")))

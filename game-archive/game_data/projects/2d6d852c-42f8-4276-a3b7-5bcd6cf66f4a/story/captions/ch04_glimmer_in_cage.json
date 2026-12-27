@@ -188,6 +188,29 @@
           "text": "……好啊。反正留在这里也是死。先借你们的刀，杀光这群穿白袍的畜生。",
           "text_ja": "……いいわ。どうせ残っても死ぬだけ。あなたたちの剣を借りて、あの白衣のけだものを皆殺しにしてやる。",
           "voice_ja": "audio/voice/story_ja/ch04_mid_open_cage_05_elf.ogg"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "谷口的风吹动了她的头发。身后传来老人一声闷哼。两名白袍兵把[随军司祭]逼到了笼边，他还俯身护着个孩子。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "serious",
+          "text": "老头，拿你的杖，敲一下铁栏。",
+          "text_ja": "爺さん、その杖で一度、鉄格子を叩いて。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "sfx": "sfx_sword_clash",
+          "text": "铛！她循声回身，风刃贴着铁栏削断了两根枪杆。老人刚要道谢，她已经摸到下一扇笼门。"
+        },
+        {
+          "speaker": "elf",
+          "emotion": "serious",
+          "text": "还有几笼？一笼敲一下。我听得见。",
+          "text_ja": "檻はあといくつ？　一つずつ叩いて。聞こえるから。"
         }
       ]
     },
@@ -247,6 +270,18 @@
           "text": "刚才在营地里你救了司祭先生。神权国盯上了你，你一个人走不出东境。留下来吧，作为同伴，而不是筹码。",
           "text_ja": "さっき野営地で司祭様を助けてくれたね。神権国に狙われて、一人じゃ東の国境を抜けられない。残ってくれ。取引の駒じゃなく、仲間として。",
           "voice_ja": "audio/voice/story_ja/ch04_post_unmask_07_hero.ogg"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "sfx": "sfx_box_tap",
+          "text": "溪边响了一声轻叩。老人拿杖敲了敲自己的药箱，把身旁的干毯子往外挪了挪。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "sfx": "sfx_box_tap",
+          "text": "少女望了他半晌，捡起一颗小石子，在箱盖上也敲了一下。"
         },
         {
           "speaker": "elf",

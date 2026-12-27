@@ -192,6 +192,7 @@ export function App() {
         onExit={exitToOverview}
         onExitTo={completeGuardedNavigation}
         registerExitGuard={(guard) => { workspaceExitGuard.current = guard }}
+        onEditMap={(mapId) => navigate({ view: "maps", mapId })}
         onMapTitle={setMapTitle}
       />
     )

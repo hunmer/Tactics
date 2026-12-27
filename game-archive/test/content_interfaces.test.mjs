@@ -119,7 +119,15 @@ test("九场新增战役的剧情事件、增援、离队和分支目标均已�
       if (action.type === "story") assert.ok(action.act.startsWith(key + "_") && scenes.has(action.act))
     }
   }
-  assert.deepEqual(battleFor("ch06").recruits, [{ name: "黑市窃贼", when: "first_clear" }])
+  for (const [key, name] of Object.entries({ ch06: "黑市窃贼", ch07: "帝国降将", ch09: "烬民狂战士", ch11: "帝国旧友", ch12b: "年轻圣裁骑士" })) {
+    const battle = battleFor(key)
+    for (const group of [battle, ...Object.values(battle.difficultyUnits ?? {})]) {
+      assert.equal(group.enemyUnits.filter(unit => unit.name === name).length, 1, key)
+    }
+    assert.ok(!battle.initialRoster.some(unit => unit.name === name))
+    assert.ok(!battle.recruits?.some(rule => ["黑市窃贼", "烬民狂战士"].includes(rule.name)))
+  }
+  assert.ok(!battleFor("ch06").battle_events.some(e => e.action.act === "ch06_mid_thief_defects"))
   const rift = battleFor("ch11")
   assert.notDeepEqual(rift.victory.zone, rift.route_objectives.ch12b.victory.zone)
   for (const key of ["ch13a", "ch13b"]) assert.deepEqual(battleFor(key).absent, ["主角"])

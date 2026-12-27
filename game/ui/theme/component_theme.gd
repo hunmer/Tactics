@@ -99,7 +99,7 @@ const SRPG_FORECAST_BUST: int = 268
 const SRPG_ICON_SIZE: int = 20
 const SRPG_ICON_LARGE: int = 32
 const SRPG_NODE_SIZE: int = 56
-const SRPG_TURN_CARD_WIDTH: int = 60
+const SRPG_TURN_CARD_WIDTH: int = 80
 const SRPG_CORNER_SIZE: int = 64
 const SRPG_MINIMAP_CELL: int = 16
 const SRPG_SIDEBAR_WIDTH: int = 280
@@ -618,11 +618,11 @@ static func _define_srpg(theme: Theme) -> void:
 		_tab_stylebox(Color.TRANSPARENT, bone, 1),
 		UIThemeScript.flat_style(ink, Color(parchment, 0.18), 1, 0))
 	theme.set_stylebox("panel", SRPG_INTEL_TABS, UIThemeScript.flat_style(Color(ink, 0.8), Color(parchment, 0.18), 1, 0, SPACE_SM))
-	theme.set_color("font_selected_color", SRPG_INTEL_TABS, gold)
-	theme.set_color("font_unselected_color", SRPG_INTEL_TABS, parchment)
+	theme.set_color("font_selected_color", SRPG_INTEL_TABS, bone)
+	theme.set_color("font_unselected_color", SRPG_INTEL_TABS, Color(parchment, 0.72))
 	theme.set_color("font_hovered_color", SRPG_INTEL_TABS, bone)
-	theme.set_color("icon_selected_color", SRPG_INTEL_TABS, gold)
-	theme.set_color("icon_unselected_color", SRPG_INTEL_TABS, parchment)
+	theme.set_color("icon_selected_color", SRPG_INTEL_TABS, bone)
+	theme.set_color("icon_unselected_color", SRPG_INTEL_TABS, Color(parchment, 0.72))
 	theme.set_color("icon_hovered_color", SRPG_INTEL_TABS, bone)
 
 	var frames: Dictionary = {
@@ -653,7 +653,7 @@ static func _define_srpg(theme: Theme) -> void:
 		paper.texture = KRAFT_PAPER
 		paper.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
 		paper.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
-		paper.modulate_color = Color("574f54") if variation == SRPG_PANEL_BG else Color("413d45")
+		paper.modulate_color = Color("505050") if variation == SRPG_PANEL_BG else Color("3c3c3c")
 		theme.set_type_variation(variation, &"Panel")
 		theme.set_stylebox("panel", variation, paper)
 
@@ -747,13 +747,13 @@ static func _define_srpg(theme: Theme) -> void:
 	_define_srpg_node(theme, SRPG_NODE_LOCKED, Color(ink, 0.96), Color(parchment, 0.28), Color(parchment, 0.42))
 
 	var labels: Dictionary = {
-		SRPG_TEXT: [FONT_BODY, parchment],
-		SRPG_DIALOGUE_TEXT: [FONT_DIALOGUE, parchment],
+		SRPG_TEXT: [FONT_BODY, bone],
+		SRPG_DIALOGUE_TEXT: [FONT_DIALOGUE, bone],
 		SRPG_MUTED: [FONT_BODY, Color(parchment, 0.64)],
 		SRPG_CAPTION: [FONT_CAPTION, Color(parchment, 0.72)],
 		SRPG_TITLE: [FONT_TITLE, bone],
 		SRPG_DISPLAY: [FONT_DISPLAY, bone],
-		SRPG_GOLD: [FONT_BODY, gold],
+		SRPG_GOLD: [FONT_BODY, bone],
 		SRPG_BLUE: [FONT_BODY, blue],
 		SRPG_RED: [FONT_BODY, red],
 		SRPG_GREEN: [FONT_BODY, UIThemeScript.SRPG_EMERALD],

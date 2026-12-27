@@ -1962,7 +1962,7 @@
 					"NPC",
 					"非战斗"
 				],
-				"image": "npc_messenger_384x576.png",
+				"image": "npc_messenger_384x1024.png",
 				"animation": {
 					"frame_width": 64,
 					"frame_height": 64,
@@ -2098,6 +2098,72 @@
 								53
 							],
 							"fps": 2.8
+						},
+						"walk_se": {
+							"frames": [
+								72,
+								73,
+								74,
+								75,
+								76,
+								77
+							],
+							"fps": 7
+						},
+						"idle_se": {
+							"frames": [
+								84,
+								85,
+								86,
+								87
+							],
+							"fps": 2.8
+						},
+						"run_se": {
+							"frames": [
+								54,
+								55,
+								56,
+								57,
+								58,
+								59,
+								60,
+								61
+							],
+							"fps": 13
+						},
+						"walk_ne": {
+							"frames": [
+								78,
+								79,
+								80,
+								81,
+								82,
+								83
+							],
+							"fps": 7
+						},
+						"idle_ne": {
+							"frames": [
+								88,
+								89,
+								90,
+								91
+							],
+							"fps": 2.8
+						},
+						"run_ne": {
+							"frames": [
+								62,
+								63,
+								64,
+								65,
+								66,
+								67,
+								68,
+								69
+							],
+							"fps": 13
 						}
 					}
 				},
@@ -2109,10 +2175,10 @@
 					"pivot_space": "frame",
 					"scale": 1
 				},
-				"sha256": "2d95993df61816c9b00d6c068a513190edbe1f58718442d556b0b0f3661d1671",
-				"bytes": 15772,
+				"sha256": "32e03cc530633873b81b32062471cb9232c649ca65f460fd16eb8cd4ca902bd0",
+				"bytes": 72548,
 				"width": 384,
-				"height": 576,
+				"height": 1024,
 				"profile": {
 					"voices": {
 						"sample": {
@@ -2205,7 +2271,8 @@
 						}
 					]
 				},
-				"description": "棕色宽檐帽插白羽的信使，红色上衣配深色长裤。"
+				"description": "棕色宽檐帽插白羽的信使，红色上衣配深色长裤。",
+				"source_file": "content/characters/npc_messenger/sheet.webp"
 			},
 			"npc_nun": {
 				"id": "npc_nun",

@@ -50,6 +50,7 @@ func _check_source(path: String, must_have: Array, must_not_have: Array) -> void
 # 固定布局单独打开时必须可实例化，关键节点在入树及注入数据前就存在。
 func _check_layouts() -> void:
 	var battle_hud := preload("res://scenes/BattleHud.tscn").instantiate()
+	_expect(battle_hud.get_node_or_null("%RoundNumber") is Label and battle_hud.get_node_or_null("%MapTime") is Label, "行动顺序栏应预置轮数和地图时间")
 	var warning := battle_hud.get_node_or_null("%ReinforcementWarning") as Label
 	_expect(warning != null and not warning.visible, "战场应预置默认隐藏的增援警告")
 	battle_hud.free()
@@ -59,10 +60,12 @@ func _check_layouts() -> void:
 	var required := {
 		"title": "%StartButton", "prep": "%PrepLaunchButton", "prep_deployment": "Sidebar/Column/Confirm", "dialogue": "%DialogueAdvance",
 		"prep_equipment": "%PrepPickerClose", "prep_promotion": "%PromotionBranches",
-		"immersive_hud": "%SkillName", "studio": "%InstallProgress",
-		"battle_objectives": "%VictoryCondition", "battle_trade": "%Columns",
-		"unit_detail": "%UnitDetailStats", "tutorial": "%TutorialPanel",
-		"town_environment": "Rows/Row/fog",
+		"immersive_hud": "%SkillName", "critical_portrait": "Card/Fit/Bust", "studio": "%InstallProgress",
+		"level_up": "%LevelPortrait", "battle_objectives": "%VictoryCondition", "battle_trade": "%Columns",
+		"unit_detail": "%UnitDetailStats", "tutorial": "%TutorialPanel", "tutorial_tip": "%TipText",
+		"town_environment": "Rows/Row/fog", "hint_ribbon": "Face", "key_prompt": "%Key", "command_tag": "Art/Plate",
+		"item_panel": "Accent", "paper_border": "Accent",
+		"star_moon_portrait": "Portrait",
 		"town_letterbox": "Bottom", "town_tracker": "%Progress", "town_journal": "%Track", "town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
 	}
 	var directory := "res://ui/layouts/"
@@ -74,6 +77,9 @@ func _check_layouts() -> void:
 		if packed == null:
 			continue
 		var layout := packed.instantiate()
+		if file == "turn_card.tscn":
+			_expect(layout.get_node_or_null("Frame/Profession") is TextureRect
+				and layout.get_node_or_null("Window/Emblem") is TextureRect, "手牌应预置职业和国徽图层")
 		if file == "boss_card.tscn":
 			_expect(layout is CanvasLayer and layout.get_node_or_null("Panel") is PanelContainer, "首领卡片应在独立画布层显示面板")
 			for field in ["%Name", "%Title", "%Health"]:
@@ -81,8 +87,19 @@ func _check_layouts() -> void:
 		else:
 			_expect(layout is Control, file + " 根节点为 Control")
 		var key := file.get_basename()
+		if key == "prep":
+			_expect(layout.get_node_or_null("%PrepPortrait") is TextureRect
+				and layout.get_node_or_null("%PrepHpBar") is ProgressBar
+				and layout.get_node_or_null("%PrepMpBar") is ProgressBar, "整备预置角色头像与个人生命法力条")
+		if key == "town_shortcuts":
+			_expect(layout.get_node_or_null("LeftShortcuts/evolution") is Button, "营地预置角色进化入口")
+		if key == "dialogue":
+			var popup := layout.get_node_or_null("%ChoicePopup") as ScrollContainer
+			var choices := layout.get_node_or_null("%Choices") as VBoxContainer
+			_expect(popup != null and not popup.visible and choices != null and popup.is_ancestor_of(choices),
+				"对话选项应在默认隐藏的独立弹窗中纵向排列")
 		if key == "immersive_hud":
-			_expect(layout.has_node("%SkillPortrait"), "出招卡应预置发动者头像")
+			_expect(layout.has_node("%WeaponIcon"), "出招卡应预置武器图标")
 		if key == "town_environment":
 			for mode in ["clear", "rain", "snow", "fog", "sandstorm"]:
 				_expect(layout.has_node("Rows/Row/" + mode), "漫步面板应预置天气按钮 " + mode)
@@ -100,7 +117,7 @@ func _check_skill_card() -> void:
 	var hud = preload("res://ui/layouts/immersive_hud.tscn").instantiate()
 	root.add_child(hud)
 	var banner: Control = hud.get_node("SkillBanner")
-	var portrait: Control = hud.get_node("%SkillPortrait")
+	var icon: Control = hud.get_node("%WeaponIcon")
 	for enemy in [false, true]:
 		hud._from_right = enemy
 		hud.announce({"impacts": [{}], "skill_name": "暴风雪"})
@@ -108,15 +125,44 @@ func _check_skill_card() -> void:
 		var rect := banner.get_global_rect()
 		_expect(rect.position.x >= 0 and rect.end.x <= hud.size.x and not rect.has_point(hud.size * 0.5),
 			"出招卡停在屏幕内且避开交战中心")
-		_expect((rect.get_center().x > hud.size.x / 2) == enemy and (portrait.position.x > banner.size.x / 2) == enemy,
-			"出招卡与头像均靠近发动者一侧")
+		_expect((rect.get_center().x > hud.size.x / 2) == enemy and (icon.position.x > banner.size.x / 2) == enemy,
+			"出招卡与武器图标均靠近发动者一侧")
 		hud.finish_announcement()
 		hud._title_tween.custom_step(0.7)
 		_expect(not banner.visible, "出招卡应自动退场")
 	hud.free()
 
 
+func _check_button_list_wrap() -> void:
+	var list := VBoxContainer.new()
+	root.add_child(list)
+	for i in 6:
+		list.add_child(Button.new())
+	list.get_child(0).disabled = true
+	list.get_child(4).hide()
+	list.get_child(5).focus_mode = Control.FOCUS_NONE
+	var first := list.get_child(1) as Button
+	for index in [3, 2]:
+		first.grab_focus()
+		var event := InputEventKey.new()
+		event.keycode = KEY_UP
+		event.pressed = true
+		root.push_input(event, true)
+		event.pressed = false
+		root.push_input(event, true)
+		_expect(root.gui_get_focus_owner() == list.get_child(index), "竖列首项按 ↑ 应聚焦当前最后一个可用按钮")
+		event.keycode = KEY_DOWN
+		event.pressed = true
+		root.push_input(event, true)
+		event.pressed = false
+		root.push_input(event, true)
+		_expect(root.gui_get_focus_owner() == first, "竖列末项按 ↓ 应聚焦首个可用按钮")
+		list.get_child(index).disabled = true
+	list.free()
+
+
 func _run() -> void:
+	_check_button_list_wrap()
 	_check_skill_card()
 	_check_layouts()
 	# ---- 1. UITheme ----
@@ -289,6 +335,7 @@ func _run() -> void:
 func _check_circle_centers(samples: Node) -> void:
 	var count := 0
 	var portraits := 0
+	var has_star_moon := false
 	for card in samples.get_children():
 		var head := card.preview.get_node_or_null("Portrait") as TextureRect
 		if head != null:
@@ -299,6 +346,13 @@ func _check_circle_centers(samples: Node) -> void:
 			_expect(head.get_rect().get_center().is_equal_approx(ring.size * 0.5)
 				and head.size.x > 0 and head.size.x < ring.size.x, "头像缩放后与光环同心")
 			_expect(head.self_modulate == Color.WHITE, "光环换色不影响头像")
+			if ring.scene_file_path == "res://ui/layouts/star_moon_portrait.tscn":
+				has_star_moon = true
+				_expect(ring.texture.resource_path == "res://assets/ui/portrait_frames/star_moon_c1.png"
+					and ring.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "C1 星月绳结使用等比边框")
+				_expect(head.size.is_equal_approx(ring.size * 0.76), "头像贴合 C1 内圈")
+				var frame := ring.texture.get_image()
+				_expect(frame.get_pixel(512, 512).a == 0 and frame.get_pixel(0, 0).a == 0, "C1 中心和外角透明")
 		var circle := card.preview as SrpgMagicCircle
 		if circle == null:
 			continue
@@ -310,17 +364,139 @@ func _check_circle_centers(samples: Node) -> void:
 		var actual := circle.get_transform() * center
 		circle.rotation = angle
 		_expect(actual.is_equal_approx(expected), "%s 旋转后中心应为 %s，实际 %s" % [circle.texture.resource_path.get_file(), expected, actual])
-	_expect(portraits == 3, "三种节点光环头像")
+	_expect(portraits == 1 and has_star_moon, "画廊头像只保留 C1 星月绳结")
 	_expect(count == 4, "检查四个旋转法阵")
+
+
+func _check_command_tags(gallery: Control, samples: Control) -> void:
+	_expect(samples.get_child_count() == 8 and gallery.get_node("%TagColors").is_visible_in_tree(), "指令牌两组共八种，显示分层配色")
+	var glyphs := {}
+	for card in samples.get_children():
+		var tag := card.preview as SrpgCommandTag
+		var art := tag.get_node("Art") as Control
+		var plate := art.get_node("Plate") as TextureRect
+		var glyph := art.get_node("Symbol") as TextureRect
+		var word := art.get_node("Caption") as Label
+		var key_label := art.get_node("Key") as Label
+		_expect(word.visible and word.text == SrpgCommandTag.CAPTIONS[tag.preset] and word.get_theme_font("font") is SystemFont, "指令牌使用系统字体 " + word.text)
+		_expect(word.get_theme_font("font").get_string_size(word.text, HORIZONTAL_ALIGNMENT_LEFT, -1, word.get_theme_font_size("font_size")).x <= word.size.x, "预设文案完整显示 " + word.text)
+		_expect(art.size == plate.texture.get_size() and art.scale.x == art.scale.y and art.scale.x > 0, "指令牌按原图比例缩放")
+		_expect((art.position + art.size * art.scale / 2).is_equal_approx(tag.size / 2) and art.position.x >= -0.01 and art.position.y >= -0.01, "指令牌完整居中")
+		_expect(plate.texture.get_image().get_pixel(0, 0).a == 0, "底板去底")
+		if tag.preset < 4:
+			_expect(key_label.visible and key_label.text == ["A", "B", "Y", "X"][tag.preset] and key_label.get_theme_font("font") is SystemFont and not glyph.visible, "系统字体绘制按键字母")
+		else:
+			glyphs[glyph.texture.resource_path] = true
+			_expect(glyph.visible and not key_label.visible and glyph.size == glyph.texture.get_size() and glyph.texture.get_image().detect_alpha() == Image.ALPHA_BLEND, "功能图标保持原生尺寸与透明边缘")
+	_expect(glyphs.size() == 4, "四张独立功能图标")
+	var first := samples.get_child(0).preview as SrpgCommandTag
+	var probe := preload("res://ui/layouts/command_tag.tscn").instantiate() as SrpgCommandTag
+	root.add_child(probe)
+	probe.custom_icon = samples.get_child(4).preview.get_node("Art/Symbol").texture
+	_expect(probe.get_node("Art/Symbol").visible and not probe.get_node("Art/Key").visible, "自定义图标替代按键字母")
+	probe.preset = 7
+	probe.caption = "查看地图"
+	_expect(probe.get_node("Art/Caption").text == "查看地图", "自定义文案即时更新")
+	var canvas := probe.get_node("Art") as Control
+	var symbol := probe.get_node("Art/Symbol") as TextureRect
+	_expect(symbol.texture == probe.custom_icon and symbol.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "替换的图标保持比例")
+	for bounds: Vector2 in [Vector2(800, 90), Vector2(320, 200)]:
+		probe.size = bounds
+		var ratio := minf(bounds.x / 1082.0, bounds.y / 257.0)
+		_expect(canvas.scale.is_equal_approx(Vector2.ONE * ratio) and (canvas.position * 2 + canvas.size * ratio).is_equal_approx(bounds), "宽窄容器等比居中 " + str(bounds))
+	probe.free()
+	for key: String in ["TagInset", "TagPlate", "TagIcon", "TagText"]:
+		var picker := gallery.get_node("%" + key) as ColorPickerButton
+		picker.color = {"TagInset": Color.BLUE, "TagPlate": Color.AQUA, "TagIcon": Color.RED, "TagText": Color.BLACK}[key]
+		picker.color_changed.emit(picker.color)
+	_expect(first.get_node("Art/Inset").self_modulate == Color.BLUE and first.get_node("Art/Plate").self_modulate == Color.AQUA
+		and first.get_node("Art/Key").self_modulate == Color.RED and first.get_node("Art/Caption").self_modulate == Color.BLACK, "四个图层独立调色")
+	gallery.get_node("%TagChinese").button_pressed = true
+	var label := first.get_node("Art/Caption") as Label
+	_expect(label.visible and label.text == "确认" and label.self_modulate == Color.BLACK, "切换中文保留文字颜色")
+	first.pressed.emit()
+	_expect(gallery.get_node("%Status").text.contains("确认"), "指令牌点击反馈")
+	gallery.get_node("%Reset").pressed.emit()
+	_expect(first.inset_color == SrpgCommandTag.DEFAULT_INSET and first.icon_color == Color.WHITE and first.plate_color == Color.WHITE
+		and first.text_color == SrpgCommandTag.DEFAULT_INK and label.visible and label.text == "Confirm", "重置指令牌")
+
+
+func _check_item_panels(gallery: Control, samples: Control) -> void:
+	var shape := gallery.get_node("%PanelShape") as OptionButton
+	var panels := samples.get_children().filter(func(card): return card.preview.scene_file_path == "res://ui/layouts/item_panel.tscn")
+	_expect(panels.size() == 2 and shape.is_visible_in_tree(), "纸张装饰展示 A2 和 B3 及比例选择")
+	if panels.size() != 2:
+		return
+	var paper := samples.get_child(0).preview as SrpgFrame
+	var paper_size := paper.size
+	var files := ["silverleaf_a2.png", "laurel_b3.png"]
+	for i in panels.size():
+		var panel := panels[i].preview as Control
+		var accent := panel.get_node("Accent") as Panel
+		var style := accent.get_theme_stylebox("panel") as StyleBoxTexture
+		_expect(style != null and style.texture.resource_path.get_file() == files[i], "底板匹配所选素材")
+		if style == null:
+			continue
+		var image := style.texture.get_image()
+		_expect(image.get_size() == Vector2i(404, 184), "九宫格按四分之一尺寸导入")
+		var region := Rect2i(style.region_rect)
+		for x in [region.position.x, region.end.x - 1]:
+			for y in [region.position.y, region.end.y - 1]:
+				_expect(image.get_pixel(x, y).v > 0.6, "九宫格取图排除黑边")
+		_expect(style.get_minimum_size().x < 320 and style.get_minimum_size().y < 144, "最小预览保留可伸缩中段")
+	for index in [1, 2]:
+		shape.select(index)
+		shape.item_selected.emit(index)
+		await process_frame
+		await process_frame
+		var extent := Vector2(560, 180) if index == 1 else Vector2(400, 312)
+		_expect(paper.size == paper_size, "切换底板比例不影响纸面装饰")
+		for card in panels:
+			var accent := card.preview.get_node("Accent") as Panel
+			_expect(accent.size == extent and accent.scale == Vector2.ONE, "底板改变宽高，角花保持原比例")
+	gallery.get_node("%TintChoice").select(3)
+	gallery._apply_variants()
+	var first := panels[0].preview.get_node("Accent") as Panel
+	_expect(first.self_modulate == gallery.TINTS[3], "底板可换色")
+	gallery._reset_variants()
+	_expect(shape.selected == 0 and first.self_modulate == Color.WHITE, "底板重置比例和色调")
+
+
+func _check_paper_borders(gallery: Control, samples: Control) -> void:
+	var borders := samples.get_children().filter(func(card): return card.preview.scene_file_path == "res://ui/layouts/paper_border.tscn")
+	_expect(borders.size() == 3, "纸张装饰包含三款花纹线")
+	if borders.size() != 3:
+		return
+	var files := ["lattice_a2.png", "vine_b2.png", "braid_c2.png"]
+	var shape := gallery.get_node("%PanelShape") as OptionButton
+	gallery.get_node("%BackgroundChoice").select(3)
+	gallery.get_node("%TintChoice").select(3)
+	for index in [0, 1]:
+		shape.select(index)
+		shape.item_selected.emit(index)
+		await process_frame
+		await process_frame
+		for i in borders.size():
+			var border := borders[i].preview as ColorRect
+			var art := border.get_node("Accent") as TextureRect
+			_expect(art.texture.resource_path.get_file() == files[i], "平铺纹样 " + files[i])
+			_expect(border.size == Vector2(400 if index == 0 else 560, 48) and border.clip_contents, "花纹线按宽度裁切")
+			_expect(art.stretch_mode == TextureRect.STRETCH_TILE and art.scale.x == art.scale.y
+				and is_equal_approx(art.texture.get_height() * art.scale.y, 48.0), "花纹线加宽时保持高度和比例")
+			_expect(art.position.x <= 0 and is_equal_approx(2 * art.position.x + art.size.x * art.scale.x, border.size.x), "花纹线对称铺满")
+			_expect(border.color.a == 0 and art.self_modulate == gallery.TINTS[3], "透明底保留花纹和独立色调")
+	gallery._reset_variants()
+	var first := borders[0].preview as ColorRect
+	_expect(first.color == Color.WHITE and first.get_node("Accent").self_modulate == first.ink_color, "花纹线重置底色和墨色")
 
 
 func _check_game_ui_gallery() -> void:
 	var gallery := preload("res://scenes/test/gameuicomponentgallery.tscn").instantiate()
 	var tabs := gallery.get_node("%Tabs") as TabContainer
 	var toggle := gallery.get_node("%DisableSamples") as Button
-	_expect(tabs.get_tab_count() == 9, "游戏 UI 画廊预置九个分类")
+	_expect(tabs.get_tab_count() == 10, "游戏 UI 画廊预置十个分类")
 	root.add_child(gallery)
-	for page: String in ["按钮", "面板", "图标", "分隔与装饰", "星盘与法阵", "纸张装饰", "技能与物品", "资源与状态"]:
+	for page: String in ["按钮", "面板", "图标", "分隔与装饰", "星盘与法阵", "纸张装饰", "技能与物品", "资源与状态", "指令牌"]:
 		var samples := tabs.get_node(page + "/Samples") as HFlowContainer
 		_expect(samples.get_child_count() > 0, page + "包含实际组件")
 		for card in samples.get_children():
@@ -332,6 +508,13 @@ func _check_game_ui_gallery() -> void:
 		var style := heading.get_theme_stylebox("normal") as StyleBoxTexture
 		var fade := (style.texture as GradientTexture2D).gradient
 		_expect(fade.sample(0).a > 0.9 and fade.sample(1).a == 0, "标题栏从左向右淡出")
+	var ribbon := tabs.get_node("分隔与装饰/Samples").get_child(1).preview as Label
+	_expect(ribbon.scene_file_path == "res://ui/layouts/hint_ribbon.tscn" and ribbon.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER, "画廊展示居中折带提示栏")
+	var folds := ribbon.get_node("Accent") as NinePatchRect
+	var face := ribbon.get_node("Face") as NinePatchRect
+	var original_tint := folds.self_modulate
+	var surface := face.texture.get_image()
+	_expect(surface.get_pixel(160, 28).a == 1 and surface.get_pixel(56, 28).a > 0.9 and surface.get_pixel(80, 28).a < 0.8, "白色中段、星饰和透明渐变")
 	var buttons := tabs.get_node("按钮").find_children("*", "Button", true, false)
 	_expect(not buttons.is_empty(), "画廊包含示例按钮")
 	var sfx := root.get_node("Sfx")
@@ -386,12 +569,32 @@ func _check_game_ui_gallery() -> void:
 			_expect(sheet.get_node("%Identity").text.contains("单位资料") and sheet.get_node("%TerrainName").text.contains("森林"), "双栏卡片展示多标题和地形")
 			for tab in sheet.get_node("%Categories").get_children():
 				tab.pressed.emit()
+				_expect(tab.text == ["技能", "装备", "背包"][tab.get_index()], "详情页签只显示名称 " + tab.text)
 				var page := sheet.get_node("%Pages").get_child(tab.get_index()) as Control
 				_expect(profile.is_visible_in_tree() and page.is_visible_in_tree() and page.get_child_count() > 0, "画廊卡片切换 " + tab.text)
+				for button: SrpgButton in sheet.get_node("%Categories").get_children():
+					var skin := button.get_theme_stylebox("normal") as StyleBoxTexture
+					var selected := button == tab
+					var asset := "unit_tab_active.png" if selected else "unit_tab.svg"
+					_expect(not button.paper_enabled and skin != null and skin.texture.resource_path.ends_with(asset), "详情页签菱形底纹 " + button.text)
+					if skin != null:
+						var extent := button.size + Vector2(skin.expand_margin_left + skin.expand_margin_right, skin.expand_margin_top + skin.expand_margin_bottom)
+						_expect(extent == Vector2.ONE * (74 if selected else 56), "详情页签菱形等比显示 " + str(extent))
+						if selected:
+							var material := button.material as ShaderMaterial
+							_expect(skin.modulate_color == Color.WHITE and material != null and material.shader == preload("res://ui/srpg/unit_tab.gdshader"), "选中底纹使用白色遮罩材质")
+							var art := skin.texture.get_image()
+							var center := art.get_pixelv(art.get_size() / 2)
+							_expect(center.a * center.b > 0 and center.a * center.b < 0.5 and art.get_pixel(0, 0).a == 0, "选中底纹中心半透明，边角留空")
 			gallery._reset_variants()
 			_expect(sheet.get_node("%UnitSkillsCard").visible, "重置双栏卡片恢复技能页")
 		if scroll.name == "星盘与法阵":
 			_check_circle_centers(scroll.get_node("Samples"))
+		if scroll.name == "指令牌":
+			_check_command_tags(gallery, scroll.get_node("Samples"))
+		if scroll.name == "纸张装饰":
+			await _check_item_panels(gallery, scroll.get_node("Samples"))
+			await _check_paper_borders(gallery, scroll.get_node("Samples"))
 		_expect(scroll.size.y > 0 and scroll.get_child(0).size.x <= scroll.size.x, "画廊分类宽度适配 " + scroll.name)
 	tabs.current_tab = 0
 	await process_frame
@@ -413,8 +616,12 @@ func _check_game_ui_gallery() -> void:
 	var button: SrpgButton = tabs.get_node("按钮/Samples").get_child(0).preview
 	var frame: SrpgFrame = tabs.get_node("面板/Samples").get_child(0).preview
 	var icon: SrpgArtwork = tabs.get_node("图标/Samples").get_child(0).preview
+	var prompt: HBoxContainer = tabs.get_node("图标/Samples").get_child(-1).preview
+	var cap := prompt.get_node("Accent") as TextureRect
+	var caption := prompt.get_node("%Caption") as Label
+	_expect(prompt.get_node("%Key").text == "X" and caption.text == "详情", "画廊展示 X 详情按键提示")
 	var status := tabs.get_node("星盘与法阵/Samples").get_child(0).preview.get_node("Status") as SrpgPortraitStatus
-	_expect(status.selected and status.hp_ratio == 1.0, "首个头像默认选中且满血")
+	_expect(not status.selected and status.hp_ratio < 0, "C1 默认隐藏选中环和血环")
 	var circle: SrpgMagicCircle = tabs.get_node("星盘与法阵/Samples").get_child(-1).preview
 	var slots := tabs.get_node("技能与物品/Samples")
 	var skill: SrpgActionSlot = slots.get_child(0).preview
@@ -436,7 +643,7 @@ func _check_game_ui_gallery() -> void:
 	preset.item_selected.emit(2)
 	_expect(skill.disabled and item.disabled and objective.get_node("Detail").text == "已完成", "后期预设完成目标")
 	var paper_cards := tabs.get_node("纸张装饰/Samples")
-	_expect(paper_cards.get_child_count() == 6, "三种组合与三种单层纸面")
+	_expect(paper_cards.get_child_count() == 11, "三种组合、三种单层纸面、两款底板与三款花纹线")
 	var decorated: SrpgFrame = paper_cards.get_child(0).preview
 	var decor: SrpgPaperDecor = decorated.get_node("PaperDecor")
 	_expect(decor.visible and not decorated.get_node("Border").visible, "纸面装饰替换原边框")
@@ -453,7 +660,7 @@ func _check_game_ui_gallery() -> void:
 	var original := button.get_theme_stylebox("normal") as StyleBoxTexture
 	var original_color := original.modulate_color
 	var choices := {"ScaleChoice": 3, "TintChoice": 3, "OpacityChoice": 2, "AlignChoice": 3,
-		"BackgroundChoice": 3, "MirrorChoice": 3, "MotionChoice": 4, "FactionChoice": 3, "HealthChoice": 4, "SelectedChoice": 2, "FloralChoice": 1, "GoldChoice": 4, "ShadowChoice": 3}
+		"BackgroundChoice": 3, "MirrorChoice": 3, "MotionChoice": 4, "FactionChoice": 3, "HealthChoice": 4, "SelectedChoice": 1, "FloralChoice": 1, "GoldChoice": 4, "ShadowChoice": 3}
 	for key: String in choices:
 		var option := gallery.get_node("%" + key) as OptionButton
 		option.select(choices[key])
@@ -463,6 +670,11 @@ func _check_game_ui_gallery() -> void:
 	await process_frame
 	_expect(icon.custom_minimum_size == Vector2(72, 72) and icon.flip_h and icon.flip_v, "图标缩放和翻转")
 	_expect(icon.modulate.a == 0.5 and icon.self_modulate == UIThemeScript.SRPG_LEY_BLUE, "透明度与色调独立")
+	tabs.current_tab = tabs.get_node("图标").get_index()
+	await process_frame
+	await process_frame
+	_expect(cap.self_modulate == UIThemeScript.SRPG_LEY_BLUE and caption.self_modulate == Color.WHITE, "按键提示只给键帽换色")
+	_expect(cap.size == Vector2(90, 63) and caption.position.x == cap.size.x and caption.size.y == cap.size.y, "放大按键提示时尖头等比且标签对齐 " + str(cap.size))
 	_expect(button.alignment == HORIZONTAL_ALIGNMENT_RIGHT, "按钮文字对齐")
 	tabs.current_tab = 0
 	await process_frame
@@ -476,20 +688,27 @@ func _check_game_ui_gallery() -> void:
 	_expect(button.get_theme_stylebox("normal") != original and original.modulate_color == original_color, "换色隔离共享主题")
 	_expect(frame.get_node("Background").theme_type_variation == &"SrpgClearBg", "切换面板透明底")
 	_expect(decor.size == decorated.size and decor.size.x > 320, "放大后纸面装饰覆盖整个面板")
+	tabs.current_tab = tabs.get_node("分隔与装饰").get_index()
+	await process_frame
+	await process_frame
+	_expect(folds.self_modulate == UIThemeScript.SRPG_LEY_BLUE and face.self_modulate == Color.WHITE, "折带换色保留白色底面")
+	for layer: NinePatchRect in [folds, face]:
+		_expect(layer.size == Vector2(912, 52) and layer.patch_margin_left == layer.patch_margin_right and layer.patch_margin_left >= 68, "加宽折带时保留两端比例 " + str(layer.size))
 	# 隐藏页的容器延迟排版，显示法阵页后再验证旋转中心。
 	tabs.current_tab = tabs.get_node("星盘与法阵").get_index()
 	await process_frame
 	await process_frame
 	_check_circle_centers(tabs.get_node("星盘与法阵/Samples"))
-	_expect(not status.selected and status.hp_ratio == 0.25
-		and status.faction_color == UnitSprite3D.FACTION_COLOR.enemy, "敌方四分之一血量，关闭选中环")
+	_expect(status.selected and status.hp_ratio == 0.25
+		and status.faction_color == UnitSprite3D.FACTION_COLOR.enemy, "C1 敌方四分之一血量，显示选中环")
 	_expect(not circle.clockwise and circle.seconds_per_turn == 12.0 and circle.pivot_offset == circle.size / 2, "法阵转速、方向和轴心")
 	_expect(decor.floral_opacity == 0 and decor.gold_corner == 48 and is_equal_approx(decor.shadow_opacity, 0.6), "独立设置纸面三层")
 	_expect(gallery.get_node("%Reset").pressed.is_connected(gallery._reset_variants), "重置接线")
 	gallery._reset_variants()
+	_expect(folds.self_modulate == original_tint and ribbon.custom_minimum_size.x == 608, "重置折带颜色和宽度")
 	_expect(not skill.disabled and not item.disabled and meter.get_node("Body/Bar").value == 72
 		and objective.get_node("Detail").text == "1 / 3", "恢复战斗数据")
-	_expect(status.selected and status.hp_ratio == 1.0 and status.faction_color == UnitSprite3D.FACTION_COLOR.player, "重置头像状态")
+	_expect(not status.selected and status.hp_ratio < 0 and status.faction_color == Color.WHITE, "重置 C1 头像状态")
 	_expect(is_equal_approx(decor.floral_opacity, 0.45) and decor.gold_corner == 32 and is_equal_approx(decor.shadow_opacity, 0.65), "恢复纸面预设")
 	decorated.set_paper_decor(false)
 	_expect(not decor.visible and decorated.get_node("Border").visible, "恢复主题边框")

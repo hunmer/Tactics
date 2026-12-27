@@ -59,7 +59,7 @@ func setup(id: String, start: Vector2i, renderer: BattlefieldRenderer, reserved:
 	hframes = 8 if strip else 3
 	vframes = 1 if hframes == 8 else 3
 	pixel_size = 0.012 if id == "frog" or _fish or id == "bird" else 0.019
-	offset.y = 4 if _fish else (10 if id == "frog" else 12)
+	offset.y = 4 if _fish else 12
 	_set_sheet(_idle, _idle_normal)
 	position = _point(cell)
 	_wait = _rng.randf_range(0.2, 1.8)
@@ -68,6 +68,9 @@ func setup(id: String, start: Vector2i, renderer: BattlefieldRenderer, reserved:
 
 func _set_sheet(sheet: Texture2D, normal: Texture2D) -> void:
 	texture = sheet
+	# 青蛙待机和跳跃的帧高不同，着地时脚底都在帧底边。
+	if species == "frog":
+		offset.y = sheet.get_height() * 0.5 / vframes
 	_material.set_shader_parameter("albedo", sheet)
 	_material.set_shader_parameter("normals", normal)
 
@@ -178,7 +181,9 @@ func _process(delta: float) -> void:
 	var to := _point(target)
 	var camera := get_viewport().get_camera_3d()
 	if camera:
-		flip_h = (to - from).dot(camera.global_basis.x) > 0
+		var screen_dx := (to - from).dot(camera.global_basis.x)
+		# 鸽子原图朝右，向屏幕左侧移动时才需要翻转。
+		flip_h = screen_dx < 0.0 if species == "bird" else screen_dx > 0.0
 		_material.set_shader_parameter("flipped", flip_h)
 	position = from.lerp(to, t)
 	if species in ["frog", "rabbit"]:

@@ -148,7 +148,9 @@ func _check_campaign() -> void:
 		return main._town.chapter.id == &"inn" and not main._loading_town)
 	var inn = main._town
 	_check(inn.chapter.id == &"inn", "走到门口后切到目标地图")
-	_check(not inn._sunlight.sun.visible and not inn.renderer.atmosphere.visible, "冒险室内不显示日光和天气")
+	inn.set_lighting_cycle_progress(0.0)
+	_check(not inn._sunlight.sun.is_visible_in_tree() and not inn._sunlight.moon.is_visible_in_tree()
+		and not inn.renderer.atmosphere.visible, "冒险室内不显示日光、月光和天气")
 	var spot: Vector2i = Iso.world_to_grid(inn.actor.global_position)
 	_check(inn.hero.position == Vector2i(3, 1) and spot == Vector2i(3, 1), "主角与立绘都落在到达格")
 	_check(inn.grid.unit_at(0, 1).is_empty(), "地图自带的主角位置已空出")
@@ -182,8 +184,9 @@ func _check_preview() -> void:
 	await process_frame
 
 
-func _until(done: Callable, frames := 1500) -> void:
-	for i in frames:
+func _until(done: Callable) -> void:
+	var deadline := Time.get_ticks_msec() + 5000
+	while Time.get_ticks_msec() < deadline:
 		if done.call():
 			return
 		await process_frame

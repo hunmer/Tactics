@@ -4,6 +4,7 @@
 	"revision": 4,
 	"updatedAt": "2026-12-26T02:41:01.374Z",
 	"document": {
+		"backdrop": "wind_eroded_valley",
 		"mapId": "57c5b657-72a1-4508-b9ab-a8260d5459e1",
 		"weather": "clear",
 		"time_of_day": 17,

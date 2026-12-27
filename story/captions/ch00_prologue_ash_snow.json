@@ -73,7 +73,7 @@
         {
           "speaker": "young_priest",
           "emotion": "shock",
-          "text": "不对……师兄，你看阵眼边缘！源脉的共鸣在反噬！「灵语残卷」根本没有回应祈祷，它在排斥——！"
+          "text": "师兄，快看阵眼边上！源脉在倒流！「灵语残卷」……它在抵抗我们的祈祷！"
         },
         {
           "speaker": "young_hierarch",
@@ -98,7 +98,7 @@
         {
           "speaker": "elf_chieftain",
           "emotion": "angry",
-          "text": "疯子！四卷根本不是给凡人用来屠戮异己的兵器！你们强行扭曲灵语之律，会把整片大陆拖进死地！"
+          "text": "疯子！你们拿四卷来杀人，还敢强改灵语之律？整片大陆都得给你们陪葬！"
         },
         {
           "speaker": "former_hierarch",
@@ -114,7 +114,7 @@
         {
           "speaker": "former_hierarch",
           "emotion": "panic",
-          "text": "不——！！还我圣卷！！"
+          "text": "不！把圣卷还给我！"
         },
         {
           "speaker": "narrator",
@@ -139,7 +139,7 @@
         {
           "speaker": "young_priest",
           "emotion": "sad",
-          "text": "……全死了。信徒、俘虏、圣座……全都变成了石头。神没有降临，降下的只有诅咒。那些灰雾还在往外爬……我们到底释放了什么怪物？！"
+          "text": "……全死了。信徒，俘虏，连圣座也成了石头。神没来。来的是诅咒。师兄，灰雾还在往外爬……我们到底放出了什么？"
         },
         {
           "speaker": "young_hierarch",
@@ -159,7 +159,7 @@
         {
           "speaker": "young_hierarch",
           "emotion": "serious",
-          "text": "……你要去哪儿？"
+          "text": "……师弟，你要去哪儿？"
         },
         {
           "speaker": "young_priest",

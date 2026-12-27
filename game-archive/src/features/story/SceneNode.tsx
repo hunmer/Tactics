@@ -1,5 +1,5 @@
 // SceneNode.tsx — 画布幕节点组件：泳道配色卡片（章节徽章 / 标题 / 触发器与台词选项
-// 统计），四向连线锚点（上入下出 = 幕次顺序，左入右出 = 派生与自定义连线），hover
+// 统计），四向连线锚点（上入下出 = 幕次顺序，左入右出 = 派生与自定义连线），
 // 右上角铅笔触发 onEdit 编辑幕信息（nodrag 防拖拽）。节点数据见 flowGraph.ts。
 import { Handle, Position, type NodeProps } from "@xyflow/react"
 import { Pencil } from "lucide-react"
@@ -12,7 +12,7 @@ export function SceneNode({ data, id, selected }: NodeProps<SceneNodeType>) {
   return (
     <div
       className={cn(
-        "group relative w-56 rounded-xl border-2 bg-white px-3 py-2 shadow-sm dark:bg-slate-900",
+        "relative w-56 rounded-xl border-2 bg-white px-3 py-2 shadow-sm dark:bg-slate-900",
         lane.border,
         selected && "shadow-md ring-2 ring-indigo-400/60",
       )}
@@ -46,7 +46,8 @@ export function SceneNode({ data, id, selected }: NodeProps<SceneNodeType>) {
           type="button"
           title="编辑幕信息"
           aria-label="编辑幕信息"
-          className="nodrag absolute -right-2.5 -top-2.5 flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 opacity-0 shadow-sm transition-opacity hover:text-indigo-600 focus-visible:opacity-100 group-hover:opacity-100 dark:border-white/[0.08] dark:bg-slate-800 dark:text-slate-400 dark:hover:text-indigo-300"
+          className="nodrag nopan absolute -right-2.5 -top-2.5 flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-sm hover:text-indigo-600 dark:border-white/[0.08] dark:bg-slate-800 dark:text-slate-400 dark:hover:text-indigo-300"
+          onDoubleClick={(event) => event.stopPropagation()}
           onClick={(event) => {
             event.stopPropagation()
             data.onEdit?.(id)

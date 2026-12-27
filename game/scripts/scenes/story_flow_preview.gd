@@ -14,6 +14,7 @@ signal scene_finished(chapter_id: String, scene_id: String)
 signal choice_made(chapter_id: String, choice_id: String)
 
 var embedded := false
+var party_names: Array = []
 var prepare_group: Callable
 var save_step: Callable
 ## (stage: Dictionary) -> chapter。战役由主界面补齐资源并读取舞台地图，独立预览的文档已内嵌。
@@ -192,7 +193,10 @@ func _play(id: String) -> void:
 	var captions: Dictionary = result["captions"]
 	var options := _flow.next_for(id)
 	_dialogue.staged = _stage != null
-	_dialogue.play(captions, captions["scenes"][0], "结束" if options.is_empty() and _group_options.is_empty() else "继续", {
+	var scene: Dictionary = captions.scenes[0]
+	if embedded and not party_names.is_empty():
+		scene = StoryCaptions.for_party(scene, party_names)
+	_dialogue.play(captions, scene, "结束" if options.is_empty() and _group_options.is_empty() else "继续", {
 		"choices": options if options.size() > 1 else [],
 		"start_line": 0 if embedded else int(_payload.get("startLine", 0)),
 	})

@@ -318,6 +318,7 @@ func _assert_sequenced(watcher: StageWatcher, label: String) -> Dictionary:
 
 func _test_approach() -> void:
 	var stage = load("res://scenes/ImmersiveStage.tscn").instantiate()
+	stage.size = Vector2i(1280, 720)
 	root.add_child(stage)
 	stage._ensure_nodes()
 	var strikes := []
@@ -327,6 +328,7 @@ func _test_approach() -> void:
 		unit.classId = &"swordsman"
 		unit.characterId = &"hero"
 		unit.stats = {&"hp": unit.hp}
+	units.p1.weapon.id = &"steelSword"
 	units.e1.buffs = [{stat = "poison", turns = 2, value = -1}]
 	stage.strike_scheduled.connect(func(event):
 		var hud: Control = stage._hud
@@ -335,11 +337,25 @@ func _test_approach() -> void:
 			and hud.get_node("%SkillName").text == ["普通攻击", "反击", "追击"][strikes.size()],
 			"语音及跑位前应从发动者一侧开始滑入本次行动卡"))
 	stage._anim.phase_started.connect(func(phase, event):
+		if phase == &"windup":
+			_expect(stage._critical_portrait.visible == (event.attacker_id == &"e1"),
+				"暴击立绘应在起手时入场")
+			_expect(is_instance_valid(stage._critical_aura) == (event.attacker_id == &"e1"),
+				"只有暴击反击起手时显示气焰，普通攻击和追击不应继承")
+			_expect(stage._charge_sound.playing == (event.attacker_id == &"e1"),
+				"只有暴击反击播放蓄力音效")
+			if event.attacker_id == &"e1":
+				var aura: Sprite3D = stage._critical_aura
+				_expect(is_instance_valid(aura) and aura.get_parent() == stage._sprites.e1,
+					"右侧暴击反击应在反击者身上蓄力")
 		if phase == &"hitstop":
 			pauses.append([event.attacker_id, event.hitstop, event.boss_defeated])
 		if phase != &"strike":
 			return
+		_expect(stage._critical_portrait.visible == (event.attacker_id == &"e1"),
+			"反击暴击才显示立绘，普通攻击和追击不应继承")
 		var actor = stage._sprites[event.attacker_id]
+		_expect(stage._critical_aura == null, "出手时气焰应已播完")
 		var target = stage._sprites[event.primary_target_id]
 		var hud: Control = stage._hud
 		var left: TextureRect = hud.get_node("Left/Portrait")
@@ -350,13 +366,16 @@ func _test_approach() -> void:
 			and hud.get_node("Right/Name").text == "e1", "反击不换边，追击替换我方角色")
 		_expect(hud.get_node("Right/Status").text.contains("中毒"), "显示目标状态")
 		var banner: Control = hud.get_node("SkillBanner")
-		var from_right: bool = event.attacker_id == &"e1"
-		var face: TextureRect = hud.get_node("%SkillPortrait")
+		for face in [left, right]:
+			var crop := face.texture as AtlasTexture
+			_expect(crop != null and crop.region.position.y == 0 and crop.region.size.x == crop.region.size.y,
+				"竖版头像应保留头顶并裁成方形")
+		var icon: TextureRect = hud.get_node("%WeaponIcon")
+		var expected_id: StringName = [&"02", &"05", &"03"][strikes.size()]
 		_expect(banner.visible and hud.get_global_rect().encloses(banner.get_global_rect())
-			and face.texture == (right.texture if from_right else left.texture)
-			and face.flip_h == (right.flip_h if from_right else left.flip_h)
+			and icon.texture == EquipmentIcons.get_texture(expected_id)
 			and hud.get_node("%SkillName").text == ["普通攻击", "反击", "追击"][strikes.size()],
-			"出招卡应从发动者一侧滑入并显示头像及行动名")
+			"出招卡应从发动者一侧滑入并显示武器图标及行动名")
 		strikes.append(event.anim)
 		_expect(actor.get_pose() == &"attack", "出手时应进入攻击姿态")
 		if event.anim == &"slash":
@@ -367,6 +386,8 @@ func _test_approach() -> void:
 			_expect(actor.uses_bow() and actor.global_position.is_equal_approx(slot),
 				"弓箭反击应在原站位拉弓"))
 	stage.impact_presented.connect(func(hit):
+		if hit.get("critical", false):
+			_check_critical_portrait(stage, hit.source_id, true)
 		var card := "Left" if hit.target_id == &"p1" else "Right"
 		_expect(stage._hud.get_node(card + "/Health").value == hit.hp_after
 			and stage._hud.get_node(card + "/Hp").text.contains("%d/" % hit.hp_after),
@@ -384,6 +405,172 @@ func _test_approach() -> void:
 	_expect(is_zero_approx(stage._camera.h_offset) and is_zero_approx(stage._camera.v_offset)
 		and stage._anim.hit_feedback.get_child_count() == 0, "演出结束清除伤害数字并恢复镜头")
 	_expect(strikes == [&"slash", &"projectile:arrow", &"slash"], "应覆盖近战、远程反击和近战追击")
+	stage.queue_free()
+
+
+func _test_skill_view() -> void:
+	var stage: ImmersiveStage = load("res://scenes/ImmersiveStage.tscn").instantiate()
+	stage.size = Vector2i(1280, 720)
+	root.add_child(stage)
+	var units := _fixture_units()
+	for unit in units.values():
+		unit.classId = &"mage"
+		unit.characterId = &"hero"
+		unit.stats = {&"hp": unit.hp}
+	var event := _fixture_event()
+	event.kind = &"skill"
+	event.anim = &"projectile:fire"
+	event.impacts.resize(1)
+	event.double_attack = false
+	units.p1.weapon.type = &"anima"
+	for skip in [false, true]:
+		if skip:
+			event.attacker_id = &"e1"
+			event.primary_target_id = &"p1"
+			event.impacts[0] = _impact("e1", "p1", true, 5, 30, 25)
+		stage.present_units(event, units)
+		await stage.strike_scheduled
+		var camera := stage._camera
+		var normal := camera.size
+		var origin := camera.global_position
+		var caster: UnitSprite3D = stage._sprites[event.attacker_id]
+		var pose := caster.global_transform
+		var fov := camera.fov
+		var background := stage._backdrop.transform
+		var bars := stage._letterbox
+		await process_frame
+		stage._shot_tween.custom_step(0.60)
+		var center := caster.global_position + camera.global_basis.y * caster.visible_body_height() * 0.5
+		var screen := camera.unproject_position(center) / Vector2(stage.size)
+		_expect(caster.global_transform.is_equal_approx(pose) and is_equal_approx(camera.fov, fov)
+			and camera.global_position.distance_to(center) < origin.distance_to(center) * 0.6,
+			"特写应由摄像机推进，人物位置、大小和镜头视角保持不变")
+		_expect(absf(screen.x - (0.64 if skip else 0.36)) < 0.02 and absf(screen.y - 0.5) < 0.02
+			and stage._backdrop.scale.x > 1.5 and not stage._backdrop.offset.is_zero_approx(),
+			"特写保留施法者所在侧，背景随摄像机同步移动放大")
+		_expect(bars.visible and bars.size == Vector2(stage.size) and is_equal_approx(bars.get_node("Top").anchor_bottom, 0.16)
+			and is_equal_approx(bars.get_node("Bottom").anchor_top, 0.84), "上下黑条应与剧情模式等高")
+		_expect(not stage._hud.visible and not caster._hp_bar.visible and not caster.get_node("StatusBadges").visible
+			and stage._anim.hit_feedback.visible, "特写隐藏头像、血条和状态，保留伤害层")
+		if skip:
+			stage.request_skip()
+			_expect(not bars.visible and is_equal_approx(camera.size, normal) and camera.global_position.is_equal_approx(origin),
+				"特写中跳过应立即还原镜头和黑条")
+		else:
+			await stage.impact_presented
+			_check_skill_damage(stage, 10)
+			_expect(is_equal_approx(camera.size, normal) and camera.global_position.is_equal_approx(origin)
+				and bars.visible and not stage._hud.visible, "命中前应拉回常规镜头且更新血量不应重新显示 HUD")
+			await process_frame
+			await process_frame
+			_expect(Vector2(camera.h_offset, camera.v_offset).length() > 0.0, "回到常规镜头后应轻微震动")
+		_expect(stage._backdrop.transform.is_equal_approx(background), "拉回或跳过后应还原背景")
+		await stage.presentation_finished
+		_expect(not bars.visible and not stage._anim.cinematic and stage._anim.hit_feedback.visible
+			and caster._hp_bar.visible and (skip or stage._hud.visible)
+			and is_zero_approx(camera.h_offset) and is_zero_approx(camera.v_offset), "观赏模式退出应恢复界面并停止震动")
+		await process_frame  # presentation_finished 发出后舞台才回收本场代理。
+	stage.queue_free()
+
+
+func _check_skill_damage(stage: ImmersiveStage, amount: int) -> void:
+	var feedback := stage._anim.hit_feedback
+	_expect(feedback.get_child_count() == 1, "技能命中应只生成一次伤害数字")
+	var number := feedback.get_child(0) as Label
+	_expect(number.is_visible_in_tree() and number.text == "-%d" % amount
+		and number.get_global_rect().position.y > stage._letterbox.get_node("Top").get_rect().end.y,
+		"技能伤害数字应在黑条下方可见")
+
+
+func _check_critical_portrait(stage: ImmersiveStage, source: StringName, right: bool) -> void:
+	var overlay := stage._critical_portrait
+	var bust: TextureRect = overlay.get_node("Card/Fit/Bust")
+	var path: String = SrpgBattleAdapter.portrait_for(stage._stage_units[source], true).portrait
+	var rect := bust.get_global_rect()
+	_expect(overlay.visible and bust.texture == SrpgAssets.portrait(path, true)
+		and bust.flip_h == SrpgAssets.should_flip(path, "right" if right else "left"),
+		"暴击应显示当前出手者面向对手的半身照")
+	_expect(rect.has_area() and (rect.position.x >= stage.size.x * 0.72 if right else rect.end.x <= stage.size.x * 0.28)
+		and rect.size.y > stage.size.y * 0.60 and stage.get_visible_rect().intersects(rect), "暴击立绘应放大并滑入出手侧")
+
+
+func _test_melee_camera() -> void:
+	var stage: ImmersiveStage = load("res://scenes/ImmersiveStage.tscn").instantiate()
+	stage.size = Vector2i(1280, 720)
+	root.add_child(stage)
+	var units := _fixture_units()
+	for unit in units.values():
+		unit.classId = &"swordsman"
+		unit.characterId = &"hero"
+		unit.stats = {&"hp": unit.hp}
+	var event := _fixture_event()
+	event.kind = &"skill"
+	event.impacts.resize(1)
+	event.impacts[0].critical = true
+	stage.present_units(event, units)
+	await stage.strike_scheduled
+	var camera := stage._camera
+	var origin := camera.global_position
+	var actor: UnitSprite3D = stage._sprites.p1
+	var start := actor.global_position
+	await stage._anim.phase_started
+	var aura := stage._critical_aura
+	var sound := stage._charge_sound
+	var backdrop := stage._backdrop.transform
+	_expect(sound.playing and sound.bus == &"Effects" and absf(sound.stream.get_length() - 3.33) < 0.05,
+		"蓄力音效应随气焰同步起播，使用战斗音效总线")
+	_expect(is_instance_valid(aura) and aura.get_parent() == actor and aura.frame == 10
+		and aura.pixel_size > 0.0, "左侧近战暴击起手时应在攻击者脚底播放气焰")
+	await process_frame
+	stage._anim._active_tween.custom_step(1.5)
+	_expect(is_instance_valid(aura) and aura.visible and aura.frame >= 54 and aura.frame <= 60
+		and actor.global_position.is_equal_approx(start), "暴击应按 30 FPS 在原地蓄力")
+	_expect(not Vector2(camera.h_offset, camera.v_offset).is_zero_approx()
+		and not stage._backdrop.transform.is_equal_approx(backdrop), "蓄力时镜头和背景一起震动")
+	var step: Array = await stage._anim.phase_started
+	_expect(not sound.playing and Vector2(camera.h_offset, camera.v_offset).is_zero_approx()
+		and stage._backdrop.transform.is_equal_approx(backdrop), "接敌前停止蓄力音效并恢复特写构图")
+	_expect(step[0] == &"step" and actor.global_position.is_equal_approx(start)
+		and stage._critical_aura == null and is_instance_valid(aura) and aura.frame == 110 and not aura.visible,
+		"气焰播完并消失后才能从原地开始接敌")
+	await stage.impact_presented
+	_check_critical_portrait(stage, &"p1", false)
+	var contact := camera.global_position
+	var close := stage._backdrop.scale.x
+	_expect(close > 1.5 and not contact.is_equal_approx(origin)
+		and not actor.global_position.is_equal_approx(start), "近战接敌和命中期间应保持近景")
+	for id in [&"p1", &"e1"]:
+		_expect(stage.get_visible_rect().has_point(stage.unit_anchor_screen(id)), "近景应同时容纳攻守双方")
+	_check_skill_damage(stage, 10)
+	var phase: Array = await stage._anim.phase_started
+	_expect(phase[0] == &"return" and camera.global_position.is_equal_approx(contact),
+		"攻击收招前不能提前拉回")
+	await process_frame
+	stage._anim._active_tween.custom_step(0.09)
+	_expect(stage._backdrop.scale.x > 1.0 and stage._backdrop.scale.x < close
+		and not actor.global_position.is_equal_approx(start), "角色后退时同步拉回镜头")
+	await stage.presentation_finished
+	_expect(not stage._critical_portrait.visible, "暴击立绘应在战斗结束前退场")
+	_expect(not is_instance_valid(aura), "暴击气焰应在收场前自然销毁")
+	_expect(camera.global_position.is_equal_approx(origin) and stage._backdrop.scale.is_equal_approx(Vector2.ONE),
+		"退回原位时还原镜头和背景")
+	var settings := root.get_node("Settings")
+	for shake in [false, true]:
+		await process_frame
+		settings.battle_shake_flash = shake
+		stage.present_units(event, units, 4.0)
+		await stage._anim.phase_started
+		aura = stage._critical_aura
+		await process_frame
+		stage._anim._active_tween.custom_step(0.2)
+		_expect(sound.playing and is_equal_approx(sound.pitch_scale, 4.0)
+			and Vector2(camera.h_offset, camera.v_offset).is_zero_approx() != shake,
+			"蓄力音效跟随倍速，镜头震动遵循战斗设置")
+		stage.request_skip()
+		_expect(is_instance_valid(aura) and not aura.visible and stage._critical_aura == null
+			and not sound.playing and Vector2(camera.h_offset, camera.v_offset).is_zero_approx()
+			and stage._backdrop.scale.is_equal_approx(Vector2.ONE), "跳过立即清除气焰、音效和镜头震动")
+		await stage.presentation_finished
 	stage.queue_free()
 
 
@@ -434,6 +621,8 @@ func _run() -> void:
 	var shake_saved: bool = settings.battle_shake_flash
 	settings.battle_shake_flash = true
 	_test_layout()
+	await _test_skill_view()
+	await _test_melee_camera()
 	await _test_strike_position()
 	await _test_approach()
 	await _run_forest_preview()
@@ -659,7 +848,16 @@ func _run_b2_plains() -> void:
 		_expect(hud.get_node("%SkillName").text == SkillData.skill_name(&"heal")
 			and hud.get_node("Right/Health").value == hit.hp_after, "治疗使用实际技能名并更新友军血量")
 	, CONNECT_ONE_SHOT)
+	var amounts: Array[int] = []
+	var record_heal := func(label: Node):
+		if label is Label and label.text.begins_with("+"):
+			_expect(label.is_visible_in_tree() and battle._immersive_stage._letterbox.visible, "治疗量应在观赏模式内显示")
+			amounts.append(int(label.text))
+	battle._immersive_stage.strike_scheduled.connect(func(_event):
+		battle._immersive_stage._anim.hit_feedback.child_entered_tree.connect(record_heal)
+	, CONNECT_ONE_SHOT)
 	var heal_handled: bool = await battle._resolve_skill(caster, [ally], &"heal")
+	battle._immersive_stage._anim.hit_feedback.child_entered_tree.disconnect(record_heal)
 	_expect(heal_handled, "heal 技能应可施放")
 	var heal_event := _assert_sequenced(heal_watcher, "⑧治疗")
 	if not heal_event.is_empty():
@@ -667,6 +865,7 @@ func _run_b2_plains() -> void:
 		_expect(heal_impacts.size() == 1, "单目标治疗应恰 1 个 impact")
 		if heal_impacts.size() == 1:
 			_expect(int(heal_impacts[0].get(&"healing", 0)) > 0, "治疗 impact 应有治疗量")
+			_expect(amounts.reduce(func(total, value): return total + value, 0) == heal_impacts[0].healing, "治疗飘字合计应等于实际回血量")
 			_expect(int(ally[&"hp"]) == int(heal_impacts[0].get(&"hp_after", -1)), "治疗后真实 HP 应等于结算值")
 		for strike_value in heal_watcher.strikes:
 			var strike: Dictionary = strike_value

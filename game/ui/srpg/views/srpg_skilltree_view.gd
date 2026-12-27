@@ -1,4 +1,4 @@
-## 技能星盘只读展示，分支层数仅表示位置。
+## 未开放职业继续使用只读预览。
 extends SrpgView
 
 const STATES := {"unlocked": "已学会", "available": "可学习", "locked": "未解锁"}
@@ -21,10 +21,18 @@ func _init() -> void:
 	var back := _layout.get_node("%BackButton") as Button
 	back.pressed.connect(func() -> void: emit_action("skilltree.back", {"unit_id": str(model.get("unit_id", ""))}))
 	_graph.node_selected.connect(_on_node_selected)
+	_layout.get_node("%UnlockButton").pressed.connect(func():
+		emit_action("skilltree.unlock", {node_id=_graph.selected_node_id}))
+	_layout.get_node("%ResetButton").pressed.connect(func():
+		emit_action("skilltree.reset", {}))
 
 
 func _rebuild() -> void:
 	var preview := bool(model.get("placeholder", false))
+	_layout.get_node("%BoardTitle").text = model.get("title", "技能星盘")
+	_layout.get_node("%UnlockButton").visible = model.has("can_unlock") and not preview
+	_layout.get_node("%ResetButton").visible = model.has("can_reset") and not preview
+	_layout.get_node("%ResetButton").disabled = not model.get("can_reset", false)
 	var counts := {}
 	var learned := 0
 	var first := ""
@@ -33,7 +41,7 @@ func _rebuild() -> void:
 	for node: Dictionary in model.get("nodes", []):
 		var id := str(node.get("id", ""))
 		found = found or id == selected
-		if node.get("kind") == "skill" and node.get("state") == "unlocked":
+		if node.get("kind") != "root" and node.get("state") == "unlocked":
 			learned += 1
 			var branch := str(node.get("branch", ""))
 			counts[branch] = int(counts.get(branch, 0)) + 1
@@ -46,11 +54,18 @@ func _rebuild() -> void:
 		# 星盘从左至右对应角度从大到小。
 		summaries.push_front("%s  %d" % [branch.label, counts.get(branch.id, 0)])
 	_layout.get_node("%BranchSummary").text = "　　 ".join(summaries) if not summaries.is_empty() else "技能分支"
-	_layout.get_node("%Guide").text = "分支示意 · 连线仅表示分类，选择节点查看详情" if preview else "选择节点查看详情"
-	_layout.get_node("%Points").text = "星盘已学  %d" % learned if preview else "可用技能点  %s" % model.get("points", "—")
+	_layout.get_node("%Guide").text = "分支示意 · 连线仅表示分类，选择节点查看详情" if preview else "主动技能  →  被动天赋  →  终极天赋"
+	_layout.get_node("%Points").text = "星盘已学  %d" % learned if preview else "可用星点  %s" % model.get("points", "—")
 	_layout.get_node("%Unit").text = str(model.get("unit_name", model.get("unit_id", "未选择")))
-	if preview and not found:
+	if model.has("title"):
+		_layout.get_node("%Unit").text += " · " + str(model.class_name)
+	if not found:
 		selected = first if not first.is_empty() else "root"
+		if model.has("title"):
+			for node: Dictionary in model.nodes:
+				if node.state == "available":
+					selected = node.id
+					break
 	_graph.set_model(model.merged({"selected_node_id": selected}, true))
 	_rebuild_details()
 
@@ -82,14 +97,27 @@ func _rebuild_details() -> void:
 	_details.get_node("SkillTitle").text = "预留位置" if slot else str(node.get("name", "选择技能"))
 	var status := _details.get_node("SkillState") as Label
 	status.visible = not node.is_empty()
-	status.text = "角色" if root else "暂未开放" if slot else STATES.get(state, "未解锁")
+	var hint := "该职业暂未开放独立星盘" if model.get("placeholder", false) else "选择星盘节点，查看技能详情"
+	_layout.get_node("%UnlockButton").disabled = state != "available"
+	if model.has("title"):
+		hint = "等级 1、4、8、12、16 各得 1 星点 · 可免费重置"
+		if node.has("requires"):
+			hint = "需先点亮「%s」" % node.requires
+		elif state == "available":
+			hint = "点亮「%s」消耗 1 星点" % node.name
+		elif state == "locked":
+			hint = "星点不足 · 重置可返还本职业星点"
+	_layout.get_node("%FooterDescription").text = hint
+	status.text = ("固有天赋" if model.has("title") else "角色") if root else "暂未开放" if slot else STATES.get(state, "未解锁")
 	status.theme_type_variation = {"unlocked": &"SrpgGreen", "available": &"SrpgBlue"}.get(state, &"SrpgMuted")
 	var position := _details.get_node("Branch") as Label
 	position.visible = not branch.is_empty()
 	position.text = "%s分支 · 第 %d 层" % [branch, node.get("tier", 1)]
+	if model.has("title") and not root:
+		position.text = "%s · %s" % [branch, ["", "主动技能", "被动天赋", "终极天赋"][node.tier]]
 	var cost := _details.get_node("Cost") as Label
 	cost.visible = node.has("mp_cost") or (node.get("cost", 0) > 0 and not model.get("placeholder", false))
-	cost.text = "消耗  %d MP" % node.mp_cost if node.has("mp_cost") else "学习消耗  %d 技能点" % node.get("cost", 0)
+	cost.text = "消耗  %d MP" % node.mp_cost if node.has("mp_cost") else "学习消耗  %d 星点" % node.get("cost", 0)
 	var cooldown := _details.get_node("Cooldown") as Label
 	cooldown.visible = node.has("cooldown")
 	cooldown.text = "冷却  %d 回合" % node.cooldown if node.get("cooldown", 0) > 0 else "无冷却"

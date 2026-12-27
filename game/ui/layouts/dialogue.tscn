@@ -11,7 +11,7 @@
 
 [sub_resource type="Gradient" id="wash"]
 offsets = PackedFloat32Array(0, 0.25, 0.72, 1)
-colors = PackedColorArray(0.77, 0.71, 0.59, 1, 1, 0.98, 0.94, 1, 1, 0.98, 0.95, 1, 0.79, 0.73, 0.61, 1)
+colors = PackedColorArray(0.78, 0.78, 0.78, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.8, 0.8, 0.8, 1)
 
 [sub_resource type="GradientTexture2D" id="parchment"]
 gradient = SubResource("wash")
@@ -117,11 +117,6 @@ autowrap_mode = 3
 theme_override_colors/font_color = Color(0.22, 0.18, 0.18, 1)
 theme_override_constants/outline_size = 0
 text = "今天的天气真好。\n沿着河岸走，日落前就能抵达王都。"
-
-[node name="Choices" type="HFlowContainer" parent="MarginContainer/DialoguePanel/Body/DialogueTextScroll/VBoxContainer4"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
 
 [node name="AdvanceMark" type="Label" parent="MarginContainer/DialoguePanel/Body"]
 unique_name_in_owner = true
@@ -287,6 +282,48 @@ layout_mode = 2
 text = "返回"
 hotkey = "B"
 
+[node name="ChoicePopup" type="ScrollContainer" parent="MarginContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -352.0
+offset_top = 48.0
+offset_right = 352.0
+offset_bottom = -310.0
+follow_focus = true
+horizontal_scroll_mode = 0
+script = ExtResource("6_8fje5")
+
+[node name="Window" type="MarginContainer" parent="MarginContainer/ChoicePopup"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+
+[node name="Paper" type="Panel" parent="MarginContainer/ChoicePopup/Window"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SrpgDialogBg"
+
+[node name="Border" type="Panel" parent="MarginContainer/ChoicePopup/Window"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"SrpgDialogPanel"
+
+[node name="Padding" type="MarginContainer" parent="MarginContainer/ChoicePopup/Window"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+
+[node name="Choices" type="VBoxContainer" parent="MarginContainer/ChoicePopup/Window/Padding"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
 [node name="HistoryOverlay" type="ColorRect" parent="."]
 unique_name_in_owner = true
 visible = false
@@ -339,7 +376,7 @@ text = "历史对话"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/default_color = Color(0.95, 0.91, 0.84, 1)
+theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 24
 theme_override_constants/line_separation = 5
 scroll_following = true

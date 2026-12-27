@@ -114,9 +114,16 @@ static func from_skill(caster: Dictionary, skill_data: Dictionary, result: Dicti
 		var hp_before := hp_after - int(hit.get(&"hp_delta", 0))
 		if primary_target_id == &"":
 			primary_target_id = StringName(target.get(&"id", &""))
-		impacts.append(make_impact(
-			caster, target, true, int(hit.get(&"dmg", 0)), hp_before, hp_after,
-			false, _has_element_weakness(target, element), element))
+		# 同一目标只结算一次死亡和经验，事件按实际剩余生命分段回放。
+		var strikes := int(skill_data.get("strikes", 1))
+		var damage := int(hit.get("dmg", 0)) / strikes
+		for i in strikes:
+			var remaining := maxi(hp_after, hp_before - damage)
+			impacts.append(make_impact(caster, target, true, damage, hp_before, remaining,
+				hit.get("critical", false), _has_element_weakness(target, element), element))
+			hp_before = remaining
+			if remaining <= 0:
+				break
 		if hit.get("resisted", false):
 			impacts.back().resisted = true
 	for raw_heal in result.get(&"healed", []):

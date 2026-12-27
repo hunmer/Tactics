@@ -11,7 +11,15 @@ var _battle: Node2D
 var _campaign_level_id := ""
 var _hot_reload_launch := false
 var _tutorial_chapter := ""
+var _guide_enabled := false
+var _common_enabled := false
+var _read_lessons: Array = []
 var _tutorial_overlay: CanvasLayer = null
+var _tip: Button
+var _topic := ""
+var _pending: Array[String] = []
+var _slide: Tween
+var _remaining := 0.0
 
 
 func _init(battle: Node2D) -> void:
@@ -121,8 +129,8 @@ func _open() -> void:
 		var overlay := preload("res://scripts/battle/studio_dialogue_overlay.gd").new()
 		_battle.add_child(overlay)
 		# 高层 HUD 会遮住对话按钮并抢占点击。
-		var hud_visible: bool = _battle.battle_ui.visible
-		_battle.battle_ui.visible = false
+		var hud_visible: bool = _battle._story_flow.begin_dialogue()
+		overlay.speaker_changed.connect(_battle._story_flow.focus_speaker)
 		overlay.start(dialogue, str(chapter.get("name", "战前对话")), {
 			"root": String(chapter.get("studio_asset_root", "")),
 			"snapshot": chapter.get("user_assets", {}) if chapter.get("user_assets", {}) is Dictionary else {},
@@ -131,7 +139,7 @@ func _open() -> void:
 		await overlay.finished
 		if not _active():
 			return
-		_battle.battle_ui.visible = hud_visible
+		_battle._story_flow.end_dialogue(hud_visible)
 	await _battle._story_flow.pre_battle_prologue(_prologue_level_id())
 	if not _active():
 		return
@@ -200,16 +208,21 @@ func _prologue_level_id() -> String:
 	return _campaign_level_id
 
 
-## 战术教学卡首看（开场链：章回战前幕之后）：首战 ch01 / 次战 ch02 各一次。
-## 完成或跳过后写独立 sidecar 标记（slot=TUTORIAL_SEEN_SLOT、值=章节 id，
-## 幂等底座与章回幕同一文件不同章节键）；重打已看标记/已通关旧档不再弹。
-## 播放期间沿开场链既有的 mode=ANIMATING 与输入锁，只额外收起 HUD 并精确
-## 恢复；卡本体的按键吞噬在其自身 _input/_unhandled_input 内完成。
+## 初始化首看记录。第二章概览等到玩家可以操作时再滑入。
 func _show_tutorial_opening() -> void:
+	_common_enabled = (not _campaign_level_id.is_empty() or _tutorial_chapter == "ch01") \
+		and not _hot_reload_launch and not _battle._prebuilt_started
+	_guide_enabled = _common_enabled and _tutorial_chapter == "ch01" and not _campaign_level_completed()
+	if _common_enabled:
+		var session := _battle.get_tree().root.get_node_or_null("CampaignSession")
+		if session != null:
+			_read_lessons = session.story_seen_scenes(TUTORIAL_SEEN_SLOT)
+	if _tutorial_chapter == "ch01":
+		return
 	if _battle.battle_ui == null or not _tutorial_opening_context_ok() \
 			or _tutorial_marker_seen(_tutorial_chapter) or _campaign_level_completed():
 		return
-	await _play_tutorial(false)
+	_pending.append("ch02")
 
 
 ## 教学首看的树内门槛（不含 session 侧的已看标记/已通关判定，另查）：
@@ -261,7 +274,7 @@ func _instantiate_tutorial() -> CanvasLayer:
 ## （防叠开：卡自身也吞 F1）、我方空闲（mode=IDLE 且非托管、无情报/目标
 ## 弹层——弹层自身已吞输入，这里只挡非弹层语境下的穿透）。
 func _tutorial_replay_allowed() -> bool:
-	if _tutorial_chapter.is_empty() or _tutorial_overlay != null:
+	if (_tutorial_chapter.is_empty() and _campaign_level_id.is_empty()) or _tutorial_overlay != null:
 		return false
 	if _battle.mode != _battle.Mode.IDLE:
 		return false
@@ -277,34 +290,132 @@ func _tutorial_replay_allowed() -> bool:
 func try_replay_tutorial() -> bool:
 	if not _tutorial_replay_allowed():
 		return false
-	_play_tutorial(true)
+	_play_tutorial()
 	return true
 
 
-## 首看沿用开场输入锁并在结束后记档。重看临时锁定输入，结束后恢复原状态。
-func _play_tutorial(replay: bool) -> void:
+func teach(topic: String) -> void:
+	if not _guide_enabled and (not _common_enabled or topic not in ["terrain", "weather", "equipment", "matchup"]):
+		return
+	if topic in _read_lessons or _tutorial_overlay != null or not _active():
+		return
+	if _battle.turn_director.is_hosting() or not _battle.battle_ui.visible:
+		return
+	if topic not in _pending:
+		_pending.append(topic)
+	update_tip(0.0)
+
+
+## 演出和敌方行动期间不占用输入。卡片只在玩家能阅读、点击时计时。
+func update_tip(delta: float) -> void:
+	if _topic.is_empty() and _pending.is_empty():
+		return
+	var ready: bool = _active() and _tutorial_overlay == null and _battle.battle_ui.visible \
+		and _battle.mode in [_battle.Mode.IDLE, _battle.Mode.UNIT_SELECTED, _battle.Mode.MENU] \
+		and not _battle.turn_director.is_hosting() and not _battle.battle_ui.is_intel_modal_open() \
+		and not _battle.battle_ui.is_showing_objectives()
+	if not ready:
+		if is_instance_valid(_tip):
+			_tip.hide()
+		return
+	if not _topic.is_empty():
+		_tip.show()
+		if _tip.is_hovered() or _tip.button_pressed:
+			return
+		_remaining -= delta
+		if _remaining > 0.0:
+			return
+		_dismiss_tip()
+	if _pending.is_empty():
+		return
+	if _tip == null:
+		_tip = preload("res://ui/layouts/tutorial_tip.tscn").instantiate()
+		_battle.battle_ui.add_child(_tip)
+		_tip.pressed.connect(_open_tip)
+	_topic = _pending.pop_front()
+	var page: Dictionary = load(TUTORIAL_SCRIPT_PATH).lesson(_topic)
+	_tip.get_node("%TipTitle").text = page.title
+	_tip.get_node("%TipText").text = page.tip
+	_tip.size.x = minf(368.0, _battle.get_viewport_rect().size.x - 12.0)
+	_tip.position.x = -_tip.size.x
+	_tip.show()
+	_battle.get_node("/root/Sfx").play(&"ui_page")
+	_slide = _tip.create_tween()
+	_slide.tween_property(_tip, "position:x", 0.0, 0.24).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_remaining = 6.0
+	_read_lessons.append(_topic)
+	_mark_tutorial_seen(_topic)
+
+
+func _dismiss_tip() -> void:
+	_slide.kill()
+	_tip.hide()
+	_topic = ""
+
+
+func _open_tip() -> void:
+	if _topic.is_empty() or _tutorial_overlay != null or not _tip.is_visible_in_tree():
+		return
+	var topic := _topic
+	_dismiss_tip()
+	_play_tutorial(topic)
+
+
+func teach_weather() -> void:
+	if _common_enabled and not _battle.chapter.get("indoor", false) and _battle.chapter.get("weather", "clear") != "clear":
+		await teach("weather")
+
+
+func teach_terrain(tile: Dictionary) -> void:
+	if not _common_enabled or tile.is_empty() or not tile.walkable:
+		return
+	if tile.def_bonus or tile.avoid_bonus or tile.move_cost.foot > 1:
+		await teach("terrain")
+
+
+func teach_menu(topic: String) -> void:
+	if _active() and _battle.mode == _battle.Mode.MENU:
+		await teach(topic)
+
+
+func teach_reinforcements(spawned: Array) -> void:
+	if not _guide_enabled:
+		return
+	for unit: Dictionary in spawned:
+		var topic := "enemy"
+		if unit.get("is_boss", false):
+			topic = "boss"
+		elif unit.faction == &"player":
+			topic = "ranged" if unit.classId == &"archer" else "ally"
+		await teach(topic)
+
+
+## 仅点击卡片或主动回看时锁定战场。
+func _play_tutorial(topic := "") -> void:
 	var overlay := _instantiate_tutorial()
 	if overlay == null:
 		return
 	_tutorial_overlay = overlay
+	var focus := _battle.get_viewport().gui_get_focus_owner()
 	var hud_visible: bool = _battle.battle_ui.visible
 	var previous_mode: int = _battle.mode
 	var input_processing := _battle.is_processing_input()
 	var unhandled_processing := _battle.is_processing_unhandled_input()
-	if replay:
-		_battle.mode = _battle.Mode.ANIMATING
-		_set_input(false)
+	_battle.mode = _battle.Mode.ANIMATING
+	_set_input(false)
 	_battle.battle_ui.visible = false
 	_battle.add_child(overlay)
-	overlay.play(_tutorial_chapter)
+	if topic == "ch02":
+		overlay.play("ch02")
+	else:
+		overlay.play_guide(topic, _tutorial_chapter)
 	await overlay.finished
 	if not is_instance_valid(_battle) or not _battle.is_inside_tree():
 		return
 	_tutorial_overlay = null
-	if replay:
-		_battle.mode = previous_mode
-		_battle.set_process_input(input_processing)
-		_battle.set_process_unhandled_input(unhandled_processing)
-	else:
-		_mark_tutorial_seen(_tutorial_chapter)
+	_battle.mode = previous_mode
+	_battle.set_process_input(input_processing)
+	_battle.set_process_unhandled_input(unhandled_processing)
 	_battle.battle_ui.visible = hud_visible
+	if is_instance_valid(focus) and focus.is_visible_in_tree():
+		focus.grab_focus()

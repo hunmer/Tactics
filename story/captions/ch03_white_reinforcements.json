@@ -84,6 +84,55 @@
   },
   "scenes": [
     {
+      "id": "ch03_ranch_whistle",
+      "title": "序幕 · 没有回声的长哨",
+      "trigger": "pre_battle",
+      "location": "西境 · 焚毁的天马牧场",
+      "bgm": "bgm_east_shadow",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "三天前，天马牧场。她巡完山回来，隔着烟吹了一声长哨。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "calm",
+          "text": "爹，我回来了。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "叮。她猛地回头。风拨了一下饮马槽边的铜铃。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她挨个推开烧黑的栏门。走到最后一间，又从头数了一遍。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sad",
+          "text": "……你每次都嫌我吹得短，隔着两道山梁，哪儿听得见。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "她吸足了气。这一回，长哨一直吹到尾音发颤。山那头没有回声。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "三天后。她最后一次飞过牧场，听见山道上传来车轮声。昨夜塌掉的那截路，从山下看不见。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "determined",
+          "text": "走，赶到头车前面去。"
+        }
+      ]
+    },
+    {
       "id": "ch03_pre_pegasus_join",
       "title": "第一幕 · 折翼天马与白色旗帜",
       "trigger": "pre_battle",
@@ -96,6 +145,31 @@
           "text": "西线告急之际，东面苍脊山脉开来一支打着「共抗灰潮、支援盟友」白金旗帜的[神权国]圣裁军团。"
         },
         {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "山雾里传来两声短哨。领头的驮马突然停步。一匹天马贴着车顶掠过，骑手一枪挑开路边的松枝。两道车辙在断崖边戛然而止。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "serious",
+          "text": "后车别往前挤！路基塌了，沿我飞过的地方走。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "最后一辆车绕过塌方。她落地吹了声长哨，侧耳等了好一会儿，又吹了一遍。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "calm",
+          "text": "还有人没回来？"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sad",
+          "text": "以前我巡完山，爹会从马场回一声。……这毛病，飞了三天都没改掉。"
+        },
+        {
           "speaker": "pegasus",
           "emotion": "determined",
           "text": "你们就是从银泪河杀出来的义勇军？帝国那群畜生三天前烧了我们家族的马场，杀光了全家！我要加入你们，把帝国佬赶回北岸！"
@@ -104,6 +178,11 @@
           "speaker": "hero",
           "emotion": "gentle",
           "text": "欢迎加入。我们正缺空中侦察的斥候，只是前路只会越来越凶险。"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "calm",
+          "text": "那一声长的，教我吹。下次你回来，听听我们这边。别怕吹了没人应。"
         },
         {
           "speaker": "pegasus",
@@ -148,6 +227,11 @@
           "speaker": "villager",
           "emotion": "panic",
           "text": "大人饶命啊！我们这儿都是庄稼人，哪见过什么精灵！你们不是来帮我们打帝国军的吗，怎么反倒抄起盟友的村子了？！"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "村口第三户的门轰然倒下，压住一个老人的腿。斥候伸手去抬，掌心被一枚弯了的门铰链划出一道血口。"
         },
         {
           "speaker": "pegasus",
@@ -212,6 +296,16 @@
           "speaker": "young_paladin",
           "emotion": "serious",
           "text": "撤退！今日之战我记住了你们的脸。但你们很快就会明白——靠凡人那点微末的怜悯，挡不住正在北上的灰潮。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "天马在村口盘旋了一圈。底下有人吹了声长哨，吹到一半就破了音。她立刻认出了[主角]，在他身边落地。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "sad",
+          "text": "……短了半拍。下回别急着换气。"
         },
         {
           "speaker": "pegasus",

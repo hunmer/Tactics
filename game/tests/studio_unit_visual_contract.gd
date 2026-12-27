@@ -550,6 +550,10 @@ func _group_resident_idle() -> void:
 		"idle_down": {"frames": [0, 1], "fps": 2},
 		"idle_left": {"frames": [2, 3], "fps": 2},
 		"idle_up": {"frames": [4, 5], "fps": 2},
+		"run": {"frames": [0]},
+		"run_up": {"frames": [4, 5], "fps": 2},
+		"run_left": {"frames": [2, 3], "fps": 2},
+		"run_down": {"frames": [1]},
 		"walk_left": {"frames": [6, 7], "fps": 2},
 		"walk_up": {"frames": [5]},
 		"walk_down": {"frames": [1]},
@@ -580,7 +584,13 @@ func _group_resident_idle() -> void:
 		resident._process(0.5)
 		_expect(atlas.region.position.x == start * 64, "居民待机循环 %s" % facing)
 	resident.strolling = false
+	resident.set_pose(CharacterSheet.POSE_RUN, Vector3.FORWARD)
+	_expect(atlas.region.position.x == 4 * 64, "剧情向北跑动首帧使用背向跑步动作")
+	resident._process(0.6)
+	_expect(atlas.region.position.x == 5 * 64, "剧情跑步按方向连续播放")
+	resident.set_pose(CharacterSheet.POSE_IDLE)
 	resident.set_pose(CharacterSheet.POSE_RUN, Vector3.RIGHT)
+	_expect(atlas.region.position.x == 2 * 64 and resident.portrait.flip_h, "剧情向右跑动镜像侧向跑步帧")
 	board.camera.toggle_map_projection()
 	for i in 4:
 		board.camera.snap_to_angle(i * 90.0)
@@ -593,7 +603,7 @@ func _group_resident_idle() -> void:
 	resident._process(0.0)
 	board.camera.toggle_map_projection()
 	resident._process(0.0)
-	_expect(atlas.region.position.x == 0 and not resident.portrait.flip_h, "切回正交恢复普通单位通用帧")
+	_expect(atlas.region.position.x == 2 * 64 and resident.portrait.flip_h, "切回正交恢复侧向跑步帧")
 	resident.free()
 	var actions: Dictionary = descriptor.animation.actions
 	actions["idle_se"] = {"frames": [2]}

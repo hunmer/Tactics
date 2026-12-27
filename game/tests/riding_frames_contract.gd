@@ -15,6 +15,26 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 
+func _check_attacks(actor: String) -> void:
+	for strike: String in ["horse_sword", "horse_lance", "wyvern_lance"]:
+		var mount := "horse09" if strike.begins_with("horse") else "wyvern03"
+		var key := actor + "_" + strike
+		var rider := Riding._layer(key)
+		if rider == null or rider.get_size() != Vector2i(2048, 128):
+			check(false, "骑战帧条缺失或尺寸错误 " + key)
+			continue
+		var expected := Riding._layer("special_" + mount).get_region(Rect2i(0, 0, 2048, 128))
+		expected.blend_rect(rider, Rect2i(0, 0, 2048, 128), Vector2i.ZERO)
+		for i in 16:
+			var rect := Rect2i(i * 128, 0, 128, 128)
+			var frame := Riding.special_frame(actor, mount, Riding.Special.ATTACK, i, strike)
+			check(rider.get_region(rect).get_used_rect().has_area(), "骑手空帧 %s %d" % [key, i])
+			check(frame != null and frame.get_image().get_data() == expected.get_region(rect).get_data(),
+				"骑战合成 %s %d" % [key, i])
+		var dressed := Riding._special_strip(actor + "@paladin", mount, Riding.Special.ATTACK, strike)
+		check(dressed != null and dressed.get_data() == expected.get_data(), "职业装攻击重复叠层 " + key)
+
+
 func _run() -> void:
 	var actors: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/riding_frames.json")).actors
 	check(actors.has("hero"), "缺少主角")
@@ -60,6 +80,7 @@ func _run() -> void:
 									quit(1)
 									return
 	for actor in actors:
+		_check_attacks(actor)
 		for mount in ["horse", "wyvern"]:
 			for action in Riding.Special.values():
 				var strip := Riding._special_strip(actor, mount, action)

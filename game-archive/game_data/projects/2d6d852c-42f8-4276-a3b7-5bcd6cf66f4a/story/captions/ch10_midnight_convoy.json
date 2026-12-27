@@ -190,6 +190,17 @@
         {
           "speaker": "narrator",
           "emotion": "neutral",
+          "text": "图背还画着一条极细的路，从帝国营门一直通到义勇军的哨卡。路尽头画了两只碰在一起的酒杯。"
+        },
+        {
+          "speaker": "best_friend",
+          "emotion": "serious",
+          "text": "他还记得欠我一顿酒。……这条路，他是打算自己走的。",
+          "text_ja": "俺に一杯おごる約束、覚えてやがったか。……この道、あいつが自分で通るつもりだ。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
           "sfx": "sfx_distant_alarm_fire",
           "text": "不到半个时辰，西南方天际骤然升起刺目的橘红火光，远方青石边镇的警钟在夜风里凄厉回响。"
         },

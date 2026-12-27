@@ -12,7 +12,7 @@ border_width_left = 3
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.78824, 0.63529, 0.15294, 1)
+border_color = Color(0.84, 0.84, 0.84, 1)
 
 [sub_resource type="StyleBoxFlat" id="Target"]
 content_margin_left = 16.0
@@ -24,7 +24,7 @@ border_width_left = 2
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.78824, 0.63529, 0.15294, 1)
+border_color = Color(0.84, 0.84, 0.84, 1)
 
 [node name="PromotionTree" type="HFlowContainer"]
 layout_mode = 2

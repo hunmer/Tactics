@@ -58,7 +58,7 @@ text = "任务日志"
 [node name="Divider" type="TextureRect" parent="Frame/Margin/Content/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-self_modulate = Color(0.788, 0.635, 0.153, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 texture = ExtResource("divider")
 expand_mode = 1
 stretch_mode = 5

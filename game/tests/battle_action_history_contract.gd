@@ -68,13 +68,12 @@ func _run_b2() -> void:
 	await process_frame
 	await process_frame
 
-	# ---- 1) 需求①：选中单位后原地再次点击应直接弹出行动菜单 ----
-	battle._select_unit(p1)
+	# ---- 1) 地图单击直接弹出行动菜单 ----
 	var origin_screen: Vector2 = battle._b2_cell_to_screen(0, 0)
 	battle._on_tile_click_at_screen(origin_screen)
 	await process_frame
 	_expect(battle.mode == battle.Mode.MENU and battle.battle_ui.has_open_menu(),
-		"原地点击当前角色未弹出行动菜单（mode=%s）" % str(battle.mode))
+		"单击角色未弹出行动菜单（mode=%s）" % str(battle.mode))
 	battle.battle_ui.close_menu()
 	await process_frame
 
@@ -110,6 +109,10 @@ func _run_b2() -> void:
 		and hud.minimap.reinforcement_cells == [Vector2i(5, 1)] and hud.objective == "占领「桥头」",
 		"T2 清除移动和危险范围后，战场与小地图仍保留目标和增援预警")
 	battle._process(1.0)
+	battle.battle_ui.update_hud()
+	var bar: Control = battle.battle_ui.srpg_hud
+	_expect(bar.get_node("%RoundNumber").text == "第 2 轮" and bar.get_node("%MapTime").text == "23:30",
+		"行动顺序栏同步第 2 轮和地图时间")
 	_expect(is_equal_approx(battle._lighting_progress * 24, 23.5), "T2 应推进半小时")
 	_expect(battle._action_history.labels().size() == 1,
 		"新玩家回合开始不应清空整场历史：%s" % str(battle._action_history.labels()))
@@ -150,6 +153,23 @@ func _run_b2() -> void:
 	_expect(chapter.weather == "snow" and chapter.weather_level == 2 and chapter.triggered_events.is_empty(),
 		"跨回合回退一并恢复事件记录、天气和强度")
 
+	# 清场立即入场一波敌人。友军按原计划入场，出现在战场及小地图。
+	var ally := UnitFactory.create_random_unit(&"hist_ally", "援军", &"player", 1,
+		Vector2i(0, 2), ProfessionData.get_profession(&"archer"))
+	chapter.reinforcements.append({"turn": 4, "faction": &"player", "units": [ally]})
+	battle.grid.remove_unit(enemy)
+	_expect(not battle._check_battle_end() and battle._unit_sprites.has(&"hist_rein")
+		and not battle._unit_sprites.has(ally.id), "提前清场只补敌军，不提前刷入我方")
+	await battle._spawn_due_reinforcements(4)
+	var sprite: UnitSprite3D = battle._unit_sprites.get(ally.id)
+	var cells: Array = battle._build_hud_model().minimap.cells
+	_expect(sprite != null and sprite.is_visible_in_tree() and sprite.portrait.is_visible_in_tree()
+		and sprite.portrait.texture != null and battle.grid.unit_at(0, 2) == ally
+		and cells.any(func(c): return c.get("unit_id") == "hist_ally" and c.team == "ally"),
+		"友军入场同步格网、角色贴图和小地图")
+	_expect(battle.board.camera.focus_position.is_equal_approx(sprite.global_position), "镜头对准我方入场位置")
+	battle._history_flow._apply_snapshot(battle._action_history.baseline)
+
 	# ---- 7) 记录 Tab UI：有条目时生成按钮，条数一致 ----
 	battle._finish_player_action(p1, "攻击 强盗")
 	var hist_vbox: VBoxContainer = battle.battle_ui._hud.history_list
@@ -167,6 +187,16 @@ func _run_b2() -> void:
 		and "第 2 轮" in hud.minimap.warning, "困难读档后只预告增援轮数，不泄露位置")
 	battle._apply_resume_state({"phase": &"player", "turn_number": 7})
 	_expect(is_equal_approx(battle._lighting_progress * 24, 2.0), "读档立即定位到 T7 的次日凌晨两点")
+	await process_frame
+	await process_frame
+	_expect(bar.get_node("%RoundNumber").text == "第 7 轮" and bar.get_node("%MapTime").text == "02:00",
+		"读档后行动顺序栏显示次日凌晨时间")
+	var time_label: Label = bar.get_node("%MapTime")
+	var order_bar: Control = bar.get_node("BattleTurnOrderBar")
+	_expect(order_bar.get_global_rect().encloses(time_label.get_global_rect())
+		and not time_label.get_global_rect().intersects(bar.get_node("%TurnScroll").get_global_rect()),
+		"时间应在行动顺序栏内且不覆盖头像区")
+
 
 	battle.queue_free()
 	await process_frame

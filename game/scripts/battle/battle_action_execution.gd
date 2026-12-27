@@ -65,6 +65,9 @@ func skill(caster: Dictionary, targets: Array, skill_id: StringName, center: Vec
 		return
 	var outcome := BattleActionResolver.resolve_skill(caster, targets, skill_id, _battle._drop_ctx, _battle.grid)
 	var result: Dictionary = outcome[&"skill"]
+	if result.has("expanded_targets"):
+		targets = result.expanded_targets
+		center = targets[0].position
 	_sync_attack_facings(caster, result)
 	var event: Dictionary = result.get(&"attack_event", {})
 	var options: Dictionary = _battle.turn_director.get_action_anim_options(caster.id)
@@ -138,23 +141,38 @@ func _sync_attack_facings(attacker: Dictionary, result: Dictionary) -> void:
 
 
 func talk(actor: Dictionary, option: Dictionary) -> void:
+	var targets: Array = _battle.battle_ui.attack_targets_for(actor, actor.position)
+	var current: Array = _battle._story_flow.talk_options(actor, targets)
+	var index := current.find_custom(func(entry): return is_same(entry.target, option.target))
+	if index < 0 or _battle.mode != _battle.Mode.MENU or _battle.turn.phase != &"player":
+		return
+	option = current[index]
 	_battle.battle_ui.close_menu()
 	_battle._movement.clear()
 	_battle.mode = _battle.Mode.ANIMATING
 	await _battle._story_flow.play_entries(option.entries)
 	if not _active():
 		return
-	_battle._story_flow.talk.resolve(option, _battle.grid)
 	var target: Dictionary = option.target
-	if target.get("surrendered", false):
-		var sprite: UnitSprite3D = _battle._unit_sprites.get(target.id)
-		if sprite != null:
+	var sprite: UnitSprite3D = _battle._unit_sprites.get(target.id)
+	if sprite != null:
+		sprite.set_recruit_mark(false)
+	if option.surrender:
+		await _battle._story_flow.surrender_act(target)
+		if not _active():
+			return
+	_battle._story_flow.talk.resolve(option, _battle.grid)
+	if option.surrender:
+		if is_instance_valid(sprite):
 			sprite.hide()
 	else:
 		_battle.battle_ui.update_unit_sprite(target)
 	actor.hasActed = true
 	_battle.battle_ui.update_unit_sprite(actor)
-	finish_player_action(actor, "交谈 · " + String(target.name))
+	if not option.scene.is_empty():
+		await _battle._story_flow.event_act(option.scene)
+	if _active():
+		finish_player_action(actor, "招降 · " + String(target.name))
 
 
 ## 待机：与行动菜单「等待」同语义（移动生效、不可撤销、记一条行动、可能自动结束回合）。
@@ -176,6 +194,8 @@ func finish_player_action(u: Dictionary, label: String = "") -> void:
 		return
 	if label.is_empty():
 		label = "行动 · " + CharacterNames.display(String(u.get(&"name", u.id)))
+	# 先补入清场触发的敌援，保证回退到本次行动后仍能看见新单位。
+	_battle._reinforce_on_clear()
 	_battle._record_player_action(label)
 	_battle._clear_range_highlight()
 	_battle.selected_unit = {}

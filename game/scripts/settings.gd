@@ -154,6 +154,8 @@ func _load() -> void:
 
 func _input(event: InputEvent) -> void:
 	track_device(event)
+	if Bindings.wrap_button_list(event, get_viewport().gui_get_focus_owner()):
+		get_viewport().set_input_as_handled()
 
 
 func track_device(event: InputEvent) -> void:

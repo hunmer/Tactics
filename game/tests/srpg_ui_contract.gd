@@ -328,7 +328,13 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				_assert_inside(view, button_name, footer.get_global_rect(), label)
 			var roster := _assert_inside(view, "PrepRoster", bounds, label)
 			var detail := _assert_inside(view, "PrepDetail", bounds, label)
-			_check(view.find_child("PrepInspector", true, false) == null, "备战页应移除右栏")
+			var inspector := _assert_inside(view, "PrepInspector", bounds, label)
+			_check(detail.get_global_rect().end.x <= inspector.global_position.x, "整备中栏与右栏不重叠")
+			for field in ["PrepPortrait", "PrepName", "PrepClass", "PrepHp", "PrepHpBar", "PrepMp", "PrepMpBar"]:
+				_assert_inside(inspector, field, inspector.get_global_rect(), label)
+			_check(inspector.get_node("%PrepPortrait").texture == Assets.portrait("elwin"), "右栏角色头像")
+			_check(inspector.get_node("%PrepHpBar").value == 13 and inspector.get_node("%PrepHpBar").max_value == 20
+				and inspector.get_node("%PrepMpBar").value == 0 and inspector.get_node("%PrepMpBar").max_value == 8, "右栏显示实际生命和已耗尽的法力")
 			_check(view.find_child("PrepPartyMp", true, false) == null, "备战页不显示小队法力池")
 			var item_detail := _assert_inside(view, "ItemDetail", detail.get_global_rect(), label)
 			_check(item_detail.get_node("Body/Heading").text.contains("3/6 次"), "物品详情显示合计次数")
@@ -337,7 +343,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var face := _assert_inside(view, "PrepRosterPreview_u0", _scroll_rect(roster), label) as TextureRect
 			_check(face != null and face.texture == Assets.portrait("elwin"), "无表情表时回退到角色头像")
 			_assert_inside(view, "wardrobe", detail.get_global_rect(), label)
-			_assert_inside(view, "promotions", detail.get_global_rect(), label)
+			_check(view.find_child("promotions", true, false) == null, "整备不再提供进化页签")
 			_check(view.find_child("DeployCheck_u0", true, false) == null, "Prep roster must not offer a per-unit deploy toggle (all-out sortie): " + label)
 			var grid := view.find_child("PrepInventoryGrid", true, false) as GridContainer
 			var detail_scroll := _first_scroll(detail)
@@ -399,6 +405,13 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			view._select_tab("units")
 			await process_frame
 			await process_frame
+			var grades := {"hp": "D", "mp": "D", "str": "A", "mag": "E", "skl": "D", "spd": "C", "luk": "B", "def": "A", "res": "S", "mov": "C"}
+			for key in grades:
+				var cell := view.find_child("PrepStat_" + key, true, false) as Control
+				var badge := cell.find_child("Grade", true, false) as TextureRect
+				_check(badge.tooltip_text.ends_with(grades[key] + " 级"), "按装备后总值评级 " + key)
+				_check(cell.get_global_rect().encloses(badge.get_global_rect()) and
+					cell.get_global_rect().end.x <= detail_scroll.get_global_rect().end.x + 1, "属性评级未被裁切 " + label + key)
 			var guard_row := view.find_child("PrepSkillRow_guard", true, false) as Control
 			if guard_row != null and detail_scroll != null:
 				detail_scroll.ensure_control_visible(guard_row)
@@ -454,16 +467,19 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				_check(absf(bar.value - (bar.max_value - bar.page)) < 1.0, "Dialogue could not reach last text: " + label)
 				_check(controls.get_global_rect() == footer_rect, "Dialogue footer shifted during scrolling: " + label)
 			var plaque := view.find_child("SpeakerPlaque", true, false) as Button
+			_check(heading.text == "精灵族长" and plaque.is_visible_in_tree(), "只显示角色名称 " + label)
 			var short_width := plaque.size.x
+			view.set_model({"speaker": "旁白", "text": "夜幕降临"})
+			_check(not plaque.is_visible_in_tree(), "旁白隐藏名牌 " + label)
 			for side in ["left", "right"]:
-				view.set_model({"speaker": "守卫", "speaker_title": "王都近卫骑士团团长".repeat(16),
+				view.set_model({"speaker": "守卫".repeat(64),
 					"active_side": side, "battle_mode": side == "right", "text": "测试台词"})
 				await process_frame
 				await process_frame
 				var rect := plaque.get_global_rect()
 				_check(rect.position.x >= panel_bounds.position.x + 29 and rect.end.x <= panel_bounds.end.x - 29
-					and rect.size.x > short_width and rect.end.y < scroll.get_global_rect().position.y,
-					"长称号应留在面板两侧金饰之间 " + label)
+					and plaque.is_visible_in_tree() and rect.size.x > short_width and rect.end.y < scroll.get_global_rect().position.y,
+					"长姓名应留在面板两侧金饰之间 " + label)
 			view.set_model(_model(id))
 			await process_frame
 			await process_frame
@@ -479,11 +495,9 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_check(view.find_child("EntryName", true, false).text == "权威奖励·00", "奖励显示实际名称")
 			_check(view.find_child("StatChanges", true, false) != null, "显示角色成长明细")
 		"battle":
-			var turn_bar := _assert_inside(view, "BattleTurnOrderBar", bounds, label)
 			var commands := _assert_inside(view, "BattleCommands", bounds, label)
 			var side := _assert_inside(view, "BattleTurnControls", bounds, label)
 			var forecast := _assert_inside(view, "BattleForecast", bounds, label)
-			var minimap := _assert_inside(view, "BattleMinimap", bounds, label)
 			_assert_inside(view, "ForecastContent", forecast.get_global_rect() if forecast != null else bounds, label)
 			_check(view.find_child("AttackButton", true, false) == null, "Forecast must not offer attack confirmation: " + label)
 			for portrait_name in ["ForecastPortraitLeft", "ForecastPortraitRight"]:
@@ -493,6 +507,16 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 						"Forecast bust must fit without cropping: %s / %s" % [portrait_name, label])
 					_check(is_equal_approx(bust.get_global_rect().end.y, bounds.end.y),
 						"Forecast bust must end at the viewport bottom: %s / %s" % [portrait_name, label])
+			var forecast_bounds := forecast.get_global_rect() if forecast != null else bounds
+			for wing in ["attacker", "defender"]:
+				_assert_inside(view, "Weapon_" + wing, forecast_bounds, label)
+			_check(not view.find_child("ForecastSkill", true, false).visible, "普攻只显示武器图标 " + label)
+			_check(not view.get_node("BattleTurnOrderBar").visible and not view.get_node("BattleMinimap").visible, "预测时隐藏行动顺序和小地图 " + label)
+			(view as SrpgBattleHud).clear_forecast()
+			await process_frame
+			await process_frame
+			var turn_bar := _assert_inside(view, "BattleTurnOrderBar", bounds, label)
+			var minimap := _assert_inside(view, "BattleMinimap", bounds, label)
 			if turn_bar != null and commands != null:
 				_check(commands.get_global_rect().end.y <= turn_bar.get_global_rect().position.y + 1.0, "Turn bar overlaps commands: " + label)
 			if turn_bar != null and side != null:
@@ -502,8 +526,6 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				var map_rect: Rect2 = minimap.get_global_rect()
 				_check(absf(bar_rect.end.y - map_rect.end.y) <= 1.0, "Turn order must align with the minimap bottom edge: " + label)
 				_check(bar_rect.end.x <= map_rect.position.x + 1.0, "Turn order must clear the minimap horizontally: " + label)
-			if turn_bar != null and forecast != null and forecast.visible:
-				_check(turn_bar.get_global_rect().end.y <= forecast.get_global_rect().position.y + 1.0, "Turn bar overlaps forecast: " + label)
 			if side != null and forecast != null:
 				_check(side.get_global_rect().end.y <= forecast.get_global_rect().position.y + 1.0, "Battle side overlaps forecast: %s (%s / %s)" % [label, side.get_global_rect(), forecast.get_global_rect()])
 			if side != null:
@@ -522,6 +544,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			if viewport == Vector2i(1024, 640):
 				var hud := view as SrpgBattleHud
 				var browsing := _model("battle")
+				browsing.erase("forecast")
 				browsing["selected_unit_id"] = "u0"
 				hud.set_model(browsing)
 				_silence_buttons(view)
@@ -529,6 +552,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				await process_frame
 				var strip := hud.get_node("%TurnScroll") as ScrollContainer
 				_check(hud.get_node("%BattleTurnOrder").get_child_count() == 16 and strip.scroll_horizontal == 0, "行动序单行展示全部单位，选中首位回到开头")
+				_assert_card_tilt(hud.get_node("%BattleTurnOrder/TurnUnit_u0"))
 				var wheel := InputEventMouseButton.new()
 				wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
 				wheel.pressed = true
@@ -560,29 +584,42 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 					var active := avatar.unit_id == "u15"
 					var enemy := avatar.unit_id.trim_prefix("u").to_int() % 2 == 1
 					var faction := Color("b22222") if enemy else Color("408cff")
-					_check(turn_order.get_global_rect().encloses(avatar_rect) and avatar_rect.size.y == turn_order.size.y,
-						"行动卡完整占满列表高度 " + label)
+					_check(turn_order.get_global_rect().encloses(avatar_rect) and avatar_rect.size == Vector2(80, 120)
+						and avatar.position.y == (0.0 if active else 8.0), "选中手牌上提，其余贴底 " + label)
 					_check(portrait.material == null and window.clip_contents and portrait.size.y == window.size.y
 						and portrait.size.x >= window.size.x and absf(portrait.get_rect().get_center().x - window.size.x / 2) < 1,
 						"半身立绘等高居中，无圆形遮罩 " + label)
-					_check(avatar.get_theme_stylebox("normal").border_color == faction and fill.color == faction
-						and fill.anchor_right == 1.0, "阵营色外框与底部血条一致 " + label)
+					_check(avatar.get_theme_stylebox("normal").border_width_left == 0 and fill.color == faction
+						and fill.anchor_right == 1.0, "手牌无额外外框，底部保留敌我色血条 " + label)
 					_check(avatar.get_node("SelectionArrow").visible == active, "选中箭头跟随单位 " + label)
 			var end_turn := _assert_inside(view, "EndTurnButton", side.get_global_rect() if side != null else bounds, label) as Button
 			_check(end_turn != null and end_turn.alignment == HORIZONTAL_ALIGNMENT_CENTER, "End turn text is not centered: " + label)
-			var skills := _assert_inside(view, "ForecastSkills_attacker", forecast.get_global_rect() if forecast != null else bounds, label)
-			var skill := _assert_inside(view, "ForecastSkill_attacker_flame", _scroll_rect(skills), label) as PixelButton
-			if skill != null:
-				_check(skill.text.is_empty() and skill.icon != null, "战技使用图标")
-				_check(skill.get_node("../SkillCost").text == "MP 3", "战技预览显示魔力消耗")
-				_check(skill.disabled, "Preview skill slot must not fake selection")
-				_check(skill.tooltip_text.contains("左侧战技菜单"), "Preview skill slot missing navigation hint")
-			var cooling := view.find_child("ForecastSkill_attacker_crystal", true, false) as PixelButton
-			_check(cooling != null and cooling.disabled and cooling.tooltip_text.contains("冷却 1 回合"), "Cooldown skill state/hint mismatch: " + label)
-			if cooling:
-				_check(cooling.get_node("../SkillCost").text == "MP 6\n冷却 1", "冷却和消耗同时可见")
-			var defender_skills := _assert_inside(view, "ForecastSkills_defender", forecast.get_global_rect() if forecast != null else bounds, label)
-			_assert_inside(view, "ForecastSkillsEmpty_defender", _scroll_rect(defender_skills), label)
+
+
+
+func _assert_card_tilt(card: SrpgRingAvatar) -> void:
+	var motion := InputEventMouseMotion.new()
+	var origin := card.position
+	for direction in [1.0, -1.0]:
+		motion.relative = Vector2(20.0 * direction, 0.0)
+		card.gui_input.emit(motion)
+		card._process(0.04)
+		_check(card.is_processing() and card.rotation_degrees * direction > 0.0
+			and absf(card.rotation_degrees) <= 0.9, "手牌随指针轻微左右倾斜")
+		var local := card.get_transform().affine_inverse()
+		_check(card._has_point(local * (origin + Vector2(0.5, 1)))
+			and not card._has_point(local * (origin + Vector2(-0.5, 1))), "摇摆期间点击边界固定")
+		if direction < 0:
+			card.mouse_exited.emit()
+		for frame in 36:
+			if card.is_processing():
+				card._process(1.0 / 60.0)
+		_check(not card.is_processing() and card.rotation == 0.0 and card.position == origin,
+			"停下或移出后回正，保持选中位置")
+	card.reduce_motion = true
+	card.gui_input.emit(motion)
+	_check(not card.is_processing(), "减少动态时手牌不摇摆")
+	card.reduce_motion = false
 
 
 func _assert_inside(root_node: Node, node_name: String, bounds: Rect2, label: String) -> Control:
@@ -646,6 +683,8 @@ func _model(id: String) -> Dictionary:
 				stock.append({"id": "item_%d" % index, "name": "契约补给", "price": 10, "remaining": 2,
 					"description": _long("补给说明"), "icon": Assets.ui_texture("icon_potion.png"), "can_buy": true})
 			return {"stock": stock, "gold": 50, "back_text": "返回整备"}
+		"evolution":
+			return {"town": true, "chapter": {"name": "角色进化"}, "units": []}
 		"prep":
 			var units: Array = []
 			var catalog: Array = []
@@ -663,6 +702,10 @@ func _model(id: String) -> Dictionary:
 			inventory[0].merge({"max_uses": 3, "total_uses": 3})
 			catalog[0]["stats"] = {"str": 3}
 			var selected: Dictionary = units[0].duplicate(true)
+			selected.hp = 13
+			selected.mp = 0
+			selected.stats = {"hp": 20, "mp": 8, "str": 11, "mag": 0, "skl": 3, "spd": 6, "luk": 9, "def": 12, "res": 16, "mov": 5}
+			selected.stat_bonuses = {"str": 1}
 			selected["equipment"]["weapon"]["stats"] = {"def": 2}
 			selected["catalog"] = catalog
 			return {"chapter": {"id": "b1", "name": "契约关"}, "units": units, "selected_unit_id": "u0", "selected_unit": selected, "active_tab": "inventory", "selected_entry_id": "item_0", "can_launch": true, "deployment_limit": 4, "inventory": inventory}
@@ -680,7 +723,7 @@ func _model(id: String) -> Dictionary:
 				"warning": "橙色三角附近或有敌方增援", "reinforcement_cells": [Vector2i(7, 6)]}
 			return {"turn": 12, "phase": "玩家阶段", "objective": _long("胜利条件"), "units": units, "turn_order": order, "selected_unit_id": "u15", "commands": [{"id": "attack", "label": "攻击", "enabled": true}, {"id": "skill", "label": "技能", "enabled": true}, {"id": "item", "label": "物品", "enabled": true}, {"id": "wait", "label": "待机", "enabled": true}], "minimap": minimap, "can_end_turn": true, "can_undo": true, "can_host": true, "forecast": {"kind": "combat", "attacker": _combatant("a", "先攻单位"), "defender": _combatant("d", "后攻单位")}}
 		"dialogue":
-			return {"chapter_title": "契约对话", "speaker": "旁白", "speaker_title": "记录者", "text": (_long("长篇对话") + "\n").repeat(3), "left_portrait": "kyle", "right_portrait": "liya", "can_advance": true, "can_skip": true}
+			return {"chapter_title": "契约对话", "speaker": "[精灵族长]", "speaker_title": "精灵族末代族长", "text": (_long("长篇对话") + "\n").repeat(3), "left_portrait": "kyle", "right_portrait": "liya", "can_advance": true, "can_skip": true}
 		"results":
 			var rewards: Array = []
 			var gains: Array = []
@@ -698,13 +741,7 @@ func _equipment() -> Dictionary:
 
 
 func _combatant(id: String, unit_name: String) -> Dictionary:
-	var result := {"id": id, "name": unit_name, "class_name": "契约职业", "level": 9, "hp": 30, "max_hp": 30, "remaining_hp": 18, "damage": 12, "hit": 88, "crit": 9, "weapon": "契约长剑", "portrait": "elwin" if id == "a" else "enemy_lancer", "terrain": {"name": "平原", "def": 1, "avoid": 0}, "skills": [], "skills_empty_text": "战技待接入"}
-	if id == "a":
-		result["skills"] = [
-			{"id": "flame", "name": "烈焰", "type": "attack", "icon": "icon_flame.png", "icon_id": "01", "mp_cost": 3, "cooldown": 0, "cooldown_left": 0, "range": [1, 2], "power": 8, "desc": "真实已拥有战技", "usable": true, "disabled_reason": "", "selectable": false, "select_hint": "确认预览阶段不可切换战技：请取消后经左侧战技菜单选择"},
-			{"id": "crystal", "name": "晶盾", "type": "support", "icon": "icon_crystal.png", "icon_id": "02", "mp_cost": 6, "cooldown": 2, "cooldown_left": 1, "range": [0, 0], "power": 0, "desc": "冷却中的战技", "usable": false, "disabled_reason": "冷却 1 回合", "selectable": false, "select_hint": "确认预览阶段不可切换战技：请取消后经左侧战技菜单选择"},
-		]
-	return result
+	return {"id": id, "name": unit_name, "class_name": "契约职业", "level": 9, "hp": 30, "max_hp": 30, "remaining_hp": 18, "damage": 12, "hit": 88, "crit": 9, "weapon": "契约长剑", "portrait": "elwin" if id == "a" else "enemy_lancer", "terrain": {"name": "平原", "def": 1, "avoid": 0}}
 
 
 func _long(prefix: String) -> String:
@@ -821,7 +858,8 @@ func _assert_body_layout(view: Control, id: String, pixels: Vector2i, footer: Co
 		return
 	var label := "%s @ %s" % [id, pixels]
 	var regions := {
-		"prep": ["PrepRoster", "PrepDetail"],
+		"prep": ["PrepRoster", "PrepDetail", "PrepInspector"],
+		"evolution": ["PrepRoster", "PrepDetail"],
 		"shop": ["ShopFeedback", "ShopCatalog", "ShopDetails"],
 		"worldmap": ["WorldMap", "ChapterDetail"],
 		"skilltree": ["SkillGraph", "DetailScroll"],

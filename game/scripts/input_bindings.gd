@@ -41,7 +41,8 @@ const ACTIONS := {
 }
 const TOWN := ["journal", "interact", "town_menu", "mount", "outfit", "party", "costume", "cinematic"]
 const SHARED := ["up", "down", "left", "right", "cancel", "pan", "speed", "projection", "rotate_left", "rotate_right"]
-const MENU := {"up": KEY_UP, "down": KEY_DOWN, "accept": KEY_ENTER, "attack": KEY_1, "item": KEY_3, "wait": KEY_4}
+const MENU := {"up": KEY_UP, "down": KEY_DOWN, "left": KEY_LEFT, "right": KEY_RIGHT,
+	"accept": KEY_ENTER, "attack": KEY_1, "item": KEY_3, "wait": KEY_4}
 static var using_pad := false
 
 
@@ -105,6 +106,36 @@ static func install(keys: Dictionary) -> void:
 	if not InputMap.has_action("tactics_building"):
 		InputMap.add_action("tactics_building")
 		InputMap.action_add_event("tactics_building", _key(KEY_B))
+
+
+# 只处理同一竖列的首尾循环，列表内部移动和显式焦点路径交给 Godot。
+static func wrap_button_list(event: InputEvent, focused: Control) -> bool:
+	if not focused is BaseButton:
+		return false
+	var up := event.is_action_pressed(&"ui_up", true)
+	if not up and not event.is_action_pressed(&"ui_down", true):
+		return false
+	var neighbor := focused.focus_neighbor_top if up else focused.focus_neighbor_bottom
+	if not neighbor.is_empty():
+		return false
+	var list := focused.get_parent()
+	if not ((list is BoxContainer and list.vertical) or (list is GridContainer and list.columns == 1)):
+		return false
+	var first: BaseButton
+	var last: BaseButton
+	for child in list.get_children():
+		if not child is BaseButton or child.disabled or child.focus_mode != Control.FOCUS_ALL:
+			continue
+		if not child.is_visible_in_tree() or child.is_queued_for_deletion():
+			continue
+		if first == null:
+			first = child
+		last = child
+	if first == last or focused != (first if up else last):
+		return false
+	var target := last if up else first
+	target.grab_focus()
+	return true
 
 
 static func watch(node: Node, update: Callable) -> void:

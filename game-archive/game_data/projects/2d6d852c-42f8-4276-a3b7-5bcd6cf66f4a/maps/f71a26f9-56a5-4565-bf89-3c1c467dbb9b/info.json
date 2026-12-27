@@ -1,8 +1,8 @@
 {
 	"id": "f71a26f9-56a5-4565-bf89-3c1c467dbb9b",
 	"name": "第二章 · 通商古道 · 中段隘口",
-	"revision": 6,
-	"updatedAt": "2026-12-26T03:19:44.702Z",
+	"revision": 7,
+	"updatedAt": "2026-12-27T08:49:26.003Z",
 	"document": {
 		"id": "ch02_trade_road_pass",
 		"name": "第二章 · 通商古道 · 中段隘口",
@@ -2091,6 +2091,38 @@
 						"line": 5
 					},
 					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "say",
+						"line": 7
+					},
+					{
+						"op": "say",
+						"line": 8
+					},
+					{
+						"op": "say",
+						"line": 9
+					},
+					{
+						"op": "say",
+						"line": 10
+					},
+					{
+						"op": "say",
+						"line": 11
+					},
+					{
+						"op": "say",
+						"line": 12
+					},
+					{
+						"op": "say",
+						"line": 13
+					},
+					{
 						"op": "cinematic",
 						"on": false
 					}
@@ -2134,6 +2166,18 @@
 					{
 						"op": "say",
 						"line": 3
+					},
+					{
+						"op": "say",
+						"line": 4
+					},
+					{
+						"op": "say",
+						"line": 5
+					},
+					{
+						"op": "say",
+						"line": 6
 					},
 					{
 						"op": "cinematic",
@@ -2189,6 +2233,18 @@
 					{
 						"op": "say",
 						"line": 5
+					},
+					{
+						"op": "say",
+						"line": 6
+					},
+					{
+						"op": "say",
+						"line": 7
+					},
+					{
+						"op": "say",
+						"line": 8
 					},
 					{
 						"op": "cinematic",

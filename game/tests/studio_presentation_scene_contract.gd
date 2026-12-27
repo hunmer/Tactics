@@ -315,6 +315,8 @@ func _group_c_dialogue_integration() -> void:
 	_expect(overlay._view.model["speaker"] == "远征队长", "C1 首节点为开场白")
 	overlay._view.emit_action("dialogue.advance")
 	_expect(overlay._view.model["speaker"] == "边境守卫", "C1 advance 进入守卫节点")
+	for sprite: UnitSprite3D in battle._unit_sprites.values():
+		_expect(not sprite._hp_bar.visible, "C1 战前对话选择分支时隐藏地图血条")
 	overlay._view.emit_action("dialogue.choice", {"choice_id": "1"})
 	_expect(overlay._view.model["speaker"] == "远征队长", "C1 choice=撤退 进入 flee 节点")
 	_expect(not ready["ok"], "C1 分支推进中 battle_ready 仍不发")
@@ -323,6 +325,8 @@ func _group_c_dialogue_integration() -> void:
 	_expect(reached, "C1 对话 finished 后 battle_ready 到达（含开场演出）")
 	_expect(battle.battle_ui.visible, "C1 对话结束后战斗 HUD 恢复显示")
 	_expect(battle._unit_sprites.size() >= 2, "C1 对话后单位 sprite 完整装配")
+	for sprite: UnitSprite3D in battle._unit_sprites.values():
+		_expect(sprite._hp_bar.visible, "C1 战前对话结束后恢复地图血条")
 	await _free_battle(battle)
 
 	# C2 跳过路径：dialogue.skip 直通 finished → battle_ready。
@@ -336,6 +340,8 @@ func _group_c_dialogue_integration() -> void:
 		overlay2._view.emit_action("dialogue.skip")
 		var reached2 := await _wait_until(func() -> bool: return ready2["ok"], 15000)
 		_expect(reached2, "C2 skip 直通 finished 后 battle_ready 到达")
+		for sprite: UnitSprite3D in battle2._unit_sprites.values():
+			_expect(sprite._hp_bar.visible, "C2 跳过对话后恢复地图血条")
 	await _free_battle(battle2)
 
 	await _release_audio()

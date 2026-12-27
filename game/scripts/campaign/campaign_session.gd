@@ -46,6 +46,7 @@ const CampaignProject := preload("res://scripts/campaign/campaign_project.gd")
 var base_dir: String = DEFAULT_STORE_DIR
 
 var _store: StoreScript
+var _battle_writes := preload("res://scripts/core/battle_save_queue.gd").new()
 var _state: Dictionary = {}
 var _attempt: Dictionary = {}
 var _last_result: Dictionary = {}
@@ -57,6 +58,7 @@ var _live_reload := LiveReload.new(self)
 
 ## 先验证固定版本的关卡，再切换配置与档案根目录。
 func open_studio_campaign(installed: Dictionary, level_loader: Callable) -> Dictionary:
+	_battle_writes.flush()
 	var candidate := CampaignProject.new(installed, level_loader)
 	var root := _builtin_store_dir if is_studio_campaign() else base_dir
 	var result := candidate.open(root)
@@ -197,6 +199,7 @@ func _exit_tree() -> void:
 
 
 func leave_studio_campaign() -> void:
+	_battle_writes.flush()
 	if not is_studio_campaign():
 		return
 	CampaignConfigScript.clear_context()
@@ -227,6 +230,7 @@ func get_profile() -> Dictionary:
 		"name": str(_state.name),
 		"gold": int(_state.gold),
 		"roster": _state.roster.duplicate(true),
+		"recruited": _state.get("recruitment", {}).keys(),
 		"inventory": _state.inventory.duplicate(true),
 		"completed_levels": _state.completed_levels.duplicate(true),
 		"story_cursor": _state.story_cursor.duplicate(),
@@ -602,6 +606,17 @@ func change_appearance(roster_id: String, job: StringName, job_outfit: bool) -> 
 	return receipt
 
 
+func edit_stars(roster_id: String, node_id: String, reset: bool) -> Dictionary:
+	if _state.is_empty() or not _attempt.is_empty():
+		return {ok=false, error="仅可在战前整备时调整星盘"}
+	var staged := _state.duplicate(true)
+	var unit := Roster.find_unit(staged, roster_id)
+	if unit.is_empty():
+		return {ok=false, error="队员不存在"}
+	var result := preload("res://scripts/core/skill_stars.gd").edit(unit, node_id, reset)
+	return _commit_preparation(staged, result, "stars")
+
+
 func configure_party(members: Array) -> Dictionary:
 	if _state.is_empty() or not _attempt.is_empty():
 		return {ok = false, error = "当前不可调整队伍"}
@@ -652,7 +667,7 @@ func prepare_battle(level_id: String, plan: Array = []) -> Dictionary:
 	if not recruitment_error.is_empty():
 		return {"ok": false, "error": recruitment_error}
 	var snapshot := Profiles.battle_snapshot(_state)
-	var deployment: Dictionary = Roster.deploy(probe.chapter, _state.roster, _state.inventory, _state.carry_templates, str(_state.get("difficulty_preset", "")), plan)
+	var deployment: Dictionary = Roster.deploy(probe.chapter, _state.roster, _state.inventory, _state.carry_templates, str(_state.get("difficulty_preset", "")), plan, false, _state.get("recruitment", {}).keys())
 	if not deployment.get("ok", false):
 		_state["inventory"] = snapshot.inventory
 		return {"ok": false, "error": "队伍部署失败：%s" % str(deployment.error)}
@@ -695,6 +710,7 @@ func prepare_battle(level_id: String, plan: Array = []) -> Dictionary:
 
 
 func get_interrupted_battle() -> Dictionary:
+	_battle_writes.flush()
 	if _attempt.is_empty():
 		return {}
 	var out := {"level_id": str(_attempt.get("level_id", "")), "token": str(_attempt.get("token", ""))}
@@ -708,22 +724,45 @@ func get_interrupted_battle() -> Dictionary:
 	return out
 
 
-func save_battle_progress(token: String, chapter: Dictionary, battle_state: Dictionary) -> Dictionary:
+## 默认同步返回落盘结果。战场自动保存传入独立快照和回调，完成后在主线程交付结果。
+func save_battle_progress(token: String, chapter: Dictionary, battle_state: Dictionary, completed := Callable()) -> Dictionary:
 	if _attempt.is_empty() or str(_attempt.get("token", "")) != token:
 		return {"ok": false, "error": "出征令牌不匹配，战斗快照未保存"}
 	var level: Dictionary = CampaignConfigScript.get_level(str(_attempt.level_id))
 	if level.is_empty():
 		return {"ok": false, "error": "中断关卡不存在，战斗快照未保存"}
-	var initial: Dictionary = _attempt.get("initial_chapter", chapter).duplicate(true)
-	if initial.is_empty():
-		initial = chapter.duplicate(true)
+	if not completed.is_valid():
+		_battle_writes.flush()
+		return _write_progress(_profile_store(), _state, _attempt, str(level.source), chapter, battle_state)
+
+	# 出征初始地图只读。旧的战斗记录即将替换，无需再复制两份地图。
+	var attempt := _attempt.duplicate()
+	attempt.erase("battle_record")
+	attempt.snapshot = _attempt.snapshot.duplicate(true)
+	var state := _state.duplicate(true)
+	var write := _write_progress.bind(_profile_store(), state, attempt, str(level.source), chapter, battle_state)
+	_battle_writes.submit(write, func(result: Dictionary) -> void:
+		if token == _attempt.get("token"):
+			if attempt.has("battle_record"):
+				_attempt.battle_record = attempt.battle_record
+			if result.ok:
+				_state.saved_at = state.saved_at
+		if completed.is_valid():
+			completed.call(result)
+	)
+	return {"ok": true, "queued": true}
+
+
+static func _write_progress(store: StoreScript, state: Dictionary, attempt: Dictionary, source: String,
+		chapter: Dictionary, battle_state: Dictionary) -> Dictionary:
+	var initial: Dictionary = attempt.get("initial_chapter", {})
 	var captured: Dictionary = BattleSaveCodecScript.capture(
-		"campaign:%s:%s" % [str(_state.get("id", "")), str(_attempt.level_id)],
-		"battlefield", str(level.get("source", "")), initial, chapter, battle_state, "")
+		"campaign:%s:%s" % [str(state.id), str(attempt.level_id)],
+		"battlefield", source, chapter if initial.is_empty() else initial, chapter, battle_state, "")
 	if not bool(captured.get("ok", false)):
 		return captured
-	_attempt["battle_record"] = captured.record
-	var persisted := _persist_safe()
+	attempt["battle_record"] = captured.record
+	var persisted := Profiles.persist_safe(store, state, attempt)
 	if not bool(persisted.get("ok", false)):
 		return {"ok": false, "error": "战斗快照落盘失败：%s" % str(persisted.get("error", ""))}
 	return {"ok": true}
@@ -731,6 +770,7 @@ func save_battle_progress(token: String, chapter: Dictionary, battle_state: Dict
 
 ## 重开时直接提交新的出征记录，失败保留原战斗快照供重试。
 func restart_interrupted_battle() -> Dictionary:
+	_battle_writes.flush()
 	if _attempt.is_empty():
 		return {"ok": false, "error": "没有可重开的中断战斗"}
 	var previous_state: Dictionary = _state.duplicate(true)
@@ -760,6 +800,7 @@ func prepare_live_reload(token: String, candidate: Dictionary) -> Dictionary:
 
 
 func commit_live_reload(token: String, prepared: Dictionary) -> Dictionary:
+	_battle_writes.flush()
 	return _live_reload.commit(token, prepared)
 
 
@@ -770,6 +811,7 @@ func commit_live_reload(token: String, prepared: Dictionary) -> Dictionary:
 ## - lose/abandon：回滚出征前快照，重新落盘（标记自愈）。
 ## 同 token 重复结算返回缓存结果 + already_settled=true。
 func settle_battle(token: String, result: Variant, chapter: Dictionary = {}) -> Dictionary:
+	_battle_writes.flush()
 	var result_str := _normalize_result(result)
 	if result_str == "":
 		return {"ok": false, "error": "未知战斗结果：%s（期望 win/lose/abandon）" % str(result)}
@@ -900,7 +942,12 @@ func mark_story_scene_seen(chapter_id: String, scene_id: String) -> void:
 	StoryProgressScript.save_seen(_story_progress_path(), chapter_id, scene_id)
 
 
-## 本章已做出的剧情抉择 id（剧情幕表现用，不影响结算）。
+## 含候补队员，供战前及战中剧情判断同伴是否已加入。
+func story_party() -> Array:
+	return _state.get("roster", []).map(func(u): return u.name)
+
+
+## 本章已做出的剧情抉择 id，供剧情调度与专属招降判断。
 func story_choices(chapter_id: String) -> Array:
 	if chapter_id == "" or _state.is_empty():
 		return []
@@ -915,7 +962,7 @@ func record_story_choice(chapter_id: String, choice_id: String) -> void:
 
 ## 当前档案的剧情标记 sidecar 路径（<stem>.story.json，随档案删除一并清理）。
 func _story_progress_path() -> String:
-	return _ensure_store().story_progress_path(str(_state.get("id", "")))
+	return _profile_store().story_progress_path(str(_state.get("id", "")))
 
 
 # ============================================================
@@ -923,6 +970,11 @@ func _story_progress_path() -> String:
 # ============================================================
 
 func _ensure_store() -> StoreScript:
+	_battle_writes.flush()
+	return _profile_store()
+
+
+func _profile_store() -> StoreScript:
 	if _store == null or _store.base_dir != base_dir:
 		_store = StoreScript.new()
 		_store.base_dir = base_dir
@@ -958,6 +1010,7 @@ func _normalize_result(result: Variant) -> String:
 
 
 func _reset_memory() -> void:
+	_battle_writes.flush()
 	_state = {}
 	_attempt = {}
 	_last_result = {}

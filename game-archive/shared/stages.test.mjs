@@ -15,9 +15,19 @@ test("目录与 Godot battle_backdrop.gd SCENES 白名单对齐", () => {
 		"pine_clearing",
 		"broadleaf_path",
 		"ancient_grove",
+		"silver_tear_ford",
+		"wind_eroded_valley",
+		"valley_fortress",
+		"ash_sea_altar",
+		"pine_wind_village",
+		"elf_slave_camp",
+		"cangji_rift",
+		"black_iron_bastion",
+		"aelsa_cathedral",
+		"ash_snow_road",
 	])
-	assert.equal(STAGE_BACKDROPS.length, 5)
 	for (const stage of STAGE_BACKDROPS) {
+		assert.equal(validateStage(stageFromPreset(stage)), null, stage.id)
 		assert.equal(stage.label.length > 0, true, `${stage.id} 缺 label`)
 		assert.ok(Array.isArray(stage.allyCells) && stage.allyCells.length >= 3, `${stage.id} 站位`)
 		assert.ok(Array.isArray(stage.enemyCells) && stage.enemyCells.length >= 3, `${stage.id} 敌方站位`)

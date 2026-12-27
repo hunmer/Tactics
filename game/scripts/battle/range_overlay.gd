@@ -12,6 +12,8 @@
 class_name RangeOverlay
 extends Node2D
 
+signal cursor_changed(cell: Vector2i)
+
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 
 # ---- 注入的只读引用（setup 时由 battle.gd 设置）----
@@ -199,6 +201,11 @@ func highlight_range(move_range: Dictionary, attack_tiles: Dictionary, selected_
 		material.vertex_color_use_as_albedo = true
 		material.cull_mode = BaseMaterial3D.CULL_DISABLED
 		material.render_priority = 1  # 水面与地面之后，头顶血条之前
+		if not move_cells.is_empty():
+			var hidden_border := ShaderMaterial.new()
+			hidden_border.shader = preload("res://shaders/battle_move_border.gdshader")
+			hidden_border.render_priority = material.render_priority
+			material.next_pass = hidden_border
 		surface.set_material(material)
 		_range_mesh = MeshInstance3D.new()
 		_range_mesh.name = "GroundRange"
@@ -232,6 +239,7 @@ func _range_ground_corners(cell: Vector2i) -> PackedVector3Array:
 
 func _add_ground_quad(surface: SurfaceTool, color: Color, a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> void:
 	surface.set_color(color)
+	surface.set_uv(Vector2.ZERO)
 	for vertex: Vector3 in [a, b, c, a, c, d]:
 		surface.add_vertex(vertex)
 
@@ -265,7 +273,11 @@ func _add_move_border(surface: SurfaceTool, move_cells: Dictionary) -> void:
 			var inward := Vector3(-direction.x, 0, -direction.y) * _MOVE_BORDER_WIDTH
 			var a := corners[edge]
 			var b := corners[(edge + 1) % corners.size()]
-			_add_ground_quad(surface, _MOVE_BORDER_COLOR, a, b, b + inward, a + inward)
+			# UV.x 沿格边从 0 到 1，UV.y 标记描边，供遮挡虚线使用。
+			surface.set_color(_MOVE_BORDER_COLOR)
+			for uv: Vector2 in [Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.ZERO, Vector2.ONE, Vector2.DOWN]:
+				surface.set_uv(Vector2(uv.x, 1.0))
+				surface.add_vertex(a.lerp(b, uv.x) + inward * uv.y)
 
 
 ## 独立辅助层：切换技能时不重建蓝红格；传入实际技能/道具射程生成的格集。
@@ -492,9 +504,11 @@ func update_cursor_particles(x: int, y: int, can_show: bool) -> void:
 		return
 	if not can_show:
 		_cursor_marker.visible = false
+		cursor_changed.emit(Vector2i(-1, -1))
 		return
 	_cursor_marker.visible = true
 	_cursor_cell = Vector2i(x, y)
+	cursor_changed.emit(_cursor_cell)
 	var c := _cell_to_screen(x, y)
 	if _cursor_frame != null and is_instance_valid(_cursor_frame):
 		var corners := _cell_corners(x, y)

@@ -2,7 +2,7 @@
 ##
 ## 职责：消费 chapter["reinforcements"] 波次（由 battlefield_loader 解析产出），
 ## 在敌方回合开始时把到点波次（wave.turn <= 当前回合号）的单位刷入
-## grid / turn / chapter.enemyUnits。battle.gd（带演出）与 battle_runner.gd
+## grid / turn / 对应阵营列表。battle.gd（带演出）与 battle_runner.gd
 ## （无头自动化）共用同一实现，保证两条链路行为一致。
 ##
 ## 落点策略：优先用声明坐标；被占/不可站立时在半径 SEARCH_RADIUS 内找最近
@@ -21,10 +21,31 @@ const FacingRules = preload("res://scripts/systems/facing_rules.gd")
 const SEARCH_RADIUS := 3
 
 
+## 敌军清空时仅提前最早一波敌援。未触发的剧情事件和我方到场时间不变。
+static func spawn_on_clear(chapter: Dictionary, grid: GridSystem, turn: TurnManager) -> Array:
+	if chapter.get("reinforcements", []).is_empty() or chapter.enemyUnits.is_empty() \
+			or chapter.enemyUnits.any(func(u): return not u.isDead):
+		return []
+	while true:
+		var next_turn := 0
+		for wave: Dictionary in chapter.reinforcements:
+			if wave.get("faction") == &"player":
+				continue
+			if next_turn == 0 or wave.turn < next_turn:
+				next_turn = wave.turn
+		if next_turn == 0:
+			break
+		var spawned := spawn_due(chapter, grid, turn, next_turn, true)
+		if not spawned.is_empty():
+			return spawned
+		# 概率未命中或落点全部失效，继续找下一波。
+	return []
+
+
 ## 到点波次刷入。返回本回合实际刷入的单位列表（battle.gd 用它补 sprite）。
 ## 已消费（含整波丢弃）的波次从 chapter["reinforcements"] 移除，保证只触发一次
 ## （存档快照复制 chapter，恢复局不重复刷）。
-static func spawn_due(chapter: Dictionary, grid: GridSystem, turn: TurnManager, turn_number: int) -> Array:
+static func spawn_due(chapter: Dictionary, grid: GridSystem, turn: TurnManager, turn_number: int, enemies_only := false) -> Array:
 	var waves: Array = chapter.get("reinforcements", [])
 	if waves.is_empty():
 		return []
@@ -32,7 +53,7 @@ static func spawn_due(chapter: Dictionary, grid: GridSystem, turn: TurnManager, 
 	var spawned: Array = []
 	for w in waves:
 		var wave_turn := int((w as Dictionary).get(&"turn", 0))
-		if wave_turn > turn_number:
+		if wave_turn > turn_number or (enemies_only and w.get("faction") == &"player"):
 			remaining.append(w)
 			continue
 		var chance := float(w.get(&"chance", 1.0))
@@ -52,14 +73,14 @@ static func spawn_due(chapter: Dictionary, grid: GridSystem, turn: TurnManager, 
 			grid.place_unit(unit, spot.x, spot.y)
 			# 入场朝向：面向最近敌方（place_unit 的 face_move 对「出生即落位」零位移不设朝向）。
 			FacingRules.orient_toward_nearest_enemy(unit, grid.units.values())
-			(chapter["enemyUnits"] as Array).append(unit)
+			(chapter["playerUnits" if unit.faction == &"player" else "enemyUnits"] as Array).append(unit)
 			(turn.units as Array).append(unit)
 			spawned.append(unit)
 	chapter["reinforcements"] = remaining
 	return spawned
 
 
-## 未到点波次的全部单位（并入 check_victory 的敌存活集合，防提前判胜）。
+## 未到点波次的敌军（并入 check_victory 的敌存活集合，防提前判胜）。
 ## dead 标志恒为 false（尚未入场），与 check_victory 只读 isDead 兼容。
 static func pending_units(chapter: Dictionary) -> Array:
 	var out: Array = []
@@ -67,10 +88,10 @@ static func pending_units(chapter: Dictionary) -> Array:
 	for event: Dictionary in chapter.get("battle_events", []):
 		if event.trigger.type != "turn" or event.id in chapter.get("triggered_events", []):
 			continue
-		if event.action.type == "reinforcement" and float(event.action.wave.get("chance", 1.0)) > 0.0:
+		if event.action.type == "reinforcement" and event.action.wave.get("faction") != &"player" and float(event.action.wave.get("chance", 1.0)) > 0.0:
 			out.append_array(event.action.wave.units)
 	for w in (chapter.get("reinforcements", []) as Array):
-		if float(w.get(&"chance", 1.0)) <= 0.0:
+		if w.get("faction") == &"player" or float(w.get(&"chance", 1.0)) <= 0.0:
 			continue
 		for u in ((w as Dictionary).get(&"units", []) as Array):
 			out.append(u)

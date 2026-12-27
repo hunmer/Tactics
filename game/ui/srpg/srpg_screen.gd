@@ -20,7 +20,7 @@ const SavesView = preload("res://ui/srpg/views/srpg_saves_view.gd")
 const SettingsView = preload("res://ui/srpg/views/srpg_settings_view.gd")
 const UikitView = preload("res://ui/srpg/views/srpg_uikit_view.gd")
 
-const SCREEN_IDS: Array[String] = ["title", "new_adventure", "worldmap", "prep", "shop", "skilltree", "battle", "dialogue", "results", "saves", "settings", "uikit"]
+const SCREEN_IDS: Array[String] = ["title", "new_adventure", "worldmap", "prep", "evolution", "shop", "skilltree", "battle", "dialogue", "results", "saves", "settings", "uikit"]
 
 var _current_screen: String = ""
 var _views: Dictionary = {}
@@ -106,7 +106,7 @@ func _ensure_view(id: String) -> Control:
 		"title": view = TitleView.new()
 		"new_adventure": view = NewAdventureView.new()
 		"worldmap": view = WorldmapView.new()
-		"prep": view = PrepView.new()
+		"prep", "evolution": view = PrepView.new(id)
 		"shop": view = ShopView.new()
 		"skilltree": view = SkilltreeView.new()
 		"battle": view = BattleHud.instantiate()

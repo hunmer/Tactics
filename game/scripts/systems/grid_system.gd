@@ -108,7 +108,9 @@ func place_unit(unit: Dictionary, x: int, y: int, airborne := false) -> void:
 	if not airborne and is_building_cell(x, y):
 		push_warning("[grid] 单位 %s 试图落位建筑格 (%d,%d)，已拒绝" % [str(unit.get(&"id", "?")), x, y])
 		return
-	if in_bounds(pos.x, pos.y):
+	if cell_to_unit[y][x] != null and cell_to_unit[y][x] != unit.id:
+		return
+	if in_bounds(pos.x, pos.y) and cell_to_unit[pos.y][pos.x] == unit.id:
 		cell_to_unit[pos.y][pos.x] = null
 	FacingRules.face_move(unit, pos, Vector2i(x, y))
 	unit[&"position"] = Vector2i(x, y)
@@ -131,11 +133,13 @@ static func _key(x: int, y: int) -> String:
 const DIRS := [[1,0],[-1,0],[0,1],[0,-1]]
 
 
-## 进入相邻格的花费，99 表示地形、建筑或单位阻挡。
-func _move_cost(x: int, y: int, move_type: StringName) -> int:
+## 友军只占落点，经过时按地形计费。未指定阵营时所有单位均阻路。
+func _move_cost(x: int, y: int, move_type: StringName, faction: StringName) -> int:
 	if move_type == &"town_flight":
 		return 1 if in_bounds(x, y) and cell_to_unit[y][x] == null else 99
-	if not can_stand(x, y) or cell_to_unit[y][x] != null:
+	if not can_stand(x, y):
+		return 99
+	if cell_to_unit[y][x] != null and (faction == &"" or unit_at(x, y).get(&"faction") != faction):
 		return 99
 	return tile_at(x, y)[&"move_cost"].get(move_type, 99)
 
@@ -143,32 +147,34 @@ func _move_cost(x: int, y: int, move_type: StringName) -> int:
 ## Dijkstra：从 (sx,sy) 出发，移动类型 move_type、移动力 mov 的所有可达格子。
 ## 返回 { "x,y" -> cost }，包括起点。
 func compute_move_range(
-	sx: int, sy: int, move_type: StringName, mov: int, _ally_faction: StringName
+	sx: int, sy: int, move_type: StringName, mov: int, ally_faction: StringName
 ) -> Dictionary:
 	var result: Dictionary = {}
-	var visited: Dictionary = {}
+	if BuffSystem.trapped(unit_at(sx, sy)):
+		mov = 0
+	var costs := {_key(sx, sy): 0}
 	# 优先队列用数组 + 每次 sort（MVP 够用，与 TS 版一致）
 	var queue: Array = [{ &"x": sx, &"y": sy, &"cost": 0 }]
-	result[_key(sx, sy)] = 0
 	while not queue.is_empty():
 		queue.sort_custom(func(a, b): return a[&"cost"] < b[&"cost"])
 		var cur: Dictionary = queue.pop_front()
 		var k := _key(cur[&"x"], cur[&"y"])
-		if visited.has(k):
+		if cur.cost != costs[k]:
 			continue
-		visited[k] = true
+		if cur.cost == 0 or cell_to_unit[cur.y][cur.x] == null:
+			result[k] = cur.cost
 		for d in DIRS:
 			var nx: int = cur[&"x"] + d[0]
 			var ny: int = cur[&"y"] + d[1]
-			var cost: int = _move_cost(nx, ny, move_type)
+			var cost: int = _move_cost(nx, ny, move_type, ally_faction)
 			if cost >= 99:
 				continue
 			var new_cost: int = cur[&"cost"] + cost
 			if new_cost > mov:
 				continue
 			var nk := _key(nx, ny)
-			if not result.has(nk) or new_cost < result[nk]:
-				result[nk] = new_cost
+			if not costs.has(nk) or new_cost < costs[nk]:
+				costs[nk] = new_cost
 				queue.append({ &"x": nx, &"y": ny, &"cost": new_cost })
 	return result
 
@@ -194,25 +200,25 @@ func pursuit_stop(unit: Dictionary, targets: Array, reach: Array) -> Vector2i:
 func move_toward_cells(unit: Dictionary, goals: Dictionary) -> Vector2i:
 	var start: Vector2i = unit.position
 	var budget: int = unit.stats.mov
-	if goals.is_empty() or goals.has(start):
+	if goals.is_empty() or goals.has(start) or BuffSystem.trapped(unit):
 		return start
 	var buckets := [[start]]
 	var stops := {start: start}
 	var cost := 0
 	while cost < buckets.size():
 		for cell: Vector2i in buckets[cost]:
-			if goals.has(cell):
+			if goals.has(cell) and cell_to_unit[cell.y][cell.x] == null:
 				return stops[cell]
 			for delta in DIRS:
 				var next := cell + Vector2i(delta[0], delta[1])
 				# 入格消耗只取决于目的格，首次从最低成本的邻格发现时已是最短路。
 				if stops.has(next):
 					continue
-				var step := _move_cost(next.x, next.y, unit.moveType)
+				var step := _move_cost(next.x, next.y, unit.moveType, unit.faction)
 				if step >= 99 or step > budget:
 					continue
 				var total := cost + step
-				stops[next] = next if total <= budget else stops[cell]
+				stops[next] = next if total <= budget and cell_to_unit[next.y][next.x] == null else stops[cell]
 				while buckets.size() <= total:
 					buckets.append([])
 				buckets[total].append(next)
@@ -259,6 +265,9 @@ func find_path(start: Vector2i, goal: Vector2i, move_type: StringName, max_cost:
 		uniform_cost := false, can_cross := Callable()) -> Array:
 	if start.x == goal.x and start.y == goal.y:
 		return [start]
+	if not in_bounds(goal.x, goal.y) or cell_to_unit[goal.y][goal.x] != null:
+		return []
+	var faction: StringName = &"" if uniform_cost else unit_at(start.x, start.y).get(&"faction", &"")
 	var h := func(a: Vector2i, b: Vector2i) -> int: return abs(a.x - b.x) + abs(a.y - b.y)
 	# Node = { pos, g, f, parent(Node|null) }
 	var start_node := { &"pos": start, &"g": 0, &"f": h.call(start, goal), &"parent": null }
@@ -282,7 +291,7 @@ func find_path(start: Vector2i, goal: Vector2i, move_type: StringName, max_cost:
 		for delta in DIRS:
 			var nx: int = cp.x + delta[0]
 			var ny: int = cp.y + delta[1]
-			var cost: int = _move_cost(nx, ny, move_type)
+			var cost: int = _move_cost(nx, ny, move_type, faction)
 			if cost >= 99:
 				continue
 			if can_cross.is_valid() and not can_cross.call(cp, Vector2i(nx, ny)):

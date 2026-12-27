@@ -5,7 +5,6 @@
 extends SceneTree
 
 const PresentationScript = preload("res://scripts/battle/level_up_presentation.gd")
-const PixelCenterScript = preload("res://ui/components/pixel_center.gd")
 const PixelVBoxScript = preload("res://ui/components/pixel_v_box.gd")
 const PixelScrollScript = preload("res://ui/components/pixel_scroll.gd")
 
@@ -50,27 +49,44 @@ func _run() -> void:
 	_expect(not presentation.is_playing(), "初始无活动演出")
 
 	presentation.show_phase(true, 1)
-	_expect(_label(presentation, "PhaseBanner").text.contains("我方回合开始"), "我方横幅")
+	_expect(_label(presentation, "PhaseBanner").text.match("第 1 轮*我方回合开始"), "我方横幅")
 	presentation.show_phase(false, 2)
 	await _flush_frames()
-	_expect(presentation._phase_label.text.contains("敌方回合开始"), "敌方横幅")
+	_expect(presentation._phase_label.text.match("第 2 轮*敌方回合开始"), "敌方横幅")
 	var reward_sounds: Array[StringName] = []
 	var record_sound := func(cue: StringName): reward_sounds.append(cue)
 	presentation.sound_requested.connect(record_sound)
-	presentation.show_rewards({"name":"罗兰", "level":2, "exp":5}, {"amount":10, "levels":[{}]}, 18, [Vector2(80, 90)], {&"armorRing":1, &"hpPotion":2})
+	presentation.play_coin_drop(func(): return Vector2(80, 90), 18)
+	presentation.show_rewards({"name":"罗兰", "level":2, "exp":5}, {"amount":10, "levels":[{}]}, 18, {&"armorRing":1, &"hpPotion":2})
 	await create_timer(0.15).timeout
-	var coin := presentation.find_child("FlyingCoin", true, false) as Panel
-	_expect(coin != null and coin.global_position.distance_to(Vector2(80, 90)) > 12, "金币从目标位置飞出")
+	var coin := presentation.get_node_or_null("CoinDrop") as Sprite2D
+	_expect(coin != null and coin.texture == PresentationScript.COIN_DROP and coin.frame > 0
+		and coin.position == Vector2(80, 90) and coin.offset == Vector2(-80, -78), "先在阵亡格播放金币掉落")
 	await create_timer(0.5).timeout
 	presentation.sound_requested.disconnect(record_sound)
-	_expect(reward_sounds == [&"ui_exp_gain", &"ui_exp_gain"], "跨级前后两段经验条分别播放增长音效")
-	_expect(not is_instance_valid(coin), "飞入完成清理金币")
+	_expect(reward_sounds == [&"battle_coin_reward", &"ui_exp_gain", &"ui_exp_gain"], "战斗金币掉落与计数合播一次，跨级前后分别播放经验音效")
 	var items := _label(presentation, "ItemRewards")
 	_expect(items.text.contains("装备 · 守护之戒") and items.text.contains("道具 · 生命药剂 ×2"), "掉落显示类型与数量")
 	var strip := _label(presentation, "CombatRewards")
 	_expect(strip != null and strip.text.contains("经验 +10") and _label(strip, "GoldReward").text == "金币 +18" and strip.text.contains("5 / 110"), "跨级经验和金币合并展示")
-	await create_timer(1.6).timeout
+	await create_timer(0.85).timeout
+	var sides := coin.find_children("*", "Sprite2D", false, false)
+	_expect(coin.texture == PresentationScript.COIN_COLLECT and coin.frame < PresentationScript.GATHER_FRAMES
+		and sides.size() == 4 and sides[0].is_visible_in_tree() and sides[0].position.x > -50.5,
+		"收集开始时地面金币仍可见并向中心移动")
+	var count := _label(coin, "CoinAmount")
+	_expect(count.visible and count.text == "×0", "金币收集从零开始")
+	await create_timer(0.8).timeout
 	_expect(not is_instance_valid(strip), "奖励条自动收起")
+	_expect(is_instance_valid(coin) and coin.texture == PresentationScript.COIN_COLLECT
+		and coin.offset == Vector2(-60, -102) and coin.find_children("*", "Sprite2D", false, false).is_empty()
+		and count.visible, "汇聚完成后继续显示计数")
+	var midway := count.text.trim_prefix("×").to_int()
+	_expect(midway > 0 and midway < 18, "计数音播放时金额逐步增长")
+	await create_timer(0.8).timeout
+	_expect(count.visible and count.text == "×18", "收尾音响起后显示实际掉落金额")
+	await create_timer(0.65).timeout
+	_expect(not is_instance_valid(coin), "收集完成清理金币")
 	_test_statics()
 	await _test_natural(presentation)
 	await _test_key_skip(presentation)
@@ -129,7 +145,13 @@ func _test_natural(presentation: PresentationScript) -> void:
 	presentation.finished.connect(func(skipped: bool): finished.append(skipped))
 	presentation.play(_unit(), _one_level())
 	_expect(presentation.is_playing(), "播放中进入活动态")
-	_expect(presentation.find_child("Center", true, false) is PixelCenterScript, "居中使用 PixelCenter 组件")
+	await _flush_frames()
+	var panel := presentation.find_child("LevelUpPanel", true, false) as Control
+	var rect := panel.get_global_rect()
+	_expect(rect.position.y > presentation.size.y * 0.5 and rect.end.y >= presentation.size.y - 28
+		and rect.size.x >= presentation.size.x * 0.85, "升级对话横框应贴近底部，留出战场中央")
+	var portrait := presentation.find_child("LevelPortrait", true, false) as TextureRect
+	_expect(portrait.texture != null and portrait.is_visible_in_tree(), "升级时显示角色立绘")
 	_expect(presentation.find_child("LevelUpVBox", true, false) is PixelVBoxScript, "纵向布局使用 PixelVBox 组件")
 	var scroll = presentation.find_child("GainsScroll", true, false)
 	_expect(scroll is PixelScrollScript, "成长行容器使用 PixelScroll 组件")
@@ -146,11 +168,11 @@ func _test_natural(presentation: PresentationScript) -> void:
 	_expect(sounds == [&"ui_levelup"], "弹窗展示即发 ui_levelup 音效钩子（实际 %s）" % str(sounds))
 	_expect(_label(presentation, "LevelTitle").text == "艾琳 升级！", "标题使用单位名")
 	_expect(_label(presentation, "LevelRange").text == "Lv.1 → Lv.2", "跨度行 Lv.1 → Lv.2")
-	_expect(_label(presentation, "GainsText").text == "力 4 → 5\n运 3 → 4", "成长行与 levels[].gains 一致（实际 %s）" % _label(presentation, "GainsText").text)
+	_expect(_label(presentation, "GainsText").text == "力 4 → 5　　运 3 → 4", "成长行与 levels[].gains 一致（实际 %s）" % _label(presentation, "GainsText").text)
 	await create_timer(PresentationScript.AUTO_CLOSE_DURATION + 0.5).timeout
 	_expect(finished == [false], "超时自然收尾恰好一次且 skipped=false（实际 %s）" % str(finished))
 	_expect(not presentation.is_playing(), "自然收尾后无活动演出")
-	_expect(not presentation.find_child("Center", true, false).visible, "收尾后隐藏弹窗")
+	_expect(not presentation.find_child("LevelUpDialogue", true, false).visible, "收尾后隐藏弹窗")
 	for connection in presentation.sound_requested.get_connections():
 		presentation.sound_requested.disconnect(connection.callable)
 	for connection in presentation.finished.get_connections():
@@ -224,7 +246,7 @@ func _test_multi_level(presentation: PresentationScript) -> void:
 		{&"level": 2, &"gains": {&"hp": {&"from": 18, &"to": 19}, &"str": {&"from": 4, &"to": 5}}},
 		{&"level": 3, &"gains": {&"spd": {&"from": 5, &"to": 6}}},])
 	_expect(_label(presentation, "LevelRange").text == "Lv.1 → Lv.3", "两级连升跨度 Lv.1 → Lv.3")
-	_expect(_label(presentation, "GainsText").text == "▶ Lv.2\nHP 18 → 19\n力 4 → 5\n▶ Lv.3\n速 5 → 6",
+	_expect(_label(presentation, "GainsText").text == "Lv.2　HP 18 → 19　　力 4 → 5\nLv.3　速 5 → 6",
 		"多级成长按段头分组（实际 %s）" % _label(presentation, "GainsText").text)
 	presentation.skip()
 	_expect(not presentation.is_playing(), "多级弹窗可跳过收尾")

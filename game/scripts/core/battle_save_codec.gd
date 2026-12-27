@@ -8,6 +8,8 @@
 class_name BattleSaveCodec
 extends RefCounted
 
+const Stars := preload("res://scripts/core/skill_stars.gd")
+
 const VERSION := 1
 
 ## 块布局归一化走既有模块，保证与编辑器保存路径同一形状
@@ -20,15 +22,13 @@ const UNIT_BOOL_FIELDS := ["hasMoved", "hasActed", "isDead"]
 const WEAPON_INT_FIELDS := ["might", "hit", "crit", "weight", "uses"]
 const STATE_RESULTS := [&"", &"win", &"lose"]
 
-static var _encode_error := ""
-
 
 # ============================================================
 # 编码（内存结构 -> 纯数据）
 # ============================================================
 
 ## 把任意运行时数据编码为可 JSON 化结构。返回 null 表示遇到不支持的类型（视为失败）。
-static func encode(value: Variant) -> Variant:
+static func encode(value: Variant, errors: Array = []) -> Variant:
 	if value is StringName:
 		return String(value)
 	if value is Vector2i:
@@ -43,23 +43,23 @@ static func encode(value: Variant) -> Variant:
 		var out_arr: Array = []
 		out_arr.resize(value.size())
 		for i in value.size():
-			out_arr[i] = encode(value[i])
+			out_arr[i] = encode(value[i], errors)
 		return out_arr
 	if value is Dictionary:
 		var out_dict := {}
 		for k in value:
 			var enc_key := String(k) if k is StringName or k is String or k is int else ""
 			if enc_key == "" and not (k is int):
-				_encode_error = "不支持的字典键类型: %s" % typeof(k)
+				errors.append("不支持的字典键类型: %s" % typeof(k))
 				return null
 			if k is int:
 				enc_key = String(k)
-			var enc_val: Variant = encode(value[k])
+			var enc_val: Variant = encode(value[k], errors)
 			if enc_val == null and value[k] != null:
 				return null
 			out_dict[enc_key] = enc_val
 		return out_dict
-	_encode_error = "不支持的数据类型: %s" % typeof(value)
+	errors.append("不支持的数据类型: %s" % typeof(value))
 	return null
 
 
@@ -104,12 +104,12 @@ static func decode(value: Variant) -> Variant:
 static func capture(identity: String, kind: String, source: String, \
 		initial: Dictionary, chapter: Dictionary, state: Dictionary, \
 		initial_signature: String) -> Dictionary:
-	_encode_error = ""
-	var enc_initial: Variant = encode(initial)
-	var enc_chapter: Variant = encode(chapter)
-	var enc_state: Variant = encode(state)
-	if _encode_error != "" or enc_initial == null or enc_chapter == null or enc_state == null:
-		return {"ok": false, "error": "编码失败: %s" % _encode_error}
+	var errors: Array = []
+	var enc_initial: Variant = encode(initial, errors)
+	var enc_chapter: Variant = encode(chapter, errors)
+	var enc_state: Variant = encode(state, errors)
+	if not errors.is_empty() or enc_initial == null or enc_chapter == null or enc_state == null:
+		return {"ok": false, "error": "编码失败: %s" % ", ".join(errors)}
 	return {"ok": true, "record": {
 		"version": VERSION,
 		"identity": identity,
@@ -402,6 +402,8 @@ static func _validate_units(units: Array, faction_key: String, width: int, heigh
 		var w_err := _validate_weapon(weapon, id)
 		if w_err != "":
 			return w_err
+		if not Stars.valid(unit):
+			return "单位 %s 星盘加点无效" % id
 		var skills: Variant = unit.get("skills", [])
 		if not skills is Array:
 			return "单位 %s skills 不是数组" % id
@@ -410,6 +412,8 @@ static func _validate_units(units: Array, faction_key: String, width: int, heigh
 			if sid != &"" and SkillData.get_skill(sid).is_empty():
 				return "单位 %s 未知技能: %s" % [id, String(sid)]
 			skills[si] = sid
+		if unit.has("starBuilds"):
+			Stars.sync(unit)
 		var items: Variant = unit.get("items", [])
 		if not items is Array:
 			return "单位 %s items 不是数组" % id

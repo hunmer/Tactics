@@ -35,6 +35,17 @@ func open_in_place() -> void:
 	_battle.battle_ui.open_unit_menu(_unit, _origin, _origin)
 
 
+func can_choose_destination() -> bool:
+	return _battle.mode == _battle.Mode.MENU and has_pending() and _unit.position == _origin \
+		and not _unit.hasMoved and not _battle.battle_ui.has_action_submenu()
+
+
+func resume_selection() -> void:
+	clear()
+	_battle.battle_ui.close_menu()
+	_battle.mode = _battle.Mode.UNIT_SELECTED
+
+
 ## 子菜单先退回行动菜单，保留原始出发点供下次取消。
 func back_to_menu() -> bool:
 	var ui = _battle.battle_ui
@@ -64,6 +75,9 @@ func move(u: Dictionary, target: Vector2i) -> void:
 	remember(u)
 	var us: UnitSprite3D = _battle._unit_sprites[u.id]
 	await _battle.turn_director.move_unit(us, path, true)
+	await _battle._startup.teach_terrain(_battle.grid.tile_at(target.x, target.y))
+	if not is_instance_valid(_battle) or not _battle.is_inside_tree():
+		return
 	_battle.battle_ui.open_unit_menu(u, target, from_pos)
 	_battle._update_attack_preview_targets(target)
 	_battle._range_preview.update_threat_arrows(_battle.selected_unit, target)

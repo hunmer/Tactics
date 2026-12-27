@@ -169,7 +169,7 @@ func face(sprite: UnitSprite3D, world: Vector3) -> void:
 
 
 func show_bubble(sprite: UnitSprite3D, text: String) -> void:
-	_bubble.show_text(text, sprite, town.board.camera)
+	_bubble.show_cutscene_text(text, sprite, town.board.camera)
 	_bubble.displayed = true
 
 
@@ -200,6 +200,8 @@ func say_box(said: Dictionary) -> void:
 	_box.battle_mode = true
 	town.add_child(_box)
 	_box.play(captions, scene)
+	if handle is UnitSprite3D and key != "narrator":
+		_box.show_speaker(handle, said.get("emote", ""))
 	await _box.finished
 	if is_instance_valid(_box):
 		_box.queue_free()

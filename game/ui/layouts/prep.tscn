@@ -17,16 +17,15 @@
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_shield.png" id="shield"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="flags"]
 
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_crown.png" id="crown"]
 
 [sub_resource type="StyleBoxFlat" id="item_detail"]
 content_margin_left = 14.0
 content_margin_top = 8.0
 content_margin_right = 14.0
 content_margin_bottom = 8.0
-bg_color = Color(0.095, 0.067, 0.046, 0.88)
+bg_color = Color(0.07, 0.07, 0.07, 0.88)
 border_width_left = 3
-border_color = Color(0.82, 0.65, 0.28, 0.9)
+border_color = Color(0.84, 0.84, 0.84, 0.9)
 
 [node name="PrepLayout" type="Control"]
 layout_mode = 3
@@ -99,7 +98,7 @@ script = ExtResource("4_vtntb")
 gap = 12
 
 [node name="Banner04" type="TextureRect" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer"]
-self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(34, 34)
 layout_mode = 2
 mouse_filter = 2
@@ -115,7 +114,8 @@ alignment = 1
 script = ExtResource("3_0a2gy")
 gap = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer/VBoxContainer3"]
+[node name="PrepTitle" type="Label" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer/VBoxContainer3"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
 text = "战前整备"
@@ -182,7 +182,7 @@ script = ExtResource("4_vtntb")
 gap = 8
 
 [node name="IconHelmet" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/HBoxContainer3"]
-self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 mouse_filter = 2
@@ -190,10 +190,11 @@ texture = ExtResource("10_hdrk5")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/HBoxContainer3"]
+[node name="RosterTitle" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/HBoxContainer3"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
-text = "出击名册"
+text = "出击名单"
 
 [node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/HBoxContainer3"]
 layout_mode = 2
@@ -207,7 +208,7 @@ theme_type_variation = &"SrpgCaption"
 text = "出征 — / —"
 
 [node name="Divider01" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4"]
-self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -301,7 +302,7 @@ anchor_bottom = 1.0
 offset_top = -5.0
 offset_bottom = -3.0
 mouse_filter = 2
-color = Color(0.788235, 0.635294, 0.152941, 1)
+color = Color(0.84, 0.84, 0.84, 1)
 
 [node name="inventory" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/Tabs"]
 custom_minimum_size = Vector2(0, 44)
@@ -325,7 +326,7 @@ anchor_bottom = 1.0
 offset_top = -5.0
 offset_bottom = -3.0
 mouse_filter = 2
-color = Color(0.788235, 0.635294, 0.152941, 1)
+color = Color(0.84, 0.84, 0.84, 1)
 
 [node name="wardrobe" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/Tabs"]
 custom_minimum_size = Vector2(0, 44)
@@ -349,34 +350,10 @@ anchor_bottom = 1.0
 offset_top = -5.0
 offset_bottom = -3.0
 mouse_filter = 2
-color = Color(0.788235, 0.635294, 0.152941, 1)
-
-[node name="promotions" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/Tabs"]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"SrpgTab"
-theme_override_constants/icon_max_width = 18
-text = "进化树"
-icon = ExtResource("crown")
-script = ExtResource("6_rwtgy")
-skin = &"SrpgTab"
-
-[node name="Underline" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/Tabs/promotions"]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.22
-anchor_right = 0.78
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -5.0
-offset_bottom = -3.0
-mouse_filter = 2
-color = Color(0.788235, 0.635294, 0.152941, 1)
+color = Color(0.84, 0.84, 0.84, 1)
 
 [node name="Divider02" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5"]
-self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -424,6 +401,97 @@ autowrap_mode = 3
 max_lines_visible = 2
 text_overrun_behavior = 3
 mouse_filter = 1
+[node name="PrepInspector" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(232, 0)
+layout_mode = 2
+
+[node name="Paper" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgPanelBg"
+
+[node name="Border" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_type_variation = &"SrpgPrepInspector"
+
+[node name="Profile" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 24.0
+offset_right = -18.0
+offset_bottom = -24.0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PrepPortrait" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 2
+
+[node name="PortraitDivider" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 12)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
+texture = ExtResource("11_h1mvd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PrepName" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgTitle"
+text = "角色"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="PrepClass" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "Lv.1 · 职业"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="PrepHp" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "HP  — / —"
+horizontal_alignment = 1
+
+[node name="PrepHpBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 12)
+theme_type_variation = &"SrpgHpBar"
+show_percentage = false
+
+[node name="PrepMp" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "MP  — / —"
+horizontal_alignment = 1
+
+[node name="PrepMpBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 12)
+theme_type_variation = &"SrpgMpBar"
+show_percentage = false
+
 [node name="ActionFooter" type="BoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
 script = ExtResource("actions_layout")
 layout_mode = 2

@@ -44,7 +44,7 @@ const EMOTION_MAX_LEN := 32
 
 ## JSON 文本 -> {ok, error, captions}。captions 结构：
 ## {chapter_id, chapter_title, stage_name, speakers:{key:{name,title,side,portrait,expression_sheet,color(Color|null)}},
-##  scenes:[{id,title,trigger,location,bgm,choices?:[{id,label,next_scene}],lines:[{speaker,emotion,text,text_ja?,voice_ja?,voice_ja_parts?,voice_slot?,background?,transition?:{type,duration_ms}}]}]}
+##  scenes:[{id,title,trigger,location,bgm,choices?:[{id,label,next_scene}],lines:[{speaker,emotion,text,text_ja?,voice_ja?,voice_ja_parts?,voice_slot?,sfx?,background?,transition?:{type,duration_ms}}]}]}
 static func parse_text(json_text: String) -> Dictionary:
 	if json_text.strip_edges().is_empty():
 		return {"ok": false, "error": "captions 文本为空"}
@@ -81,12 +81,45 @@ static func parse_document(raw: Variant) -> Dictionary:
 	return {"ok": true, "error": "", "captions": captions}
 
 
-## 说话人 -> 展示名：空名（旁白）返回“旁白”，兼容旧称谓与姓名占位符。
+## 选募角色缺席时保留幕和行号，换人说话的行不沿用原配音。见 story/fallbacks。
+const RECRUIT_LINES := {
+	"ch07_mid_capture": ["黑市窃贼", "thief", "adjutant", "蜡封铜管是真的，但口令得他自己开口。"],
+	"ch09_post_battle": ["烬民狂战士", "berserker", "ash_mother", "谁想再弄出一片烬海，烬民跟他拼命。"],
+	"ch10_pre_choice": ["黑市窃贼", "thief", "pegasus", "他愿交出苍脊山脉的军情图，条件是今夜放行黑松峡谷的帝国车队。",
+		"我摸进峡谷看了，后十二辆车里全是帝国兵。车辙直奔青石边镇，那里没有守军！"],
+	"ch10_branch_intercept": ["黑市窃贼", "thief", "mercenary", "暗哨清干净了，蓬布底下果然是兵。"],
+	"ch12b_mid_brother": ["年轻圣裁骑士", "young_inquisitor", "priest", "……我也曾信过那些话。先把伤员送出去吧。"],
+	"ch14b_pre_battle": ["烬民狂战士", "berserker", "shield_vet", "帝国想拿卷轴当救世主？先过我们这关。"],
+	"ch15a_pre_battle": ["烬民狂战士", "berserker", "pegasus", "灰潮到圣城脚下了，给死掉的人一个交代。"],
+}
+
+
+static func for_party(scene: Dictionary, members: Array, surrendered := false) -> Dictionary:
+	var rule: Array = RECRUIT_LINES.get(scene.id, [])
+	var capture: bool = scene.id == "ch07_mid_capture" and surrendered
+	if not capture and (rule.is_empty() or rule[0] in members):
+		return scene
+	var result := scene.duplicate()
+	result.lines = scene.lines.duplicate()
+	var next := 3
+	for i in result.lines.size():
+		var line: Dictionary = result.lines[i]
+		if capture and i == 0 and line.speaker == "narrator":
+			result.lines[i] = {speaker = "narrator", text = "帝国降将把重剑横放在泥地上，抬手示意身后的士兵放下武器。"}
+		elif rule[0] not in members and line.speaker == rule[1] and next < rule.size():
+			result.lines[i] = {speaker = rule[2], text = rule[next]}
+			next += 1
+		else:
+			continue
+		for key in ["background", "transition"]:
+			if line.has(key):
+				result.lines[i][key] = line[key]
+	return result
+
+
+## 兼容旧称谓与姓名占位符，空名不显示名牌。
 static func speaker_display_name(speaker: Dictionary) -> String:
-	var name := str(speaker.get("name", ""))
-	if name.is_empty():
-		return "旁白"
-	return CharacterNames.display(name)
+	return CharacterNames.display(str(speaker.get("name", "")).strip_edges())
 
 
 ## 十六进制颜色 -> Color；空/非法返回 null（呈现层降级为默认色，不拒绝）。
@@ -207,10 +240,10 @@ static func _parse_lines(raw: Variant, speakers: Dictionary, scene_id: String) -
 			# 表现字段：超长情绪名截断，不拒绝（未知情绪使用默认表情）。
 			emotion = emotion.substr(0, EMOTION_MAX_LEN)
 		var parsed := {"speaker": speaker, "emotion": emotion, "text": CharacterNames.template(text)}
-		for field in ["text_ja", "voice_ja"]:
-			var localized: Variant = line.get(field)
-			if localized is String and not localized.strip_edges().is_empty():
-				parsed[field] = localized.strip_edges()
+		for field in ["text_ja", "voice_ja", "sfx"]:
+			var field_value: Variant = line.get(field)
+			if field_value is String and not field_value.strip_edges().is_empty():
+				parsed[field] = field_value.strip_edges()
 		var parts: Variant = line.get("voice_ja_parts")
 		if parts is Array and not parts.is_empty():
 			parsed["voice_ja_parts"] = parts

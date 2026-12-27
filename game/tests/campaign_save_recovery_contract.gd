@@ -45,6 +45,7 @@ func _run() -> void:
 	_test_exit_before_battle()
 	_test_exit_after_player_action()
 	_test_exit_after_enemy_turn()
+	_test_queued_battle_saves()
 	_test_exit_at_settlement()
 	_test_write_failure_retry_no_bad_save()
 	_test_progress_save_failure_no_bad_save()
@@ -67,6 +68,43 @@ func _run() -> void:
 			print("FAIL: " + f)
 		print("CAMPAIGN_SAVE_RECOVERY_FAIL (%d)" % failures.size())
 		quit(1)
+
+
+## 连续换边时主线程只提交快照，读进度和结算必须等待之前的写入。
+func _test_queued_battle_saves() -> void:
+	var session := _begin("queued")
+	var pid := _rich_profile(session, "快速换边")
+	var prepared := session.prepare_battle(L1)
+	_expect(prepared.ok, "连续存档出征失败")
+	if not prepared.ok:
+		return
+	var results := []
+	var done := func(result: Dictionary) -> void:
+		_expect(OS.get_thread_caller_id() == OS.get_main_thread_id(), "存档结果应回到主线程")
+		results.append(result.ok)
+	var faulty := FaultyStore.new()
+	faulty.base_dir = session.base_dir
+	session._store = faulty
+	session.save_battle_progress(prepared.token, prepared.chapter, _battle_state(1, &"player"), done)
+	session.get_interrupted_battle()
+	_expect(results == [false], "后台写入失败应通知战场")
+	faulty.fail_saves = false
+	for n in [1, 2]:
+		var queued := session.save_battle_progress(prepared.token, prepared.chapter,
+			_battle_state(n, &"enemy" if n == 1 else &"player"), done)
+		_expect(queued.get("queued", false), "换边存档应入队")
+	_expect(results == [false], "提交时不应同步等待后台存档")
+	var resumed := session.get_interrupted_battle()
+	_expect(results == [false, true, true] and resumed.get("state", {}).get("turn_number") == 2,
+		"连续换边应按序完成，并可恢复到最新回合")
+	var fresh := _mk_session()
+	_expect(fresh.load_profile(pid).ok and fresh.get_interrupted_battle().get("state", {}).get("turn_number") == 2,
+		"读档应得到最后一笔后台快照")
+	session.save_battle_progress(prepared.token, prepared.chapter, _battle_state(3, &"player"), done)
+	_expect(session.settle_battle(prepared.token, &"abandon").ok and results.size() == 4,
+		"结算前应完成在途保存")
+	_expect(fresh.load_profile(pid).ok and fresh.get_interrupted_battle().is_empty(),
+		"结算不能被旧快照覆盖")
 
 
 # ============================================================

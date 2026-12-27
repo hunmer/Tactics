@@ -39,8 +39,8 @@ func _expect_forecast_target_color(forecast: Control, expected: Color) -> void:
 	var gauge := forecast.find_child("ForecastHpRight", true, false) as SrpgForecastGauge
 	_expect(gauge != null and gauge.side == "right" and gauge.fill_color == expected,
 		"右侧预测血条应按目标阵营配色并保留右对齐")
-	var circle := forecast.get("_right_circle") as TextureRect
-	_expect(circle != null and circle.self_modulate == expected, "右侧预测装饰应匹配目标阵营")
+	var emblem := forecast.find_child("RightEmblem", true, false) as TextureRect
+	_expect(emblem != null and emblem.texture != null, "右侧预测显示目标纹章")
 
 func _run() -> void:
 	var sfx := root.get_node_or_null("Sfx")
@@ -238,24 +238,34 @@ func _run() -> void:
 	_expect(before == [player.hp, enemy.hp, player.mp], "预测不得改动战斗数值")
 	_expect_forecast_target_color(ui.srpg_hud.forecast, UIThemeScript.SRPG_BLOOD_RED)
 	var forecast_bar: SrpgCombatForecast = ui.srpg_hud.forecast
+	var right_wing := forecast_bar.find_child("RightWing", true, false) as VBoxContainer
+	var heading := right_wing.get_child(0) as HBoxContainer
+	var defender_name := heading.get_child(-1) as Label
+	_expect(is_equal_approx(defender_name.get_global_rect().end.x, right_wing.get_global_rect().end.x), "后攻姓名贴齐右栏边缘")
+	for row in right_wing.get_children():
+		if row is Label:
+			_expect(row.horizontal_alignment == HORIZONTAL_ALIGNMENT_RIGHT, "后攻信息逐行右对齐")
 	var loss := forecast_bar.find_child("ForecastHpRight", true, false) as SrpgForecastGauge
-	_expect(forecast_bar.find_child("ForecastSkillName", true, false).text == "技能  %s" % SkillData.get_skill(&"fireball").name, "预测显示所选技能")
-	_expect(forecast_bar.find_child("ForecastWeapon", true, false).text == "武器  %s" % forecast_bar.model.attacker.weapon, "预测显示攻击方武器")
-	var title := forecast_bar.find_child("ForecastWeapon", true, false) as Label
+	var active_skill := forecast_bar.find_child("ForecastSkill", true, false) as TextureRect
+	_expect(active_skill.is_visible_in_tree() and active_skill.texture == SkillData.skill_icon(&"fireball"), "预测栏显示当前技能图标")
+	var header := forecast_bar.find_child("ForecastHeader", true, false)
+	_expect(header.find_children("*", "Label", true, false).is_empty(), "预测栏图标区不显示文字")
 	for side in ["attacker", "defender"]:
 		var weapon_icon := forecast_bar.find_child("Weapon_" + side, true, false) as Button
 		_expect(weapon_icon.text.is_empty() and weapon_icon.icon != null and weapon_icon.icon == forecast_bar.model[side].weapon_icon, "预测显示实际武器图标 " + side)
-		_expect(weapon_icon.get_global_rect().end.x <= title.global_position.x if side == "attacker" else weapon_icon.global_position.x >= title.get_global_rect().end.x, "武器图标分列标题两侧 " + side)
 	_expect(loss.is_processing(), "预计损血段应持续闪烁")
 	var phase := loss._phase
 	await _settle()
 	_expect(loss._phase != phase, "闪烁随帧推进")
 	var ally := UnitScript.create_random_unit(&"ui_ally", "友方目标", &"player", 3, Vector2i(1, 2), swordsman)
 	ui._show_skill_preview(player, ally, &"haste")
+	_expect(active_skill.texture == SkillData.skill_icon(&"haste"), "切换技能同步替换图标")
 	_expect(not loss.is_processing(), "增益技能不闪烁")
 	_expect_forecast_target_color(ui.srpg_hud.forecast, UIThemeScript.SRPG_LEY_BLUE)
 	ui._show_skill_preview(player, enemy, &"fireball")
 	_expect_forecast_target_color(ui.srpg_hud.forecast, UIThemeScript.SRPG_BLOOD_RED)
+	ui._show_preview_panel(player, enemy, prediction)
+	_expect(not active_skill.visible and active_skill.texture == null, "切回普攻清除技能图标")
 	ui.close_preview()
 	_expect(not loss.is_processing(), "关闭预测停止闪烁")
 	var long_loot: Array = []
@@ -271,8 +281,23 @@ func _run() -> void:
 		"行动序应优先显示绑定角色图，不能使用职业或阵营占位图")
 	var npc_card := ui.srpg_hud.find_child("TurnUnit_ui_enemy", true, false) as SrpgRingAvatar
 	_expect(npc_card != null and npc_card.get_node("Window/Portrait").texture != null
-		and npc_card.get_node("Window/Portrait").texture.resource_path == "res://assets/characters/unit_imperial_soldier/avatar.webp",
-		"行动序中没有半身像的普通士兵应显示专属头像")
+		and npc_card.get_node("Window/Portrait").texture.resource_path == "res://assets/characters/busts/unit_imperial_soldier.webp",
+		"行动序中的帝国步兵应使用专属半身像")
+	_expect(npc_card.get_node("Frame/Profession").texture == ProfessionVisual.profession_icon(&"swordsman"),
+		"行动卡左上圆槽应使用实际职业图标")
+	var emblem := npc_card.get_node("Window/Emblem") as TextureRect
+	_expect(emblem.size == Vector2(40, 40) and is_equal_approx(emblem.self_modulate.a, 0.55),
+		"国徽放大并半透明，不影响前景人物")
+	_expect(emblem.texture != null and emblem.texture.resource_path.ends_with("/emblems/empire.webp")
+		and emblem.get_index() < npc_card.get_node("Window/Portrait").get_index(), "帝国徽记应位于人物下层")
+	_expect(avatar.get_node("Window/Emblem").texture.resource_path.ends_with("/emblems/neutral.webp")
+		and avatar.get_theme_stylebox("normal").bg_color != npc_card.get_theme_stylebox("normal").bg_color,
+		"中立国与帝国用不同纯色和国徽")
+	var cleric := enemy.duplicate()
+	cleric.assetId = &"unit_theocracy_cleric"
+	var cleric_model := SrpgBattleAdapter.unit_hud_model(cleric)
+	_expect(cleric_model.nation == "theocracy" and SrpgAssets.nation_emblem(cleric_model.nation) != null
+		and cleric_model.hp_color == npc_card.get_node("Window/Health/Fill").color, "神权国与帝国敌军共享敌方血条颜色")
 	for viewport in [Vector2i(960, 540), Vector2i(1280, 720), Vector2i(1640, 800)]:
 		root.content_scale_size = viewport
 		root.size = viewport
@@ -322,8 +347,8 @@ func _run() -> void:
 		await _settle()
 		var minimap := ui.srpg_hud.get_node("BattleMinimap") as Control
 		var forecast: Control = ui.srpg_hud.forecast
-		_expect(minimap.visible and not minimap.get_global_rect().intersects(forecast.get_global_rect()),
-			"打开预测条后小地图应缩放到预测条上方 %s" % viewport)
+		_expect(forecast.visible and not minimap.visible and not ui.srpg_hud.get_node("BattleTurnOrderBar").visible,
+			"打开预测条后应隐藏小地图和行动顺序 %s" % viewport)
 		var preview_card: Control = ui.preview_container.find_child("BattlePreviewCard", true, false)
 		if preview_card != null:
 			var rect: Rect2 = preview_card.get_global_rect()
@@ -420,9 +445,10 @@ func _expect_hud_corners(ui: Node, viewport: Vector2i, hovered_name: String) -> 
 	var map := hud.get_node("BattleMinimap") as Control
 	var turn_bar := hud.get_node("BattleTurnOrderBar") as Control
 	var order := turn_bar.get_node("TurnScroll") as Control
-	_expect(is_equal_approx(order.get_rect().get_center().y, turn_bar.size.y * 0.5)
-		and order.position.y >= 20 and order.size.y >= 88,
-		"行动列表垂直居中并为金边和选中头像留足空间 %s" % viewport)
+	var panel := turn_bar.get_node("Background") as Control
+	_expect(panel.get_rect().end.x < order.position.x and panel.get_node("PaperTrim").size == panel.size
+		and order.position.y == 0 and order.size.y == turn_bar.size.y,
+		"金边仅限左侧数据面板，行动列表使用整行高度 %s" % viewport)
 	var buttons := hud.find_child("BattleTurnButtons", true, false) as BoxContainer
 	var card := hud.get_node("BattleHoverUnit") as Control
 	var name_label := card.find_child("HoverUnitName", true, false) as Label

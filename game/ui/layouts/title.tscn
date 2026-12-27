@@ -20,7 +20,7 @@ content_margin_bottom = 22.0
 bg_color = Color(0.08, 0.055, 0.045, 0.68)
 border_width_top = 1
 border_width_bottom = 1
-border_color = Color(0.84, 0.65, 0.31, 0.7)
+border_color = Color(0.84, 0.84, 0.84, 0.7)
 shadow_color = Color(0, 0, 0, 0.3)
 shadow_size = 12
 
@@ -111,7 +111,7 @@ text = "等待战役数据接入"
 autowrap_mode = 3
 
 [node name="Divider01" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/MenuPanel/TitleMenu"]
-self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -127,7 +127,7 @@ mouse_filter = 2
 
 [node name="Circle" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/Astrolabe"]
 unique_name_in_owner = true
-self_modulate = Color(0.85, 0.68, 0.27, 0.65)
+self_modulate = Color(0.84, 0.84, 0.84, 0.65)
 layout_mode = 1
 anchor_left = 0.03
 anchor_top = 0.03
@@ -157,7 +157,6 @@ seconds_per_turn = 48.0
 
 [node name="Crest" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/Astrolabe"]
 unique_name_in_owner = true
-self_modulate = Color(0.96, 0.79, 0.45, 1)
 layout_mode = 1
 anchor_left = 0.42
 anchor_top = 0.42

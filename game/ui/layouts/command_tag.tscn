@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/srpg_command_tag.gd" id="tag"]
+
+[sub_resource type="SystemFont" id="key_font"]
+font_names = PackedStringArray("Arial", "Helvetica", "Liberation Sans", "sans-serif")
+font_weight = 600
+
+[sub_resource type="SystemFont" id="caption_font"]
+font_names = PackedStringArray("Baskerville", "Times New Roman", "Liberation Serif", "Noto Serif CJK SC", "serif")
+
+[node name="CommandTag" type="TextureButton"]
+custom_minimum_size = Vector2(288, 69)
+texture_filter = 4
+ignore_texture_size = true
+script = ExtResource("tag")
+
+[node name="Art" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Inset" type="TextureRect" parent="Art"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Plate" type="TextureRect" parent="Art"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Symbol" type="TextureRect" parent="Art"]
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Key" type="Label" parent="Art"]
+layout_mode = 0
+offset_left = 136.0
+offset_right = 336.0
+offset_bottom = 224.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("key_font")
+theme_override_font_sizes/font_size = 164
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Caption" type="Label" parent="Art"]
+layout_mode = 1
+anchor_left = 0.414
+anchor_top = 0.0
+anchor_right = 0.914
+anchor_bottom = 0.92
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("caption_font")
+theme_override_font_sizes/font_size = 116
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3

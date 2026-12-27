@@ -147,6 +147,42 @@
           "voice_ja": "audio/voice/story_ja/ch12b_pre_battle_07_elf.ogg"
         },
         {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "sfx": "sfx_whistle_pair",
+          "text": "斥候朝栅外吹了两声短哨。十几匹卸了甲的圣裁军马驮着伤员停在壕边。带队的人把长枪平放在地，走到最前面。"
+        },
+        {
+          "speaker": "young_inquisitor",
+          "emotion": "serious",
+          "text": "松风村，第三户。那扇门是我下令踹的。老人伤了腿，今天才肯让我送他回来。",
+          "text_ja": "松風村の三軒目。あの戸を蹴破れと命じたのは私です。足を痛めたご老人が、今日ようやく私に送らせてくださいました。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "serious",
+          "text": "他肯坐你的马？",
+          "text_ja": "あの人が、あんたの馬に乗ったの？"
+        },
+        {
+          "speaker": "young_inquisitor",
+          "emotion": "sad",
+          "text": "他肯坐。他说，等腿好了，要我去把门安回去。",
+          "text_ja": "ええ。足が治ったら、戸を直しに来いと。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "sfx": "sfx_whistle_long",
+          "text": "斥候吹了一声长哨，守兵移开拒马。老人经过时，把一枚弯了的门铰链塞回骑士手里。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "calm",
+          "text": "先把马牵进来。铰链收好，别想赖掉。",
+          "text_ja": "先に馬を中へ。蝶番、なくすんじゃないよ。逃げたってだめだからね。"
+        },
+        {
           "speaker": "hero",
           "emotion": "determined",
           "sfx": "sfx_war_horn",
@@ -226,6 +262,29 @@
           "text": "……阁下，我懂那种感觉。信仰碎掉的时候，比中剑还疼。",
           "text_ja": "……お気持ちは分かります。信仰が砕けるときは剣で刺されるより痛い。",
           "voice_ja": "audio/voice/story_ja/ch12b_mid_brother_08_young_inquisitor.ogg"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "最后一辆伤兵车卡在缺口里。兄长跳下马，肩膀抵住车辕，抬头冲弟弟喊了一声。"
+        },
+        {
+          "speaker": "brother",
+          "emotion": "serious",
+          "text": "还差几个人？",
+          "text_ja": "あと何人だ？"
+        },
+        {
+          "speaker": "hero",
+          "emotion": "serious",
+          "text": "怎么，今天肯数了？灰石关那两百多人，你管他们叫吃白饭的。",
+          "text_ja": "今日は数える気になったのか？　灰石関じゃ、二百人余りをただ飯食らいと呼んだくせに。"
+        },
+        {
+          "speaker": "brother",
+          "emotion": "sad",
+          "text": "……是我说的。你数仔细了。少一个，我回去接。",
+          "text_ja": "……ああ、俺が言った。よく数えてくれ。一人でも足りなければ、俺が迎えに戻る。"
         },
         {
           "speaker": "hero",

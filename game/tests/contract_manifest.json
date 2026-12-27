@@ -514,7 +514,7 @@
    "known_status": "pass",
    "parallel_safe": true,
    "fast_flag_safe": false,
-   "evidence": "战场对白、交谈转阵营与回溯、日语音频解码"
+   "evidence": "五章各难度专属招降、分支与射程、回溯与存档、胜利入队、降将审判、缺席对白和日语音频解码"
   },
   {
    "name": "battle_action_history",
@@ -642,7 +642,7 @@
    ],
    "parallel_safe": true,
    "fast_flag_safe": false,
-   "evidence": "内置九张主线战场的二十一幕，逐幕检查对白、走位、选项回退和还原"
+   "evidence": "检查九张主线战场的二十一幕及第六章两幕独立舞台，覆盖对白、走位、选项回退和战局还原"
   },
   {
    "name": "pincer_marks",
@@ -701,7 +701,7 @@
    "known_status": "pass",
    "parallel_safe": true,
    "fast_flag_safe": true,
-   "evidence": "范围/威胁纯逻辑契约：移动范围用真实移动力+地形消耗（森林阻断超额）、危险区=移动∪攻击且非 mov+射程圆、友军阻断单格通道、弓最小射程保留、射程服从职业优先规则、治疗杖只造辅助范围不造危险格；无 tscn/帧等待/user://。2026-12-13 headless 单跑 exit=0（[battle_threat_data] PASS）；加速跑同过；三进程并行实测均过"
+   "evidence": "范围/威胁纯逻辑契约：移动范围用真实移动力+地形消耗（森林阻断超额）、危险区=移动∪攻击且非 mov+射程圆、可穿过友军但不能重叠停留、敌军阻路、警戒射击只保留原地攻击威胁、弓最小射程保留、射程服从职业优先规则、治疗杖只造辅助范围不造危险格；无 tscn/帧等待/user://。2026-12-13 headless 单跑 exit=0（[battle_threat_data] PASS）；加速跑同过；三进程并行实测均过"
   },
   {
    "name": "battle_trade",
@@ -913,7 +913,7 @@
    "known_status": "pass",
    "parallel_safe": false,
    "fast_flag_safe": false,
-   "evidence": "验证 83 幕和战斗选曲对应的真实音频、战况阈值、交叉淡化、跳幕与复原"
+   "evidence": "验证 84 幕和战斗选曲对应的真实音频、战况阈值、交叉淡化、跳幕与复原"
   },
   {
    "name": "story_captions",

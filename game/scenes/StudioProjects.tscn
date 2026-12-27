@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://mrmwo8841lql"]
 
-[ext_resource type="Script" path="res://scripts/scenes/studio_projects.gd" id="1"]
+[ext_resource type="Script" uid="uid://r4gkyo6spsqi" path="res://scripts/scenes/studio_projects.gd" id="1"]
 
-[node name="StudioProjects" type="Control"]
+[node name="StudioProjects" type="Control" unique_id=135457419]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

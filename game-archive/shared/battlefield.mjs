@@ -1327,8 +1327,12 @@ function inspectPreserved(document) {
     }
     if (document.reinforcements.length > 0) {
       document.reinforcements.forEach((wave, i) => {
+        if (wave?.faction !== undefined && !["enemy", "player"].includes(wave.faction)) {
+          throw fail("增援阵营必须是 enemy 或 player", `reinforcements[${i}].faction`)
+        }
+        const side = wave?.faction === "player" ? "playerUnits" : "enemyUnits"
         if (Array.isArray(wave?.units)) wave.units.forEach((entry, j) => {
-          if (isPlainObject(entry)) validateRole(entry, "enemyUnits", `reinforcements[${i}].units[${j}]`)
+          if (isPlainObject(entry)) validateRole(entry, side, `reinforcements[${i}].units[${j}]`)
         })
       })
       warnings.push("reinforcements 原样保留：波次、落点与单位的完整校验由 Godot 加载器执行")

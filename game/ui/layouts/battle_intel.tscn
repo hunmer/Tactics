@@ -27,7 +27,7 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.9098039, 0.8509804, 0.6901961, 0.18)
+border_color = Color(0.91, 0.91, 0.91, 0.18)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xprb"]
 content_margin_left = 8.0
@@ -39,7 +39,7 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.9098039, 0.8509804, 0.6901961, 0.18)
+border_color = Color(0.91, 0.91, 0.91, 0.18)
 
 [node name="BattleIntelSidebar" type="ColorRect"]
 script = ExtResource("preview")
@@ -183,7 +183,7 @@ script = ExtResource("3_r13cf")
 gap = 8
 
 [node name="IconScroll" type="TextureRect" parent="BattleIntelPanel/MarginContainer/VBoxContainer/HBoxContainer"]
-self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 mouse_filter = 2
@@ -212,7 +212,7 @@ hover_sfx_enabled = false
 click_sfx_enabled = false
 
 [node name="Divider01" type="TextureRect" parent="BattleIntelPanel/MarginContainer/VBoxContainer"]
-self_modulate = Color(0.7882353, 0.63529414, 0.15294118, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -488,7 +488,7 @@ custom_minimum_size = Vector2(0, 336)
 layout_mode = 2
 size_flags_vertical = 3
 focus_mode = 1
-theme_override_colors/default_color = Color(0.9098039, 0.8509804, 0.6901961, 1)
+theme_override_colors/default_color = Color(0.91, 0.91, 0.91, 1)
 theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
 scroll_following = true

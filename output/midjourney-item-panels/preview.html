@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>道具底板 · 九宫格预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1240px;padding:3vw;color:#f5f2fe;background:#17151f;font:15px/1.6 system-ui,sans-serif}
+h1{font-size:25px;letter-spacing:.06em;margin:0 0 .65em}small,p{color:#c2bad2}nav{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:9px}
+button{background:#282532;border:2px solid transparent;color:inherit;font:inherit;padding:4px;cursor:pointer;border-radius:6px}button[aria-pressed=true]{border-color:#d7bfff;background:#4a405e}img{width:100%;display:block}section{display:flex;align-items:center;flex-wrap:wrap;gap:1.6em;margin:18px 0}
+input{accent-color:#c6a6ff;vertical-align:middle;width:140px}output{font-variant-numeric:tabular-nums}a{color:#d6c3ff}canvas{display:block;max-width:100%;height:auto;margin:auto}article{display:grid;place-items:center;padding:18px;background:#252230;border-radius:8px}p{overflow-wrap:anywhere}@media(max-width:760px){nav{grid-template-columns:repeat(2,1fr)}section{gap:10px}}
+</style>
+<small>TACTICS　 /　 GAME UI</small>
+<h1>道具底板 · 九宫格预览</h1>
+<nav id="choices"></nav>
+<section>
+<label>宽度 <input type="range" id="width" min="850" max="2600" step="10" value="1800"></label>
+<label>高度 <input type="range" id="height" min="600" max="1500" step="10" value="760"></label>
+<output id="size"></output>
+<label><input style="width:auto" type="checkbox" id="lines"> 显示切线</label>
+<a id="source" target="_blank">打开原图 ↗</a>
+</section>
+<article><canvas id="demo"></canvas></article>
+<p id="details"></p>
+<small>预览只使用底板区域，原图保留外围黑底。项目使用 404 × 184 导入尺寸，上方参数已换算为 Godot 坐标。</small>
+<script>
+const panels={
+ A2:[32,24,1552,680,336,272],
+ B3:[32,28,1552,680,220,232]
+};
+const el=id=>document.getElementById(id), canvas=el('demo'), ctx=canvas.getContext('2d'), images={};
+let key='A2';
+function draw(){
+ const image=images[key]; if(!image.naturalWidth)return;
+ const [x,y,w,h,l,t]=panels[key], W=+el('width').value,H=+el('height').value;
+ canvas.width=W;canvas.height=H;
+ const sx=[x,x+l,x+w-l,x+w],sy=[y,y+t,y+h-t,y+h],dx=[0,l,W-l,W],dy=[0,t,H-t,H];
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)ctx.drawImage(image,sx[i],sy[j],sx[i+1]-sx[i],sy[j+1]-sy[j],dx[i],dy[j],dx[i+1]-dx[i],dy[j+1]-dy[j]);
+ if(el('lines').checked){
+ ctx.strokeStyle='#92509f';ctx.lineWidth=2;ctx.setLineDash([10,7]);ctx.beginPath();
+ for(let i of [1,2]){ctx.moveTo(dx[i],0);ctx.lineTo(dx[i],H);ctx.moveTo(0,dy[i]);ctx.lineTo(W,dy[i])}ctx.stroke();
+ }
+ el('source').href=image.src;
+ el('size').textContent=W+' × '+H+' px';
+ el('details').textContent=key+' · '+(key[0]==='A'?'银叶藏书纸':'月桂窗棂')+'　｜　Godot 区域 Rect2('+[x,y,w,h].map(v=>v/4).join(', ')+')　｜　左右各 '+l/4+' px　上下各 '+t/4+' px';
+}
+for(const id of Object.keys(panels)){
+ const b=document.createElement('button'),im=images[id]=new Image();
+ im.onload=()=>{if(id===key)draw()};im.src=id+'.png';im.alt='';
+ b.append(im,id);b.setAttribute('aria-pressed',id===key);
+ b.onclick=()=>{key=id;for(const n of el('choices').children)n.setAttribute('aria-pressed',n===b);draw()};
+ el('choices').append(b);
+}
+for(const id of ['width','height','lines'])el(id).oninput=draw;
+</script>
+</html>

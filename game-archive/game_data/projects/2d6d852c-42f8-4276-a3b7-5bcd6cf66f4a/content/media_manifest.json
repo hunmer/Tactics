@@ -232,6 +232,11 @@
       "bytes": 22203
     },
     {
+      "path": "audio/sfx/combat/sfx_critical_charge.ogg",
+      "sha256": "9a4bab0cfa92e7a962df1d12609661a0ac40a1428c229c0abb8c41fe601e94aa",
+      "bytes": 68671
+    },
+    {
       "path": "audio/sfx/combat/sfx_heal.mp3",
       "sha256": "4a8c9d2d0bad4a432f69c24359e536aa4a6681217745bf4d56b74625862a62d5",
       "bytes": 21165
@@ -805,6 +810,56 @@
       "path": "bg/battle_pine_clearing_grass_mask.webp",
       "sha256": "0efc62386611335ef4e5247b0a22b7e4cf5f6f85579ebe64df3a1d0497d9406a",
       "bytes": 4614
+    },
+    {
+      "path": "bg/battle_silver_tear_ford.webp",
+      "sha256": "b2d20eb7854744cb014189089d1b13290e1c12864525acef88844898d01ec893",
+      "bytes": 248252
+    },
+    {
+      "path": "bg/battle_wind_eroded_valley.webp",
+      "sha256": "27680d6b88d4c1c822ca75819da43a19454f1fce3bedb66b3d3b5c7db6d506f1",
+      "bytes": 397270
+    },
+    {
+      "path": "bg/battle_valley_fortress.webp",
+      "sha256": "e8b38b6ae8900c38edcbb4b87b1b5071c57bdccb6c8386ce120925dcac7a2443",
+      "bytes": 367534
+    },
+    {
+      "path": "bg/battle_ash_sea_altar.webp",
+      "sha256": "7b9ba9efa75fb3470fd8fe6c82ace62f5823034e6a89f7a09ad5b664056e75d1",
+      "bytes": 380236
+    },
+    {
+      "path": "bg/battle_pine_wind_village.webp",
+      "sha256": "78996c1e0273a44c50456ceb52e52341ad87ac57d05cd4f7c59e84b7f8b5770a",
+      "bytes": 324514
+    },
+    {
+      "path": "bg/battle_elf_slave_camp.webp",
+      "sha256": "b323166b90b810be142b830f8114c349aa7816aa489625f6fff98453afbb8480",
+      "bytes": 310122
+    },
+    {
+      "path": "bg/battle_cangji_rift.webp",
+      "sha256": "3830fd80501a2a795b59b36f8f3ca74d53231e2739d0e05d2c4350e162c2b273",
+      "bytes": 442068
+    },
+    {
+      "path": "bg/battle_black_iron_bastion.webp",
+      "sha256": "ac1d5a4aeaef4784f38015f674ec9f007a75d486541a74408575a1a9de6d1be4",
+      "bytes": 273166
+    },
+    {
+      "path": "bg/battle_aelsa_cathedral.webp",
+      "sha256": "ac642d3877c75e32c89dd64cf000034e6af2d4cd62f3d8adb3835865361915bb",
+      "bytes": 254944
+    },
+    {
+      "path": "bg/battle_ash_snow_road.webp",
+      "sha256": "19b6cb35d578cfbdeeb8703cbe3a7592f0d60c7d3cbf59e18039a47e84a968b8",
+      "bytes": 384908
     },
     {
       "path": "bg/home-background.webp",
@@ -8675,6 +8730,306 @@
       "path": "characters/riding/horse09_idle.webp",
       "sha256": "228ae4dde6c3f93736ca6c2c985aa755f8ddba2371188c7e9076faede59526d0",
       "bytes": 291760
+    },
+    {
+      "path": "ui/emblems/empire.webp",
+      "sha256": "c86e60c58efbf80648d299bc4e4ea926e2554538d90275d5a0537ce4a4c491bd",
+      "bytes": 107044
+    },
+    {
+      "path": "ui/emblems/neutral.webp",
+      "sha256": "fbbc82af39f1bac90ec3a30384f2edb00ccb4b7b91bae2b127c99bc407e03ab0",
+      "bytes": 143808
+    },
+    {
+      "path": "ui/emblems/theocracy.webp",
+      "sha256": "071511aea9414078ff1f03a46db09e9797c6c573ac6dae0442291d8a0ab879ba",
+      "bytes": 102346
+    },
+    {
+      "path": "characters/busts/unit_imperial_cavalry.webp",
+      "sha256": "781845ed4f2454cd570c65157abe878d5fa8c71ef42c9558eb3fe230b69bb7b9",
+      "bytes": 116982
+    },
+    {
+      "path": "characters/busts/unit_bandit_raider.webp",
+      "sha256": "11c0efe904659f4365028e6ac95094b5d2dd67fd53bbfb66344b48dbe5fd3d62",
+      "bytes": 134056
+    },
+    {
+      "path": "characters/busts/unit_crossbowman.webp",
+      "sha256": "e9e47a803013297bbee6376ab7c184bd805e5d07ecccfa442c38ab34cf2b6156",
+      "bytes": 168334
+    },
+    {
+      "path": "characters/busts/unit_elf_archer.webp",
+      "sha256": "545ae08f42925c35a8e1196ac3f499f8d1b62cf1112679e0e38e599b879974dd",
+      "bytes": 184190
+    },
+    {
+      "path": "characters/busts/unit_heavy_knight.webp",
+      "sha256": "ec863cdc82d6b0cabc289251f2a2cc2d4c19a9245d9aa0d7afd0b25b691c2077",
+      "bytes": 130780
+    },
+    {
+      "path": "characters/busts/unit_imperial_halberdier.webp",
+      "sha256": "3b502d7ad55f5930638dd797704112b498100c117c0f8a7e6d88ba29ac23b034",
+      "bytes": 90912
+    },
+    {
+      "path": "characters/busts/unit_imperial_soldier.webp",
+      "sha256": "8279635b589fd24cbfeb464d70bc0bdf6d1e819a2e2b3e7e5a4abbd80fcc0859",
+      "bytes": 157514
+    },
+    {
+      "path": "characters/busts/unit_theocracy_cleric.webp",
+      "sha256": "e042ea711f08a2098b773d909381daffc556ed2b609bb877a3ef3988a19f30d2",
+      "bytes": 98334
+    },
+    {
+      "path": "characters/busts/unit_theocracy_lancer.webp",
+      "sha256": "3f0aacb315291e04920090aab0f8c61c0856ee674c5d5c556ffcf124ce4ffa42",
+      "bytes": 159784
+    },
+    {
+      "path": "characters/riding/hero_horse_sword.webp",
+      "sha256": "e6a8b9d4a7d35533fd1dcf8d594a94f426097f96983f72fb7f89824acd70b28b",
+      "bytes": 32226
+    },
+    {
+      "path": "characters/riding/hero_horse_lance.webp",
+      "sha256": "9ae8a2f4b89fa4bf4b11453c478fa3cf5e8ca6877dc22afe09bcc7e7e0dc9e71",
+      "bytes": 32284
+    },
+    {
+      "path": "characters/riding/hero_wyvern_lance.webp",
+      "sha256": "ab97c607619e3587becd75723b117acad6b1c480c0ea42583c0749afca2c919a",
+      "bytes": 32894
+    },
+    {
+      "path": "characters/riding/best_friend_horse_sword.webp",
+      "sha256": "ad0a664dbb73e550c988483807aa84e4a84fc3bf549217b8d1d23a47a13e81b8",
+      "bytes": 40294
+    },
+    {
+      "path": "characters/riding/best_friend_horse_lance.webp",
+      "sha256": "e173b934e60b724e699f8a415f5e2e871fe97b3b31419b6d65a5d50dbbdaa1aa",
+      "bytes": 39940
+    },
+    {
+      "path": "characters/riding/best_friend_wyvern_lance.webp",
+      "sha256": "041c575b839518247ade7c77c5dadb8970d9cbf7040e24b0daff1ca1f063663f",
+      "bytes": 39590
+    },
+    {
+      "path": "characters/riding/elf_companion_horse_sword.webp",
+      "sha256": "9908bd40e7fc7290576e1695ec1905478c34888c95b76087f7c54347b623b065",
+      "bytes": 38586
+    },
+    {
+      "path": "characters/riding/elf_companion_horse_lance.webp",
+      "sha256": "0ccff91ad1ae0b3692664255d8adceeb031d1d4922661e4f0bd9be49292c3a2f",
+      "bytes": 39024
+    },
+    {
+      "path": "characters/riding/elf_companion_wyvern_lance.webp",
+      "sha256": "bdebf9c19baa2ca472ab35c470ccdcb03645df4f60cc041e163c8aaebb67a467",
+      "bytes": 37712
+    },
+    {
+      "path": "characters/riding/knight_officer_horse_sword.webp",
+      "sha256": "de3699b607bfd229174249717d18982048887b92d0b1d2e2f860d1eeee055b3b",
+      "bytes": 33850
+    },
+    {
+      "path": "characters/riding/knight_officer_horse_lance.webp",
+      "sha256": "967fa53be90484574a43b66bcf51061d951453d57526f2989a25f0aa8c2d717a",
+      "bytes": 33336
+    },
+    {
+      "path": "characters/riding/knight_officer_wyvern_lance.webp",
+      "sha256": "55ebfc1676c0214628ed24b6e0971eba933769dfee2a8c0a303dae262e05cb68",
+      "bytes": 32546
+    },
+    {
+      "path": "characters/riding/mercenary_horse_sword.webp",
+      "sha256": "2afaf849e42d1d73d6cfcaaed234adb08744c4cffc4b1ad063cd47231a5b0700",
+      "bytes": 29608
+    },
+    {
+      "path": "characters/riding/mercenary_horse_lance.webp",
+      "sha256": "fb9f8a7b475a37be2ed97f9add6bcf4012a88b494cbd9aa6e0ec91ef3f66a4db",
+      "bytes": 30134
+    },
+    {
+      "path": "characters/riding/mercenary_wyvern_lance.webp",
+      "sha256": "8c6d74ee7508d4b9fcbbca0b82b2bfecee0ed91cb682477a95d944ce3b95a061",
+      "bytes": 30102
+    },
+    {
+      "path": "characters/riding/pegasus_horse_sword.webp",
+      "sha256": "012aa580206313c5b7d18fda886dd061595661243da979c8de57135c2dfbb812",
+      "bytes": 43938
+    },
+    {
+      "path": "characters/riding/pegasus_horse_lance.webp",
+      "sha256": "85ee270656224bf6342604513471f5ada2e5bb7dd0fd03b8332bec056013bfdd",
+      "bytes": 44842
+    },
+    {
+      "path": "characters/riding/pegasus_wyvern_lance.webp",
+      "sha256": "99ceb03ea39d27f041b20e973f24cec9905eb6ce15f46d37dfdf84a7c406ac66",
+      "bytes": 42008
+    },
+    {
+      "path": "characters/riding/priest_horse_sword.webp",
+      "sha256": "7b1c686dac6ceba284c2a4c5ff5a74aaa75fbbbe20259d95a6acc17e0848042c",
+      "bytes": 41338
+    },
+    {
+      "path": "characters/riding/priest_horse_lance.webp",
+      "sha256": "2640a520f2f1a02042ea008a4e7bed028d45cc58a6658f4cf6895511d743ce70",
+      "bytes": 41714
+    },
+    {
+      "path": "characters/riding/priest_wyvern_lance.webp",
+      "sha256": "c48ec669f269378858aca4c7a2e1da7616c47fc05c0c7c1852ef9c8ca445bf49",
+      "bytes": 37550
+    },
+    {
+      "path": "characters/riding/hierarch_horse_sword.webp",
+      "sha256": "032fccefccbcdbb76e36ff2f50549c5b61aba0e79b20c59f7936ec86f559dc9f",
+      "bytes": 34764
+    },
+    {
+      "path": "characters/riding/hierarch_horse_lance.webp",
+      "sha256": "a3f690a69951f3927c7a793872cca9b15cfae9e790e131502de061f0ed3a8e52",
+      "bytes": 34642
+    },
+    {
+      "path": "characters/riding/hierarch_wyvern_lance.webp",
+      "sha256": "f3b6e7640728fb15d286b6636676041a0417261e741bf5745bce94fa326451cc",
+      "bytes": 36096
+    },
+    {
+      "path": "characters/riding/emperor_horse_sword.webp",
+      "sha256": "e16cb35e1f0c38a2066c167a954d37829931f4d0644caa26db778c161e4dcea0",
+      "bytes": 30116
+    },
+    {
+      "path": "characters/riding/emperor_horse_lance.webp",
+      "sha256": "d8cb11dde8423f0bd62f9d3400325aec5e4106e8ba0f34f256cd78bc1eb6c823",
+      "bytes": 30366
+    },
+    {
+      "path": "characters/riding/emperor_wyvern_lance.webp",
+      "sha256": "78044936c5647c34a90b1ae40885cac8f2b1930e1d9170add5f05c9decff5c29",
+      "bytes": 30660
+    },
+    {
+      "path": "characters/riding/ash_berserker_horse_sword.webp",
+      "sha256": "9798993896f1804f0d0a1a176832339f28c3aa482e7539d1f875b01108c3f35c",
+      "bytes": 29748
+    },
+    {
+      "path": "characters/riding/ash_berserker_horse_lance.webp",
+      "sha256": "701867e09e7dc27de5de12c1615e5d4fdc0320f6b6cfddca2763f2485462e458",
+      "bytes": 29836
+    },
+    {
+      "path": "characters/riding/ash_berserker_wyvern_lance.webp",
+      "sha256": "2dfcb4b4b64cf596da5b066c6bcd07a55ceadb23f94c3e652d17e180ba2e3187",
+      "bytes": 28414
+    },
+    {
+      "path": "characters/riding/young_crusader_horse_sword.webp",
+      "sha256": "f9c3256562239d7085d6382f502a0146ade0f5d9c3a6bacf90bd67ea556f1190",
+      "bytes": 39196
+    },
+    {
+      "path": "characters/riding/young_crusader_horse_lance.webp",
+      "sha256": "880022c3a66d65a587ad6300c62f084d4c81c7db332584c0bbc7af6da2c238f0",
+      "bytes": 39658
+    },
+    {
+      "path": "characters/riding/young_crusader_wyvern_lance.webp",
+      "sha256": "a5a9020efa3d718adeaac33fd51b9c4a02d5dda6d7d105dada05d83428b1cd99",
+      "bytes": 40366
+    },
+    {
+      "path": "characters/riding/thief_horse_sword.webp",
+      "sha256": "3d360516e11e593bcdf7ba5b4d797cc61a0fb203521e5571474c4dc93e7448c7",
+      "bytes": 35776
+    },
+    {
+      "path": "characters/riding/thief_horse_lance.webp",
+      "sha256": "d064702c80c2c692de9af570fad075d6afb6c7dccf3afbc66f0357745fafcf90",
+      "bytes": 35590
+    },
+    {
+      "path": "characters/riding/thief_wyvern_lance.webp",
+      "sha256": "ad30c2f08a8684634b4e9a7042e84052f6b40886187f2b602c12121d28afe4d4",
+      "bytes": 33458
+    },
+    {
+      "path": "characters/riding/imperial_friend_horse_sword.webp",
+      "sha256": "329ba93090a17140de37ecaeaaac2a23b16b51f9b239280396bb3a175531bf58",
+      "bytes": 33540
+    },
+    {
+      "path": "characters/riding/imperial_friend_horse_lance.webp",
+      "sha256": "6dfbd8f54122540c2b63ba07deefe6f03ba9db65d1e495da83e0c8ba61d57684",
+      "bytes": 34142
+    },
+    {
+      "path": "characters/riding/imperial_friend_wyvern_lance.webp",
+      "sha256": "55f88827eafd08f6c4adafca1950eb75319c77fe546b973593bc965d89e22994",
+      "bytes": 34240
+    },
+    {
+      "path": "characters/riding/mystery_merchant_horse_sword.webp",
+      "sha256": "76bb72766a674608d9af3702e770c56dde2f88fba6522cdd848eae05413977a8",
+      "bytes": 37326
+    },
+    {
+      "path": "characters/riding/mystery_merchant_horse_lance.webp",
+      "sha256": "a0430aa57c1b50a34701dee4823b3802a07ac6b2bbf0c9a4367c4a2c1b7fd83d",
+      "bytes": 37484
+    },
+    {
+      "path": "characters/riding/mystery_merchant_wyvern_lance.webp",
+      "sha256": "f96018589baa1c0dabddef2bdb87bab37b32476fc3084ad2f787d463ab0bd694",
+      "bytes": 34514
+    },
+    {
+      "path": "characters/riding/veteran_shieldbearer_horse_sword.webp",
+      "sha256": "b1850193fb2ef972bdab9337834bbab7a82612c8fbf37c2f743acaaa846b36fe",
+      "bytes": 44306
+    },
+    {
+      "path": "characters/riding/veteran_shieldbearer_horse_lance.webp",
+      "sha256": "efe93f0ac232b2b90801ae3312e56c673248ecc9c77f6958a8e603d4f72b3741",
+      "bytes": 45098
+    },
+    {
+      "path": "characters/riding/veteran_shieldbearer_wyvern_lance.webp",
+      "sha256": "788a00b3547ab209347ca44fb1948be7eebc16bcb265a911a40a8c2c32a26564",
+      "bytes": 41066
+    },
+    {
+      "path": "characters/riding/hero_brother_horse_sword.webp",
+      "sha256": "47e4676efdabdbc3e95b526ed6f9f25a72d887c75d9bc07e1c233a667f5c383f",
+      "bytes": 36958
+    },
+    {
+      "path": "characters/riding/hero_brother_horse_lance.webp",
+      "sha256": "924530a4cfabd52a061e55124901b8574fde07d08dd2f157da62a9525f5924e9",
+      "bytes": 38102
+    },
+    {
+      "path": "characters/riding/hero_brother_wyvern_lance.webp",
+      "sha256": "9da543e3242a8828499c63669c55d03bc146157efb7c3099dc71aa4e8f4fa7ea",
+      "bytes": 37818
     }
   ]
 }

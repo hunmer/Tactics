@@ -2,6 +2,7 @@
 extends CanvasLayer
 
 signal finished
+signal speaker_changed(key: String, speaker: Dictionary)
 
 const DialogueView = preload("res://ui/srpg/views/srpg_dialogue_view.gd")
 const StudioDialogue = preload("res://scripts/studio/studio_dialogue.gd")
@@ -97,6 +98,7 @@ func _show_node(id: String) -> void:
 		queue_free()
 		return
 	var node: Dictionary = _nodes[id]
+	speaker_changed.emit(node["speaker"], {"name": node["speaker"]})
 	var options: Array = []
 	var choices: Array = node.get("choices", [])
 	for index in range(choices.size()):
@@ -116,7 +118,7 @@ func _show_node(id: String) -> void:
 		model["left_texture"] = left_texture
 	if right_texture != null:
 		model["right_texture"] = right_texture
-	# 按声明的站位放置名牌，即使战斗中隐藏立绘或贴图缺失。
+	# 按声明的站位放置名牌，即使贴图缺失。
 	if left_id.is_empty() and not right_id.is_empty():
 		model["active_side"] = "right"
 	_view.set_model(model)

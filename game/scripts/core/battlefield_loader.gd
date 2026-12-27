@@ -30,7 +30,7 @@
 ##     "victory": { "type": "rout" },      # 可选胜利条件（含 defeat_boss）：
 ##                                        #   rout（默认，=敌全灭）| {"type":"defend_turns","turns":N}
 ##                                        #   | {"type":"seize","cell":[x,y]}
-##     "reinforcements": [                # 可选增援波次（FE 式按回合刷敌军）：
+##     "reinforcements": [                # 可选增援波次（faction 默认 enemy，可设 player）：
 ##       { "turn": 2,                     #   第 N 轮敌方回合开始时刷入（≥1）
 ##         "chance": 0.5,                 #   整波出场概率 0～1，默认 1
 ##         "units": [ { "class": "berserker", "level": 2 } ],   # 格式同 enemyUnits（无 x/y）
@@ -953,7 +953,7 @@ static func _parse_unit_entries(
 
 
 ## 击杀掉落表解析（严格校验）：[{id,count,weight}] → [{id:StringName,count:int,weight:float}]。
-## - 仅敌方单位可声明（playerUnits/增援均按 faction 判定，增援天然是敌方）。
+## - 仅敌方单位可声明（playerUnits/增援均按 faction 判定，我方增援也不可声明）。
 ## - id 必须存在于物品表；count 为 ≥1 整数；weight 为 >0 的整数或整浮点；表内 id 不重复。
 ## - 表必须非空。省略 drop_table 时使用默认戒指和药剂掉落概率。
 static func _parse_drop_table(raw, label: String, faction: StringName) -> Dictionary:
@@ -1012,6 +1012,9 @@ static func _parse_reinforcements(
 		if not (wv is Dictionary):
 			return { "ok": false, "error": "reinforcements[%d] 必须是对象" % i }
 		var w: Dictionary = wv
+		if w.get("faction", "enemy") not in ["enemy", "player"]:
+			return {"ok": false, "error": "reinforcements[%d].faction 必须是 enemy 或 player" % i}
+		var faction := StringName(w.get("faction", "enemy"))
 		if not _is_json_int(w.get("turn", null)):
 			return { "ok": false, "error": "reinforcements[%d] 缺少整数 \"turn\"（第几轮敌方回合刷入）" % i }
 		var rturn := int(w["turn"])
@@ -1036,13 +1039,13 @@ static func _parse_reinforcements(
 			e["y"] = int((pd as Dictionary)["y"])
 			entries.append(e)
 		var parsed := _parse_unit_entries(
-			entries, "reinforcements[%d]" % i, &"enemy", map, width, height, occupied, prefix + str(i))
+			entries, "reinforcements[%d]" % i, faction, map, width, height, occupied, prefix + str(i))
 		if not bool(parsed.get("ok", false)):
 			return { "ok": false, "error": parsed.get("error", "") }
 		var chance: Variant = w.get("chance", 1.0)
 		if typeof(chance) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(chance)) or chance < 0 or chance > 1:
 			return { "ok": false, "error": "reinforcements[%d].chance 必须在 0～1 之间" % i }
-		waves.append({ &"turn": rturn, &"units": parsed["units"], &"chance": float(chance) })
+		waves.append({ &"faction": faction, &"turn": rturn, &"units": parsed["units"], &"chance": float(chance) })
 	return { "ok": true, "waves": waves }
 
 

@@ -98,6 +98,9 @@ func _test_opening(presentation: PresentationScript) -> void:
 
 
 func _test_victory_natural(presentation: PresentationScript) -> void:
+	var sounds: Array[StringName] = []
+	var record := func(cue: StringName): sounds.append(cue)
+	presentation.sound_requested.connect(record)
 	var loot: Array[String] = []
 	var cheers: Array[String] = []
 	var finished: Array = []
@@ -114,6 +117,8 @@ func _test_victory_natural(presentation: PresentationScript) -> void:
 	_expect(presentation._loot_rows.size() == 2, "按已有战利品创建两行")
 	_expect(presentation._loot_rows[0].visible and not presentation._loot_rows[1].visible, "战利品逐条弹出")
 	await create_timer(1.35).timeout
+	presentation.sound_requested.disconnect(record)
+	_expect(sounds == [&"victory", &"loot", &"loot"], "胜利和两件战利品各响一次，金币汇总不重复播放")
 	_expect(loot == ["铁剑", "回复药"], "自然结算按顺序展示全部战利品")
 	_expect(finished == [[&"win", false]], "胜利自然完成信号一次")
 	_expect(_label(presentation, "ExpValue") != null and _label(presentation, "ExpValue").text == "90", "EXP 滚动结束落最终值")

@@ -119,6 +119,26 @@
           "text": "异端竟敢踏足神罚圣地！圣座早有神谕——灰潮乃上神对不信者的净化！交出精灵与「裂隙残卷」，否则连同这些受诅咒的灰民一并净化！"
         },
         {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "第一支弩箭直奔[天马斥候]面门。石臂横过来，箭头迸开。地上滚落一小截灰白的指头。"
+        },
+        {
+          "speaker": "pegasus",
+          "emotion": "surprised",
+          "text": "你的手！我、我给你捡回来……"
+        },
+        {
+          "speaker": "berserker",
+          "emotion": "serious",
+          "text": "别捡。看见那边石廊没？那小丫头跑得慢，你那匹马，驮得动两个人吧？"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "斥候一蹬马镫，飞进灰雾。片刻后，两声短哨，一声长哨。天马掠过石廊，一个小姑娘坐在斥候身前，朝他使劲挥手。"
+        },
+        {
           "speaker": "berserker",
           "emotion": "fierce",
           "sfx": "sfx_axe_slam",
@@ -179,6 +199,11 @@
           "speaker": "young_inquisitor",
           "emotion": "broken",
           "text": "原来……我们才是招来灾祸的罪人……停手！全军后撤！不准再碰这里的一块石头！"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "石廊外，斥候正把最后一个孩子抱下马。一名圣裁兵举弩瞄准。年轻骑士伸手按住弩身，直到那孩子跑进廊里。"
         }
       ]
     },

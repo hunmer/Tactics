@@ -26,7 +26,7 @@ texture = ExtResource("icon")
 custom_minimum_size = Vector2(20, 20)
 expand_mode = 1
 stretch_mode = 5
-self_modulate = Color(0.78824, 0.63529, 0.15294, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 
 [node name="Heading" type="Label" parent="Header"]
 unique_name_in_owner = true
@@ -49,7 +49,7 @@ texture = ExtResource("divider")
 custom_minimum_size = Vector2(12, 12)
 expand_mode = 1
 stretch_mode = 5
-self_modulate = Color(0.78824, 0.63529, 0.15294, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 
 [node name="BattleMenuScroll" type="ScrollContainer" parent="."]
 unique_name_in_owner = true

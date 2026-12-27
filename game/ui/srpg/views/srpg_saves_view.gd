@@ -3,7 +3,7 @@ extends SrpgView
 
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Palette = preload("res://scripts/ui/ui_theme.gd")
-const GOLD := Color("dfba69")
+const EDGE := Palette.SRPG_BONE
 
 var _list: PixelVBox
 var _scroll: PixelScroll
@@ -74,9 +74,9 @@ func _add_slot(profile: Dictionary) -> Button:
 	_touch_size(slot, 168)
 	slot.toggle_mode = true
 	slot.button_group = _group
-	slot.add_theme_stylebox_override("normal", Palette.flat_style(Color("241d19"), Color("716451"), 1, 0, 0.0))
-	slot.add_theme_stylebox_override("hover", Palette.flat_style(Color("382c22"), GOLD.darkened(0.3), 1, 0, 0.0))
-	var selected := Palette.flat_style(Color("41301e"), GOLD, 2, 0, 0.0)
+	slot.add_theme_stylebox_override("normal", Palette.flat_style(Color("1e1e24"), Color("646464"), 1, 0, 0.0))
+	slot.add_theme_stylebox_override("hover", Palette.flat_style(Color("2c2c34"), EDGE.darkened(0.3), 1, 0, 0.0))
+	var selected := Palette.flat_style(Color("34343f"), EDGE, 2, 0, 0.0)
 	selected.border_width_left = 5
 	slot.add_theme_stylebox_override("pressed", selected)
 	slot.add_theme_stylebox_override("hover_pressed", selected)
@@ -101,7 +101,7 @@ func _add_slot(profile: Dictionary) -> Button:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(row)
 	var recent := bool(profile.get("is_recent", false))
-	row.add_child(Ui.icon("icon_crown.png" if recent else "icon_flags.png", GOLD if recent else Palette.SRPG_PARCHMENT, 40))
+	row.add_child(Ui.icon("icon_crown.png" if recent else "icon_flags.png", EDGE if recent else Palette.SRPG_PARCHMENT, 40))
 	var chapter := str(profile.get("chapter_name", ""))
 	_slot_column(row, "最近游玩" if recent else "冒险存档",
 		str(profile.get("name", "")), chapter if not chapter.is_empty() else "—")

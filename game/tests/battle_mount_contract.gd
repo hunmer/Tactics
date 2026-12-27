@@ -46,6 +46,7 @@ func _run() -> void:
 		FreeCharacterSheet.look_for_unit(enemy), Riding.HORSE_IDLE, cavalry._ride_direction, int(cavalry._pose_elapsed * 6), "horse"),
 		"无角色 ID 的普通枪骑兵入场显示战马待机帧")
 	_expect(cavalry.portrait.texture.get_size() == Vector2(128, 128), "骑乘帧应为 128px")
+	await _check_stage_fall(battle._immersive_stage, enemy)
 	cavalry.set_pointer_hovered(true)
 	cavalry.set_pose(CharacterSheet.POSE_RUN)
 	cavalry.set_pose(CharacterSheet.POSE_IDLE)
@@ -145,11 +146,14 @@ func _run() -> void:
 		_expect(weapon_seen and sprite._held != null and sprite._held.visible and sprite._held.texture.get_image().get_used_rect().has_area(), "地图骑乘攻击收招后继续持武器")
 		_expect(stable and seen, mount + " 原地攻击使用专属动作")
 		_expect(sprite.get_pose() == CharacterSheet.POSE_IDLE, mount + " 收招回到骑乘待机")
+		var base_size := sprite.portrait.pixel_size
 		rider.isDead = true
 		battle._on_unit_death(rider)
 		sprite.update_state()
 		await create_timer(0.74).timeout
 		_expect(sprite.visible and sprite.portrait.texture == Riding.special_frame("hero", mount, Riding.Special.FALL, 11), mount + " 倒地不回弹")
+		var layout := Riding.HORSE_ATTACK_LAYOUT if Riding.is_horse(mount) else Riding.WYVERN_ATTACK_LAYOUT
+		_expect(is_equal_approx(sprite.portrait.pixel_size, base_size * layout.x) and is_equal_approx(sprite.portrait.offset.y, layout.y), "倒地沿用骑战比例和脚点")
 		await create_timer(0.40).timeout
 		_expect(not sprite.visible, "倒地后淡出")
 		battle._history_flow._apply_snapshot(battle._action_history.baseline)
@@ -159,3 +163,28 @@ func _run() -> void:
 	await process_frame
 	print("battle_mount failures=", failures)
 	quit(int(failures > 0))
+
+
+func _check_stage_fall(stage, enemy: Dictionary) -> void:
+	var camera := Camera3D.new()
+	stage.add_child(camera)
+	var target := UnitSprite3D.new()
+	stage.add_child(target)
+	target.setup_stage(enemy.duplicate(true), camera, Vector3.RIGHT)
+	stage._sprites[enemy.id] = target
+	target.set_pose(CharacterSheet.POSE_HURT)
+	var hit_frame := target.portrait.texture
+	var size := target.portrait.pixel_size
+	target._process(0.18)
+	_expect(target.portrait.texture == hit_frame, "舞台骑兵受击期间不踏步")
+	target.unit.isDead = true
+	stage._fade_defeated_target(enemy.id)
+	_expect(target.get_pose() == CharacterSheet.POSE_DOWNED and is_equal_approx(
+		target.portrait.pixel_size, size * 1.25), "致死出手结束立即按骑战比例倒地")
+	await create_timer(0.8).timeout
+	_expect(target.visible and target._fall_index == 11, "特效停留期间保持倒地末帧")
+	while not stage._death_tweens.is_empty():
+		await process_frame
+	stage._sprites.erase(enemy.id)
+	target.queue_free()
+	camera.queue_free()

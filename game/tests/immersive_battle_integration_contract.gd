@@ -6,6 +6,7 @@
 ## 一律 root.get_node(...)；场景也用运行时 load()，避免主脚本编译期预载 battle.gd 链。
 extends SceneTree
 
+const CharacterNames := preload("res://scripts/story/character_names.gd")
 const PixelFxPlayerScript = preload("res://scripts/battle/pixel_fx_player.gd")
 const BattlefieldLoaderScript = preload("res://scripts/core/battlefield_loader.gd")
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
@@ -182,20 +183,31 @@ func _run() -> void:
 	_reset_unit(bd_caster, 999)
 	_reset_unit(bd_defender, 999)
 	var action_voice: AudioStreamPlayer = backdrop_battle._sfx._action_voice
-	var order := []
-	var voice_done := func(): order.append("voice")
+	var cam: Camera3D = backdrop_battle.board.camera
+	var before := _snapshot(cam)
+	var entry = backdrop_battle.get_node("ImmersiveEntry")
+	var seen := {}
+	var watch := func():
+		if entry._cover.visible:
+			if cam.size < before.size * 0.8:
+				seen.zoom = true
+			if entry._mask.get_shader_parameter("cover") >= 0.99:
+				seen.closed = true
+			_check(not action_voice.playing, "圆幕转场期间不抢播出手语音")
+	process_frame.connect(watch)
 	var check_phase := func(phase, _event):
 		if phase == &"windup":
-			order.append("windup")
-		if phase in [&"windup", &"strike"]:
-			_check(not action_voice.playing, "起手前应播完语音，出手时不重复播放")
-	action_voice.finished.connect(voice_done)
+			seen.windup = true
+			_check(not entry._cover.visible and backdrop_stage._hud._slide == 1.0, "圆幕与行动卡到位才起手")
+			_check(action_voice.playing, "沉浸语音在起手时播放")
 	backdrop_stage.strike_scheduled.connect(func(_event):
+		_assert_camera_untouched(cam, before, "切入舞台后恢复地图镜头")
+		_check(not action_voice.playing, "行动卡开始滑入时尚未播报")
 		backdrop_stage._anim.phase_started.connect(check_phase), CONNECT_ONE_SHOT)
 	await backdrop_battle._resolve_combat_async(bd_caster, bd_defender)
-	action_voice.finished.disconnect(voice_done)
+	process_frame.disconnect(watch)
 	backdrop_stage._anim.phase_started.disconnect(check_phase)
-	_check(order.slice(0, 2) == ["voice", "windup"], "先播完出手语音，再执行攻击动作")
+	_check(seen.has_all(["zoom", "closed", "windup"]), "沉浸入场经过放大、闭幕和起手")
 	_check(backdrop_battle._sfx._action_voice.stream != null, "沉浸对战播放出手语音")
 	_check(backdrop_battle._sfx._reaction_voice.stream != null, "沉浸对战播放目标反应")
 	_check(bd_finished.size() == 1, "背景舞台演出恰完成一次")
@@ -221,7 +233,7 @@ func _run() -> void:
 	backdrop_stage.impact_presented.connect(func(hit):
 		_check(hit.died and not reaction.playing, "沉浸式致死命中时不提前播放我方退场语音"), CONNECT_ONE_SHOT)
 	await _check_stage_death(backdrop_battle, enemy, fallen)
-	_check(notices == [fallen.name] and story.retreat_view == null and backdrop_battle.battle_ui.visible,
+	_check(notices == [CharacterNames.display(fallen.name)] and story.retreat_view == null and backdrop_battle.battle_ui.visible,
 		"点击确认后关闭对话、恢复 HUD 并继续战斗")
 	backdrop_battle.queue_free()
 	await process_frame
@@ -412,7 +424,7 @@ func _confirm_retreat(battle, fallen: Dictionary, notices: Array) -> void:
 	_check(not battle._stage_layer.visible and not battle.battle_ui.visible
 		and battle.mode == battle.Mode.ANIMATING, "回到地图后锁定战斗并隐藏 HUD")
 	_check(view._left.texture != null and view._left.is_visible_in_tree()
-		and view._heading.text == fallen.name and view._text.text == "名册……在左边口袋。别漏了我。",
+		and view._heading.text == CharacterNames.display(fallen.name) and view._text.text == "名册……在左边口袋。别漏了我。",
 		"使用退场角色立绘、姓名和对应中文台词")
 	await create_timer(0.25).timeout
 	_check(view.is_visible_in_tree() and battle.mode == battle.Mode.ANIMATING,
@@ -420,7 +432,7 @@ func _confirm_retreat(battle, fallen: Dictionary, notices: Array) -> void:
 	notices.append(view._heading.text)
 	_click_dialogue(view._advance)
 	await process_frame
-	_check(view._heading.text == "主角挚友" and view._text.text == "第七条，记住了。"
+	_check(view._heading.text == CharacterNames.display("主角挚友") and view._text.text == "第七条，记住了。"
 		and voice.playing and voice.stream.resource_path.ends_with("/battle_talk/downed_03_4.ogg"),
 		"老将不在场，挚友接续回应")
 	_click_dialogue(view._advance)
@@ -477,6 +489,7 @@ func _check_stage_death(battle, caster: Dictionary, target: Dictionary) -> void:
 	caster.skills = [&"fireball"]
 	var sprite: UnitSprite3D = battle._unit_sprites[target.id]
 	var observed := {}
+	root.get_node("Sfx")._last_play_at.erase(&"death_scatter")
 	battle._result_stage.child_entered_tree.connect(func(node: Node):
 		if node is Sprite3D:
 			observed.down = not battle._stage_layer.visible and sprite.visible and sprite.get_pose() == CharacterSheet.POSE_DOWNED
@@ -494,6 +507,7 @@ func _check_stage_death(battle, caster: Dictionary, target: Dictionary) -> void:
 	_check(observed.get("down", false), "沉浸致死返回地图后先倒地")
 	_check(observed.get("anchored", false), "消散图集脚点距画布底部 14 像素")
 	_check(observed.get("played", false), "消散图集在死亡格推进")
+	_check(root.get_node("Sfx")._last_play_at.has(&"death_scatter"), "飘散时播放退场音效")
 	_check(not sprite.visible and not sprite.hold_death_visual and not battle.grid.units.has(target.id)
 		and battle._result_stage.death_effects.is_empty(), "消散结束后释放占位和特效")
 

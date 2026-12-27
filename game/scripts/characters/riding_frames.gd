@@ -156,25 +156,11 @@ static func special_frame(look: String, mount: String, action: Special, index: i
 
 
 static func _special_strip(look: String, mount: String, action: Special, strike := "") -> Image:
-	var actor := look.get_slice("@", 0)
-	var horse := is_horse(mount) or mount == "pegasus"
-	var row := int(action) + (0 if horse else 4)
-	var rect := Rect2i(0, row * 128, 2048, 128)
 	var skin := _layer("special_" + mount)
-	var head := _layer("special_" + actor + "_head")
-	var job := look.get_slice("@", 1) if look.contains("@") else ""
-	var outfit := "job_" + job if FreeCharacterSheet.Outfits.JOBS.has(job) else actor
-	var suit := _layer("special_" + outfit + "_outfit")
-	if skin == null or head == null or suit == null:
+	var rider := _special_rider(look, mount, action, strike)
+	if skin == null or rider == null:
 		return null
 	var result := skin.get_region(Rect2i(0, int(action) * 128, 2048, 128))
-	var rider := suit.get_region(rect)
-	rider.blend_rect(head, rect, Vector2i.ZERO)
-	# 在现有头部、职业装与坐骑皮肤上叠加按骑战握点制作的持械手臂。
-	if not strike.is_empty():
-		var arm := _layer(strike + "_arm")
-		if arm != null:
-			rider.blend_rect(arm, Rect2i(0, 0, 2048, SIZE), Vector2i.ZERO)
 	# 附加的四行只记录前景遮罩，翅膀已画在坐骑帧里。
 	if skin.get_height() == 8 * SIZE:
 		var mask := skin.get_region(Rect2i(0, (int(action) + 4) * SIZE, 2048, SIZE))
@@ -182,6 +168,26 @@ static func _special_strip(look: String, mount: String, action: Special, strike 
 	# 骑手与坐骑共用工坊原始帧坐标。
 	result.blend_rect(rider, Rect2i(0, 0, 2048, 128), Vector2i.ZERO)
 	return result
+
+
+static func _special_rider(look: String, mount: String, action: Special, strike: String) -> Image:
+	var actor := look.get_slice("@", 0)
+	# 三套攻击已包含角色原装和持械手臂，武器仍由 WeaponVisual 按握点绘制。
+	if action == Special.ATTACK and not strike.is_empty():
+		var attack := _layer(actor + "_" + strike)
+		return attack.duplicate() if attack != null else null
+	var horse := is_horse(mount) or mount == "pegasus"
+	var row := int(action) + (0 if horse else 4)
+	var rect := Rect2i(0, row * SIZE, 2048, SIZE)
+	var head := _layer("special_" + actor + "_head")
+	var job := look.get_slice("@", 1) if look.contains("@") else ""
+	var outfit := "job_" + job if FreeCharacterSheet.Outfits.JOBS.has(job) else actor
+	var suit := _layer("special_" + outfit + "_outfit")
+	if head == null or suit == null:
+		return null
+	var rider := suit.get_region(rect)
+	rider.blend_rect(head, rect, Vector2i.ZERO)
+	return rider
 
 
 static func _cache_strip(key: String, image: Image, count: int) -> void:

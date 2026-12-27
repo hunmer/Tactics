@@ -99,7 +99,7 @@
           "speaker": "narrator",
           "emotion": "neutral",
           "sfx": "sfx_fire_burst",
-          "text": "西街口已化为火海。正当帝国铁骑压近之际，一骑银蓝轻甲破火杀入，长剑挑飞流矢！"
+          "text": "西街口火光冲天。浓烟里响起两声剑鞘敲墙的脆响。[主角]像儿时练剑那样低头，一骑银蓝轻甲擦肩杀出，长剑挑飞了他脑后的流矢。"
         },
         {
           "speaker": "best_friend",
@@ -140,6 +140,16 @@
           "speaker": "adjutant",
           "emotion": "serious",
           "text": "左翼顶住！长枪压低，别让敌骑冲上桥板！长官弃阵跑了，军纪还在——平民全部过桥之前，谁敢后退半步，我先斩了他！"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "话音刚落，一个抬担架的小兵脚下一滑，连退了三步。副官的长枪从他腋下穿过，稳稳托住了担架底。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "谁让你退了？……再退两步。对，踩我靴子上，那块板是空的。"
         },
         {
           "speaker": "best_friend",

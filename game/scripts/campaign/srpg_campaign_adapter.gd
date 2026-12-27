@@ -5,7 +5,7 @@
 ## Dictionary 模型（键名见 handoff/2026-12-02-srpg-ui-prototype.md「八屏」）。
 ## 纯静态、无状态、不落盘、不改任何权威状态：所有会话调用经
 ## CampaignFormatScript.call_*（桩会话/缺方法一律回退约定形状，绝不抛错）。
-## 原型里的示例关卡 / 血量 / 预测结果一律不出现；缺真实系统的屏（技能树、
+## 原型里的示例关卡 / 血量 / 预测结果一律不出现；缺真实系统的屏（如
 ## 部署选择）只输出「占位 + 禁用消费」模型，由 UI 层明示「未接入」。
 ## 战前简报（剧情屏）已移除：出征不再经过简报，整备出击直接进战斗。
 ## 会话动作（存档 / 购买 / 装卸 / 出征 / 结算）不在本类，由 campaign_main 转发。
@@ -281,6 +281,7 @@ static func _chapter_model(level: Dictionary, position_index: int, profile: Dict
 		"player_count": order.size() if not order.is_empty() else player_units.size(),
 		"deployment_limit": int(chapter.get("deploymentLimit", order.size())),
 		"deployment_order": order,
+		"reinforcement_ids": Roster.reinforcement_ids(chapter, roster),
 		"critical": chapter.get("defeat", {}).get("critical", []),
 		"absent": chapter.get("absent", []),
 		"enemy_levels": _level_range(enemy_units),
@@ -482,21 +483,42 @@ static func _reward_items(raw: Variant) -> Array:
 static func prep_model(session: Node, chapter_id: String, selected_unit_id := "", active_tab := "units", selected_entry_id := "") -> Dictionary:
 	var profile: Dictionary = CampaignFormatScript.call_raw_dict(session, "get_profile")
 	var chapter := chapter_model(session, chapter_id)
+	return _prep_for_chapter(profile, chapter, selected_unit_id, active_tab, selected_entry_id)
+
+
+## 营地进化使用完整名册，不受当前关卡的增援与出击配置影响。
+static func evolution_model(session: Node, selected_unit_id: String) -> Dictionary:
+	var profile := CampaignFormatScript.call_raw_dict(session, "get_profile")
+	var units := []
+	var roster: Array = profile.get("roster", [])
+	for unit: Dictionary in roster:
+		units.append(_unit_model(unit, int(profile.get("gold", 0))))
+	var selected := _selected_unit(units, selected_unit_id)
+	if not selected.is_empty():
+		var source := _selected_unit(roster, selected.id)
+		selected.promotions = ProfessionDataScript.promotion_options(source)
+		for option in selected.promotions:
+			option.stats = Roster.reclass_stats(source, option.id)
+	return {"units": units, "selected_unit_id": selected.get("id", ""), "selected_unit": selected,
+		"chapter": {"name": "角色进化"}, "town": true}
+
+
+static func _prep_for_chapter(profile: Dictionary, chapter: Dictionary, selected_unit_id: String, active_tab: String, selected_entry_id: String) -> Dictionary:
 	var roster: Variant = profile.get("roster", [])
 	var permanent := CampaignDifficultyScript.permanent_losses(str(profile.get("difficulty_preset", "")), profile.get("difficulty_overrides", {}))
 	var units: Array = []
 	if roster is Array:
-		for raw: Variant in roster:
-			if raw is Dictionary:
+		var delayed: Dictionary = chapter.get("reinforcement_ids", {})
+		for index in roster.size():
+			var raw: Variant = roster[index]
+			if raw is Dictionary and str(raw.get("id", "")) not in delayed:
 				var model := _unit_model(raw, int(profile.get("gold", 0)))
 				model["critical"] = permanent and raw.get("name", "") in CampaignDifficultyScript.catalog().critical
 				model["absent"] = raw.get("name", "") in chapter.get("absent", [])
 				if chapter.has("deployment_order"):
-					model["deployed"] = units.size() in chapter.deployment_order
+					model["deployed"] = index in chapter.deployment_order
 				units.append(model)
 	var selected := _selected_unit(units, selected_unit_id)
-	for option in selected.get("promotions", []):
-		option.stats = Roster.reclass_stats({classId = selected.class_id, stats = selected.stats}, option.id)
 	var inventory: Array = _inventory_model(profile.get("inventory", []))
 	var selected_entry := _selected_entry(selected, inventory, selected_entry_id)
 	return {
@@ -506,13 +528,12 @@ static func prep_model(session: Node, chapter_id: String, selected_unit_id := ""
 		"selected_unit": selected,
 		"deployment_limit": chapter.get("deployment_limit", units.size()),
 		"deployed_count": chapter.get("player_count", units.size()),
-		"active_tab": active_tab if active_tab not in ["", "deploy"] else "units",
-		"tabs": ["units", "inventory", "wardrobe", "promotions"],
+		"active_tab": active_tab if active_tab in ["inventory", "wardrobe"] else "units",
+		"tabs": ["units", "inventory", "wardrobe"],
 		"wardrobe_roster": roster if active_tab == "wardrobe" else [],
 		"inventory": inventory,
 		"selected_entry_id": String(selected_entry.get("id", "")),
 		"selected_entry": selected_entry,
-		"promotions": selected.get("promotions", []),
 		"funds": CampaignFormatScript.as_int(profile.get("gold", 0), 0),
 		"profile_name": CampaignFormatScript.profile_name(profile) if not profile.is_empty() else "",
 		"has_profile": not profile.is_empty(),
@@ -627,10 +648,8 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 		})
 	var weapon: Dictionary = WeaponDataScript.unit_weapon(unit)
 	var skills: Array = []
-	for sid: Variant in unit.get("skills", []):
-		var sk: Dictionary = SkillDataScript.get_skill(StringName(String(sid)))
-		if sk.is_empty():
-			continue
+	for sk: Dictionary in SkillDataScript.owned_skills(unit):
+		var sid: StringName = sk.id
 		skills.append({
 			"id": String(sk.get(&"id", "")),
 			"name": String(sk.get(&"name", "")),
@@ -649,8 +668,6 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 		"id": uid,
 		"name": CharacterNames.display(CampaignFormatScript.as_text(unit.get("name", uid), uid)),
 		"class_id": String(class_id),
-		"promotions": ProfessionDataScript.promotion_options(unit),
-		"weapon_mastery": unit.get("weaponMastery", {}).duplicate(),
 		"character_id": String(FreeCharacterSheet.character_for_unit(unit)),
 		"look": FreeCharacterSheet.look_for_unit(unit),
 		"mount_id": preload("res://scripts/characters/riding_frames.gd").selected(unit),
@@ -795,12 +812,13 @@ static func _inventory_model(raw: Variant) -> Array:
 
 
 # ============================================================
-# 技能树（只读）
+# 职业星盘与已学技能预览
 # ============================================================
 
 ## 星盘几何约定（与 ui/srpg/views/srpg_skill_graph.gd 统一坐标函数一致）：
 ## 归一化圆心 (0.5, 0.92)、单位半径 0.5；节点 position = 圆心 + 0.5·r·(cos θ, −sin θ)，θ 以度计
 ## （0=右、90=上、180=左），r∈(0,1]。视图按 s = min(宽, 高) 等比映射到像素，非方形宽高不拉成椭圆。
+const Stars := preload("res://scripts/core/skill_stars.gd")
 const SKILLTREE_CENTER := Vector2(0.5, 0.92)
 const SKILLTREE_RADIUS := 0.5
 ## 三支示意：攻击（右 30°）/ 核心（中 90°）/ 辅助（左 150°），tier 越高离圆心越远。
@@ -815,7 +833,7 @@ const SKILLTREE_TYPE_ICONS := {
 	"damage": "icon_flame.png", "aoe": "icon_vortex.png", "heal": "icon_heart.png",
 	"buff": "icon_crystal.png", "debuff": "icon_skull.png",
 }
-const SKILLTREE_SLOT_NOTICE := "成长拓扑占位：技能树系统尚未接入，星盘三支（攻击/核心/辅助）仅为示意，不代表真实成长前置关系。"
+const SKILLTREE_SLOT_NOTICE := "该职业暂未开放独立星盘，当前分支仅展示已学技能。"
 
 
 ## 星盘节点归一化坐标（tier r 分数 × 半径，θ 度）。
@@ -831,14 +849,15 @@ static func _skilltree_branch(skill_type: String) -> Dictionary:
 	return SKILLTREE_BRANCHES[1]
 
 
-## 技能树占位模型：该单位真实已学技能按 攻击/核心/辅助 三支映射到底部半圆星盘（tier 越高 r 越大），
-## 其余槽位放 locked 占位节点保持星盘外观；无点数、不可解锁/重置（UI 据此禁用消费按钮）。
+## 已配置职业按独立星盘展示，其余职业保留只读技能分类。
 static func skilltree_model(session: Node, unit_id: String, selected_node_id := "") -> Dictionary:
 	var profile: Dictionary = CampaignFormatScript.call_raw_dict(session, "get_profile")
 	var unit := _unit_by_id(profile.get("roster", []), unit_id)
 	var unit_name := CharacterNames.display(CampaignFormatScript.as_text(unit.get("name", unit_id), unit_id))
 	var class_id := StringName(String(unit.get("classId", "")))
 	var class_label := ProfessionDataScript.profession_name(class_id) if not unit.is_empty() else ""
+	if not Stars.board(unit).is_empty():
+		return _star_model(unit, unit_name, class_label, selected_node_id)
 	var nodes: Array = []
 	var links: Array = []
 	var skills: Array = unit.get("skills", []) if unit.get("skills", []) is Array else []
@@ -933,6 +952,44 @@ static func skilltree_model(session: Node, unit_id: String, selected_node_id := 
 		"placeholder": true,
 		"placeholder_notice": "%s %s" % [NOTICE_SKILLTREE, SKILLTREE_SLOT_NOTICE],
 	}
+
+
+static func _star_model(unit: Dictionary, unit_name: String, job: String, selected: String) -> Dictionary:
+	var b := Stars.board(unit)
+	var d := Stars.depths(unit)
+	var points := Stars.points(unit)
+	var nodes := []
+	var links := []
+	var branches := []
+	for i in 3:
+		var label: String = b.branches[i]
+		var angle := 150.0 - 60.0 * i
+		branches.push_front({id=label, label=label, deg=angle})
+		var previous := "root"
+		for tier in range(1, 4):
+			var index := i * 3 + tier
+			var id := Stars.node_id(b, i, tier)
+			var state := "locked"
+			if tier <= d[i]:
+				state = "unlocked"
+			elif tier == d[i]+1 and points > 0:
+				state = "available"
+			var node := {id=id, name=b.nodes[index][0], description=b.nodes[index][1], state=state,
+				branch=label, tier=tier, kind=["", "skill", "passive", "ultimate"][tier], cost=1,
+				icon_texture=Stars.icon(b, index), position=skilltree_node_position(SKILLTREE_TIERS[tier-1], angle)}
+			if tier == 1:
+				var skill := SkillDataScript.for_unit(unit, b.active[i])
+				node.merge({mp_cost=skill.mpCost, range=skill.range, cooldown=skill.cooldown})
+			elif tier > d[i]+1:
+				node.requires = b.nodes[index-1][0]
+			nodes.append(node)
+			links.append({from=previous, to=id, kind="line"})
+			previous = id
+	nodes.append({id="root", name=b.nodes[0][0], description=b.nodes[0][1], state="unlocked",
+		kind="root", position=SKILLTREE_CENTER, icon_texture=Stars.icon(b, 0)})
+	return {"unit_id": str(unit.id), "unit_name": unit_name, "class_name": job, "title": b.title, "tint": Color(b.tint),
+		"points": points, "selected_node_id": selected, "nodes": nodes, "links": links, "branches": branches,
+		"can_unlock": points > 0, "can_reset": points < Stars.budget(unit), "placeholder": false}
 
 
 static func _unit_by_id(raw: Variant, unit_id: String) -> Dictionary:

@@ -946,12 +946,13 @@ func _test_supports() -> void:
 	actor.position = Vector2i.ZERO
 	ally.position = Vector2i.RIGHT
 	ally.hp = 1
-	ResolverScript.resolve_skill(actor, [ally], &"heal")
+	var healed := ResolverScript.resolve_skill(actor, [ally], &"heal")
+	_expect(healed.support_ids == [actor.id, ally.id], "治疗只提示本次增加支援点的双方")
 	_expect(actor.get("supportGains", {}).get("best_friend") == 5, "成功治疗友军加 5")
 	Graph.fight(ally, [actor, ally, {position = Vector2i.ONE, faction = &"enemy", characterId = "pegasus"}])
 	_expect(ally.supportGains == {"hero": 2}, "相邻攻击只计友军")
 	actor.position = Vector2i(2, 1)
-	Graph.fight(ally, [actor])
+	_expect(Graph.fight(ally, [actor]).is_empty(), "斜角不重复提示历史支援点")
 	_expect(ally.supportGains.hero == 2, "斜角不计入")
 	actor.supportGains = {"best_friend": 18}
 	var first: Dictionary = session.settle_battle(prepared.token, "win", prepared.chapter)

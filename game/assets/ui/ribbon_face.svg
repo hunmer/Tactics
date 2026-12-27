@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="52" viewBox="0 0 320 52">
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".07" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".37" stop-color="#fff"/>
+      <stop offset=".63" stop-color="#fff"/>
+      <stop offset=".93" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#211a2d" stop-opacity=".16"/>
+      <stop offset=".15" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".68" stop-color="#3c3943" stop-opacity=".075"/>
+      <stop offset=".92" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#231b2e" stop-opacity=".32"/>
+    </linearGradient>
+  </defs>
+  <path d="M31 13H289V43H31Z" fill="url(#fade)"/>
+  <path d="M31 13H289V43H31Z" fill="url(#sheen)"/>
+  <path d="M32 15H288M32 40H288" stroke="#fff" stroke-opacity=".42"/>
+  <path d="M46 13 32 28 46 43H51L37 28 51 13ZM274 13 288 28 274 43H269L283 28 269 13Z" fill="#20182f" opacity=".5"/>
+  <path d="M51 14 38 28 51 42M269 14 282 28 269 42" fill="none" stroke="#fff" stroke-opacity=".32"/>
+  <path d="M49 21 56 25 63 21 59 28 63 35 56 31 49 35 53 28ZM257 21 264 25 271 21 267 28 271 35 264 31 257 35 261 28Z" fill="#fff" opacity=".34"/>
+  <path d="M56 17Q57 27 67 28Q57 29 56 39Q55 29 45 28Q55 27 56 17ZM264 17Q265 27 275 28Q265 29 264 39Q263 29 253 28Q263 27 264 17Z" fill="#fff" opacity=".94"/>
+</svg>

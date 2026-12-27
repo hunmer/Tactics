@@ -27,7 +27,11 @@
 		"level_name_contains": [
 			"第一章",
 			"银泪"
-		]
+		],
+		"trigger_overrides": {
+			"ch01_mid_rally": "turn_5_start",
+			"ch01_mid_old_friend": "boss_engage_or_turn_7"
+		}
 	},
 	"ch02": {
 		"captions_file": "ch02_merchant_and_mercenary.json",

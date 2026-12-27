@@ -35,7 +35,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(12, 12)
 expand_mode = 1
 stretch_mode = 5
-self_modulate = Color(0.78824, 0.63529, 0.15294, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 texture = ExtResource("divider_01")
 size_flags_horizontal = 3
 

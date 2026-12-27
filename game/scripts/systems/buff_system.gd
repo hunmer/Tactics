@@ -14,6 +14,8 @@
 class_name BuffSystem
 extends RefCounted
 
+const Stars := preload("res://scripts/core/skill_stars.gd")
+
 
 const CONDITIONS := {
 	"bleed": "流血", "charm": "魅惑", "confuse": "混乱", "curse": "诅咒", "sleep": "睡眠", "petrify": "石化",
@@ -47,6 +49,13 @@ static func has_condition(unit: Dictionary, kind: String) -> bool:
 	return false
 
 
+static func trapped(unit: Dictionary) -> bool:
+	for buff in unit.get("buffs", []):
+		if buff.get("stat") == &"mov" and buff.get("label") in ["捕兽夹", "警戒射击"] and buff.get("turns", 0) > 0:
+			return true
+	return false
+
+
 static func silenced(unit: Dictionary) -> bool:
 	return has_condition(unit, "silence")
 
@@ -59,10 +68,20 @@ static func blocks_reaction(unit: Dictionary) -> bool:
 
 
 ## 直接伤害统一在这里唤醒，持续扣血和零伤害不唤醒。
+static func _survive(unit: Dictionary, hp: int) -> int:
+	if hp <= 0 and unit.hp > 0:
+		for i in unit.get("buffs", []).size():
+			var b: Dictionary = unit.buffs[i]
+			if b.get("label") == "致死保护" and b.turns > 0:
+				unit.buffs.remove_at(i)
+				return 1
+	return maxi(0, hp)
+
+
 static func deal_direct_damage(unit: Dictionary, damage: int) -> void:
 	if damage <= 0:
 		return
-	unit.hp = maxi(0, int(unit.hp) - damage)
+	unit.hp = _survive(unit, int(unit.hp) - damage)
 	var buffs: Array = unit.get("buffs", [])
 	for i in range(buffs.size() - 1, -1, -1):
 		if buffs[i].get("stat") == "sleep":
@@ -84,7 +103,7 @@ static func start_conditions(unit: Dictionary) -> int:
 	if delta == 0:
 		return 0
 	var before := int(unit.hp)
-	unit.hp = clampi(before + delta, 0, maxi(before, EquipmentData.capacity_hp(unit)))
+	unit.hp = _survive(unit, mini(before + delta, maxi(before, EquipmentData.capacity_hp(unit))))
 	unit.isDead = unit.hp == 0
 	return int(unit.hp) - before
 
@@ -104,6 +123,10 @@ static func end_conditions(unit: Dictionary) -> void:
 static func effective_stat(unit: Dictionary, stat: StringName) -> int:
 	var base: int = int(unit[&"stats"].get(stat, 0))
 	var total: int = base + EquipmentData.stat_bonus(unit, stat)
+	if stat == &"def" and unit.has("starBuilds") and unit.get("classId") == &"knight":
+		total += 4 if unit.level >= 20 else 2
+		if Stars.depths(unit)[1] >= 2:
+			total += 2
 	for b in unit.get(&"buffs", []):
 		if b.get(&"stat", &"") == stat:
 			total += int(b.get(&"value", 0))

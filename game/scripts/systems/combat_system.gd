@@ -17,6 +17,8 @@
 class_name CombatSystem
 extends RefCounted
 
+const StarRules := preload("res://scripts/systems/star_rules.gd")
+
 const AttackEventBuilder = preload("res://scripts/systems/attack_event.gd")
 const FacingRules = preload("res://scripts/systems/facing_rules.gd")
 const PincerRules = preload("res://scripts/systems/pincer_rules.gd")
@@ -55,7 +57,7 @@ static func preview(
 		FacingRules.face_toward(attacker_turned, defender[&"position"])
 		def_dmg = FacingRules.apply_backstab(
 			defender[&"position"], attacker_turned,
-			maxi(0, _damage(defender, attacker, 0) - tri_dmg + int(modifiers.get("def_damage", 0))))
+			maxi(0, _damage(defender, attacker, 0) + StarRules.counter_bonus(defender) - tri_dmg + int(modifiers.get("def_damage", 0))))
 	var atk_dmg: int = FacingRules.apply_backstab(
 		attacker[&"position"], defender,
 		maxi(0, _damage(attacker, defender, defender_tile_def) + tri_dmg + int(modifiers.get("atk_damage", 0))))
@@ -213,7 +215,12 @@ static func _finish_combat(
 	attacker: Dictionary, defender: Dictionary, result: Dictionary, impacts: Array
 ) -> Dictionary:
 	for impact in impacts:
-		WeaponData.spend(attacker if impact.source_id == attacker.id else defender)
+		var outgoing: bool = impact.source_id == attacker.id
+		var actor := attacker if outgoing else defender
+		StarRules.record(actor, defender if outgoing else attacker, impact.hit)
+		if not outgoing and StarRules.job(actor) == "swordsman" and StarRules.counter_bonus(actor) > 0:
+			StarRules.state(actor).countered = true
+		WeaponData.spend(actor)
 	result[&"attack_event"] = AttackEventBuilder.from_combat(attacker, defender, result, impacts)
 	return result
 
@@ -236,7 +243,7 @@ static func _hit_chance(attacker: Dictionary, defender: Dictionary, defender_til
 	var d_spd: int = BuffSystem.effective_stat(defender, &"spd")
 	var d_luk: int = BuffSystem.effective_stat(defender, &"luk")
 	var avoid: float = d_spd * 1.5 + d_luk / 2.0 + defender_tile_avoid
-	return roundi(weapon_hit + skl * 1.5 + luk / 2.0 - avoid)
+	return roundi(weapon_hit + StarRules.hit_bonus(attacker, defender) + skl * 1.5 + luk / 2.0 - avoid)
 
 
 static func _damage(attacker: Dictionary, defender: Dictionary, defender_tile_def: int) -> int:
@@ -244,7 +251,7 @@ static func _damage(attacker: Dictionary, defender: Dictionary, defender_tile_de
 	var atk: int = BuffSystem.effective_stat(attacker, &"mag") if is_magic else BuffSystem.effective_stat(attacker, &"str")
 	var def: int = BuffSystem.effective_stat(defender, &"res") if is_magic else BuffSystem.effective_stat(defender, &"def")
 	# 纯基础伤害（不含三角修正与背击增幅）：三角与背击在 preview 合并后统一施加。
-	return maxi(0, atk + WeaponData.unit_weapon(attacker)[&"might"] - def - defender_tile_def)
+	return maxi(0, atk + StarRules.damage_bonus(attacker, defender) + WeaponData.unit_weapon(attacker)[&"might"] - def - defender_tile_def)
 
 
 static func _attack_speed(u: Dictionary) -> int:

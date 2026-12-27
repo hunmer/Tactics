@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="688" height="168" viewBox="0 0 172 42">
+  <defs>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#453b59"/>
+      <stop offset=".52" stop-color="#403752"/>
+      <stop offset=".94" stop-color="#3b334d"/>
+      <stop offset="1" stop-color="#312a40"/>
+    </linearGradient>
+  </defs>
+  <path fill="#000" opacity=".4" d="M1 23 23 4H60V42H23Z"/>
+  <path fill="#1c1824" d="M0 20 23 1H60V40H23Z"/>
+  <path fill="url(#cap)" d="M1 20 23 1H60V39H23Z"/>
+  <path fill="none" stroke="#453b59" opacity=".48" d="M4 19 23.5 2.5H60"/>
+  <path fill="none" stroke="#050407" opacity=".32" d="M3 21 23.5 38.5H60"/>
+<g transform="translate(60 0)">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#dbd7ce"/>
+      <stop offset=".1" stop-color="#faf8f2"/>
+      <stop offset=".4" stop-color="#f5f2eb"/>
+      <stop offset=".75" stop-color="#ebe8df"/>
+      <stop offset=".93" stop-color="#f7f5ee"/>
+      <stop offset="1" stop-color="#d6d3cc"/>
+    </linearGradient>
+    <linearGradient id="crease">
+      <stop stop-color="#31273e" stop-opacity=".22"/>
+      <stop offset=".034" stop-color="#31273e" stop-opacity="0"/>
+      <stop offset=".92" stop-color="#31273e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#31273e" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 4H112V42H0Z" fill="#171022" opacity=".4"/>
+  <path d="M0 2H111V40H0Z" fill="#463f47"/>
+  <path d="M0 1H110V39H0Z" fill="url(#paper)"/>
+  <path d="M0 1H110V39H0Z" fill="url(#crease)"/>
+  <path d="M1 3.5H109M1 13H109M1 25H109M1 35.5H109" stroke="#fff" opacity=".42"/>
+  <path d="M1 8H109M1 17H109M1 29H109M1 33H109" stroke="#4b395d" stroke-width=".6" opacity=".065"/>
+  <path d="M108.5 2V38" stroke="#fff" opacity=".55"/>
+</g><path d="M30.1 9.5H34L40.5 18 47 9.5H50.9L42.5 20.2 50.9 31H47L40.5 22.6 34 31H30.1L38.5 20.2Z" fill="white"/>
+<text x="115" y="27.6" text-anchor="middle" font-family="Baskerville,serif" font-size="22" fill="#241c2b">Details</text>
+</svg>

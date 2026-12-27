@@ -89,11 +89,11 @@ func _use_own(own: bool) -> void:
 		part.set_surface_override_material(index, material)
 
 
-func advance(delta: float, camera: Camera3D, targets: Array[Sprite3D], atmosphere: Node3D) -> void:
+func advance(delta: float, camera: Camera3D, targets: Array[Sprite3D], atmosphere: Node3D, near_cursor := false) -> void:
 	# 桥面承托角色，护栏与脚部相交时保留真实深度关系。
 	_cutaways.clear()
 	var street: bool = camera != null and camera.get("street_view") == true
-	var covered := not _walkable and camera != null and _covers_unit(camera, targets, street)
+	var covered := not _walkable and (near_cursor or (camera != null and _covers_unit(camera, targets, street)))
 	var alpha := Occlusion.OCCLUDED_ALPHA if covered else 1.0
 	var count := _cutaways.size()
 	if count:

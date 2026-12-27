@@ -88,6 +88,8 @@ static func unit_hud_model(unit: Dictionary) -> Dictionary:
 		"id": String(unit.get(&"id", "")),
 		"name": CharacterNames.display(String(unit.get(&"name", ""))) + (" · 关键" if unit.get("critical", false) else ""),
 		"class_name": class_name_of(unit),
+		"class_id": StringName(unit.get(&"classId", &"")),
+		"nation": _unit_nation(unit),
 		"level": int(unit.get(&"level", 1)),
 		"hp": int(unit.get(&"hp", 0)),
 		"max_hp": int(EquipmentDataScript.capacity_hp(unit)),
@@ -145,7 +147,7 @@ static func map_markers(chapter: Dictionary, player_turn := 0, difficulty := &"n
 	if player_turn <= 0:
 		return markers
 	for wave: Dictionary in chapter.get("reinforcements", []):
-		if int(wave.turn) != player_turn or float(wave.get("chance", 1.0)) <= 0.0:
+		if wave.get("faction") == &"player" or int(wave.turn) != player_turn or float(wave.get("chance", 1.0)) <= 0.0:
 			continue
 		if difficulty == &"hard":
 			markers.warning = "第 %d 轮或有敌方增援" % player_turn
@@ -260,15 +262,38 @@ static func _terrain_model(grid, unit: Dictionary) -> Dictionary:
 	}
 
 
+## 战斗敌我关系不等同于国籍。旧地图的部分士兵只有称号，没有专属图集。
+static func _unit_nation(unit: Dictionary) -> String:
+	var nation := str(unit.get("nation", ""))
+	if nation in ["neutral", "empire", "theocracy"]:
+		return nation
+	var asset := str(unit.get("assetId", ""))
+	var actor := str(unit.get("characterId", ""))
+	if actor.is_empty():
+		actor = asset.trim_prefix("char_")
+	if asset.begins_with("unit_theocracy_") or actor in ["young_crusader", "chief_inquisitor", "hierarch"]:
+		return "theocracy"
+	if asset.begins_with("unit_imperial_") or actor in ["imperial_friend", "emperor"]:
+		return "empire"
+	var title := str(unit.get("name", ""))
+	if "帝国" in title:
+		return "empire"
+	for key in ["神权", "圣裁", "圣光", "圣火", "圣门", "白衣圣徒", "审判官", "银枪亲卫", "白金盾阵"]:
+		if key in title:
+			return "theocracy"
+	return "empire" if team_of(unit) == TEAM_ENEMY else "neutral"
+
+
 static func _combatant_model(grid, unit: Dictionary, damage: int, hit: int, crit: int, remaining_hp: int) -> Dictionary:
 	var weapon: Dictionary = WeaponDataScript.unit_weapon(unit)
 	var equipment := EquipmentDataScript.get_entry(weapon.get(&"id", &""))
 	var hp := int(unit.get(&"hp", 0))
-	var portrait := portrait_for(unit)
+	var portrait := portrait_for(unit, true)
 	return {
 		"id": String(unit.get(&"id", "")),
 		"name": CharacterNames.display(String(unit.get(&"name", ""))),
 		"team": team_of(unit),
+		"nation": _unit_nation(unit),
 		"class_name": class_name_of(unit),
 		"level": int(unit.get(&"level", 1)),
 		"hp": hp,
@@ -284,56 +309,7 @@ static func _combatant_model(grid, unit: Dictionary, damage: int, hit: int, crit
 		"portrait": portrait.portrait,
 		"portrait_placeholder": portrait.portrait_placeholder,
 		"terrain": _terrain_model(grid, unit),
-		"skills": skills_model(unit),
-		"skills_empty_text": "战技待接入",
 	}
-
-
-## 技能类型 → 原型 UI 图标文件名（仅外观；真实技能纹理见 icon_texture / icon_id）。
-const SKILL_TYPE_ICONS := {
-	"damage": "icon_flame.png", "aoe": "icon_vortex.png", "heal": "icon_heart.png",
-	"buff": "icon_crystal.png", "debuff": "icon_skull.png",
-}
-
-
-## 战技槽展示映射（仅展示，不参与结算）：真实已拥有技能 SkillData.owned_skills(unit)，
-## 可用性沿用 SkillData.usable_skills 口径（MP / 冷却）并给禁用原因；确认预览阶段
-## 不提供切换技能的状态机入口，selectable=false（UI 禁用并提示经战技菜单选择）。
-static func skills_model(unit: Dictionary) -> Array:
-	var out: Array = []
-	var usable_ids: Array = []
-	for usable_value: Variant in SkillData.usable_skills(unit):
-		usable_ids.append(String((usable_value as Dictionary).get(&"id", "")))
-	var cooldowns: Dictionary = unit.get(&"skillCooldowns", {})
-	for skill_value: Variant in SkillData.owned_skills(unit):
-		var sk: Dictionary = skill_value
-		var sid := String(sk.get(&"id", ""))
-		var cooldown_left := int(cooldowns.get(StringName(sid), 0))
-		var mp_cost := SkillData.mp_cost(unit, sk)
-		var reason := ""
-		if cooldown_left > 0:
-			reason = "冷却 %d 回合" % cooldown_left
-		elif mp_cost > int(unit.get(&"mp", 0)):
-			reason = "MP 不足（需 %d）" % mp_cost
-		out.append({
-			"id": sid,
-			"name": String(sk.get(&"name", sid)),
-			"type": String(sk.get(&"type", "")),
-			"icon": SKILL_TYPE_ICONS.get(String(sk.get(&"type", "")), "icon_crystal.png"),
-			"icon_id": String(sk.get(&"iconId", "")),
-			"icon_texture": SkillData.skill_icon(StringName(sid)),
-			"mp_cost": mp_cost,
-			"cooldown": int(sk.get(&"cooldown", 0)),
-			"cooldown_left": cooldown_left,
-			"range": (sk.get(&"range", []) as Array).duplicate(),
-			"power": int(sk.get(&"power", 0)),
-			"desc": String(sk.get(&"desc", "")),
-			"usable": usable_ids.has(sid),
-			"disabled_reason": reason,
-			"selectable": false,
-			"select_hint": "返回攻击菜单切换战技",
-		})
-	return out
 
 
 ## 普通攻击预测 → 底部预测条模型。prev 必须是 CombatSystem.preview 的权威结果；
@@ -453,6 +429,7 @@ static func forecast_skill(caster: Dictionary, target: Dictionary, skill_id: Str
 		"can_change_weapon": false,
 		"advantage_text": " · ".join(notes),
 		"counter_text": "技能预测 · MP %d" % SkillData.mp_cost(caster, skill),
+		"skill_icon": SkillData.skill_icon(skill_id),
 		"skill_title": String(skill.get(&"name", skill_id)),
 		"kind": "skill",
 		"heal": is_heal,

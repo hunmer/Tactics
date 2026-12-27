@@ -47,7 +47,7 @@ text = "游戏 UI 组件库"
 [node name="Divider" type="TextureRect" parent="Body/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-self_modulate = Color(0.788, 0.635, 0.153, 1)
+self_modulate = Color(0.84, 0.84, 0.84, 1)
 texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 5
@@ -100,9 +100,9 @@ item_count = 6
 selected = 0
 popup/item_0/text = "主题原色"
 popup/item_0/id = 0
-popup/item_1/text = "古金"
+popup/item_1/text = "银灰"
 popup/item_1/id = 1
-popup/item_2/text = "月白"
+popup/item_2/text = "纯白"
 popup/item_2/id = 2
 popup/item_3/text = "冰蓝"
 popup/item_3/id = 3
@@ -126,6 +126,21 @@ popup/item_2/text = "不透明度  50%"
 popup/item_2/id = 2
 popup/item_3/text = "不透明度  25%"
 popup/item_3/id = 3
+script = ExtResource("4")
+
+[node name="PanelShape" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(148, 38)
+layout_mode = 2
+item_count = 3
+selected = 0
+popup/item_0/text = "标准尺寸"
+popup/item_0/id = 0
+popup/item_1/text = "横向加宽"
+popup/item_1/id = 1
+popup/item_2/text = "底板加高"
+popup/item_2/id = 2
 script = ExtResource("4")
 
 [node name="AlignChoice" type="OptionButton" parent="Body/Parameters"]
@@ -189,7 +204,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(144, 38)
 item_count = 5
 selected = 0
-popup/item_0/text = "阵营 · 预设"
+popup/item_0/text = "边框原色"
 popup/item_0/id = 0
 popup/item_1/text = "我方 · 蓝"
 popup/item_1/id = 1
@@ -206,9 +221,9 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 custom_minimum_size = Vector2(144, 38)
-item_count = 7
+item_count = 6
 selected = 0
-popup/item_0/text = "血量 · 预设"
+popup/item_0/text = "隐藏血环"
 popup/item_0/id = 0
 popup/item_1/text = "满血  100%"
 popup/item_1/id = 1
@@ -220,8 +235,6 @@ popup/item_4/text = "血量  25%"
 popup/item_4/id = 4
 popup/item_5/text = "血量  0%"
 popup/item_5/id = 5
-popup/item_6/text = "隐藏血环"
-popup/item_6/id = 6
 script = ExtResource("4")
 
 [node name="SelectedChoice" type="OptionButton" parent="Body/Parameters"]
@@ -229,14 +242,12 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 custom_minimum_size = Vector2(144, 38)
-item_count = 3
+item_count = 2
 selected = 0
-popup/item_0/text = "选中 · 预设"
+popup/item_0/text = "未选中"
 popup/item_0/id = 0
-popup/item_1/text = "全部选中"
+popup/item_1/text = "选中头像"
 popup/item_1/id = 1
-popup/item_2/text = "取消选中"
-popup/item_2/id = 2
 script = ExtResource("4")
 
 [node name="MotionChoice" type="OptionButton" parent="Body/Parameters"]
@@ -286,15 +297,15 @@ layout_mode = 2
 custom_minimum_size = Vector2(144, 38)
 item_count = 5
 selected = 0
-popup/item_0/text = "金边 · 预设"
+popup/item_0/text = "银边 · 预设"
 popup/item_0/id = 0
-popup/item_1/text = "关闭金边"
+popup/item_1/text = "关闭银边"
 popup/item_1/id = 1
-popup/item_2/text = "细金边"
+popup/item_2/text = "细银边"
 popup/item_2/id = 2
-popup/item_3/text = "标准金边"
+popup/item_3/text = "标准银边"
 popup/item_3/id = 3
-popup/item_4/text = "宽金边"
+popup/item_4/text = "宽银边"
 popup/item_4/id = 4
 script = ExtResource("4")
 
@@ -331,6 +342,62 @@ popup/item_1/id = 1
 popup/item_2/text = "战斗 · 后期"
 popup/item_2/id = 2
 script = ExtResource("4")
+
+[node name="TagColors" type="HFlowContainer" parent="Body"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
+
+[node name="InsetLabel" type="Label" parent="Body/TagColors"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "键帽"
+
+[node name="TagInset" type="ColorPickerButton" parent="Body/TagColors"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 36)
+layout_mode = 2
+tooltip_text = "键帽颜色"
+
+[node name="PlateLabel" type="Label" parent="Body/TagColors"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "底板"
+
+[node name="TagPlate" type="ColorPickerButton" parent="Body/TagColors"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 36)
+layout_mode = 2
+tooltip_text = "底板颜色"
+
+[node name="IconLabel" type="Label" parent="Body/TagColors"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "图标"
+
+[node name="TagIcon" type="ColorPickerButton" parent="Body/TagColors"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 36)
+layout_mode = 2
+tooltip_text = "图标颜色"
+
+[node name="TextLabel" type="Label" parent="Body/TagColors"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "文字"
+
+[node name="TagText" type="ColorPickerButton" parent="Body/TagColors"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 36)
+layout_mode = 2
+tooltip_text = "文字颜色"
+
+[node name="TagChinese" type="CheckButton" parent="Body/TagColors"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "中文文案"
 
 [node name="Tabs" type="TabContainer" parent="Body"]
 unique_name_in_owner = true
@@ -374,7 +441,7 @@ theme_override_constants/v_separation = 16
 alignment = 1
 
 [node name="分隔与装饰" type="ScrollContainer" parent="Body/Tabs"]
-tooltip_text = "渐变标题栏、分隔线与装饰"
+tooltip_text = "渐变标题栏、折带提示栏、分隔线与装饰"
 visible = false
 layout_mode = 2
 horizontal_scroll_mode = 0
@@ -445,6 +512,18 @@ custom_minimum_size = Vector2(0, 520)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="指令牌" type="ScrollContainer" parent="Body/Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Samples" type="HFlowContainer" parent="Body/Tabs/指令牌"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+alignment = 1
 
 [node name="Status" type="Label" parent="Body"]
 unique_name_in_owner = true

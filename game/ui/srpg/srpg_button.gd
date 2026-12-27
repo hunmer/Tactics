@@ -47,18 +47,18 @@ func _sync_paper() -> void:
 	if _paper.polygon != outline:
 		_paper.polygon = outline
 		_paper.uv = outline
-	var tint := Color("807069")
+	var tint := Color("707070")
 	if skin == ComponentThemeScript.SRPG_PLAQUE_DANGER:
 		tint = Color("984947")
 	elif skin == ComponentThemeScript.SRPG_TAB_ACTIVE:
-		tint = Color("998462")
+		tint = Color("929292")
 	match get_draw_mode():
 		DRAW_HOVER:
 			tint = tint.lightened(0.18)
 		DRAW_PRESSED, DRAW_HOVER_PRESSED:
 			tint = tint.darkened(0.30)
 		DRAW_DISABLED:
-			tint = Color("514d4bac")
+			tint = Color("4d4d4dac")
 	_paper.color = tint
 
 

@@ -50,6 +50,7 @@ func _run() -> void:
 		dir.change_dir("..")
 		dir.remove(TMP_DIR.get_file())
 	_teardown_user_battlefield()
+	session.free()
 	if failures.is_empty():
 		print("GAME_SESSION_CONTRACT_OK")
 		quit(0)
@@ -70,13 +71,13 @@ func _setup_user_battlefield() -> void:
 		_user_battlefield_dir_created = true
 	var target := USER_BATTLEFIELD + "/" + PLAINS + ".json"
 	if not FileAccess.file_exists(target):
-		DirAccess.copy_absolute(ProjectSettings.globalize_path(FIXTURE_SRC),
-			ProjectSettings.globalize_path(target))
+		_user_battlefield_created = DirAccess.copy_absolute(ProjectSettings.globalize_path(FIXTURE_SRC),
+			ProjectSettings.globalize_path(target)) == OK
 
 
 func _teardown_user_battlefield() -> void:
 	var dir := DirAccess.open(USER_BATTLEFIELD)
-	if dir != null:
+	if dir != null and _user_battlefield_created:
 		dir.remove(PLAINS + ".json")
 	if _user_battlefield_dir_created:
 		var root := DirAccess.open("user://")
@@ -85,6 +86,7 @@ func _teardown_user_battlefield() -> void:
 
 
 var _user_battlefield_dir_created := false
+var _user_battlefield_created := false
 
 
 # ------------------------------------------------------------------
@@ -144,6 +146,16 @@ func _test_default_then_commit_then_resume(session: Node, store: RefCounted) -> 
 		"恢复 hp 应为 %d，实际 %s" % [int(p0["hp"]), str(r_p0.get("hp"))])
 	_expect(bool(r_p0.get("hasActed", false)) == true, "恢复 hasActed 应保留")
 
+	var results := []
+	var done := func(result: Dictionary) -> void: results.append(result.ok)
+	var next := state.duplicate()
+	next.turn_number = 8
+	var pending: Dictionary = session.commit(chapter, next, done)
+	_expect(pending.get("queued", false) and results.is_empty(), "普通回合自动保存应异步提交")
+	var resumed: Dictionary = session.prepare_entry()
+	_expect(results == [true] and resumed.get("state", {}).get("turn_number") == 8,
+		"独立战场立即恢复时不能读取旧回合")
+
 
 # ------------------------------------------------------------------
 # 分战场隔离：另一个战场的记录互不覆盖
@@ -156,8 +168,7 @@ func _test_isolation_between_battlefields(session: Node, store: RefCounted) -> v
 			other = e
 			break
 	if other.is_empty():
-		push_warning("[game_session_contract] 仓库只有 1 个战场，跳过隔离用例")
-		return
+		other = {"identity": "bf:res/lumina_glade", "info": {"path": "res://tests/fixtures/battlefields/lumina_glade.json"}}
 	var loaded: Dictionary = Loader.load_battlefield(String(other["info"]["path"]))
 	_expect(bool(loaded.get("ok", false)), "第二战场加载失败: %s" % str(loaded.get("error", "")))
 	session.open_battle(String(other["identity"]), "battlefield", String(other["info"]["path"]), loaded["chapter"])
@@ -171,8 +182,8 @@ func _test_isolation_between_battlefields(session: Node, store: RefCounted) -> v
 	_expect(bool(plains_load.get("ok", false)), "plains 记录不应被第二战场覆盖")
 	if bool(plains_load.get("ok", false)):
 		var rr: Dictionary = (plains_load["record"] as Dictionary)
-		_expect(int(rr["state"]["turn_number"]) == 7,
-			"plains 进度应保持 7，实际 %s" % str(rr["state"]["turn_number"]))
+		_expect(int(rr["state"]["turn_number"]) == 8,
+			"plains 进度应保持 8，实际 %s" % str(rr["state"]["turn_number"]))
 
 
 # ------------------------------------------------------------------
@@ -222,6 +233,7 @@ func _test_commit_without_battle(session: Node) -> void:
 	var res: Dictionary = fresh_session.commit({}, {})
 	_expect(not bool(res.get("ok", true)) and String(res.get("error", "")) == "no_active_battle",
 		"无活动战斗 commit 应拒绝，实际 %s" % str(res))
+	fresh_session.free()
 	var dir2 := DirAccess.open(TMP_DIR + "_2")
 	if dir2 != null:
 		for f in dir2.get_files():

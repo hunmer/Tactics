@@ -18,6 +18,31 @@ var icons := {}
 var doors: Array[Vector3] = []
 var camera: Camera3D
 var bubble: Bubble
+var prompt_target: UnitSprite3D
+var prompt := AnimatedSprite2D.new()
+
+
+func _init() -> void:
+	prompt.sprite_frames = preload("res://assets/fx/button_prompt_pulse/button-prompt-pulse.tres")
+	prompt.texture_filter = TEXTURE_FILTER_NEAREST
+	prompt.scale = Vector2(2, 2)
+	prompt.offset.y = -20 # 每帧 48×56，锚点 (24, 48)。
+	prompt.hide()
+	add_child(prompt)
+
+
+func update_prompt(can_talk: bool) -> void:
+	queue_redraw()
+	prompt.visible = can_talk and Bubble.head_anchor_visible(camera, prompt_target, get_viewport_rect().size)
+	if not prompt.visible:
+		prompt.stop()
+		return
+	if not prompt.is_playing():
+		prompt.play()
+	var head := prompt_target.global_position + Vector3.UP * prompt_target.get_head_y()
+	prompt.position = camera.unproject_position(head).round()
+	if bubble.visible and bubble.speaker == prompt_target:
+		prompt.position.y -= bubble.size.y + Bubble.TAIL_HEIGHT
 
 
 func refresh(sprites: Dictionary, residents: Array, context: Dictionary) -> void:
@@ -40,6 +65,8 @@ func refresh(sprites: Dictionary, residents: Array, context: Dictionary) -> void
 
 func _draw() -> void:
 	for sprite: UnitSprite3D in icons:
+		if prompt.visible and sprite == prompt_target:
+			continue
 		if bubble.visible and bubble.speaker == sprite:
 			continue
 		if not Bubble.head_anchor_visible(camera, sprite, get_viewport_rect().size):

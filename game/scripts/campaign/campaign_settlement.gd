@@ -86,12 +86,15 @@ func prepare_win(level_id: String, level_name: String, chapter: Dictionary) -> D
 		"carry_templates": templates_final,
 		"saved_at": Time.get_unix_time_from_system(),
 	}, true)
-	var recruit_receipts: Array = []
+	var persuaded := Recruitment.settle_recruits(staged, chapter, _state.roster, permanent_losses)
+	if persuaded.has("error"):
+		return {"ok": false, "error": persuaded.error}
+	var recruit_receipts: Array = persuaded.receipts
 	if first_clear:
 		var recruited := Recruitment.first_clear(staged, level_id, chapter, _state.roster)
 		if recruited.has("error"):
 			return {"ok": false, "error": recruited.error}
-		recruit_receipts = recruited.receipts
+		recruit_receipts.append_array(recruited.receipts)
 	# 剧情前进和胜利奖励原子提交。重打其他地图、战败和撤退都不改路线。
 	var route := CampaignConfigScript.story_route()
 	if not route.is_empty():

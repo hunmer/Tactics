@@ -1,0 +1,2690 @@
+{
+	"legend": {
+		".": "plain",
+		"f": "forest",
+		"w": "water",
+		"#": "wall",
+		"g": "grass",
+		"r": "rocky"
+	},
+	"rows": [
+		"............................",
+		"...........#.......#........",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................",
+		"............................"
+	],
+	"block_layout": {
+		"version": 1,
+		"default_z": 0,
+		"cells": [
+			{
+				"x": 11,
+				"y": 1,
+				"z": 3
+			},
+			{
+				"x": 12,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 18,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 19,
+				"y": 1,
+				"z": 3
+			},
+			{
+				"x": 20,
+				"y": 1,
+				"z": 2
+			},
+			{
+				"x": 21,
+				"y": 1,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 12,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 18,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 19,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 20,
+				"y": 2,
+				"z": 2
+			},
+			{
+				"x": 21,
+				"y": 2,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 12,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 18,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 19,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 20,
+				"y": 3,
+				"z": 2
+			},
+			{
+				"x": 21,
+				"y": 3,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 12,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 18,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 19,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 20,
+				"y": 4,
+				"z": 2
+			},
+			{
+				"x": 21,
+				"y": 4,
+				"z": 1
+			},
+			{
+				"x": 11,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 12,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 13,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 14,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 15,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 16,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 17,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 18,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 19,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 20,
+				"y": 5,
+				"z": 2
+			},
+			{
+				"x": 21,
+				"y": 5,
+				"z": 1
+			},
+			{
+				"x": 14,
+				"y": 6,
+				"z": 1
+			},
+			{
+				"x": 15,
+				"y": 6,
+				"z": 1
+			},
+			{
+				"x": 16,
+				"y": 6,
+				"z": 1
+			}
+		]
+	},
+	"tile_overrides": {
+		"0,0": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"1,0": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"2,0": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"3,0": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"4,0": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"5,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"7,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"8,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"9,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"16,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"17,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"18,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"19,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"20,0": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"21,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"22,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"23,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"25,0": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"26,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,0": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,1": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,1": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"2,1": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"3,1": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"4,1": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"5,1": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,1": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"7,1": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"8,1": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"9,1": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,1": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,1": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"12,1": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"13,1": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"14,1": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"15,1": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"16,1": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"17,1": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"18,1": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"19,1": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"20,1": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"21,1": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"22,1": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"23,1": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"24,1": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"25,1": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"26,1": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"27,1": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"0,2": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"1,2": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"2,2": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"3,2": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"4,2": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"5,2": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,2": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"7,2": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"8,2": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"9,2": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"10,2": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,2": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"12,2": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"13,2": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"14,2": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"15,2": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"16,2": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"17,2": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"18,2": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"19,2": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"20,2": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"21,2": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"22,2": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"23,2": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"24,2": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"25,2": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"26,2": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"27,2": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"0,3": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,3": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"2,3": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"3,3": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"4,3": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"5,3": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,3": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"7,3": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"8,3": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"9,3": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"10,3": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,3": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"12,3": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"13,3": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"14,3": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"15,3": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"16,3": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"17,3": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"18,3": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"19,3": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"20,3": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"21,3": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"22,3": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"23,3": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"24,3": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"25,3": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"26,3": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"27,3": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"0,4": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"1,4": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"2,4": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"3,4": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"4,4": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"5,4": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,4": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"7,4": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"8,4": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"9,4": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,4": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,4": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"12,4": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"13,4": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"14,4": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"15,4": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"16,4": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"17,4": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"18,4": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"19,4": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"20,4": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"21,4": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"22,4": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"23,4": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"24,4": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"25,4": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"26,4": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"27,4": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"0,5": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"1,5": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"2,5": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"3,5": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"4,5": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"5,5": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,5": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"7,5": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"8,5": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"9,5": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"10,5": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,5": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"12,5": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"13,5": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"14,5": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"15,5": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"16,5": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"17,5": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"18,5": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"19,5": {
+			"asset_id": "ch01_watchtower_brick"
+		},
+		"20,5": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"21,5": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"22,5": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"23,5": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,5": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"25,5": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"26,5": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"27,5": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,6": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"1,6": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"2,6": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"3,6": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"4,6": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"5,6": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,6": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"7,6": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"8,6": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"9,6": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"10,6": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"11,6": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"12,6": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"13,6": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"14,6": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"15,6": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"16,6": {
+			"asset_id": "ch05_stone_brick_stairs"
+		},
+		"17,6": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"18,6": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"19,6": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"20,6": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"21,6": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"22,6": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"23,6": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"24,6": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"25,6": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"26,6": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,6": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,7": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,7": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"2,7": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,7": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,7": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,7": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"6,7": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"7,7": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"8,7": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"9,7": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"10,7": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"11,7": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"12,7": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"13,7": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"14,7": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"15,7": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"16,7": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"17,7": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"18,7": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"19,7": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"20,7": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"21,7": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"22,7": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,7": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"24,7": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"25,7": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"26,7": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"27,7": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,8": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"1,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,8": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"7,8": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"8,8": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"9,8": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"10,8": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"11,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"16,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"17,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"18,8": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"19,8": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"20,8": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"21,8": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"22,8": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,8": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"24,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"25,8": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"26,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,8": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,9": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"3,9": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"4,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"7,9": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"8,9": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"9,9": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"10,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,9": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"16,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"17,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"18,9": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"19,9": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"20,9": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"21,9": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"22,9": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"25,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"26,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,9": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,10": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"7,10": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"8,10": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"9,10": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"10,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"16,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"17,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"18,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"19,10": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"20,10": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"21,10": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"22,10": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,10": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,10": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"25,10": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"26,10": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"27,10": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"0,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,11": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"3,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,11": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"7,11": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"8,11": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"9,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,11": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"15,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"16,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"17,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"18,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"19,11": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"20,11": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"21,11": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"22,11": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,11": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"24,11": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"25,11": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"26,11": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"27,11": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"0,12": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,12": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"2,12": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"3,12": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"4,12": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"5,12": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"6,12": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"7,12": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"8,12": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"9,12": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,12": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,12": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,12": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,12": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,12": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,12": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"16,12": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"17,12": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"18,12": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"19,12": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"20,12": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"21,12": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"22,12": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,12": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,12": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"25,12": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"26,12": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"27,12": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"0,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,13": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"2,13": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"3,13": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"4,13": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"5,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,13": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"7,13": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"8,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"9,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"16,13": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"17,13": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"18,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"19,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"20,13": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"21,13": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"22,13": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,13": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"24,13": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"25,13": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"26,13": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"27,13": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"0,14": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"1,14": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"2,14": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"3,14": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"4,14": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"5,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,14": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"7,14": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"8,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"9,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"16,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"17,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"18,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"19,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"20,14": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"21,14": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"22,14": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,14": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"25,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"26,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,14": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,15": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"1,15": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"2,15": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"3,15": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"4,15": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"5,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,15": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"7,15": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"8,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"9,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"16,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"17,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"18,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"19,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"20,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"21,15": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"22,15": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"25,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"26,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,15": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,16": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"1,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,16": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"3,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,16": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"7,16": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"8,16": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"9,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,16": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"13,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"16,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"17,16": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"18,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"19,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"20,16": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"21,16": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"22,16": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,16": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"25,16": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"26,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,16": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,17": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"7,17": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"8,17": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"9,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,17": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"14,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,17": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"16,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"17,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"18,17": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"19,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"20,17": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"21,17": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"22,17": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,17": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"24,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"25,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"26,17": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"27,17": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,18": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"2,18": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"3,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,18": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"7,18": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"8,18": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"9,18": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"10,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"16,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"17,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"18,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"19,18": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"20,18": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"21,18": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"22,18": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"25,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"26,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,18": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"7,19": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"8,19": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"9,19": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"10,19": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"11,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,19": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"14,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"16,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"17,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"18,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"19,19": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"20,19": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"21,19": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"22,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"23,19": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"24,19": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"25,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"26,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,19": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"7,20": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"8,20": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"9,20": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"10,20": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"11,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"16,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"17,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"18,20": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"19,20": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"20,20": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"21,20": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"22,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"23,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"25,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"26,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,20": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,21": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"1,21": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,21": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,21": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,21": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,21": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,21": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"7,21": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"8,21": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"9,21": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"10,21": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"11,21": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"12,21": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"13,21": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"14,21": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"15,21": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"16,21": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"17,21": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"18,21": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"19,21": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"20,21": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"21,21": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"22,21": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,21": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,21": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"25,21": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"26,21": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"27,21": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,22": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,22": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,22": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,22": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"4,22": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"5,22": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"6,22": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"7,22": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"8,22": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"9,22": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"10,22": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"11,22": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"12,22": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"13,22": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"14,22": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"15,22": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"16,22": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"17,22": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"18,22": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"19,22": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"20,22": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"21,22": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"22,22": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,22": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"24,22": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"25,22": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"26,22": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,22": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,23": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"1,23": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,23": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,23": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,23": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"5,23": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"6,23": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"7,23": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"8,23": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"9,23": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"10,23": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,23": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"12,23": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"13,23": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"14,23": {
+			"asset_id": "ch02_mud_rut"
+		},
+		"15,23": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"16,23": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"17,23": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"18,23": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"19,23": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"20,23": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"21,23": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"22,23": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"23,23": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"24,23": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"25,23": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"26,23": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,23": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"0,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,24": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"2,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,24": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"5,24": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"6,24": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"7,24": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"8,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"9,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,24": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"16,24": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"17,24": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"18,24": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"19,24": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"20,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"21,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"22,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"23,24": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"24,24": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"25,24": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"26,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"27,24": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,25": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,25": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"2,25": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,25": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"4,25": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"5,25": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"6,25": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"7,25": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"8,25": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"9,25": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,25": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,25": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,25": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,25": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,25": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"15,25": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"16,25": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"17,25": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"18,25": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"19,25": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"20,25": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"21,25": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"22,25": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"23,25": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,25": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"25,25": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"26,25": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"27,25": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"0,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"1,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,26": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"7,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"8,26": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"9,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,26": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"14,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,26": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"16,26": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"17,26": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"18,26": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"19,26": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"20,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"21,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"22,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"23,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,26": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"25,26": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"26,26": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"27,26": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"0,27": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"1,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"2,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"3,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"4,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"5,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"6,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"7,27": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"8,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"9,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"10,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"11,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"12,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"13,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"14,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"15,27": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"16,27": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"17,27": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"18,27": {
+			"asset_id": "sq_horse_ranch_burnt"
+		},
+		"19,27": {
+			"asset_id": "ch01_ash_mud"
+		},
+		"20,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"21,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"22,27": {
+			"asset_id": "sq_ash_field_gravel"
+		},
+		"23,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"24,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"25,27": {
+			"asset_id": "ch09_ash_crust"
+		},
+		"26,27": {
+			"asset_id": "sq_horse_ranch_road"
+		},
+		"27,27": {
+			"asset_id": "sq_horse_ranch_road"
+		}
+	}
+}

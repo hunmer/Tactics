@@ -11,6 +11,8 @@
 class_name CampaignProfileCodec
 extends RefCounted
 
+const Stars := preload("res://scripts/core/skill_stars.gd")
+
 const VERSION := 1
 const Sidequests := preload("res://scripts/campaign/town_sidequests.gd")
 const Recruitment := preload("res://scripts/campaign/campaign_recruitment.gd")
@@ -348,6 +350,8 @@ static func _validate_roster(roster: Array) -> String:
 		if attack_range is not Array or attack_range.size() != 2:
 			return "单位 %s attackRange 无效" % id
 		unit["attackRange"] = [int(attack_range[0]), int(attack_range[1])]
+		if not Stars.valid(unit):
+			return "单位 %s 星盘加点无效" % id
 		var skills: Variant = unit.get("skills", [])
 		if skills is not Array:
 			return "单位 %s skills 不是数组" % id
@@ -356,6 +360,8 @@ static func _validate_roster(roster: Array) -> String:
 			if sid != &"" and not skill_exists(sid):
 				return "单位 %s 未知技能: %s" % [id, String(sid)]
 			skills[si] = sid
+		if unit.has("starBuilds"):
+			Stars.sync(unit)
 		var items: Variant = unit.get("items", [])
 		if items is not Array:
 			return "单位 %s items 不是数组" % id

@@ -149,7 +149,10 @@ func disintegrate(us: UnitSprite3D, atlas: Dictionary, speed: float) -> void:
 	fx.global_position = us.global_position
 	death_effects[id] = fx
 	var duration: float = float(atlas.frame_count) / atlas.fps
-	tw.tween_callback(fx.show)
+	tw.tween_callback(func():
+		fx.show()
+		get_node("/root/Sfx").play(&"death_scatter", 0.08)
+	)
 	tw.tween_method(func(t: float):
 		fx.frame = mini(int(t * atlas.fps), atlas.frame_count - 1)
 	, 0.0, duration, duration)

@@ -58,8 +58,9 @@ func _record(args: PackedStringArray) -> void:
 	finish_recording()
 
 
-func capture_frame() -> bool:
-	await RenderingServer.frame_post_draw
+func capture_frame(wait_for_draw := true) -> bool:
+	if wait_for_draw or not OS.has_feature("movie"):
+		await RenderingServer.frame_post_draw
 	# 有声录制由引擎按同一固定时钟写出画面和混音，避免再从视口复制一份。
 	if OS.has_feature("movie"):
 		if (frame + 1) % fps == 0:

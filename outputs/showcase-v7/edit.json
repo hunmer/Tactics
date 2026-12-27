@@ -1,0 +1,57 @@
+{
+  "01-street": [
+    "../../.tmp/showcase-v7/walk.mp4",
+    0,
+    203
+  ],
+  "02-dialogue": [
+    "../../.tmp/showcase-v7/walk.mp4",
+    203,
+    574
+  ],
+  "03-animals": [
+    "../../.tmp/showcase-v7/weather.mp4",
+    0,
+    207
+  ],
+  "04-weather": [
+    "../../.tmp/showcase-v7/weather.mp4",
+    207,
+    546
+  ],
+  "05-parley": [
+    "../../.tmp/showcase-v6/parley.mp4",
+    0,
+    466
+  ],
+  "06-fireball": [
+    "../../.tmp/showcase-v4/Tactics.mp4",
+    333,
+    1028
+  ],
+  "07-sword": [
+    "../../.tmp/showcase-v7/rewind.mp4",
+    0,
+    334
+  ],
+  "08-rewind": [
+    "../../.tmp/showcase-v7/rewind.mp4",
+    334,
+    282
+  ],
+  "09-bow-levelup": [
+    "../../.tmp/showcase-v7/bow.mp4",
+    0,
+    572
+  ],
+  "10-rider": [
+    "../../.tmp/showcase-v7/flight.mp4",
+    0,
+    376
+  ],
+  "11-enemy": [
+    "../../.tmp/showcase-v7/flight.mp4",
+    376,
+    777
+  ]
+}

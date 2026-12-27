@@ -1,5 +1,5 @@
 import { Handle, Position, type NodeProps } from "@xyflow/react"
-import { BookOpen, Film, GitBranch, LoaderCircle, Map, MessageSquare, Play, Trash2 } from "lucide-react"
+import { BookOpen, Film, GitBranch, LoaderCircle, Map, MessageSquare, Pencil, Play, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { FlowGroupNodeType, FlowItemNodeType } from "./flowGraph"
@@ -67,7 +67,7 @@ export function FlowItemNode({ data, selected }: NodeProps<FlowItemNodeType>) {
   return (
     <div
       className={cn(
-        "flex items-center gap-2 rounded-xl border-2 border-slate-300 bg-white p-3 shadow-sm dark:border-slate-500/60 dark:bg-slate-900",
+        "relative flex items-center gap-2 rounded-xl border-2 border-slate-300 bg-white p-3 shadow-sm dark:border-slate-500/60 dark:bg-slate-900",
         selected && "ring-2 ring-indigo-400/60",
         data.dimmed && !selected && "opacity-40",
       )}
@@ -77,12 +77,27 @@ export function FlowItemNode({ data, selected }: NodeProps<FlowItemNodeType>) {
       {data.thumbnail ? (
         <img src={data.thumbnail} alt="" draggable={false} className="h-10 w-10 shrink-0 rounded object-contain" />
       ) : <Icon className="h-4 w-4 shrink-0 text-violet-500" />}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 pr-3">
         <p className="text-[10px] text-muted-foreground">{KIND_LABEL[data.kind]}{data.missing ? " · 来源不可用" : ""}</p>
         <p className="truncate text-xs font-medium" title={data.kind === "video" ? data.refId : data.title}>{data.title}</p>
       </div>
+      {data.onEdit && (
+        <button
+          type="button"
+          title={`编辑${KIND_LABEL[data.kind]}`}
+          aria-label={`编辑${KIND_LABEL[data.kind]}：${data.title}`}
+          className="nodrag nopan absolute right-2 top-1 flex size-6 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-indigo-600"
+          onDoubleClick={(event) => event.stopPropagation()}
+          onClick={(event) => {
+            event.stopPropagation()
+            data.onEdit?.()
+          }}
+        >
+          <Pencil className="size-3.5" />
+        </button>
+      )}
       {data.play && (
-        <span className="nodrag nopan shrink-0" title={data.play.disabledReason ?? `在 Godot 中试玩此${KIND_LABEL[data.kind]}`}>
+        <span className="nodrag nopan mt-6 shrink-0" title={data.play.disabledReason ?? `在 Godot 中试玩此${KIND_LABEL[data.kind]}`}>
           <Button type="button" variant="ghost" size="icon" className="size-7"
             aria-label={`在 Godot 中试玩：${data.title}`}
             disabled={data.play.disabledReason !== null}

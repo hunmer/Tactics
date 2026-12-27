@@ -1,6 +1,7 @@
 ## 读取参与者本次出手的站位。AI 可传入移动后的单位副本，无需临时改动棋盘。
 extends RefCounted
 
+const StarRules := preload("res://scripts/systems/star_rules.gd")
 const BOND_BONUS := {"C": 3, "B": 6, "A": 10}
 
 
@@ -10,13 +11,15 @@ static func between(grid: GridSystem, attacker: Dictionary, defender: Dictionary
 	var a: Vector2i = attacker.position
 	var d: Vector2i = defender.position
 	var elevation := clampi(int(grid.tile_at(a.x, a.y).get("z", 0)) - int(grid.tile_at(d.x, d.y).get("z", 0)), -2, 2)
-	if elevation == 0 and not attacker.has("supportRanks") and not defender.has("supportRanks"):
+	var atk := StarRules.positional(grid, attacker, defender)
+	var counter := StarRules.positional(grid, defender, attacker)
+	if atk == 0 and counter == 0 and elevation == 0 and not attacker.has("supportRanks") and not defender.has("supportRanks"):
 		return {}
 	var attack := _side(grid, attacker, maxi(0, elevation))
 	var defense := _side(grid, defender, maxi(0, -elevation))
 	return {
 		"atk_hit": attack.hit - defense.avoid, "def_hit": defense.hit - attack.avoid,
-		"attacker": attack, "defender": defense,
+		"attacker": attack, "defender": defense, "atk_damage": atk, "def_damage": counter,
 	}
 
 

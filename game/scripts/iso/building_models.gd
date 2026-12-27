@@ -303,13 +303,13 @@ func clear() -> void:
 	instances.clear()
 
 
-func advance(delta: float, camera: Camera3D, targets: Array[Sprite3D], atmosphere: Node3D) -> void:
+func advance(delta: float, camera: Camera3D, targets: Array[Sprite3D], atmosphere: Node3D, nearby := {}) -> void:
 	for key in _pool:
 		if key is String:
 			ModelView.sync(_pool[key], atmosphere)
 	for id in _views:
 		for view: ModelView in _views[id]:
-			view.advance(delta, camera, targets, atmosphere)
+			view.advance(delta, camera, targets, atmosphere, nearby.has(id))
 
 
 func update(parent: Node3D, entry: Dictionary, origin: Vector2i, surface: Callable) -> bool:

@@ -119,12 +119,7 @@ func _run(scenario: Dictionary) -> Dictionary:
 		else:
 			# 敌方回合开始时刷入到点增援（与 battle.gd _on_enemy_phase 同点位）
 			var spawned: Array = ReinforcementSpawner.spawn_due(_chapter, _grid, _turn, int(_turn.turn_number))
-			for u in spawned:
-				_emit({
-					"type": &"reinforce",
-					"turn": int(_turn.turn_number),
-					"unit": { "id": String(u[&"id"]), "pos": [int((u[&"position"] as Vector2i).x), int((u[&"position"] as Vector2i).y)] },
-				})
+			_emit_reinforcements(spawned)
 			_check_battle_end()
 			if _battle_over:
 				break
@@ -210,6 +205,8 @@ func _run_ai_phase(faction: StringName, cfg: Dictionary) -> void:
 			u[&"hasActed"] = true
 		return
 	for u in _alive_units(faction):
+		if faction == &"player":
+			foes = _alive_units(&"enemy")
 		if _battle_over or _illegal != "" or _steps_exceeded():
 			return
 		if bool(u[&"hasActed"]) or bool(u[&"isDead"]):
@@ -556,10 +553,19 @@ func _fire_events() -> void:
 			"act": event.action.get("act", ""), "weather": event.action.get("weather", "")})
 
 
+func _emit_reinforcements(spawned: Array) -> void:
+	for unit: Dictionary in spawned:
+		_emit({
+			"type": &"reinforce", "turn": _turn.turn_number,
+			"unit": {"id": String(unit.id), "pos": [unit.position.x, unit.position.y]},
+		})
+
+
 func _check_battle_end(p_end_of_round: bool = false) -> void:
 	if _battle_over:
 		return
 	_fire_events()
+	_emit_reinforcements(ReinforcementSpawner.spawn_on_clear(_chapter, _grid, _turn))
 	var ctx := {}
 	if p_end_of_round:
 		ctx["end_of_round"] = true

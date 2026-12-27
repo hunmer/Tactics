@@ -37,10 +37,12 @@ import { useStoryEditor } from "./useStoryEditor"
 
 export function StoryWorkspace({
   project,
+  onEditMap,
   onExitTo,
   registerExitGuard,
 }: {
   project: Project
+  onEditMap: (id: string) => void
   /** 退出守卫确认后的放行通道（切视图 / 切档案）。 */
   onExitTo: (target: string) => void
   /** 注册 / 注销退出守卫（脏连线确认）。 */
@@ -51,6 +53,7 @@ export function StoryWorkspace({
   const [edgeEditor, setEdgeEditor] = useState<{ id: string; label: string; flowId?: string } | null>(null)
   const [chapterEditor, setChapterEditor] = useState<{ id: string; title: string; stageName: string } | null>(null)
   const [sceneEditor, setSceneEditor] = useState<{ id: string; title: string; trigger: string } | null>(null)
+  const [videoEditor, setVideoEditor] = useState<{ flowId: string; nodeId: string; path: string } | null>(null)
   const [detail, setDetail] = useState<{ chapterId: string; focusSceneId: string | null } | null>(null)
   const [activeChapterId, setActiveChapterId] = useState<string | null>(null)
   const [view, setView] = useState<"flows" | "overview">("flows")
@@ -203,11 +206,28 @@ export function StoryWorkspace({
     }
   }, [project.id, envelope.revision, playDisabledReason])
 
+  // 侧栏与画布共用章节和幕编辑入口，写回 story/captions JSON（fingerprint 乐观锁）。
+  const openChapterEditor = useCallback((chapter: StoryChapter) => {
+    setChapterEditor({ id: chapter.id, title: chapter.title ?? "", stageName: chapter.stageName ?? "" })
+  }, [])
+
+  const onEditNode = useCallback(
+    (sceneId: string) => {
+      const scene = chapters
+        .flatMap((chapter) => chapter.scenes)
+        .find((item) => item.id === sceneId)
+      setSceneEditor({ id: sceneId, title: scene?.title ?? "", trigger: scene?.trigger ?? "" })
+    },
+    [chapters],
+  )
+
   const groupedCanvas = useMemo(
     () => buildFlowGroups(flows, chapters, maps, videos, selectedBranches, selectBranch, deleteFlow, {
+      chapter: openChapterEditor, scene: onEditNode, map: onEditMap, video: setVideoEditor,
+    }, {
       disabledReason: playDisabledReason, launching, onPlay: playFlow,
     }),
-    [flows, chapters, maps, videos, selectedBranches, selectBranch, deleteFlow, playDisabledReason, launching, playFlow],
+    [flows, chapters, maps, videos, selectedBranches, selectBranch, deleteFlow, openChapterEditor, onEditNode, onEditMap, playDisabledReason, launching, playFlow],
   )
 
   function addFlow(name: string) {
@@ -341,22 +361,7 @@ export function StoryWorkspace({
     [editable, flows, manualEdges],
   )
 
-  // hover 铅笔编辑源数据：列表 = 章节 / 节点 = 幕，写回 story/captions JSON（fingerprint 乐观锁）。
-  const openChapterEditor = useCallback((chapter: StoryChapter) => {
-    setChapterEditor({ id: chapter.id, title: chapter.title ?? "", stageName: chapter.stageName ?? "" })
-  }, [])
-
-  const onEditNode = useCallback(
-    (sceneId: string) => {
-      const scene = chapters
-        .flatMap((chapter) => chapter.scenes)
-        .find((item) => item.id === sceneId)
-      setSceneEditor({ id: sceneId, title: scene?.title ?? "", trigger: scene?.trigger ?? "" })
-    },
-    [chapters],
-  )
-
-  // 双击 = 详情：列表双击章节、画布双击幕节点（focusSceneId 让对应幕滚动到视野并高亮）。
+  // 双击画布节点打开详情（focusSceneId 让对应幕滚动到视野并高亮）。
   const openDetail = useCallback((chapterId: string, focusSceneId: string | null = null) => {
     setDetail({ chapterId, focusSceneId })
   }, [])
@@ -373,8 +378,31 @@ export function StoryWorkspace({
     [chapters, positions, onEditNode],
   )
 
+  const pendingFocus = useRef<Set<string> | null>(null)
+  function locateItem(kind: "map" | "scene", id: string) {
+    const matches = groupedCanvas.nodes.filter((node) =>
+      node.type === "flowItem" && node.data.kind === kind && node.data.refId === id)
+    if (kind === "map" && !matches.length) {
+      setNotice("此地图尚未加入流程，请先拖入流程。")
+      return
+    }
+    const targetView = kind === "scene" && (view === "overview" || !matches.length) ? "overview" : "flows"
+    const ids = new Set(targetView === "overview" ? [id] : matches.map((node) => node.id))
+    setActiveChapterId(null)
+    if (targetView === view) canvasApiRef.current?.focusItems(ids)
+    else {
+      pendingFocus.current = ids
+      setFocusFlowId(null)
+      setView(targetView)
+    }
+  }
+
   const handleReady = useCallback((api: CanvasApi) => {
     canvasApiRef.current = api
+    if (pendingFocus.current) {
+      api.focusItems(pendingFocus.current)
+      pendingFocus.current = null
+    }
   }, [])
 
   // 源编辑保存：返回 null（成功 / 409 冲突已置横幅）时关闭编辑器，错误文案留在对话框内。
@@ -524,7 +552,9 @@ export function StoryWorkspace({
                 mapsLoading={mapsLoading}
                 mapsError={mapsError}
                 onRetryMaps={() => setMapsAttempt((attempt) => attempt + 1)}
-                onSelectMap={(mapId) => canvasApiRef.current?.focusMap(mapId)}
+                onLocate={locateItem}
+                onEditMap={onEditMap}
+                onEditScene={onEditNode}
                 videos={videos}
                 videosError={videosError}
                 videosLoading={videosLoading}
@@ -541,7 +571,6 @@ export function StoryWorkspace({
                   setActiveChapterId(chapterId)
                   canvasApiRef.current?.focusChapter(chapterId)
                 }}
-                onOpenDetail={openDetail}
                 onEditChapter={openChapterEditor}
                 onImport={() => importInputRef.current?.click()}
                 onFitAll={() => {
@@ -599,6 +628,33 @@ export function StoryWorkspace({
                 <Button type="submit" disabled={!flowName.trim()}>添加流程</Button>
               </DialogFooter>
             </form>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {videoEditor && (
+        <Dialog open onOpenChange={(open) => { if (!open) setVideoEditor(null) }}>
+          <DialogContent className="sm:max-w-sm">
+            <DialogHeader>
+              <DialogTitle>编辑视频节点</DialogTitle>
+              <DialogDescription>选择此节点播放的视频。</DialogDescription>
+            </DialogHeader>
+            <select aria-label="视频资源" className="w-full rounded-md border bg-background p-2 text-sm"
+              value={videoEditor.path}
+              onChange={(event) => setVideoEditor({ ...videoEditor, path: event.target.value })}>
+              {!videos?.some((video) => video.path === videoEditor.path) && <option disabled value={videoEditor.path}>{videoEditor.path}</option>}
+              {videos?.map((video) => <option key={video.path} value={video.path}>{video.description || video.name}</option>)}
+            </select>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setVideoEditor(null)}>取消</Button>
+              <Button disabled={!editable || !videos?.some((video) => video.path === videoEditor.path)} onClick={() => {
+                updateFlow(videoEditor.flowId, (flow) => ({
+                  ...flow,
+                  nodes: flow.nodes.map((node) => node.id === videoEditor.nodeId ? { ...node, refId: videoEditor.path } : node),
+                }))
+                setVideoEditor(null)
+              }}>确定</Button>
+            </DialogFooter>
           </DialogContent>
         </Dialog>
       )}
@@ -663,7 +719,7 @@ export function StoryWorkspace({
       {/* 未保存退出确认（与 MapWorkspace 同协议） */}
       {confirm && <ConfirmDialog config={confirm} onClose={() => setConfirm(null)} />}
 
-      {/* 章节详情：双击列表章节 / 画布幕节点展示 captions JSON 的完整对话信息 */}
+      {/* 章节详情：双击画布节点展示 captions JSON 的完整对话信息 */}
       {detail && (
         <ChapterDetailDialog
           projectId={project.id}

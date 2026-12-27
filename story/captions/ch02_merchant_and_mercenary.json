@@ -158,6 +158,21 @@
           "text": "议会锁死了内城吊桥，帝国游骑已经摸到商道北口。我们没有远程弓手，很难压制乱石坡上的敌军。"
         },
         {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "嗖！一支箭擦过副官的耳朵，将一根细绳钉在厩门上。绳子一头拴着车轮，另一头连着屋脊上的信号旗。"
+        },
+        {
+          "speaker": "merc_archer",
+          "emotion": "smirk",
+          "text": "劳驾，拉住你的马。再往前半步，坡上的人就知道头车出门了。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "serious",
+          "text": "……车队要过三道弯。你够得着最后一道吗？"
+        },
+        {
           "speaker": "merc_archer",
           "emotion": "smirk",
           "text": "那就花钱买一张能把他们从高地上射下来的弓。无国籍自由佣兵，按人头收费，不讲大义，只认金币——保你们打通南侧商道，三百枚碎月金币。"
@@ -172,6 +187,31 @@
           "speaker": "merc_archer",
           "emotion": "surprised",
           "text": "哟，真舍得？你哥把家产带去孝敬神权国，你倒把老本全砸在素不相识的难民身上？行，这单生意我接了！"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "马厩里有人在念阵亡名册。念到第七个名字，草席底下，响起一声很轻的「到」。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "calm",
+          "text": "哎，听见了。别起身，躺着也算。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "一个灰袍老人跪进泥里，撕下名册的空白页压住伤口。他把笔塞给[主角]，腾出两只手施法。"
+        },
+        {
+          "speaker": "priest",
+          "emotion": "serious",
+          "text": "劳烦您，把他那一行划了。……慢些，下面几个名字，再念一遍。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "[主角]从头念到尾。再没人答到。老人把剩下的草席一张张揭开，逐个摸过颈侧，才来找他。"
         },
         {
           "speaker": "priest",
@@ -202,6 +242,21 @@
           "speaker": "adjutant",
           "emotion": "determined",
           "text": "老前辈！我是原边防骑士团副官！我们正护送银泪河撤出的百姓突围，后面有帝国游骑追击！"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "头车的轮子陷进桥缝。老兵一把拔起白鹰巨盾，鹰面朝下塞进车底。铁轮碾过去，盾背上露出两道磨亮的深槽。"
+        },
+        {
+          "speaker": "adjutant",
+          "emotion": "surprised",
+          "text": "前辈，您拿军盾垫车……有多少回了？"
+        },
+        {
+          "speaker": "shield_veteran",
+          "emotion": "smile",
+          "text": "上头来查，就说头一回。搭把手，翻过来！"
         },
         {
           "speaker": "shield_veteran",
@@ -241,6 +296,21 @@
           "speaker": "hero",
           "emotion": "serious",
           "text": "不管他们来做什么，我们都得去东境亲眼看看。另外……我现在确实付不起下一笔雇佣金了，你要走的话我不强留。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "那名被划出阵亡名册的小兵拄着树枝过来，还给弓手一支箭。箭尾缠着一截细绳。"
+        },
+        {
+          "speaker": "merc_archer",
+          "emotion": "surprised",
+          "text": "你小子……过了三道弯，还替我捡这玩意儿？"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "小兵指指自己的眼睛，又指指远处的树杈，学着他拉弓。弓手把长弓递过去，替他把手肘抬高了两寸。"
         },
         {
           "speaker": "merc_archer",

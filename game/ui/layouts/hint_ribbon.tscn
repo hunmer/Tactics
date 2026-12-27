@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/ribbon_folds.svg" id="folds"]
+[ext_resource type="Texture2D" path="res://assets/ui/ribbon_face.svg" id="face"]
+
+[sub_resource type="StyleBoxEmpty" id="inset"]
+content_margin_left = 104.0
+content_margin_top = 4.0
+content_margin_right = 104.0
+
+[node name="HintRibbon" type="Label"]
+custom_minimum_size = Vector2(320, 52)
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.15, 0.12, 0.19, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("inset")
+text = "管理单位技能"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Accent" type="NinePatchRect" parent="."]
+show_behind_parent = true
+self_modulate = Color(0.52, 0.44, 0.62, 1)
+layout_mode = 1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -26.0
+offset_bottom = 26.0
+mouse_filter = 2
+texture = ExtResource("folds")
+patch_margin_left = 144
+patch_margin_right = 144
+
+[node name="Face" type="NinePatchRect" parent="."]
+show_behind_parent = true
+layout_mode = 1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -26.0
+offset_bottom = 26.0
+mouse_filter = 2
+texture = ExtResource("face")
+patch_margin_left = 144
+patch_margin_right = 144

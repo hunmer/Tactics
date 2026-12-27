@@ -17,6 +17,7 @@ const ZOOM_MAX := 4.0
 ## 平滑缩放速率（1/s）：指数趋近时间常数 ≈ 1/ZOOM_SMOOTH_RATE 秒。
 const ZOOM_SMOOTH_RATE := 8.0
 var zoom_limits := Vector2(ZOOM_MIN, ZOOM_MAX)
+var skill_preview := false
 var _target_zoom: float = ZOOM_LEVELS[DEFAULT_ZOOM_INDEX]
 ## 缩放动画期间锚定的屏幕点（视口坐标）：逐帧保持该点下的世界坐标不动。
 var _zoom_anchor: Vector2 = Vector2.INF
@@ -41,7 +42,8 @@ func _apply_zoom() -> void:
 func _process(delta: float) -> void:
 	if camera != null:
 		camera.advance(delta)
-	if camera == null or is_equal_approx(camera.zoom, _target_zoom):
+	var desired := minf(_target_zoom * 1.15, zoom_limits.y) if skill_preview else _target_zoom
+	if camera == null or is_equal_approx(camera.zoom, desired):
 		_zoom_anchor = Vector2.INF
 		return
 	# 指数缓动逼近目标倍率，期间锚点（手势/滚轮中心）下的世界坐标保持不动。
@@ -50,7 +52,7 @@ func _process(delta: float) -> void:
 	if _zoom_anchor.is_finite():
 		anchor_world = IsoProjection.screen_to_world(camera, _zoom_anchor, level)
 	var t := 1.0 - exp(-ZOOM_SMOOTH_RATE * delta)
-	camera.zoom = lerpf(camera.zoom, _target_zoom, t)
+	camera.zoom = lerpf(camera.zoom, desired, t)
 	if anchor_world != null:
 		var moved: Variant = IsoProjection.screen_to_world(camera, _zoom_anchor, level)
 		if moved != null:

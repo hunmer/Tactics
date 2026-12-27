@@ -34,7 +34,7 @@ const NODE_TYPES = { scene: SceneNode, flowGroup: FlowGroupNode, flowItem: FlowI
 
 export interface CanvasApi {
   focusChapter: (chapterId: string) => void
-  focusMap: (mapId: string) => void
+  focusItems: (ids: Set<string>) => void
   fit: () => void
 }
 
@@ -98,6 +98,7 @@ export function StoryCanvas({
   }, [focusFlowId, focusNodes, nodes, nodesInitialized])
 
   useEffect(() => {
+    if (!nodesInitialized && nodes.length) return
     onReady({
       focusChapter: (chapterId) => {
         const groupIds = new Set(nodesRef.current.flatMap((node) => (
@@ -109,10 +110,10 @@ export function StoryCanvas({
           ? groupIds.has(node.id)
           : node.type !== "flowGroup" && node.data.chapterId === chapterId)
       },
-      focusMap: (mapId) => focusNodes((node) => node.type === "flowItem" && node.data.kind === "map" && node.data.refId === mapId),
+      focusItems: (ids) => focusNodes((node) => ids.has(node.id)),
       fit: () => void fitView({ duration: 500, padding: 0.12 }),
     })
-  }, [focusNodes, fitView, onReady])
+  }, [focusNodes, fitView, onReady, nodesInitialized, nodes.length])
 
   function getDropTarget(event: DragEvent) {
     if (!editable || !event.dataTransfer.types.includes(FLOW_ITEM_TYPE)) return null

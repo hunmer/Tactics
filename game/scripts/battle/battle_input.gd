@@ -279,7 +279,7 @@ func _handle_hover_motion(mm: InputEventMouseMotion) -> void:
 			_ui.aim_area(center)
 		return
 	if _battle.turn_director.is_hosting() or _battle.mode == _battle.Mode.ENEMY_TURN or _battle.mode == _battle.Mode.ANIMATING \
-			or _ui.has_open_menu() or _ui.is_over_ui(mm.position):
+			or (_ui.has_open_menu() and not _battle._movement.can_choose_destination()) or _ui.is_over_ui(mm.position):
 		return
 	var hover_cell: Vector2i = _battle._pick_battle_cell(mm.position)
 	if hover_cell != _battle.cursor_pos:

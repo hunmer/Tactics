@@ -407,11 +407,11 @@ func _configure_battle_core() -> void:
 	_save = BattleSaveScript.new()
 	var campaign_commit := Callable()
 	if not _campaign_token.is_empty():
-		campaign_commit = func(saved_chapter: Dictionary, saved_state: Dictionary) -> Dictionary:
+		campaign_commit = func(saved_chapter: Dictionary, saved_state: Dictionary, completed := Callable()) -> Dictionary:
 			var campaign_session: Node = get_tree().root.get_node_or_null("CampaignSession")
 			if campaign_session == null:
 				return {"ok": false, "error": "冒险服务不可用"}
-			return campaign_session.save_battle_progress(_campaign_token, saved_chapter, saved_state)
+			return campaign_session.save_battle_progress(_campaign_token, saved_chapter, saved_state, completed)
 	_save.setup(
 		_save_identity,
 		_save_state,
@@ -433,7 +433,6 @@ func _configure_render_layer() -> void:
 
 	_setup_b2_render()
 	board.zoom_limits = Vector2(1.0, 3.0)
-	renderer.building_fade_enabled = false
 	# 2b. 演出音效/结算视觉模块（_build_ui 的信号连接走 battle 侧委托，先建实例与别名）
 	_sfx = BattleSfxScript.new()
 	_sfx.name = "BattleSfx"
@@ -579,6 +578,10 @@ func _configure_action_modules() -> void:
 	if _standalone_debug:
 		battle_ui.immersive_toggle.set_pressed_no_signal(true)
 	battle_ui.immersive_presentation_changed.connect(_immersive_stage.set_enabled)
+	var entry := preload("res://scripts/battle/immersive_entry.gd").new()
+	entry.name = "ImmersiveEntry"
+	add_child(entry)
+	_immersive_stage.enter_transition = entry.play.bind(_immersive_stage, board.camera, _unit_sprites)
 	_immersive_stage.strike_voice = _sfx.play_strike_voice
 	_immersive_stage.strike_audio.connect(_sfx.play_weapon_sound)
 	_immersive_stage.impact_presented.connect(_sfx.play_impact)
@@ -656,7 +659,7 @@ func _setup_b2_render() -> void:
 	renderer.atmosphere.use_sky(_sunlight.world_environment.environment)
 	renderer.setup(grid)
 	if chapter.get("indoor", false):
-		_sunlight.sun.hide()
+		_sunlight.hide()
 		var ambient := Environment.new()
 		ambient.background_mode = Environment.BG_COLOR
 		ambient.background_color = Color("14121b")
@@ -692,6 +695,7 @@ func _setup_b2_render() -> void:
 
 	range_overlay = RangeOverlay.new()
 	add_child(range_overlay)
+	range_overlay.cursor_changed.connect(renderer.set_battle_cursor)
 	range_overlay.setup_world(
 		board, grid, block_titles,
 		Callable(self, "_b2_cell_to_screen"),
@@ -829,6 +833,7 @@ func _inject_battle_ui_callables() -> void:
 	battle_ui.on_clear_support_range = _range_preview.clear_support_range
 	battle_ui.on_select_unit = _select_unit
 	battle_ui.on_set_mode = _set_mode_from_director
+	battle_ui.lesson_requested.connect(_startup.teach_menu, CONNECT_DEFERRED)
 	# 行动记录（【记录】Tab）：记一条 / 点条目回退
 	battle_ui.on_record_action = _on_ui_record_action
 	battle_ui.on_rewind_action = _rewind_player_action
@@ -911,6 +916,8 @@ func _hud_select_unit(unit_id: String) -> void:
 		return
 	battle_ui.close_unit_detail()
 	if StringName(unit.faction) == &"player" and turn.phase == &"player" and not bool(unit.get(&"hasActed", false)):
+		if _movement.can_choose_destination():
+			_movement.resume_selection()
 		cursor_pos = unit.position
 		_select_unit(unit)
 	else:
@@ -987,6 +994,9 @@ func _fire_battle_events() -> void:
 					return
 			"weather":
 				_sync_event_weather()
+				await _startup.teach_weather()
+				if not is_inside_tree():
+					return
 			"reinforcement":
 				_refresh_map_markers()
 
@@ -998,12 +1008,13 @@ func _sync_event_weather() -> void:
 
 
 func _refresh_map_markers() -> void:
+	_story_flow.refresh_recruit_marks(turn.turn_number)
 	var player_turn := turn.turn_number if turn.phase == &"player" else 0
 	battle_ui.map_markers = SrpgBattleAdapterScript.map_markers(chapter, player_turn, turn_director.enemy_difficulty)
 	range_overlay.show_map_markers(battle_ui.map_markers)
 
 
-func _on_player_phase(turn_num: int) -> void:
+func _on_player_phase(turn_num: int, resumed := false) -> void:
 	_handoff.cancel()
 	await _fire_battle_events()
 	if _story_flow.has_retreats():
@@ -1021,6 +1032,13 @@ func _on_player_phase(turn_num: int) -> void:
 	# 两条件先到先播，播过一个即不再播）。播完再刷新单位、记 baseline、提交快照，
 	# 幕期间 mode=ANIMATING 锁输入，玩家无法在对话下行动。
 	await _story_flow.turn_act(turn_num)
+	if turn_num == 1:
+		await _startup.teach("objective")
+		if not is_inside_tree():
+			return
+	await _startup.teach_weather()
+	if not is_inside_tree():
+		return
 	_level_up.show_phase(true, turn_num)
 	_sprites.refresh_all()
 	# 行动记录：首个玩家回合开始记 baseline，整场战斗累积（跨回合可回退）
@@ -1034,6 +1052,12 @@ func _on_player_phase(turn_num: int) -> void:
 			if u.faction == &"player" and not u.hasActed and not u.isDead:
 				_select_unit(u)
 				break
+	# 从敌方接回操作时，沿用行动交接的选人、光标和镜头。托管只跟镜。
+	if turn_num > 1 and not resumed:
+		if not selected_unit.is_empty():
+			_focus_next_unit(selected_unit)
+		else:
+			_select_ready_unit(&"", 1)
 	# 托管：玩家回合自动跑移动+攻击
 	if turn_director.is_hosting():
 		turn_director.start_player_auto_phase()
@@ -1061,18 +1085,33 @@ func _on_enemy_phase(turn_num: int) -> void:
 	_commit_snapshot()
 
 	# 增援：敌方回合开始时刷入到点波次（先于 AI，使新单位本回合即可行动）
-	_spawn_due_reinforcements(turn_num)
-	if _check_battle_end():
+	await _spawn_due_reinforcements(turn_num)
+	if not is_inside_tree() or _check_battle_end():
 		return
 	turn_director.start_enemy_phase()
 
 
 ## 刷入到点增援并补齐 sprite/快照。恢复局敌方回合重入时同样走这里。
 func _spawn_due_reinforcements(turn_num: int) -> void:
-	var spawned: Array = ReinforcementSpawner.spawn_due(chapter, grid, turn, turn_num)
+	var spawned := ReinforcementSpawner.spawn_due(chapter, grid, turn, turn_num)
 	_refresh_map_markers()
 	if spawned.is_empty():
 		return
+	_present_reinforcements(spawned)
+	var allies := spawned.filter(func(u): return u.faction == &"player")
+	if allies.is_empty():
+		return
+	# 先让镜头展示我方落点，再把镜头交给敌方行动。
+	_focus_next_unit(allies[0])
+	await get_tree().create_timer(HandoffFlow.FOCUS_DURATION).timeout
+	if not is_inside_tree():
+		return
+	for ally in allies:
+		_fx.spawn_float_text(ally, "援军", Color.LIGHT_GREEN)
+	await get_tree().create_timer(0.65).timeout
+
+
+func _present_reinforcements(spawned: Array) -> void:
 	if _cheats != null:
 		_cheats.sync_units()
 	for u in spawned:
@@ -1080,8 +1119,10 @@ func _spawn_due_reinforcements(turn_num: int) -> void:
 		var us: UnitSprite3D = _unit_sprites[u.id]
 		us.update_state()
 	_sprites.orient_to_opponents()
-	print("[reinforcement] 第 %d 轮敌方回合刷入 %d 个增援" % [turn_num, spawned.size()])
-	_commit_snapshot()
+	print("[reinforcement] 第 %d 轮刷入 %d 个增援" % [turn.turn_number, spawned.size()])
+	await _startup.teach_reinforcements(spawned)
+	if is_inside_tree():
+		_commit_snapshot()
 
 
 # ============================================================
@@ -1114,14 +1155,15 @@ func _apply_resume_state(state: Dictionary) -> void:
 		_settlement.present_result(result)
 		return
 	if phase == &"player":
-		_on_player_phase(turn.turn_number)
+		_on_player_phase(turn.turn_number, true)
 	else:
 		battle_ui.set_phase_text("第 %d 轮 · 敌方行动" % turn.turn_number, Color(0.97, 0.44, 0.44))
 		mode = Mode.ENEMY_TURN
 		_clear_range_highlight()
 		_sprites.refresh_all()
-		_spawn_due_reinforcements(turn.turn_number)
-		turn_director.start_enemy_phase()
+		await _spawn_due_reinforcements(turn.turn_number)
+		if is_inside_tree():
+			turn_director.start_enemy_phase()
 
 
 ## 「退出战斗」按钮：回到 return_to_scene；落盘由 _exit_tree 的 flush 兜底。
@@ -1347,9 +1389,9 @@ func _set_lighting_turn(round_number: float) -> void:
 
 ## 供调试和契约冻结在指定时刻；仅驱动表现层。
 func set_lighting_cycle_progress(progress: float) -> void:
+	_lighting_progress = fposmod(progress, 1.0)
 	if chapter.get("indoor", false):
 		return
-	_lighting_progress = fposmod(progress, 1.0)
 	var night := SunlightSystemScript.night_amount_for_progress(_lighting_progress)
 	if _night_audio != (night >= 0.5):
 		_night_audio = night >= 0.5
@@ -1427,10 +1469,13 @@ func _restore_battle_bgm() -> void:
 
 ## 鼠标静止时也更新指针，保证镜头移动、死亡和演出切换后不会留下旧目标。
 func _process(delta: float) -> void:
+	_startup.update_tip(delta)
 	if not chapter.has("hours_per_turn"):
 		set_lighting_cycle_progress(_lighting_progress + delta / LIGHTING_CYCLE_SECONDS)
 	elif turn != null and _lighting_turn != turn.turn_number:
 		_set_lighting_turn(minf(_lighting_turn + delta, turn.turn_number))
+	if is_instance_valid(battle_ui) and is_instance_valid(battle_ui.srpg_hud):
+		battle_ui.srpg_hud.set_map_time(_lighting_progress)
 	_refresh_pointer_hover(get_viewport().get_mouse_position())
 
 
@@ -1466,6 +1511,7 @@ func _refresh_pointer_hover(mouse: Vector2) -> void:
 	# hover 离开 / 取消（close_preview 清 pair）/ 技能切换 / 模式变化在此统一兜底清理。
 	var engage_defender: Dictionary = {}
 	var preview_pair: Dictionary = battle_ui.preview_engagement_pair()
+	var skill_target := battle_ui.skill_target_sprite
 	var selected_id: StringName = _inspected_unit.get(&"id", selected_unit.get(&"id", &""))
 	for raw_sprite in _unit_sprites.values():
 		var sprite := raw_sprite as UnitSprite3D
@@ -1484,8 +1530,12 @@ func _refresh_pointer_hover(mouse: Vector2) -> void:
 				engage_defender = sprite.unit
 		var is_selected: bool = sprite.unit.id == selected_id
 		sprite.show_profession_icon = is_selected
-		sprite.set_pointer_hovered(sprite == candidate and not menu_target)
-		sprite.set_hovered(is_selected or sprite == candidate, attack_target and not is_selected)
+		if is_instance_valid(skill_target):
+			sprite.set_pointer_hovered(sprite == skill_target and sprite == candidate and not menu_target, sprite == skill_target)
+			sprite.set_hovered(sprite == skill_target)
+		else:
+			sprite.set_pointer_hovered(sprite == candidate and not menu_target, is_selected)
+			sprite.set_hovered(is_selected or sprite == candidate, attack_target and not is_selected)
 	if engage_defender.is_empty() and not preview_pair.is_empty():
 		engage_defender = preview_pair.get(&"defender", {})
 	_update_engagement_marks(engage_defender)
@@ -1503,7 +1553,7 @@ func _on_tile_click_at_screen(screen_pos: Vector2) -> void:
 	if mode == Mode.ENEMY_TURN or mode == Mode.ANIMATING:
 		return
 	var picking_skill_target := mode == Mode.MENU and battle_ui.is_picking_skill_target()
-	if battle_ui.has_open_menu() and not picking_skill_target:
+	if battle_ui.has_open_menu() and not picking_skill_target and not _movement.can_choose_destination():
 		return
 	# 详情面板打开时，左键先关闭它（详情是临时查看，不与操作混用）
 	if battle_ui.is_unit_detail_open():
@@ -1519,7 +1569,7 @@ func _on_tile_click_at_screen(screen_pos: Vector2) -> void:
 		if sprite != null:
 			battle_ui.select_skill_target(sprite.unit.id)
 			return
-	var clicked := _unit_sprite_at_screen(screen_pos) if mode == Mode.IDLE else null
+	var clicked := _unit_sprite_at_screen(screen_pos) if mode == Mode.IDLE or _movement.can_choose_destination() else null
 	var cell: Vector2i = clicked.unit.position if clicked != null else _pick_battle_cell(screen_pos)
 	if cell.x < 0 or cell.x >= grid.width or cell.y < 0 or cell.y >= grid.height:
 		return
@@ -1571,7 +1621,8 @@ func _on_confirm() -> void:
 		return
 	if not grid.in_bounds(cursor_pos.x, cursor_pos.y):
 		return
-	_on_tile_click(cursor_pos.x, cursor_pos.y)
+	# 首次确认只选人，让方向键继续选落点；再次确认原格才打开行动菜单。
+	_on_tile_click(cursor_pos.x, cursor_pos.y, false)
 
 
 func _on_cancel() -> void:
@@ -1623,13 +1674,15 @@ func _on_end_turn() -> void:
 # ============================================================
 # 点击逻辑（与 TS 版一致）
 # ============================================================
-func _on_tile_click(x: int, y: int) -> void:
+func _on_tile_click(x: int, y: int, open_menu_on_select := true) -> void:
 	if turn_director.is_hosting():
 		return
 	if mode == Mode.ENEMY_TURN or mode == Mode.ANIMATING:
 		return
 	if battle_ui.has_open_menu():
-		return
+		if not _movement.can_choose_destination() or selected_unit.position == Vector2i(x, y):
+			return
+		_movement.resume_selection()
 	if _cheats != null and _cheats.pick_cell(Vector2i(x, y)):
 		return
 	battle_ui.show_info_at(x, y)
@@ -1637,8 +1690,12 @@ func _on_tile_click(x: int, y: int) -> void:
 	if mode == Mode.IDLE:
 		if not u.is_empty() and u.faction == &"player" and not u.hasActed:
 			_select_unit(u)
+			if open_menu_on_select:
+				_movement.open_in_place()
 		else:
 			_inspected_unit = u
+			if u.is_empty():
+				_startup.teach_terrain(grid.tile_at(x, y))
 	elif mode == Mode.UNIT_SELECTED and not selected_unit.is_empty():
 		var key := "%d,%d" % [x, y]
 		# 原地点击当前角色：不移动，直接弹行动菜单（攻击/技能/物品/等待无需先移动）。
@@ -1661,6 +1718,8 @@ func _on_tile_click(x: int, y: int) -> void:
 		elif not u.is_empty() and u.faction == &"player" and not u.hasActed:
 			_clear_range_highlight()
 			_select_unit(u)
+			if open_menu_on_select:
+				_movement.open_in_place()
 		else:
 			_on_cancel()
 			if mode == Mode.IDLE:
@@ -1684,6 +1743,7 @@ func _select_unit(u: Dictionary) -> void:
 	current_attack_tiles = res.attackTiles
 	range_overlay.highlight_range(current_move_range, current_attack_tiles, selected_unit)
 	range_overlay.update_cursor_particles(u.position.x, u.position.y, true)
+	_startup.teach("move")
 
 
 func _clear_range_highlight() -> void:
@@ -1709,7 +1769,7 @@ func _update_hover_path(hover_cell: Vector2i) -> void:
 	if now_msec - _last_path_update_msec < 50:
 		return
 	_last_path_update_msec = now_msec
-	var unit := selected_unit if mode == Mode.UNIT_SELECTED else {}
+	var unit := selected_unit if mode == Mode.UNIT_SELECTED or _movement.can_choose_destination() else {}
 	_range_preview.update_hover_path(hover_cell, unit, current_move_range)
 
 
@@ -1803,9 +1863,10 @@ func _select_ready_unit(previous_id: StringName, step: int, require_move := fals
 		return
 	if require_move:
 		battle_ui.close_unit_detail()
-	cursor_pos = next_unit.position
-	cursor_visible = true
-	_select_unit(next_unit)
+	if not turn_director.is_hosting():
+		cursor_pos = next_unit.position
+		cursor_visible = true
+		_select_unit(next_unit)
 	_focus_next_unit(next_unit)
 
 
@@ -1894,6 +1955,7 @@ func _open_pref_panel() -> void:
 func _check_battle_end(p_end_of_round: bool = false) -> bool:
 	if _battle_ended:
 		return true  # 已结束，避免重复结算演出
+	_reinforce_on_clear()
 	# 敌存活集合 = chapter.enemyUnits（含已刷入增援）+ 未到点波次（防提前判胜）
 	var enemies: Array = (chapter.enemyUnits as Array).duplicate()
 	enemies.append_array(ReinforcementSpawner.pending_units(chapter))
@@ -2008,3 +2070,10 @@ func _remap_legacy_studio_roots() -> void:
 	var remapped := StudioLocalSyncScript.remap_legacy_root(blob_root)
 	if remapped != blob_root:
 		chapter["studio_blob_root"] = remapped
+
+
+func _reinforce_on_clear() -> void:
+	var arrivals := ReinforcementSpawner.spawn_on_clear(chapter, grid, turn)
+	if not arrivals.is_empty():
+		_refresh_map_markers()
+		_present_reinforcements(arrivals)

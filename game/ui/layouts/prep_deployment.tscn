@@ -6,9 +6,9 @@
 [ext_resource type="Script" path="res://scripts/sunlight_system.gd" id="3"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
-bg_color = Color(0.105, 0.08, 0.06, 1)
+bg_color = Color(0.08, 0.08, 0.08, 1)
 border_width_left = 3
-border_color = Color(0.78, 0.61, 0.31, 1)
+border_color = Color(0.84, 0.84, 0.84, 1)
 content_margin_left = 20.0
 content_margin_right = 20.0
 content_margin_top = 24.0
@@ -54,7 +54,7 @@ theme_override_constants/separation = 14
 
 [node name="Title" type="Label" parent="Sidebar/Column"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84, 0.54, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 24
 text = "编队配置"
 
@@ -65,7 +65,7 @@ autowrap_mode = 3
 
 [node name="Selected" type="Label" parent="Sidebar/Column"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84, 0.54, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "请选择部署位置"
 
 [node name="Scroll" type="ScrollContainer" parent="Sidebar/Column"]

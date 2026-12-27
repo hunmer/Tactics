@@ -33,7 +33,7 @@ func _run() -> void:
 		if player._stage == null:
 			printerr("WARNING: [story] 舞台没有打开，退回了全屏对话")
 			break
-		var view = player._dialogue.get_child(0)
+		var view = player._dialogue._view
 		var text := str(view.model.get("text", ""))
 		if not view.visible or not view.model.get("can_advance", true) or text == last:
 			continue

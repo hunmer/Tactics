@@ -49,6 +49,10 @@ func _start_phase(side: StringName) -> void:
 		# 先统一记录已闯入的敌人，避免前一名守卫击倒入侵者后后一名守卫仍待命。
 		if u.get("ai") == "guard" and not EnemyAI.dormant(u, units):
 			EnemyAI.alert_guard(u)
+		if u.has("starBuilds"):
+			var stars := preload("res://scripts/systems/star_rules.gd").state(u)
+			stars.origin = u.position
+			stars.countered = false
 		u.hasMoved = false
 		u.hasActed = false
 		_tick_cooldowns(u)
