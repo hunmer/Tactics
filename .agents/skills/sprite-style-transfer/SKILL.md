@@ -5,6 +5,8 @@ description: 将人物设定图迁入 NPC 精灵画风。用 Google Flow 批量�
 
 # 角色画风迁移
 
+物品图标填空见 [item-icon-sheet](../item-icon-sheet/SKILL.md)。
+
 ## Tactics NPC 默认流程
 
 按用户指定的平台、尺寸与人数优先。默认每批 1–5 人，新目录保存原图和结果。用同画风、体型不同的透明原生正面待机帧作参照，与目标共九格。脚本需 Pillow 和 NumPy。

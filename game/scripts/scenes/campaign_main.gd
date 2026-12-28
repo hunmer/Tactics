@@ -879,19 +879,35 @@ func _confirm_shop_trade(sess: Node, item_id: String, selling: bool) -> void:
 		var category := str(entry.get("category", "items"))
 		var verb := str({"repairs": "维修", "forge": "强化"}.get(category, "卖出" if selling else "购买"))
 		var change := price if selling else -price
-		var subject := str(entry["name"]) + ("" if category in ["repairs", "forge"] else " ×1")
+		var trade := category not in ["repairs", "forge"]
+		var subject := str(entry["name"]) + (" ×1" if trade else "")
 		var message := "%s\n%s  %+d G\n余额  %d G → %d G" % [subject, verb, change, gold, gold + change]
 		var icon := "icon_swords.png" if category in ["weapons", "repairs", "forge"] else "icon_crystal.png"
 		var modal := open_modal(verb + "确认", message, [
 			{"text": verb, "semantic": 0, "id": "confirm", "focus": true},
 			{"text": "取消", "semantic": 1, "id": "cancel"},
-		], false, "", "", true, [], "", {"ornate": true, "icon": icon})
-		modal.connect("chosen", _on_shop_trade_chosen.bind(item_id, str(entry["name"]), selling, category))
+		], false, "", "", true, [], "", {"ornate": not trade, "letter_frame": trade, "icon": icon})
+		var slider := modal.find_child("TradeQuantity", true, false) as HSlider
+		if trade:
+			var maximum := int(entry["owned"]) if selling else int(entry.get("max_buyable", gold / maxi(1, price)))
+			slider.max_value = maxi(1, maximum)
+			slider.editable = maximum > 1
+			slider.get_parent().show()
+			var amount := slider.get_node("../Amount") as Label
+			var quote := modal.find_child("ModalMessage", true, false) as Label
+			var update_quote := func(value: float) -> void:
+				var count := int(value)
+				var total := change * count
+				amount.text = "%d / %d" % [count, maximum]
+				quote.text = "%s ×%d\n%s  %+d G\n余额  %d G → %d G" % [entry["name"], count, verb, total, gold, gold + total]
+			slider.value_changed.connect(update_quote)
+			update_quote.call(1.0)
+		modal.connect("chosen", _on_shop_trade_chosen.bind(item_id, str(entry["name"]), selling, category, slider))
 		return
 	_refresh_srpg()
 
 
-func _on_shop_trade_chosen(action_id: String, item_id: String, item_name: String, selling: bool, category: String) -> void:
+func _on_shop_trade_chosen(action_id: String, item_id: String, item_name: String, selling: bool, category: String, slider: HSlider) -> void:
 	if _srpg_screen_id != "shop" or _settling_shop_trade:
 		return
 	_srpg.get_view("shop").restore_trade_selection(item_id)
@@ -899,16 +915,19 @@ func _on_shop_trade_chosen(action_id: String, item_id: String, item_name: String
 		_refresh_srpg()
 		return
 	_settling_shop_trade = true
+	var count := int(slider.value)
 	var result: Dictionary
 	if category in ["weapons", "repairs", "forge"]:
-		result = CampaignFormatScript.call_dict(session(), "purchase_weapon_offer", [item_id])
+		result = CampaignFormatScript.call_dict(session(), "purchase_weapon_offer", [item_id, count])
 	elif selling:
-		result = CampaignFormatScript.call_dict(session(), "sell_item", [item_id])
+		result = CampaignFormatScript.call_dict(session(), "sell_item", [item_id, count])
 	else:
-		result = CampaignFormatScript.call_dict(session(), "buy_item", [item_id, 1])
+		result = CampaignFormatScript.call_dict(session(), "buy_item", [item_id, count])
 	_settling_shop_trade = false
-	_refresh_srpg()
 	var success := bool(result.get("ok", false))
+	if success and category not in ["repairs", "forge"]:
+		_srpg.get_view("shop").play_trade(int(result["gold"]), selling)
+	_refresh_srpg()
 	var notice := str(result.get("error", "交易失败"))
 	if success:
 		notice = "「%s」我收了，给你 %d G。" % [item_name, result["total_gain"]] if selling else (
@@ -1587,7 +1606,7 @@ func request_battle(level_id: String, plan: Array = []) -> void:
 		)
 
 
-func blocks_footer_input(button: Button) -> bool:
+func blocks_footer_input(button: BaseButton) -> bool:
 	if modal_open():
 		return not _modal_layer.get_child(-1).is_ancestor_of(button)
 	return _playing_opening or _creating_adventure or _loading_town or _starting_campaign or _level_client != null or _launching_web_battle

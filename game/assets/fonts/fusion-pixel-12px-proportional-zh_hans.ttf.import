@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://cuqfk4wgimea1"
-path="res://.godot/imported/Nightgazer12.ttf-35f18576fc7f79aa8c6c97c0013cb835.fontdata"
+path="res://.godot/imported/fusion-pixel-12px-proportional-zh_hans.ttf-66f66ea67972b4eabc57d162381e3e87.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Nightgazer12.ttf"
-dest_files=["res://.godot/imported/Nightgazer12.ttf-35f18576fc7f79aa8c6c97c0013cb835.fontdata"]
+source_file="res://assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf"
+dest_files=["res://.godot/imported/fusion-pixel-12px-proportional-zh_hans.ttf-66f66ea67972b4eabc57d162381e3e87.fontdata"]
 
 [params]
 

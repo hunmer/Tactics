@@ -32,7 +32,7 @@ func _run() -> void:
 	_check_grips(chapter.user_assets)
 	_check_idle_mask()
 	_check_mounted(chapter)
-	_check_cavalry_idle(chapter)
+	_check_cavalry(chapter)
 	var camera := Camera3D.new()
 	root.add_child(camera)
 	camera.position.z = 5
@@ -220,7 +220,7 @@ func _check_idle_mask() -> void:
 	_check(back.get_used_rect() == Rect2i(58, 81, 1, 1), "后层武器只透过角色透明像素")
 
 
-func _check_cavalry_idle(chapter: Dictionary) -> void:
+func _check_cavalry(chapter: Dictionary) -> void:
 	const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
 	var atlas := AtlasTexture.new()
 	atlas.atlas = Resolver.load_texture("res://assets/characters/unit_imperial_cavalry/sheet.webp")
@@ -230,6 +230,8 @@ func _check_cavalry_idle(chapter: Dictionary) -> void:
 	for key in STARTS:
 		var start: int = STARTS[key]
 		actions[key] = {"frames": PackedInt32Array(range(start, start + 6)), "fps": 5}
+	actions.run_left = {"frames": PackedInt32Array(range(48, 54) + range(150, 156)), "fps": 20}
+	actions.walk_left = {"frames": PackedInt32Array(range(66, 72) + range(108, 114)), "fps": 12}
 	var unit := UnitFactory.create_random_unit(&"cavalry", "帝国重骑", &"enemy", 1, Vector2i.ZERO, ProfessionData.get_profession(&"lancer"))
 	unit.assetId = &"unit_imperial_cavalry"
 	unit.weaponBag = []
@@ -239,7 +241,7 @@ func _check_cavalry_idle(chapter: Dictionary) -> void:
 	root.add_child(camera)
 	root.add_child(actor)
 	camera.position.z = 5
-	actor.set_studio_frame({"texture": atlas, "cols": 6, "frame_count": 102, "actions": actions})
+	actor.set_studio_frame({"texture": atlas, "cols": 6, "frame_count": 186, "actions": actions})
 	actor.setup_stage(unit, camera, Vector3.ZERO, chapter)
 	for facing in [Vector3.LEFT, Vector3.RIGHT, Vector3.BACK, Vector3.FORWARD,
 			Vector3(1, 0, 1), Vector3(-1, 0, 1), Vector3(1, 0, -1), Vector3(-1, 0, -1)]:
@@ -255,6 +257,22 @@ func _check_cavalry_idle(chapter: Dictionary) -> void:
 				_check(box.position.x < 32 + 16 and image.get_pixel(32 + 29, 32 + 37).a == 0.0
 					and image.get_region(Rect2i(32 + 24, 32 + 32, 4, 4)).get_used_rect().has_area(),
 					"重骑侧身枪杆应从手中向前伸出")
+	for walk in [false, true]:
+		actor.strolling = walk
+		for facing in [Vector3.LEFT, Vector3.RIGHT]:
+			actor.set_pose(&"idle", facing)
+			var idle := actor._held.texture.get_image().get_data()
+			actor.set_pose(&"run", facing)
+			for i in 12:
+				var image := actor._held.texture.get_image()
+				var y := actor.portrait.texture.get_image().get_used_rect().position.y + (21 if walk else 20)
+				var x := 29 if walk else 26
+				_check(actor._held.flip_h == actor.portrait.flip_h and image.get_pixel(32 + x, 32 + y).a == 0.0
+					and image.get_region(Rect2i(32 + x - 5, 32 + y - 5, 4, 4)).get_used_rect().has_area(),
+					"重骑移动枪杆随手起伏 %s %s %d" % [walk, facing, i])
+				actor._process(1.0 / (12 if walk else 20))
+			actor.set_pose(&"idle", facing)
+			_check(actor._held.texture.get_image().get_data() == idle, "重骑停步恢复握点")
 	actor.free()
 	camera.free()
 
@@ -308,6 +326,13 @@ func _check_mounted_size(rider: Dictionary, chapter: Dictionary) -> void:
 	var actor := sprite.portrait
 	var idle_pixel := actor.pixel_size
 	var idle := actor.texture.get_image().get_used_rect()
+	if rider.mountId == "horse09":
+		sprite.set_pose(&"run", Vector3.RIGHT)
+		var start := sprite._held.texture.get_image().get_used_rect()
+		sprite._process(0.31)
+		var low := sprite._held.texture.get_image().get_used_rect()
+		_check(start.has_area() and low.position.y == start.position.y + 4, "战马奔跑第七帧握点随骑手下移")
+		sprite.set_pose(&"idle")
 	sprite.set_pose(&"attack")
 	var strike_pixel := actor.pixel_size
 	var held := sprite._held

@@ -10,9 +10,8 @@ var _background: StringName
 
 
 func setup(title: String, file: String, component: Control, area: Vector2) -> void:
-	$Body/Title.text = title
-	$Body/File.text = file.get_file()
-	$Body/File.tooltip_text = SrpgAssets.ui_path(file)
+	$Body/Header/Title.text = title
+	set_asset(file)
 	$Body/Preview.custom_minimum_size = area
 	preview = component
 	_extent = preview.custom_minimum_size
@@ -24,6 +23,11 @@ func setup(title: String, file: String, component: Control, area: Vector2) -> vo
 	elif preview.has_node("Accent"):
 		_accent = preview.get_node("Accent")
 	$Body/Preview.add_child(preview)
+
+
+func set_asset(file: String) -> void:
+	$Body/File.text = file.get_file()
+	$Body/File.tooltip_text = SrpgAssets.ui_path(file)
 
 
 func _ready() -> void:

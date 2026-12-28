@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://addons/at-icons/control/clipboard.svg" id="copy"]
+
 [ext_resource type="Script" path="res://scripts/scenes/game_ui_component_gallery.gd" id="1"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="2"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="3"]
@@ -204,7 +206,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(144, 38)
 item_count = 5
 selected = 0
-popup/item_0/text = "边框原色"
+popup/item_0/text = "阵营 · 原版"
 popup/item_0/id = 0
 popup/item_1/text = "我方 · 蓝"
 popup/item_1/id = 1
@@ -214,6 +216,34 @@ popup/item_3/text = "敌方 · 红"
 popup/item_3/id = 3
 popup/item_4/text = "中立 · 黄"
 popup/item_4/id = 4
+script = ExtResource("4")
+
+[node name="StatusFillChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(144, 38)
+item_count = 3
+selected = 0
+popup/item_0/text = "状态图标 · 原图"
+popup/item_0/id = 0
+popup/item_1/text = "状态图标 · 镂空"
+popup/item_1/id = 1
+popup/item_2/text = "状态图标 · 实心"
+popup/item_2/id = 2
+script = ExtResource("4")
+
+[node name="RingFillChoice" type="OptionButton" parent="Body/Parameters"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(144, 38)
+item_count = 2
+selected = 0
+popup/item_0/text = "职业环 · 镂空"
+popup/item_0/id = 0
+popup/item_1/text = "职业环 · 填充"
+popup/item_1/id = 1
 script = ExtResource("4")
 
 [node name="HealthChoice" type="OptionButton" parent="Body/Parameters"]
@@ -506,7 +536,22 @@ visible = false
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="SheetSample" parent="Body/Tabs/双栏卡片" instance=ExtResource("sheet")]
+[node name="SheetBody" type="VBoxContainer" parent="Body/Tabs/双栏卡片"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CopySheet" type="Button" parent="Body/Tabs/双栏卡片/SheetBody"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+custom_minimum_size = Vector2(30, 30)
+tooltip_text = "复制组件定位和当前参数"
+icon = ExtResource("copy")
+icon_alignment = 1
+flat = true
+
+[node name="SheetSample" parent="Body/Tabs/双栏卡片/SheetBody" instance=ExtResource("sheet")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 520)
 layout_mode = 2

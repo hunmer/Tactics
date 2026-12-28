@@ -1,7 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="gradient"]
+[ext_resource type="StyleBoxTexture" path="res://ui/layouts/prep_heading_silver.tres" id="silver"]
 [ext_resource type="Script" path="res://ui/srpg/responsive_actions.gd" id="actions_layout"]
-[ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
+[ext_resource type="PackedScene" path="res://ui/layouts/command_tag.tscn" id="tag"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_gp5r5"]
 [ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="2_qmlw0"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_0a2gy"]
@@ -64,15 +66,11 @@ gap = 12
 custom_minimum_size = Vector2(0, 76)
 layout_mode = 2
 
-[node name="Background" type="Panel" parent="MarginContainer/VBoxContainer/Frame"]
+[node name="PrepHeaderHeading" parent="MarginContainer/VBoxContainer/Frame" instance=ExtResource("gradient")]
 layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"SrpgPanelBg"
-
-[node name="Border" type="Panel" parent="MarginContainer/VBoxContainer/Frame"]
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"SrpgPrepHeader"
+size_flags_vertical = 1
+theme_override_styles/normal = ExtResource("silver")
+text = ""
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/Frame"]
 layout_mode = 2
@@ -109,7 +107,7 @@ size_flags_vertical = 4
 mouse_filter = 2
 texture = ExtResource("5_xxudf")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 0
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer"]
 layout_mode = 2
@@ -137,19 +135,26 @@ layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 12
 script = ExtResource("actions_layout")
+compact_minimum = Vector2(108, 26)
 phone_height = 52
 stack_in_portrait = false
 
-[node name="SkillTreeButton" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer/HeaderActions" instance=ExtResource("footer")]
+[node name="SkillTreeButton" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer/HeaderActions" instance=ExtResource("tag")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 35)
 layout_mode = 2
-text = "星盘"
+size_flags_vertical = 4
+preset = 4
+caption = "星盘"
 hotkey = "X"
 
-[node name="ShopButton" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer/HeaderActions" instance=ExtResource("footer")]
+[node name="ShopButton" parent="MarginContainer/VBoxContainer/Frame/MarginContainer2/VBoxContainer2/HBoxContainer/HeaderActions" instance=ExtResource("tag")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 35)
 layout_mode = 2
-text = "商店"
+size_flags_vertical = 4
+preset = 6
+caption = "商店"
 hotkey = "S"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
@@ -170,13 +175,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 theme_type_variation = &"SrpgPanelBg"
-
-[node name="Border2" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster"]
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-theme_type_variation = &"SrpgPrepRoster"
 
 [node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster"]
 layout_mode = 1
@@ -200,13 +198,21 @@ theme_override_constants/separation = 8
 script = ExtResource("3_0a2gy")
 gap = 8
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4"]
+[node name="RosterHeading" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4" instance=ExtResource("gradient")]
 layout_mode = 2
-theme_override_constants/separation = 8
-script = ExtResource("4_vtntb")
-gap = 8
+theme_override_styles/normal = ExtResource("silver")
+text = ""
 
-[node name="IconHelmet" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/HBoxContainer3"]
+[node name="Row" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/RosterHeading"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = -4.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="IconHelmet" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/RosterHeading/Row"]
 self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
@@ -215,32 +221,19 @@ texture = ExtResource("10_hdrk5")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="RosterTitle" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/HBoxContainer3"]
+[node name="RosterTitle" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/RosterHeading/Row"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"SrpgGold"
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 20
 text = "出击名单"
 
-[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/HBoxContainer3"]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-
-[node name="Deployment" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/HBoxContainer3"]
+[node name="Deployment" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4/RosterHeading/Row"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"SrpgCaption"
 text = "出征 — / —"
-
-[node name="Divider01" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4"]
-self_modulate = Color(0.84, 0.84, 0.84, 1)
-custom_minimum_size = Vector2(12, 12)
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-texture = ExtResource("11_h1mvd")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepRoster/MarginContainer3/VBoxContainer4"]
 layout_mode = 2
@@ -482,10 +475,10 @@ horizontal_alignment = 1
 [node name="HpFrame" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 6
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 5
 
 [node name="PrepHpBar" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/HpFrame" instance=ExtResource("meter")]
 unique_name_in_owner = true
@@ -501,10 +494,10 @@ horizontal_alignment = 1
 [node name="MpFrame" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 6
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 5
 
 [node name="PrepMpBar" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepInspector/Profile/MpFrame" instance=ExtResource("meter")]
 unique_name_in_owner = true
@@ -545,6 +538,7 @@ layout_mode = 2
 
 [node name="ActionFooter" type="BoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
 script = ExtResource("actions_layout")
+compact_minimum = Vector2(126, 30)
 layout_mode = 2
 theme_override_constants/separation = 12
 
@@ -557,20 +551,29 @@ text = "选择队员，调整编队与装备"
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="PrepDeployButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+[node name="PrepDeployButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("tag")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 35)
 layout_mode = 2
-text = "编队配置"
+size_flags_vertical = 4
+preset = 2
+caption = "编队配置"
 hotkey = "D"
 
-[node name="PrepLaunchButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+[node name="PrepLaunchButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("tag")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 35)
 layout_mode = 2
-text = "开始出征"
+size_flags_vertical = 4
+preset = 0
+caption = "开始出征"
 hotkey = "A"
 
-[node name="Back" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("footer")]
+[node name="Back" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("tag")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 35)
 layout_mode = 2
-text = "返回沙盘"
+size_flags_vertical = 4
+preset = 1
+caption = "返回沙盘"
 hotkey = "B"

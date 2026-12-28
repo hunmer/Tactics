@@ -1,12 +1,16 @@
 ## 出击名册与整备页签，装备替换走弹层。
 extends SrpgView
 
+const SILVER_HEADING := preload("res://ui/layouts/prep_heading_silver.tres")
+const GradientHeading := preload("res://ui/layouts/gradient_heading.tscn")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Assets = preload("res://ui/srpg/srpg_assets.gd")
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const StatIcons := preload("res://ui/srpg/srpg_stat_icons.gd")
 const Wardrobe = preload("res://ui/srpg/wardrobe_dialog.gd")
 const Riding = preload("res://scripts/characters/riding_frames.gd")
+const ELEMENT_ATLAS := preload("res://assets/ui/skill_elements.svg")
+const ELEMENT_NAMES := {"physical": "物理", "fire": "火", "ice": "冰", "lightning": "雷", "wind": "风", "holy": "神圣", "dark": "暗"}
 const STAT_LABELS := StatIcons.LABELS
 const GRADE_THRESHOLDS := {
 	"hp": [16, 22, 28, 36, 45],
@@ -23,11 +27,8 @@ const SKILL_TYPE_ICONS := {
 	"attack": "icon_flame.png", "heal": "icon_heart.png",
 	"support": "icon_crystal.png", "debuff": "icon_skull.png",
 }
-const INVENTORY_CELL_WIDTH := 168
-const INVENTORY_CELL_HEIGHT := 76
+const INVENTORY_CELL_SIZE := 72
 const INVENTORY_MAX_COLUMNS := 6
-const PROFESSION_SIZE := 52
-const PROFESSION_CROP := 19
 const ITEM_TYPES := {"": "全部物品", "consumable": "消耗品", "throwable": "投掷物", "buff": "增益品", "equip": "装备品"}
 
 var _chapter: Label
@@ -36,10 +37,10 @@ var _roster: PixelVBox
 var _tabs: HFlowContainer
 var _tab_content: PixelVBox
 var _inspector: Control
-var _faces: Dictionary = {}
-var _back: SrpgButton
-var _deploy: SrpgButton
-var _launch: SrpgButton
+var _rows := preload("res://ui/srpg/views/prep_roster_row.gd").new()
+var _back: SrpgCommandTag
+var _deploy: SrpgCommandTag
+var _launch: SrpgCommandTag
 var _item_detail: PanelContainer
 var _content_transition: Tween
 var _inventory: HBoxContainer
@@ -85,8 +86,11 @@ func _init(id := "prep") -> void:
 	_inventory_search.text_changed.connect(_on_inventory_filter_changed.unbind(1))
 	_inventory_scroll.resized.connect(_update_inventory_columns)
 	_inventory_scroll.get_v_scroll_bar().visibility_changed.connect(_update_inventory_columns)
-	var skilltree := layout.get_node("%SkillTreeButton") as Button
-	var shop := layout.get_node("%ShopButton") as Button
+	var skilltree := layout.get_node("%SkillTreeButton") as SrpgCommandTag
+	var shop := layout.get_node("%ShopButton") as SrpgCommandTag
+	for tag: SrpgCommandTag in [skilltree, shop, _deploy, _launch, _back]:
+		tag.get_node("Art/Caption").remove_theme_font_override("font")
+		tag.get_node("Art/Key").remove_theme_font_override("font")
 	var roster_frame := layout.get_node("%PrepRoster") as Control
 	_inspector = layout.get_node("%PrepInspector")
 	var profile := layout.get_node("%Profile") as VBoxContainer
@@ -157,7 +161,7 @@ func _rebuild() -> void:
 	_chapter.text = str(chapter.get("name", "未选择章节"))
 	if chapter.has("number"):
 		_chapter.text = "第 %s 章 · %s" % [str(chapter["number"]), _chapter.text]
-	_back.text = "返回营地" if model.get("town", false) else "返回沙盘"
+	_back.caption = "返回营地" if model.get("town", false) else "返回沙盘"
 	_launch.visible = screen_id == "prep" and not model.get("town", false)
 	_launch.disabled = not bool(model.get("can_launch", false))
 	_deploy.visible = _launch.visible
@@ -173,7 +177,7 @@ func _refresh_inspector(unit: Dictionary) -> void:
 	_inspector.get_node("%Profile").visible = not unit.is_empty()
 	if unit.is_empty():
 		return
-	_inspector.get_node("%PrepPortrait/Portrait").texture = _roster_face(unit)
+	_inspector.get_node("%PrepPortrait/Portrait").texture = _rows.face(unit)
 	_inspector.get_node("%PrepName").text = unit.get("name", "")
 	_inspector.get_node("%PrepClass").text = "Lv.%s · %s" % [unit.get("level", "—"), unit.get("class_name", "—")]
 	for key in ["hp", "mp"]:
@@ -234,94 +238,9 @@ func _rebuild_roster() -> void:
 		var unit: Dictionary = value
 		var unit_id := str(unit.get("id", ""))
 		var selected := unit_id == str(model.get("selected_unit_id", ""))
-		var skin := ComponentThemeScript.SRPG_TAB_ACTIVE if selected else ComponentThemeScript.SRPG_TAB
-		var button := Ui.button("", "", skin)
-		button.name = "PrepUnit_%s" % unit_id
-		button.custom_minimum_size.y = 72
-		_touch_size(button, 104)
-		button.tooltip_text = str(unit.get("name", unit_id))
-		var critical: bool = unit.get("critical", false) and unit.get("deployed", false)
-		if critical:
-			button.tooltip_text += " · 阵亡即战败"
+		var button := _rows.create(unit, selected, "", _touch_size)
 		button.pressed.connect(_select_unit.bind(unit_id))
 		_roster.add_child(button)
-		var row := Ui.hbox(6)
-		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		button.add_child(row)
-		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		row.offset_left = 12
-		row.offset_right = -12
-		var head := _roster_icon("PrepRosterPreview_" + unit_id, _roster_face(unit), 50)
-		if not unit.get("deployed", false):
-			head.self_modulate = Color(1, 1, 1, 0.55)
-		row.add_child(head)
-		var labels := Ui.vbox(2)
-		labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		labels.alignment = BoxContainer.ALIGNMENT_CENTER
-		labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(labels)
-		var tag := " · 缺席" if unit.get("absent", false) else (" · 关键" if critical else "")
-		var unit_name := Ui.label(str(unit.get("name", "未命名")) + tag,
-			ComponentThemeScript.SRPG_GOLD if selected else ComponentThemeScript.SRPG_TEXT)
-		unit_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		labels.add_child(unit_name)
-		_touch_size(unit_name, 0, 0, ComponentThemeScript.FONT_TITLE)
-		var profession := Ui.label("Lv.%s · %s" % [unit.get("level", "—"), unit.get("class_name", "—")], ComponentThemeScript.SRPG_CAPTION)
-		profession.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		labels.add_child(profession)
-		_touch_size(profession, 0, 0, ComponentThemeScript.FONT_DIALOGUE)
-		var class_id := StringName(unit.get("class_id", ""))
-		if class_id != &"":
-			var texture := ProfessionVisual.profession_icon(class_id)
-			var height := minf(PROFESSION_SIZE, PROFESSION_SIZE / texture.get_size().aspect())
-			var crop := minf(PROFESSION_CROP, height * 0.4)
-			var clip := Control.new()
-			clip.name = "ProfessionClip"
-			clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			clip.clip_contents = true
-			button.add_child(clip)
-			clip.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-			clip.offset_right = -5
-			clip.offset_left = clip.offset_right - PROFESSION_SIZE
-			clip.offset_bottom = -7 # 在卡片内框处截断徽记。
-			clip.offset_top = clip.offset_bottom - (height - crop)
-			row.offset_right = clip.offset_left - 3
-			var badge := _roster_icon("PrepProfession_" + unit_id, texture, 0)
-			clip.add_child(badge)
-			badge.self_modulate.a = 0.42
-			badge.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			badge.offset_bottom = crop
-
-
-func _roster_icon(node_name: String, texture: Texture2D, side: int) -> TextureRect:
-	var icon := TextureRect.new()
-	icon.name = node_name
-	icon.texture = texture
-	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.custom_minimum_size = Vector2.ONE * side
-	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return icon
-
-
-func _roster_face(unit: Dictionary) -> Texture2D:
-	var entry := FreeCharacterSheet.character_entry(unit.get("character_id", ""))
-	var path := str(entry.get("expressions", ""))
-	if not path.is_empty():
-		if not _faces.has(path):
-			var sheet := FreeCharacterSheet.Resolver.load_texture(path)
-			if sheet != null and sheet.get_width() * 3 == sheet.get_height() * 4:
-				var side := sheet.get_width() / 4
-				var image := sheet.get_image().get_region(Rect2i(0, 0, side, side))
-				image.resize(256, 256, Image.INTERPOLATE_LANCZOS)
-				image.generate_mipmaps()
-				_faces[path] = ImageTexture.create_from_image(image)
-		if _faces.has(path):
-			return _faces[path]
-	var fallback := Assets.portrait(str(unit.get("portrait", unit.id)))
-	return fallback if fallback != null else Assets.ui_texture("icon_helmet.png")
 
 
 func _select_unit(unit_id: String) -> void:
@@ -374,9 +293,30 @@ func _rebuild_tabs() -> void:
 			_touch_labels(_tab_content)
 
 
+func _add_unit_heading(node_name: String, icon_file: String, caption: String) -> PixelHBox:
+	var heading := GradientHeading.instantiate() as Label
+	heading.add_theme_stylebox_override("normal", SILVER_HEADING)
+	heading.name = node_name
+	heading.text = ""
+	_tab_content.add_child(heading)
+	var header := Ui.hbox(8)
+	heading.add_child(Ui.full_rect(header))
+	header.offset_left = 8
+	header.offset_right = -4
+	var icon := Ui.icon(icon_file)
+	icon.name = "HeadingIcon"
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(icon)
+	var title := Ui.label(caption)
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.add_theme_font_size_override("font_size", heading.get_theme_font_size("font_size"))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(title)
+	return header
+
+
 func _rebuild_stats(unit: Dictionary) -> void:
-	_tab_content.add_child(Ui.label("%s · 角色属性" % unit.get("name", ""), ComponentThemeScript.SRPG_GOLD))
-	_tab_content.add_child(Ui.label("基础值 + 装备加成　·　按总值评级 E～S", ComponentThemeScript.SRPG_CAPTION))
+	_add_unit_heading("StatsHeading", "icon_shield.png", "%s · 角色属性" % unit.get("name", ""))
 	var stats: Variant = unit.get("stats", {})
 	if not stats is Dictionary or stats.is_empty():
 		_tab_content.add_child(Ui.placeholder("属性数据未接入"))
@@ -437,7 +377,7 @@ func _update_inventory_columns() -> void:
 		width -= scrollbar.get_combined_minimum_size().x
 	if width <= 0.0:
 		return
-	var step := INVENTORY_CELL_WIDTH + _inventory_grid.h_gap
+	var step := INVENTORY_CELL_SIZE + _inventory_grid.h_gap
 	var columns := clampi(int((width + _inventory_grid.h_gap) / step), 1, INVENTORY_MAX_COLUMNS)
 	columns = clampi(columns, 1, maxi(1, _inventory_grid.get_child_count()))
 	if _inventory_grid.columns != columns:
@@ -448,29 +388,36 @@ func _make_inventory_cell(entry: Dictionary, unit: Dictionary) -> SrpgButton:
 	var entry_id := str(entry.get("id", ""))
 	var button := Ui.button("", "", ComponentThemeScript.SRPG_PICKER_ROW)
 	button.name = "SelectEntry_%s" % entry_id
-	# 列数由滚动区的可用宽度决定，旧列数不能在缩窗时撑开左栏。
-	button.custom_minimum_size.y = INVENTORY_CELL_HEIGHT
-	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button.tooltip_text = str(entry.get("description", entry.get("desc", "")))
-	if button.tooltip_text.is_empty():
-		button.tooltip_text = str(entry.get("name", entry_id))
+	button.custom_minimum_size = Vector2.ONE * INVENTORY_CELL_SIZE
+	button.tooltip_text = "%s · %s" % [entry.get("name", entry_id), _inventory_caption(entry)]
+	var effect := str(entry.get("description", entry.get("desc", "")))
+	if not effect.is_empty():
+		button.tooltip_text += "\n" + effect
 	button.pressed.connect(func() -> void:
 		emit_action("prep.select_entry", {"unit_id": str(unit.get("id", "")), "entry_id": entry_id}))
-	var captions := _card_captions(button, _entry_icon(entry, "icon_potion.png", 40))
-	var name_label := Ui.label(str(entry.get("name", entry_id)))
-	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	captions.add_child(name_label)
+	var art := _entry_icon(entry, "icon_potion.png", 52)
+	art.name = "ItemIcon"
+	button.add_child(art)
+	art.set_anchors_preset(Control.PRESET_CENTER)
+	art.offset_left = -art.custom_minimum_size.x / 2
+	art.offset_top = -art.custom_minimum_size.y / 2
+	art.offset_right = -art.offset_left
+	art.offset_bottom = -art.offset_top
 	var amount := Ui.label(_inventory_caption(entry), ComponentThemeScript.SRPG_CAPTION)
-	amount.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	captions.add_child(amount)
-	var capacity := int(entry.get("max_uses", 0)) * int(entry.get("count", 1))
-	if capacity > 0:
-		var remaining := int(entry.get("total_uses", entry.get("uses", 0)))
-		var bar := Ui.progress(remaining, capacity, ComponentThemeScript.SRPG_EXP_BAR, 6)
-		bar.name = "RemainingUses"
-		captions.add_child(bar)
-		if remaining <= 0:
-			amount.theme_type_variation = ComponentThemeScript.SRPG_RED
+	amount.name = "StackCount"
+	amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	amount.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	amount.add_theme_color_override("font_color", Color.WHITE)
+	amount.add_theme_color_override("font_outline_color", Color.BLACK)
+	amount.add_theme_constant_override("outline_size", 4)
+	button.add_child(amount)
+	amount.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	amount.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	amount.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	amount.offset_left = -INVENTORY_CELL_SIZE + 5
+	amount.offset_top = -24
+	amount.offset_right = -5
+	amount.offset_bottom = -3
 	return button
 
 
@@ -491,12 +438,7 @@ func _card_captions(button: Button, art: TextureRect) -> PixelVBox:
 
 
 func _inventory_caption(entry: Dictionary) -> String:
-	var count := int(entry.get("count", 1))
-	var capacity := int(entry.get("max_uses", 0)) * count
-	if capacity <= 0:
-		return "持有 ×%d" % count
-	var remaining := int(entry.get("total_uses", entry.get("uses", 0)))
-	return "×%d · %d/%d 次" % [count, remaining, capacity]
+	return "×%d" % int(entry.get("count", 1))
 
 
 func _entry_icon(entry: Dictionary, fallback_file: String, extent: int) -> TextureRect:
@@ -704,12 +646,7 @@ func _make_slot_row(slot: String, entry: Dictionary, unit: Dictionary) -> SrpgBu
 
 ## 单位页技能区：左图标右信息的只读列表。
 func _add_skill_section(unit: Dictionary) -> void:
-	var header := Ui.hbox(8)
-	_tab_content.add_child(header)
-	header.add_child(Ui.icon("icon_flame.png"))
-	var title := Ui.label("技能", ComponentThemeScript.SRPG_GOLD)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(title)
+	var header := _add_unit_heading("SkillsHeading", "icon_flame.png", "技能")
 	var skills: Variant = unit.get("skills", [])
 	if not skills is Array or skills.is_empty():
 		header.add_child(Ui.label("0 项", ComponentThemeScript.SRPG_CAPTION))
@@ -739,7 +676,25 @@ func _make_skill_row(skill: Dictionary) -> Control:
 	var info := Ui.vbox(2)
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(info)
-	info.add_child(Ui.label(str(skill.get("name", "")), ComponentThemeScript.SRPG_TEXT, true))
+	var title := Ui.hbox(4)
+	info.add_child(title)
+	var skill_name := Ui.label(str(skill.get("name", "")), ComponentThemeScript.SRPG_TEXT, true)
+	skill_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.add_child(skill_name)
+	var element := str(skill.get("element", ""))
+	if ELEMENT_NAMES.has(element):
+		var texture := AtlasTexture.new()
+		texture.atlas = ELEMENT_ATLAS
+		texture.region = Rect2(ELEMENT_NAMES.keys().find(element) * 32, 0, 32, 32)
+		var badge := TextureRect.new()
+		badge.name = "SkillElement"
+		badge.texture = texture
+		badge.custom_minimum_size = Vector2(18, 18)
+		badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		badge.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		badge.tooltip_text = ELEMENT_NAMES[element] + "属性"
+		badge.mouse_filter = Control.MOUSE_FILTER_PASS
+		title.add_child(badge)
 	info.add_child(Ui.label(_skill_caption(skill), ComponentThemeScript.SRPG_CAPTION, true))
 	var desc := Ui.label(str(skill.get("desc", "")), ComponentThemeScript.SRPG_CAPTION, true)
 	desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -1022,7 +977,7 @@ func _on_picker_layer_input(event: InputEvent) -> void:
 			_close_picker()
 
 
-func blocks_footer_input(_button: Button) -> bool:
+func blocks_footer_input(_button: BaseButton) -> bool:
 	return _picker_layer != null
 
 

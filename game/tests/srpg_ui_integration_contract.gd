@@ -139,6 +139,7 @@ func _run() -> void:
 	session.base_dir = ROOT
 	session.name = "CampaignSession"
 	root.add_child(session)
+	session.feedback_requested.connect(sfx.play)
 
 	_cleanup_dir()
 	await _test_campaign_to_battle(session)
@@ -349,11 +350,18 @@ func _test_campaign_to_battle(session: Node) -> void:
 		var roster_preview := prep_view.find_child("PrepRosterPreview_" + first_id, true, false)
 		_expect(roster_preview is TextureRect and roster_preview.texture != null and roster_preview.texture.get_width() == 256,
 			"名册应显示角色表情缩略图")
-		var deploy_button := prep_view.find_child("PrepDeployButton", true, false) as Button
+		var deploy_button := prep_view.find_child("PrepDeployButton", true, false) as SrpgCommandTag
 		_expect(deploy_button != null and not prep.tabs.has("deploy"), "编队应使用独立按钮")
 		deploy_button.pressed.emit()
 		await process_frame
 		var deployment_map: Control = campaign._modal_layer.get_child(-1)
+		_expect(not deployment_map.column.has_node("Hint") and not deployment_map.column.get_node("Selected").visible,
+			"编队初始隐藏操作说明和选格提示")
+		var deploy_row := deployment_map.find_child("PrepUnit_" + first_id, true, false)
+		var face := deploy_row.find_child("PrepRosterPreview_" + first_id, true, false) as TextureRect
+		var profession := deploy_row.find_child("Profession", true, false) as Label
+		_expect(face != null and face.texture != null and profession != null
+			and profession.text == "Lv.%s · %s" % [units[0].level, units[0].class_name], "编队名册显示头像和职业")
 		var deploy_preview := deployment_map.find_child("PrepDeployPreview_" + first_id, true, false)
 		var deploy_sprite := deploy_preview.get_node_or_null("IdleSprite") as AnimatedSprite2D if deploy_preview != null else null
 		var expected := FreeCharacterSheet.front_idle_frames(StringName(units[0].get("character_id", "")))
@@ -412,7 +420,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 		_expect(empty.x >= 0, "默认阵型旁应有可部署空格")
 		click.position = deployment_map.terrain.top_center_for(empty.x, empty.y)
 		deployment_map.tiles.gui_input.emit(click)
-		var move_button: Button = deployment_map.column.get_node("Scroll/Roster").get_child(0)
+		var move_button: Button = deployment_map.deployed.get_child(0)
 		_expect(not move_button.disabled, "可移动至高亮空格")
 		move_button.pressed.emit()
 		_expect(deployment_map.plan[0].position == empty, "角色应移至选定空格")
@@ -645,8 +653,8 @@ func _test_campaign_to_battle(session: Node) -> void:
 		_expect(prep_view.find_child("PrepEquipPickerPanel", true, false) == null, "卸下后面板应关闭")
 
 	# ③ 整备 → 新商店 → 确认购买 → ESC 回整备。
-	var shop_btn: Button = _button_by_text(prep_view, "商店")
-	_expect(shop_btn != null, "整备应有商店入口")
+	var shop_btn := prep_view.find_child("ShopButton", true, false) as SrpgCommandTag
+	_expect(shop_btn != null and shop_btn.caption == "商店", "整备应有商店入口")
 	if shop_btn != null:
 		shop_btn.pressed.emit()
 		await process_frame
@@ -670,12 +678,8 @@ func _test_campaign_to_battle(session: Node) -> void:
 		await process_frame
 	# 星盘入口、点亮、重置。
 	var gold_before := int(session.get_profile().get("gold", 0))
-	var skilltree_btn: Button = null
-	for label: String in ["星盘", "技能树"]:
-		skilltree_btn = _button_by_text(prep_view, label)
-		if skilltree_btn != null:
-			break
-	_expect(skilltree_btn != null, "整备应有技能树（星盘）入口")
+	var skilltree_btn := prep_view.find_child("SkillTreeButton", true, false) as SrpgCommandTag
+	_expect(skilltree_btn != null and skilltree_btn.caption == "星盘", "整备应有技能树（星盘）入口")
 	if skilltree_btn != null:
 		skilltree_btn.pressed.emit()
 		await process_frame
@@ -741,13 +745,8 @@ func _test_campaign_to_battle(session: Node) -> void:
 		_expect(campaign.call("srpg_screen_id") == "prep", "技能树返回应回整备")
 
 	# ④ 整备 → 直接出征（战前简报已移除，不经剧情屏）。
-	var launch_btn: Button = _button_by_text(prep_view, "开始出征")
-	if launch_btn == null:
-		for b in _buttons(prep_view):
-			if String(b.text).strip_edges() in ["出征", "出击", "开始出征", "进入战斗"]:
-				launch_btn = b
-				break
-	_expect(launch_btn != null and not launch_btn.disabled, "整备应有可用的出击按钮（开始出征）")
+	var launch_btn := prep_view.find_child("PrepLaunchButton", true, false) as SrpgCommandTag
+	_expect(launch_btn != null and launch_btn.caption == "开始出征" and not launch_btn.disabled, "整备应有可用的出击按钮（开始出征）")
 	if launch_btn == null:
 		return
 	launch_btn.pressed.emit()
@@ -1099,8 +1098,11 @@ func _test_shop_purchase(campaign: Control, session: Node, shop: Control) -> voi
 		return
 	var icon := potion.find_child("ShopStockIcon", true, false) as TextureRect
 	_expect(icon != null and icon.texture == ItemData.item_icon(&"mpPotion"), "货架显示真实商品图标")
-	potion.mouse_entered.emit()
 	var buy_balance := shop.find_child("ShopBuyBalance", true, false) as Label
+	var initial_balance := buy_balance.text
+	potion.mouse_entered.emit()
+	_expect(not potion.button_pressed and buy_balance.text == initial_balance, "悬停不改变选中商品和报价")
+	potion.pressed.emit()
 	var sell_balance := shop.find_child("ShopSellBalance", true, false) as Label
 	_expect(buy_balance.text == "余额  30 G", "购买前显示扣除药剂价格后的余额")
 	_expect(not buy.disabled, "余额充足且未售罄时可以购买")
@@ -1115,10 +1117,32 @@ func _test_shop_purchase(campaign: Control, session: Node, shop: Control) -> voi
 	(confirm_modal.find_child("Action_cancel", true, false) as Button).pressed.emit()
 	_expect(int(session.get_profile()["gold"]) == 150 and session.get_profile()["inventory"] == before,
 		"取消购买不扣款、不入库")
+	var coins := root.get_node("Sfx").get("_coin_player") as AudioStreamPlayer
+	var thanks := shop.find_child("ShopTradeVoice", true, false) as AudioStreamPlayer
+	var funds := shop.find_child("ShopFunds", true, false) as Label
+	_expect(not thanks.playing and funds.text == "150 G", "取消购买不播放致谢、不改变资金")
 	buy.pressed.emit()
 	confirm_modal = campaign.find_child("CampaignModal", true, false)
 	(confirm_modal.find_child("Action_confirm", true, false) as Button).pressed.emit()
-	await process_frame
+	_expect(coins.playing and coins.stream == preload("res://assets/audio/sfx/tactics/shop_coin_pay.wav"), "确认购买播放付款金币声")
+	_expect(not thanks.playing, "付款金币声先于店主致谢")
+	var countdown := shop.get("_funds_tween") as Tween
+	if countdown != null:
+		countdown.custom_step(0.15)
+		_expect(funds.text.to_int() < 150 and funds.text.to_int() > 30, "资金逐步递减")
+		countdown.custom_step(0.5)
+	else:
+		_expect(false, "购买应启动资金递减动画")
+	_expect(funds.text == "30 G", "递减结束显示实际余额")
+	await create_timer(0.55).timeout
+	_expect(thanks.playing and thanks.stream.get_length() > 0, "购买成功播放店主致谢")
+	coins.stop()
+	thanks.stop()
+	var bubble := shop.find_child("ShopFeedback", true, false) as Label
+	var receipt := bubble.text
+	await create_timer(1.5).timeout
+	campaign.call("_refresh_srpg")
+	_expect(receipt.contains("谢谢你") and bubble.text == receipt, "购买反馈超过原定时并刷新货架后仍保留")
 	var purchased: Dictionary = session.get_profile()
 	_expect(int(purchased["gold"]) == 30 and purchased["inventory"].size() == before.size() + 1
 		and str(purchased["inventory"].back()["id"]) == "mpPotion", "购买实际扣款并增加档案库存")
@@ -1139,10 +1163,22 @@ func _test_shop_purchase(campaign: Control, session: Node, shop: Control) -> voi
 		return
 	(sell_modal.find_child("Action_cancel", true, false) as Button).pressed.emit()
 	_expect(session.get_profile()["inventory"] == purchased["inventory"], "取消卖出应保留库存")
+	_expect(not coins.playing and not thanks.playing and funds.text == "30 G", "取消卖出不播放语音、不改变资金")
 	sell.pressed.emit()
 	sell_modal = campaign.find_child("CampaignModal", true, false)
 	(sell_modal.find_child("Action_confirm", true, false) as Button).pressed.emit()
-	await process_frame
+	_expect(coins.playing and coins.stream == preload("res://assets/audio/sfx/tactics/shop_coin_gain.wav"), "确认卖出播放到账金币声")
+	_expect(not thanks.playing, "到账金币声先于收购语音")
+	var count_up := shop.get("_funds_tween") as Tween
+	if count_up != null:
+		count_up.custom_step(0.15)
+		_expect(funds.text.to_int() > 30 and funds.text.to_int() < 90, "卖出资金逐步递增")
+		count_up.custom_step(0.5)
+	_expect(funds.text == "90 G", "递增结束显示实际余额")
+	await create_timer(0.55).timeout
+	_expect(thanks.playing and thanks.stream in shop.SELL_VOICES, "卖出成功播放店主收购语音")
+	coins.stop()
+	thanks.stop()
 	var sold: Dictionary = session.get_profile()
 	_expect(int(sold["gold"]) == 90 and sold["inventory"].size() == before.size(), "卖出应入账半价并减少一件库存")
 	var fresh := SessionScript.new()
@@ -1151,6 +1187,35 @@ func _test_shop_purchase(campaign: Control, session: Node, shop: Control) -> voi
 	_expect(loaded.ok and fresh.get_profile()["inventory"] == sold["inventory"] and int(fresh.get_profile()["gold"]) == 90,
 		"卖出后重载应保留金币与库存")
 	fresh.free()
+	state = session.get("_state")
+	state.gold = 300
+	campaign.call("_refresh_srpg")
+	shop.restore_trade_selection("hpPotion")
+	buy.pressed.emit()
+	var bulk := campaign.find_child("CampaignModal", true, false)
+	await process_frame
+	await process_frame
+	var heading := bulk.find_child("TradeHeading", true, false) as Label
+	_expect(heading.is_visible_in_tree() and heading.text.contains("购买确认") and heading.size == Vector2(288, 38)
+		and not bulk.find_child("Divider02", true, false).is_visible_in_tree(), "买卖框显示渐变标题栏且无横线")
+	var frame := bulk.find_child("LetterFrame", true, false) as SrpgFrame
+	var decor := frame.get_node("PaperDecor") as SrpgPaperDecor
+	_expect(decor.is_visible_in_tree() and is_equal_approx(decor.floral_opacity, 0.24)
+		and decor.gold_corner == 20 and is_equal_approx(decor.shadow_opacity, 0.35), "交易框使用手札轻饰")
+	var quantity := bulk.find_child("TradeQuantity", true, false) as HSlider
+	_expect(quantity.is_visible_in_tree() and quantity.value == 1 and quantity.max_value == 3, "按资金限制购买数量")
+	quantity.value = 2
+	_expect(bulk.find_child("ModalMessage", true, false).text.contains("300 G → 140 G"), "购买两件更新总价")
+	bulk.close("confirm")
+	_expect(session.get_profile().gold == 140 and session.get_profile().inventory.size() == sold.inventory.size() + 2, "批量买入两件")
+	sell.pressed.emit()
+	bulk = campaign.find_child("CampaignModal", true, false)
+	quantity = bulk.find_child("TradeQuantity", true, false) as HSlider
+	_expect(quantity.value == 1 and quantity.max_value >= 2, "卖出默认一件且受库存限制")
+	quantity.value = 2
+	_expect(bulk.find_child("ModalMessage", true, false).text.contains("140 G → 220 G"), "卖出两件更新总价")
+	bulk.close("confirm")
+	_expect(session.get_profile().gold == 220 and session.get_profile().inventory.size() == sold.inventory.size(), "批量卖出两件")
 	state = session.get("_state")
 	state.gold = 300
 	state.roster[0].weaponBag[0].uses = 23

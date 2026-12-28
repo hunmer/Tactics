@@ -3,7 +3,8 @@
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="theme"]
 [ext_resource type="Script" path="res://ui/components/pixel_margin.gd" id="margin"]
 [ext_resource type="Script" path="res://ui/components/pixel_center.gd" id="center"]
-[ext_resource type="PackedScene" path="res://ui/components/pixel_panel.tscn" id="panel"]
+[ext_resource type="PackedScene" path="res://ui/layouts/frame.tscn" id="panel"]
+[ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="heading"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="scroll"]
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="h_box"]
@@ -34,18 +35,33 @@ script = ExtResource("center")
 [node name="TutorialPanel" parent="TutorialMargin/TutorialCenter" instance=ExtResource("panel")]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(720, 0)
+custom_minimum_size = Vector2(720, 448)
 mouse_filter = 0
-title = "战术教学"
 
-[node name="TutorialBodyBox" type="VBoxContainer" parent="TutorialMargin/TutorialCenter/TutorialPanel/VBox/ContentSlot"]
+[node name="PaperDecor" parent="TutorialMargin/TutorialCenter/TutorialPanel" index="1"]
+visible = true
+floral_opacity = 0.0
+gold_corner = 40.0
+shadow_opacity = 0.0
+
+[node name="Border" parent="TutorialMargin/TutorialCenter/TutorialPanel" index="2"]
+visible = false
+
+[node name="TutorialHeading" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content" instance=ExtResource("heading")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(288, 38)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "战术教学"
+
+[node name="TutorialBodyBox" type="VBoxContainer" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content"]
 layout_mode = 2
 script = ExtResource("v_box")
 gap = 16
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="TutorialPageTitle" type="Label" parent="TutorialMargin/TutorialCenter/TutorialPanel/VBox/ContentSlot/TutorialBodyBox"]
+[node name="TutorialPageTitle" type="Label" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content/TutorialBodyBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -54,14 +70,14 @@ theme_override_font_sizes/font_size = 16
 theme_override_colors/font_color = Color(0.4, 0.86, 0.76, 1)
 text = "行动指引"
 
-[node name="TutorialScroll" type="ScrollContainer" parent="TutorialMargin/TutorialCenter/TutorialPanel/VBox/ContentSlot/TutorialBodyBox"]
+[node name="TutorialScroll" type="ScrollContainer" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content/TutorialBodyBox"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("scroll")
 custom_minimum_size = Vector2(0, 248)
 size_flags_vertical = 3
 
-[node name="TutorialBody" type="Label" parent="TutorialMargin/TutorialCenter/TutorialPanel/VBox/ContentSlot/TutorialBodyBox/TutorialScroll"]
+[node name="TutorialBody" type="Label" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content/TutorialBodyBox/TutorialScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -70,12 +86,12 @@ theme_override_font_sizes/font_size = 16
 theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
 text = "教学内容"
 
-[node name="TutorialInfoRow" type="HBoxContainer" parent="TutorialMargin/TutorialCenter/TutorialPanel/VBox/ContentSlot/TutorialBodyBox"]
+[node name="TutorialInfoRow" type="HBoxContainer" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content/TutorialBodyBox"]
 layout_mode = 2
 script = ExtResource("h_box")
 gap = 16
 
-[node name="TutorialPageLabel" type="Label" parent="TutorialMargin/TutorialCenter/TutorialPanel/VBox/ContentSlot/TutorialBodyBox/TutorialInfoRow"]
+[node name="TutorialPageLabel" type="Label" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content/TutorialBodyBox/TutorialInfoRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -84,7 +100,7 @@ theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
 text = "第 1/3 页"
 
-[node name="TutorialHintLabel" type="Label" parent="TutorialMargin/TutorialCenter/TutorialPanel/VBox/ContentSlot/TutorialBodyBox/TutorialInfoRow"]
+[node name="TutorialHintLabel" type="Label" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content/TutorialBodyBox/TutorialInfoRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -94,27 +110,27 @@ theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
 text = "我方空闲时按 F1 重看 · Esc 跳过"
 horizontal_alignment = 2
 
-[node name="TutorialNavRow" type="HBoxContainer" parent="TutorialMargin/TutorialCenter/TutorialPanel/VBox/ContentSlot/TutorialBodyBox"]
+[node name="TutorialNavRow" type="HBoxContainer" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content/TutorialBodyBox"]
 layout_mode = 2
 script = ExtResource("h_box")
 gap = 16
 alignment = 2
 
-[node name="TutorialPrevButton" type="Button" parent="TutorialMargin/TutorialCenter/TutorialPanel/VBox/ContentSlot/TutorialBodyBox/TutorialNavRow"]
+[node name="TutorialPrevButton" type="Button" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content/TutorialBodyBox/TutorialNavRow"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "上页"
 script = ExtResource("button")
 semantic = 1
 
-[node name="TutorialNextButton" type="Button" parent="TutorialMargin/TutorialCenter/TutorialPanel/VBox/ContentSlot/TutorialBodyBox/TutorialNavRow"]
+[node name="TutorialNextButton" type="Button" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content/TutorialBodyBox/TutorialNavRow"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "下页"
 script = ExtResource("button")
 semantic = 0
 
-[node name="TutorialFinishButton" type="Button" parent="TutorialMargin/TutorialCenter/TutorialPanel/VBox/ContentSlot/TutorialBodyBox/TutorialNavRow"]
+[node name="TutorialFinishButton" type="Button" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content/TutorialBodyBox/TutorialNavRow"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "完成"
@@ -122,9 +138,11 @@ script = ExtResource("button")
 semantic = 0
 visible = false
 
-[node name="TutorialSkipButton" type="Button" parent="TutorialMargin/TutorialCenter/TutorialPanel/VBox/ContentSlot/TutorialBodyBox/TutorialNavRow"]
+[node name="TutorialSkipButton" type="Button" parent="TutorialMargin/TutorialCenter/TutorialPanel/Margin/Content/TutorialBodyBox/TutorialNavRow"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "跳过"
 script = ExtResource("button")
 semantic = 1
+
+[editable path="TutorialMargin/TutorialCenter/TutorialPanel"]

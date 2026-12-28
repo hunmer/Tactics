@@ -38,7 +38,7 @@ func _run() -> void:
 		view.find_child("ShopButton", true, false).pressed.emit()
 		_check(preview.srpg_screen_id() == "shop", "打开整备商店")
 		preview._srpg_back()
-		_check(preview.srpg_screen_id() == "prep" and view.find_child("Back", true, false).text == "退出预览", "商店返回独立预览")
+		_check(preview.srpg_screen_id() == "prep" and view.find_child("Back", true, false).caption == "退出预览", "商店返回独立预览")
 		view.find_child("PrepDeployButton", true, false).pressed.emit()
 		await process_frame
 		var deployment: Node = preview._modal_layer.get_child(0)
@@ -55,6 +55,37 @@ func _run() -> void:
 	current_scene = null
 	preview.free()
 	_check(not CampaignConfig.has_context(), "退出后释放示例战役")
+	for layout in ["prep_deployment", "prep_inventory", "prep_equipment", "shop", "skilltree", "settings"]:
+		var direct := Preview.instantiate()
+		direct.preview_layout = "res://ui/layouts/%s.tscn" % layout
+		root.add_child(direct)
+		current_scene = direct
+		await process_frame
+		match layout:
+			"prep_deployment":
+				var dialog: Node = direct._modal_layer.get_child(0) if direct.modal_open() else null
+				_check(dialog != null and dialog.has_signal("confirmed") and dialog.plan.size() > 1,
+					"工作台直接打开带队伍的编队地图")
+				if dialog != null and dialog.has_signal("confirmed"):
+					_check(dialog.deployed.get_child_count() == dialog.plan.size(), "出征分组应与地图一致")
+					_check(dialog.reserve.get_child_count() == 2, "预览保留两名未出征队员")
+					var outgoing := str(dialog.plan[1].id)
+					dialog.deployed.get_node("PrepUnit_" + outgoing).pressed.emit()
+					var replacement := dialog.reserve.get_child(0) as Button
+					_check(not replacement.disabled, "可用未出征队员替换选中的出征队员")
+					var incoming := str(replacement.name)
+					replacement.pressed.emit()
+					_check(dialog.deployed.has_node(incoming) and dialog.reserve.has_node("PrepUnit_" + outgoing),
+						"换人后两名队员同步切换分组")
+			"prep_inventory", "prep_equipment":
+				var prep: Control = direct._srpg.get_view("prep")
+				_check(prep._inventory.is_visible_in_tree(), "工作台打开背包")
+				if layout == "prep_equipment":
+					_check(prep._picker_layer != null, "工作台打开换装面板")
+			_:
+				_check(direct.srpg_screen_id() == layout, "工作台直接打开 " + layout)
+		current_scene = null
+		direct.free()
 	_check(await SoundCleanup.release(self), "释放音效")
 	if not failures:
 		print("PREP_PREVIEW_CONTRACT_OK")

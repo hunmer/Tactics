@@ -414,6 +414,36 @@ func _open_weapons(u: Dictionary, skill: StringName) -> void:
 		list.add_child(b)
 
 
+## 直接跟随战场帧，保留工作台图集中的装束和坐骑。
+class TargetPreview extends TextureRect:
+	var source: Sprite3D
+
+	func _init(portrait: Sprite3D) -> void:
+		source = portrait
+		name = "IdleSprite"
+		custom_minimum_size = Vector2(48, 48)
+		expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_process(0.0)
+
+	func _process(_delta: float) -> void:
+		if is_instance_valid(source):
+			if texture != source.texture:
+				texture = source.texture
+			flip_h = source.flip_h
+
+
+func _target_preview(target: Dictionary) -> Control:
+	var sprite := _ui.unit_sprites.get(target.id) as UnitSprite3D
+	if sprite != null and sprite.portrait != null and sprite.portrait.texture != null:
+		return TargetPreview.new(sprite.portrait)
+	var model := SrpgBattleAdapterScript.portrait_for(target)
+	model.look = FreeCharacterSheet.look_for_unit(target)
+	model.mount_id = Riding.selected(target)
+	return SrpgUiScript.unit_preview(model, Vector2(48, 48))
+
+
 func _open_targets(u: Dictionary, skill: StringName, gear: int) -> void:
 	if not weapon_options(u, skill).has(gear):
 		return
@@ -439,10 +469,7 @@ func _open_targets(u: Dictionary, skill: StringName, gear: int) -> void:
 		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		row.offset_left = 12
 		row.offset_right = -12
-		var model := SrpgBattleAdapterScript.portrait_for(t)
-		model.look = FreeCharacterSheet.look_for_unit(t)
-		model.mount_id = Riding.selected(t)
-		var idle := SrpgUiScript.unit_preview(model, Vector2(48, 48))
+		var idle := _target_preview(t)
 		idle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		idle.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(idle)

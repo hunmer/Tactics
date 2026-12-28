@@ -66,7 +66,7 @@ func _check_layouts() -> void:
 		"prep_equipment": "%PrepPickerClose", "prep_promotion": "%PromotionBranches",
 		"immersive_hud": "%SkillName", "critical_portrait": "Card/Fit/Bust", "studio": "%InstallProgress",
 		"level_up": "%LevelPortrait", "battle_objectives": "%VictoryCondition", "battle_trade": "%Columns",
-		"unit_detail": "%UnitDetailStats", "tutorial": "%TutorialPanel", "tutorial_tip": "%TipText",
+		"unit_summary": "Accent/UnitName", "unit_detail": "%UnitDetailStats", "tutorial": "%TutorialPanel", "tutorial_tip": "%TipText",
 		"town_environment": "Rows/Row/fog", "hint_ribbon": "Face", "key_prompt": "%Key", "command_tag": "Art/Plate",
 		"item_panel": "Accent", "paper_border": "Accent",
 		"star_moon_portrait": "Portrait", "ornament_meter": "Bar", "ornament_meter_sample": "MP/Bar",
@@ -513,7 +513,7 @@ func _check_stat_icons(samples: Node, tint: Color, extent: int) -> void:
 		var art := card.preview as TextureRect
 		var tile := art.texture as AtlasTexture
 		var title := ("属性 · " if index < 10 else "评级 · ") + str(labels[index])
-		_expect(card.get_node("Body/Title").text == title and tile != null
+		_expect(card.get_node("Body/Header/Title").text == title and tile != null
 			and tile.atlas == preload("res://assets/ui/prep_stats.png")
 			and tile.region == Rect2(index % 4 * 256, index / 4 * 256, 256, 256), "整备图集位置 " + title)
 		_expect(art.custom_minimum_size == Vector2.ONE * extent and art.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED,
@@ -528,7 +528,7 @@ func _check_weapon_icons(samples: Node, tint: Color, extent: int, flipped: bool)
 		var kind := Enums.WEAPON_TYPES[index]
 		var card := samples.get_child(16 + index)
 		var art := card.preview as SrpgArtwork
-		_expect(card.get_node("Body/Title").text == "武器 · " + WeaponData.TYPE_NAMES[kind]
+		_expect(card.get_node("Body/Header/Title").text == "武器 · " + WeaponData.TYPE_NAMES[kind]
 			and art != null and art.texture != null
 			and art.texture.resource_path == "res://assets/ui/weapon_types/%s.svg" % kind, "武器类型与图标对应 " + kind)
 		if art != null:
@@ -542,12 +542,36 @@ func _check_game_ui_gallery() -> void:
 	var toggle := gallery.get_node("%DisableSamples") as Button
 	_expect(tabs.get_tab_count() == 10, "游戏 UI 画廊预置十个分类")
 	root.add_child(gallery)
+	var copied := [""]
+	gallery._write_clipboard = func(value: String): copied[0] = value
+	_expect(gallery.get_node("%CopySheet").icon != null, "双栏复制图标")
+	gallery.get_node("%CopySheet").pressed.emit()
+	_expect(copied[0].contains("res://ui/layouts/unit_detail.tscn"), "复制双栏卡片场景")
 	for page: String in ["按钮", "面板", "图标", "分隔与装饰", "星盘与法阵", "纸张装饰", "技能与物品", "资源与状态", "指令牌"]:
 		var samples := tabs.get_node(page + "/Samples") as HFlowContainer
 		_expect(samples.get_child_count() > 0, page + "包含实际组件")
 		for card in samples.get_children():
 			var file := (card.get_node("Body/File") as Label).tooltip_text
+			copied[0] = ""
+			var copy := card.get_node("Body/Header/Copy") as Button
+			_expect(copy.icon != null and copy.text.is_empty(), "使用复制图标")
+			copy.pressed.emit()
+			_expect(copied[0].contains(page + " / " + card.get_node("Body/Header/Title").text)
+				and copied[0].contains(file) and copied[0].contains(gallery.get_script().resource_path)
+				and copied[0].contains("第 %d 张" % (card.get_index() + 1)), "复制组件定位信息 " + file)
 			_expect(ResourceLoader.exists(file) or StatusIcons.Resolver.exists(file), "画廊素材存在 " + file)
+	var copy_button := tabs.get_node("按钮/Samples").get_child(0).get_node("Body/Header/Copy") as Button
+	gallery.get_node("%ScaleChoice").select(2)
+	gallery.get_node("%OpacityChoice").select(1)
+	gallery.get_node("%TintChoice").select(3)
+	gallery._apply_variants()
+	copy_button.pressed.emit()
+	_expect(copied[0].contains("缩放 120%") and copied[0].contains("不透明度 75%")
+		and copied[0].contains("#" + gallery.TINTS[3].to_html()), "复制最新尺寸、颜色和不透明度")
+	gallery._reset_variants()
+	copy_button.pressed.emit()
+	_expect(copied[0].contains("缩放 100%") and copied[0].contains("不透明度 100%")
+		and copied[0].contains("主题原色"), "复制已重置的参数")
 	var heading := tabs.get_node("分隔与装饰/Samples").get_child(0).preview as Label
 	_expect(heading != null and heading.scene_file_path == "res://ui/layouts/gradient_heading.tscn", "画廊展示共用渐变标题栏")
 	if heading != null:
@@ -587,7 +611,7 @@ func _check_game_ui_gallery() -> void:
 	var original_tint := folds.self_modulate
 	var surface := face.texture.get_image()
 	_expect(surface.get_pixel(160, 28).a == 1 and surface.get_pixel(56, 28).a > 0.9 and surface.get_pixel(80, 28).a < 0.8, "白色中段、星饰和透明渐变")
-	var buttons := tabs.get_node("按钮").find_children("*", "Button", true, false)
+	var buttons := tabs.get_node("按钮/Samples").get_children().map(func(card): return card.preview)
 	_expect(not buttons.is_empty(), "画廊包含示例按钮")
 	var sfx := root.get_node("Sfx")
 	var sample_button: PixelButton = buttons[0]
@@ -626,6 +650,7 @@ func _check_game_ui_gallery() -> void:
 			sample_button.pressed.emit()
 			_expect(sfx._last_play_at.is_empty(), "禁用按钮静音")
 			_expect(sample_button.scale == Vector2.ONE and not gallery._press_tweens.has(sample_button), "禁用中止缩放")
+		_expect(not tabs.get_node("按钮/Samples").get_child(0).get_node("Body/Header/Copy").disabled, "禁用示例时仍可复制")
 		for button: Button in buttons:
 			_expect(button.disabled == disabled, "画廊按钮禁用状态同步")
 	for index in range(tabs.get_tab_count()):
@@ -709,8 +734,67 @@ func _check_game_ui_gallery() -> void:
 	_expect(skill.disabled and item.disabled and item.get_node("Reason").text == "耗尽", "点击触发冷却和耗尽")
 	var preset := gallery.get_node("%BattleStateChoice") as OptionButton
 	var rows := tabs.get_node("资源与状态/Samples")
+	var summary: Control = rows.get_child(-1).preview
+	_expect(summary.scene_file_path == gallery.UnitSummary.resource_path, "资源与状态展示单位简报")
+	var plate := summary.get_node("Accent") as TextureRect
+	var hp_text := plate.get_node("Health") as Label
+	var portrait := plate.get_node("Portrait") as TextureRect
+	var initial_portrait := portrait.texture
+	var initial_skin := plate.texture
+	var ring := plate.get_node("ClassRing") as TextureRect
+	var job_icon := plate.get_node("ClassIcon") as TextureRect
+	var initial_ring := ring.texture
+	var ring_fill := plate.get_node("ClassRingFill") as Panel
+	var fill_choice := gallery.get_node("%RingFillChoice") as OptionButton
+	_expect(not ring_fill.visible and ring_fill.get_index() < ring.get_index()
+		and ring_fill.get_rect().get_center() == ring.get_rect().get_center(), "职业环默认镂空，填充在环下方")
+	_expect(ring.get_index() < job_icon.get_index() and ring.get_rect().get_center() == job_icon.get_rect().get_center()
+		and ring.get_rect().encloses(job_icon.get_rect()), "职业图标居中叠在圆环前方")
+	_expect(plate.texture.get_image().get_pixel(0, 0).a == 0 and initial_portrait != null, "简报底图透明，头像独立")
+	tabs.current_tab = tabs.get_node("资源与状态").get_index()
+	var faction_choice := gallery.get_node("%FactionChoice") as OptionButton
+	_expect(faction_choice.is_visible_in_tree(), "资源与状态展示阵营菜单")
+	_expect(fill_choice.is_visible_in_tree(), "资源与状态展示职业环填充菜单")
+	fill_choice.select(1)
+	fill_choice.item_selected.emit(1)
+	for i in range(1, faction_choice.item_count):
+		faction_choice.select(i)
+		faction_choice.item_selected.emit(i)
+		var path := "res://assets/ui/unit_summary_%s.png" % gallery.FACTIONS[i]
+		var ring_image := ring.texture.get_image()
+		_expect(ring_fill.visible and ring_fill.get_theme_stylebox("panel").bg_color == Color.WHITE,
+			"换肤保留白色职业环填充")
+		_expect(ring.texture.resource_path == "res://assets/ui/class_ring_%s.png" % gallery.FACTIONS[i]
+			and ring_image.get_pixel(0, 0).a == 0 and ring_image.get_pixelv(ring_image.get_size() / 2).a == 0,
+			"职业环随阵营切换，外角和圆心透明")
+		_expect(plate.texture.resource_path == path and plate.texture.get_size() == plate.size
+			and plate.texture.get_image().get_pixel(0, 0).a == 0, "透明简报皮肤 " + path)
+		_expect(portrait.texture == initial_portrait and hp_text.text == "23/31", "换肤保持角色与生命")
+		rows.get_child(-1).get_node("Body/Header/Copy").pressed.emit()
+		_expect(rows.get_child(-1).get_node("Body/File").tooltip_text == path
+			and copied[0].contains(path) and copied[0].contains(faction_choice.text), "简报文件和复制参数同步阵营")
+	var selected_skin := plate.texture
+	var selected_ring := ring.texture
+	plate.get_node("Next").pressed.emit()
+	_expect(ring.texture == selected_ring and job_icon.texture != null, "切换角色保留职业环")
+	_expect(portrait.texture != initial_portrait and hp_text.text == "19/26" and plate.texture == selected_skin, "下一位同步头像与生命并保留阵营")
+	plate.get_node("Previous").pressed.emit()
+	_expect(portrait.texture == initial_portrait and hp_text.text == "23/31", "上一位恢复原单位")
 	var meter: SrpgResourceMeter = rows.get_child(0).preview
 	var objective: SrpgInfoRow = rows.get_child(5).preview
+	var status_choice := gallery.get_node("%StatusFillChoice") as OptionButton
+	var goal_texture: Texture2D = objective.get_node("Accent").texture
+	_expect(status_choice.is_visible_in_tree(), "资源与状态显示状态图标样式")
+	for mode in [SrpgInfoRow.StatusFill.HOLLOW, SrpgInfoRow.StatusFill.SOLID]:
+		status_choice.select(mode)
+		status_choice.item_selected.emit(mode)
+		for index in [3, 4]:
+			var status_row: SrpgInfoRow = rows.get_child(index).preview
+			var pixels: Image = status_row.get_node("Accent").texture.get_image()
+			_expect(status_row.status_fill == mode and pixels.get_pixel(0, 0).a == 0
+				and pixels.get_pixel(8, 32).a == (0.0 if mode == SrpgInfoRow.StatusFill.HOLLOW else 1.0)
+				and pixels.get_pixel(2, 32).a > 0.9, "增减益图标切换填充并保留菱形边界")
+		_expect(objective.get_node("Accent").texture == goal_texture, "状态样式不改变任务图标")
 	var pairs: Array[Control] = []
 	var frames := {}
 	for card in rows.get_children():
@@ -747,6 +831,7 @@ func _check_game_ui_gallery() -> void:
 	_expect(not skill.disabled and not item.disabled and meter.get_node("Body/Bar").ratio == 1.0, "开局恢复资源")
 	preset.select(2)
 	preset.item_selected.emit(2)
+	_expect(hp_text.text == "4/31", "后期简报显示低生命值")
 	for pair in pairs:
 		_expect(pair.get_node("HP/Bar").value == 12 and pair.get_node("MP/Bar").value == 0, "后期低血量、空法力槽")
 	_expect(skill.disabled and item.disabled and objective.get_node("Detail").text == "已完成", "后期预设完成目标")
@@ -822,6 +907,11 @@ func _check_game_ui_gallery() -> void:
 	_expect(decor.floral_opacity == 0 and decor.gold_corner == 48 and is_equal_approx(decor.shadow_opacity, 0.6), "独立设置纸面三层")
 	_expect(gallery.get_node("%Reset").pressed.is_connected(gallery._reset_variants), "重置接线")
 	gallery._reset_variants()
+	_expect(hp_text.text == "23/31" and plate.self_modulate == Color.WHITE and plate.texture == initial_skin, "简报重置生命、颜色与阵营")
+	_expect(ring.texture == initial_ring and not ring_fill.visible, "简报恢复原版镂空职业环")
+	_expect(rows.get_child(3).preview.get_node("Accent").texture == StatusIcons.get_texture(&"power_up")
+		and rows.get_child(4).preview.get_node("Accent").texture == StatusIcons.get_texture(&"defense_down"),
+		"重置恢复原始状态贴图")
 	_expect(folds.self_modulate == original_tint and ribbon.custom_minimum_size.x == 608, "重置折带颜色和宽度")
 	_check_stat_icons(icon_samples, Color.WHITE, 48)
 	_check_weapon_icons(icon_samples, Color.WHITE, 48, false)

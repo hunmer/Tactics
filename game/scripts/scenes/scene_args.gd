@@ -51,7 +51,7 @@ func _record_current_scene() -> void:
 			return
 	var scene: Node = get_tree().current_scene
 	if scene == null or scene.scene_file_path in [StartupConfigScript.GAME_SCENE, "res://scenes/StoryFlowPreview.tscn",
-			"res://scenes/WorldMap.tscn", "res://scenes/test/PrepPreview.tscn"]:
+			"res://scenes/WorldMap.tscn", "res://scenes/test/PrepPreview.tscn", "res://scenes/test/LayoutPreview.tscn"]:
 		return
 	startup_consumed = true
 	startup_config.record_scene(scene.scene_file_path)

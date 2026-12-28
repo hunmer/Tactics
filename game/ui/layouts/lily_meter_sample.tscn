@@ -9,10 +9,10 @@ theme_override_constants/separation = 8
 [node name="HP" type="MarginContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 6
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 5
 
 [node name="Bar" parent="HP" instance=ExtResource("meter")]
 layout_mode = 2
@@ -20,10 +20,10 @@ layout_mode = 2
 [node name="MP" type="MarginContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 6
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 5
 
 [node name="Bar" parent="MP" instance=ExtResource("meter")]
 layout_mode = 2

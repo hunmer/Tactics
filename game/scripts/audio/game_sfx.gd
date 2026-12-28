@@ -2,7 +2,7 @@
 ## 统一播放 assets/audio/sfx 身份的素材：UI 点击/Hover、战棋战斗、回合切换、
 ## 胜负、升级、地形脚步声（实体经 seed_content_resolver 解析：种子域优先、
 ## 保留域回退导入管线）。按钮声通过 SceneTree.node_added 自动挂接，
-## 各场景无需逐个 connect。所有播放走固定播放器池，无每帧分配。
+## 各场景无需逐个 connect。金币声独立播放，其余走固定播放器池，无每帧分配。
 
 extends Node
 
@@ -27,7 +27,8 @@ const CUES := {
 	&"ui_page": ["tactics/sfx_page.wav", -10.0, 0.25],
 	&"ui_text": ["tactics/sfx_text.wav", -24.0, 0.5],
 	&"ui_quest": ["tactics/sfx_quest.wav", -13.0, 0.0],
-	&"ui_coin": ["tactics/sfx_coin.wav", -6.0, 0.3],
+	&"ui_coin_gain": ["tactics/shop_coin_gain.wav", -1.0, 0.0],
+	&"ui_coin": ["tactics/shop_coin_pay.wav", -1.0, 0.0],
 	&"ui_chest": ["tactics/sfx_chest.wav", -10.0, 0.0],
 	&"ui_rare": ["tactics/sfx_rare.wav", -8.0, 0.0],
 	&"ui_forge": ["tactics/sfx_forge.wav", -6.0, 0.35],
@@ -86,6 +87,7 @@ const CUES := {
 	&"step_fort": ["terrain/sfx_step_fort.mp3", -15.0, 1.5],
 }
 
+var _coin_player := AudioStreamPlayer.new()
 var _pool: Array[AudioStreamPlayer] = []
 var _streams := {}
 var _pool_cursor := 0
@@ -98,6 +100,8 @@ var _pitch_rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(ambience)
+	_coin_player.bus = &"Effects"
+	add_child(_coin_player)
 	get_node("/root/CampaignSession").feedback_requested.connect(play)
 	for index in POOL_SIZE:
 		var player := AudioStreamPlayer.new()
@@ -128,9 +132,11 @@ func play(cue: StringName, throttle_seconds: float = 0.0, pitch_scale := 1.0) ->
 			and now - float(_last_play_at[cue]) < throttle_seconds:
 		return false
 	_last_play_at[cue] = now
-	var player := _pool[_pool_cursor]
-	_pool_cursor = (_pool_cursor + 1) % _pool.size()
-	player.bus = &"System" if String(cue).begins_with("ui_") or cue == &"save" else &"Effects"
+	var player := _coin_player
+	if cue not in [&"ui_coin", &"ui_coin_gain"]:
+		player = _pool[_pool_cursor]
+		_pool_cursor = (_pool_cursor + 1) % _pool.size()
+		player.bus = &"System" if String(cue).begins_with("ui_") or cue == &"save" else &"Effects"
 	player.stream = stream
 	player.volume_db = float(entry[1])
 	var pitch := float(entry[4]) if entry.size() > 4 else 1.0

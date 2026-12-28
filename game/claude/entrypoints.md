@@ -2,6 +2,14 @@
 
 [project.godot](../project.godot) 注册 11 个 autoload。`SceneArgs` 传参，`GameSession` 与 `CampaignSession` 分管独立战场与冒险档案。`Settings`、`GameCursor`、`FpsDisplay`、`Sfx`、`Bgm`、`LoadingScreen` 提供显示、偏好和声音服务，`BreakpointRuntimeBridge` 与 `Panku` 用于调试。
 
+## 测试场景音乐
+
+直接运行 `res://scenes/test/`、`res://tests/`、`res://ui/` 下的场景，或通过工作台调试入口运行场景时，默认关闭全局 BGM。按钮音效、语音和环境声保持原设置。需要试听时，在 Godot 的 `--` 后追加 `--test-bgm`。
+
+```sh
+godot --path "game" "res://scenes/test/PrepPreview.tscn" -- --test-bgm
+```
+
 ## 默认 SRPG 流程
 
 1. [Campaign](../scenes/Campaign.tscn) 的 [campaign_main.gd](../scripts/scenes/campaign_main.gd) 在 `_ready` 创建屏幕并读取工作室偏好。`restore_installed_campaign` 尝试恢复所选来源。没有可用内容时转 [StudioProjects](../scenes/StudioProjects.tscn)。

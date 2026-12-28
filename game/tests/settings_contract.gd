@@ -50,6 +50,8 @@ func _remove_settings_file() -> void:
 
 
 func _run() -> void:
+	_expect(ProjectSettings.get_setting("display/window/size/mode") == DisplayServer.WINDOW_MODE_MAXIMIZED,
+		"游戏默认以最大化窗口启动")
 	_backup_user_settings()
 	_test_startup_bus_application()
 	_test_defaults_on_missing_file()
@@ -128,6 +130,11 @@ func _test_defaults_on_missing_file() -> void:
 	_expect(fresh.get("battle_anim_speed") == 1, "缺省演出速度 1×")
 	_expect(fresh.get("skip_enemy_anim") == false, "缺省跳过敌方演出关闭")
 	_expect(fresh.get("fullscreen") == false, "缺省窗口模式")
+	var window := Window.new()
+	window.mode = Window.MODE_MAXIMIZED
+	fresh.call("_apply_startup_display", window)
+	_expect(window.mode == Window.MODE_MAXIMIZED, "加载默认设置后保留最大化窗口")
+	window.free()
 	_expect(fresh.get("tile_edge_blend") == true, "缺省方块融边开启")
 	for key in VOLUME_KEYS:
 		_expect(fresh.call("get_volume", key) == 100, "缺省音量 100: %s" % key)

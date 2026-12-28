@@ -15,6 +15,8 @@
 | 指令牌 | 战棋画廊 → 指令牌 | [CommandTag](layouts/command_tag.tscn) · [分层素材](../assets/ui/command_tags/) |
 | 道具底板 | 战棋画廊 → 纸张装饰 → A2 / B3，可切换标准、加宽、加高 | [ItemPanel](layouts/item_panel.tscn) · [九宫格主题](theme/item_panels.tres) |
 | 花纹线 | 战棋画廊 → 纸张装饰 → 花纹线 A2 / B2 / C2 | [PaperBorder](layouts/paper_border.tscn) · [平铺单元](../assets/ui/paper_borders/) |
+| 单位简报 | 战棋画廊 → 资源与状态 → 单位简报，通过顶部阵营菜单同步切换底图与职业图标下方的纯白纹理圆环，`class_ring_filled` 控制白色圆心填充（默认镂空），点击左右箭头切换单位 | [UnitSummary](layouts/unit_summary.tscn) 的 `set_unit(姓名, 职业, 等级, 当前生命, 最大生命, 头像, 职业图, 徽章)` 设置内容，`switch_requested` 返回 -1 或 1。`set_faction(id)` 支持我方蓝 player、友军绿 ally、敌方红 enemy 和中立黄 other，空值或未知 ID 恢复原版。`Accent.self_modulate` 仅调整底图颜色。 |
+| 增益和减益 | 战棋画廊 → 资源与状态 → 状态图标 | [SrpgInfoRow](srpg/srpg_info_row.gd) 的 `status_fill` 可选 `StatusFill.ORIGINAL` 原图、`HOLLOW` 镂空、`SOLID` 实心。后两种使用白色遮罩，`Accent.self_modulate` 控制颜色。 |
 | 镂空状态条 | 战棋画廊 → 资源与状态 → 星月、月桂、霜翼、铁壁、蔷薇 | [OrnamentMeter](layouts/ornament_meter.tscn) 高 22，宽度可变。根节点的 `texture` 和 `self_modulate` 控制边框，`Bar` 单独设置数值与填充色。 |
 | B2 百合卷草状态条 | 战前整备 → 角色资料 · 战棋画廊 → 资源与状态 | [LilyMeter](layouts/lily_meter.tscn) 使用原生 `ProgressBar` 的 `value` 和 `max_value`。填充高 16，左右各留 28，上下各留 6。根节点 `self_modulate` 控制填充色，`Accent.self_modulate` 控制框色。 |
 | 装饰文字框 | 战棋画廊 → 分隔与装饰 → B2 百合卷草、C1 紫晶鸦翼 | [OrnamentTitle](layouts/ornament_title.tscn) 用 `preset` 切换款式，`text` 填写标题，`Accent.self_modulate` 调整框色。着色器去黑底，加宽时仅延展中间横线。 |

@@ -1,0 +1,226 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/unit_summary.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/ui/unit_summary.png" id="frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/class_ring_base.png" id="ring"]
+
+[sub_resource type="StyleBoxFlat" id="ring_fill"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+corner_detail = 16
+
+[sub_resource type="SystemFont" id="serif"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Songti SC", "Noto Serif CJK SC", "serif")
+
+[sub_resource type="SystemFont" id="bold"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Songti SC", "Noto Serif CJK SC", "serif")
+font_weight = 700
+
+[node name="UnitSummary" type="Control"]
+custom_minimum_size = Vector2(586, 168)
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Accent" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 978.0
+offset_bottom = 280.0
+mouse_filter = 2
+texture_filter = 2
+texture = ExtResource("frame")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Portrait" type="TextureRect" parent="Accent"]
+layout_mode = 0
+offset_left = 735.0
+offset_top = 53.0
+offset_right = 950.0
+offset_bottom = 266.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClassRingFill" type="Panel" parent="Accent"]
+visible = false
+layout_mode = 0
+offset_left = 120.0
+offset_top = 152.0
+offset_right = 168.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ring_fill")
+
+[node name="ClassRing" type="TextureRect" parent="Accent"]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 148.0
+offset_right = 172.0
+offset_bottom = 204.0
+mouse_filter = 2
+texture = ExtResource("ring")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClassIcon" type="TextureRect" parent="Accent"]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 156.0
+offset_right = 164.0
+offset_bottom = 196.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Emblem" type="TextureRect" parent="Accent"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 76.0
+offset_right = 112.0
+offset_bottom = 168.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UnitName" type="Label" parent="Accent"]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 9.0
+offset_right = 773.0
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.93, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 42
+text = "瑟兰"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="LeftKey" type="Label" parent="Accent"]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 20.0
+offset_right = 175.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.93, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 30
+text = "L"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="RightKey" type="Label" parent="Accent"]
+layout_mode = 0
+offset_left = 812.0
+offset_top = 20.0
+offset_right = 853.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.93, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 30
+text = "R"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="LevelCaption" type="Label" parent="Accent"]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 94.0
+offset_right = 206.0
+offset_bottom = 145.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.22, 0.19, 0.16, 1)
+theme_override_fonts/font = SubResource("serif")
+theme_override_font_sizes/font_size = 32
+text = "Lv"
+horizontal_alignment = 0
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Level" type="Label" parent="Accent"]
+layout_mode = 0
+offset_left = 207.0
+offset_top = 86.0
+offset_right = 301.0
+offset_bottom = 145.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.22, 0.19, 0.16, 1)
+theme_override_fonts/font = SubResource("serif")
+theme_override_font_sizes/font_size = 48
+text = "5"
+horizontal_alignment = 2
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="HealthCaption" type="Label" parent="Accent"]
+layout_mode = 0
+offset_left = 331.0
+offset_top = 94.0
+offset_right = 410.0
+offset_bottom = 145.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.22, 0.19, 0.16, 1)
+theme_override_fonts/font = SubResource("serif")
+theme_override_font_sizes/font_size = 32
+text = "HP"
+horizontal_alignment = 0
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Health" type="Label" parent="Accent"]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 86.0
+offset_right = 601.0
+offset_bottom = 145.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.22, 0.19, 0.16, 1)
+theme_override_fonts/font = SubResource("serif")
+theme_override_font_sizes/font_size = 46
+text = "31/31"
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Profession" type="Label" parent="Accent"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 149.0
+offset_right = 604.0
+offset_bottom = 206.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.22, 0.19, 0.16, 1)
+theme_override_fonts/font = SubResource("serif")
+theme_override_font_sizes/font_size = 36
+text = "天马骑士"
+horizontal_alignment = 0
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Previous" type="Button" parent="Accent"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 14.0
+offset_right = 181.0
+offset_bottom = 75.0
+tooltip_text = "上一位"
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Next" type="Button" parent="Accent"]
+layout_mode = 0
+offset_left = 815.0
+offset_top = 14.0
+offset_right = 945.0
+offset_bottom = 75.0
+tooltip_text = "下一位"
+mouse_default_cursor_shape = 2
+flat = true

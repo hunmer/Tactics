@@ -1757,6 +1757,8 @@ func _test_trade_feedback() -> void:
 	session.feedback_requested.connect(func(cue): feedback.append(cue))
 	session.purchase_weapon_offer("invalid")
 	session.buy_item("hpPotion")
+	session.sell_item("invalid")
+	session.sell_item("hpPotion")
 	for offer in session.weapon_offers():
 		if offer.get("quality", 0) == 2:
 			session.purchase_weapon_offer(offer.id)
@@ -1765,7 +1767,7 @@ func _test_trade_feedback() -> void:
 		if offer.category == "forge":
 			session.purchase_weapon_offer(offer.id)
 			break
-	_expect(feedback == [&"ui_coin", &"ui_rare", &"ui_forge"], "交易失败静默，普通购买、稀有武器和锻造各响一次")
+	_expect(feedback == [&"ui_coin", &"ui_coin_gain", &"ui_coin", &"ui_rare", &"ui_forge"], "交易失败静默，购买和卖出分别响消费与到账声，稀有武器和锻造保留专属音效")
 
 
 

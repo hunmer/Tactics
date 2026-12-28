@@ -8,6 +8,9 @@
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="6_dkcje"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_02.png" id="7_6k7u7"]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="heading"]
+[ext_resource type="PackedScene" path="res://ui/layouts/frame.tscn" id="paper_frame"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pb5hu"]
 content_margin_left = 24.0
 content_margin_top = 24.0
@@ -50,6 +53,18 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 
+[node name="LetterFrame" parent="ModalCenter/SrpgModalPanel/Trim" instance=ExtResource("paper_frame")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+mouse_behavior_recursive = 1
+
 [node name="OrnateBorder" type="Panel" parent="ModalCenter/SrpgModalPanel/Trim"]
 layout_mode = 1
 anchor_right = 1.0
@@ -66,6 +81,13 @@ layout_mode = 2
 theme_override_constants/separation = 12
 script = ExtResource("3_5t50p")
 gap = 12
+
+[node name="TradeHeading" parent="ModalCenter/SrpgModalPanel/VBoxContainer" instance=ExtResource("heading")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(288, 38)
+layout_mode = 2
+size_flags_horizontal = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ModalCenter/SrpgModalPanel/VBoxContainer"]
 layout_mode = 2
@@ -104,6 +126,7 @@ script = ExtResource("6_dkcje")
 skin = &"SrpgTab"
 
 [node name="Divider02" type="TextureRect" parent="ModalCenter/SrpgModalPanel/VBoxContainer"]
+unique_name_in_owner = true
 self_modulate = Color(0.84, 0.84, 0.84, 1)
 custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
@@ -125,6 +148,31 @@ layout_mode = 2
 theme_type_variation = &"SrpgText"
 text = "提示内容"
 autowrap_mode = 3
+
+[node name="QuantityRow" type="HBoxContainer" parent="ModalCenter/SrpgModalPanel/VBoxContainer/ModalBody"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Caption" type="Label" parent="ModalCenter/SrpgModalPanel/VBoxContainer/ModalBody/QuantityRow"]
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+text = "数量"
+
+[node name="TradeQuantity" type="HSlider" parent="ModalCenter/SrpgModalPanel/VBoxContainer/ModalBody/QuantityRow"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+step = 1.0
+value = 1.0
+rounded = true
+
+[node name="Amount" type="Label" parent="ModalCenter/SrpgModalPanel/VBoxContainer/ModalBody/QuantityRow"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_type_variation = &"SrpgText"
+horizontal_alignment = 2
 
 [node name="ModalInput" type="LineEdit" parent="ModalCenter/SrpgModalPanel/VBoxContainer/ModalBody"]
 unique_name_in_owner = true

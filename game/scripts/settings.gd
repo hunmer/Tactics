@@ -74,11 +74,17 @@ func _ready() -> void:
 			var usable := DisplayServer.screen_get_usable_rect(window.current_screen)
 			_restore_preview_window(window, usable, PREVIEW_PATH)
 			tree_exiting.connect(_save_preview_window.bind(window, PREVIEW_PATH))
-	else:
-		_apply_display()
+	elif DisplayServer.get_name() != "headless" and not OS.get_cmdline_args().has("--windowed"):
+		_apply_startup_display(get_window())
 	if self == get_tree().root.get_node_or_null("Settings"):
 		get_window().size_changed.connect(_update_ui_scale)
 		_update_ui_scale()
+
+
+func _apply_startup_display(window: Window) -> void:
+	# 未启用全屏时保留引擎启动模式，避免把最大化窗口还原。
+	if fullscreen:
+		window.mode = Window.MODE_FULLSCREEN
 
 
 func _update_ui_scale() -> void:
@@ -91,6 +97,8 @@ func _update_ui_scale() -> void:
 
 ## 网页测试独立于正式游戏的全屏偏好，换屏后限制在可用区域内。
 func _restore_preview_window(window: Window, usable: Rect2i, path: String) -> void:
+	if window.mode == Window.MODE_MAXIMIZED:
+		return
 	var cfg := ConfigFile.new()
 	if cfg.load(path) != OK:
 		return

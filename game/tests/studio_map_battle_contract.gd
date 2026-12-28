@@ -210,6 +210,10 @@ func _check_preview_window() -> bool:
 	var small := Rect2i(50, 40, 960, 660)
 	settings._restore_preview_window(window, small, path)
 	var fits := small.encloses(Rect2i(window.position, window.size))
+	window.mode = Window.MODE_MAXIMIZED
+	var size_before := window.size
+	settings._restore_preview_window(window, Rect2i(0, 0, 1920, 1080), path)
+	var preserved := window.mode == Window.MODE_MAXIMIZED and window.size == size_before
 	window.free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
-	return restored and fits
+	return restored and fits and preserved

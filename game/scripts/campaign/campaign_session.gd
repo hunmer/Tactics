@@ -537,16 +537,16 @@ func buy_item(item_id: String, count: Variant = 1) -> Dictionary:
 	return _commit_trade(_shop().buy_item(item_id, count), "purchased")
 
 
-func sell_item(item_id: String) -> Dictionary:
-	return _commit_trade(_shop().sell_item(item_id), "sold")
+func sell_item(item_id: String, count: Variant = 1) -> Dictionary:
+	return _commit_trade(_shop().sell_item(item_id, count), "sold")
 
 
 func weapon_offers() -> Array[Dictionary]:
 	return _shop().weapon_offers()
 
 
-func purchase_weapon_offer(offer_id: String) -> Dictionary:
-	return _commit_trade(_shop().purchase_weapon_offer(offer_id), "weapon_trade")
+func purchase_weapon_offer(offer_id: String, count: Variant = 1) -> Dictionary:
+	return _commit_trade(_shop().purchase_weapon_offer(offer_id, count), "weapon_trade")
 
 
 func _commit_trade(trade: Dictionary, reason: String) -> Dictionary:
@@ -563,12 +563,14 @@ func _commit_trade(trade: Dictionary, reason: String) -> Dictionary:
 				return {ok = false, error = "交易未保存，未扣款"}
 	_state = trade.staged
 	var offer: Dictionary = trade.get("offer", {})
-	if offer.get("category") == "forge":
+	if reason == "sold":
+		feedback_requested.emit(&"ui_coin_gain")
+	elif offer.get("category") == "forge":
 		feedback_requested.emit(&"ui_forge")
-	elif int(offer.get("quality", 0)) > 0:
-		feedback_requested.emit(&"ui_rare")
 	else:
 		feedback_requested.emit(&"ui_coin")
+		if int(offer.get("quality", 0)) > 0:
+			feedback_requested.emit(&"ui_rare")
 	_emit_changed(reason)
 	return trade.receipt
 

@@ -22,14 +22,14 @@ static func setup(context_id := "contract-campaign") -> Dictionary:
 
 ## 按路径注入任意战役夹具（首两章真实 UUID 契约等场景用）。
 ## 返回 {ok:true} 或 {ok:false, error}。
-static func setup_path(path: String, context_id := "contract-campaign") -> Dictionary:
+static func setup_path(path: String, context_id := "contract-campaign", options: Dictionary = {}) -> Dictionary:
 	var text := FileAccess.get_file_as_string(path)
 	if text.is_empty():
 		return {"ok": false, "error": "战役夹具缺失：%s" % path}
 	var parsed: Variant = JSON.parse_string(text)
 	if parsed is not Dictionary:
 		return {"ok": false, "error": "战役夹具 JSON 解析失败"}
-	var result: Dictionary = CampaignConfigScript.set_context(parsed, context_id)
+	var result: Dictionary = CampaignConfigScript.set_context(parsed, context_id, options)
 	if not bool(result.get("ok", false)):
 		return {"ok": false, "error": "战役夹具配置非法：%s" % str(result.get("error", ""))}
 	return {"ok": true}

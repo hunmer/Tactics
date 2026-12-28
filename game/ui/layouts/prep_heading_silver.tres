@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" format=3]
+
+[sub_resource type="Gradient" id="fade"]
+colors = PackedColorArray(0.69, 0.71, 0.74, 0.52, 0.69, 0.71, 0.74, 0)
+
+[sub_resource type="GradientTexture2D" id="ribbon"]
+gradient = SubResource("fade")
+
+[resource]
+texture = SubResource("ribbon")
+content_margin_left = 10.0

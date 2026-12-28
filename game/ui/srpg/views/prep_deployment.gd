@@ -11,11 +11,15 @@ const NONE := Vector2i(-1, -1)
 
 @onready var tiles: Control = $Map/Tiles
 @onready var column: VBoxContainer = $Sidebar/Column
+@onready var roster: VBoxContainer = $Sidebar/Column/Scroll/Roster
+@onready var deployed: VBoxContainer = $Sidebar/Column/Scroll/Roster/Deployed
+@onready var reserve: VBoxContainer = $Sidebar/Column/Scroll/Roster/Reserve
 var board: IsoBoard
 var terrain: BattlefieldRenderer
 var plan: Array = []
 var options: Dictionary
 var units := {}
+var _rows := preload("res://ui/srpg/views/prep_roster_row.gd").new()
 var markers: Array[Control] = []
 var selected := NONE
 var gamepad_cursor := NONE
@@ -23,6 +27,7 @@ var cells := {}
 
 
 func setup(preview: Dictionary, members: Array) -> void:
+	roster.theme = preload("res://ui/theme/component_theme.gd").create()
 	var chapter: Dictionary = preview.chapter
 	options = preview.options
 	for unit: Dictionary in members:
@@ -63,11 +68,6 @@ func setup(preview: Dictionary, members: Array) -> void:
 		queue_free()
 	)
 	column.get_node("Cancel").grab_focus()
-	var hint := column.get_node("Hint") as Label
-	var original := hint.text
-	var bindings := preload("res://scripts/input_bindings.gd")
-	bindings.watch(hint, func():
-		hint.text = "LB / RB 切换部署位置，X 选择或换位。\n十字键选择队员，A 确认，B 返回。" if bindings.using_pad else original)
 	_refresh()
 
 
@@ -163,7 +163,7 @@ func _select_cell(cell: Vector2i) -> void:
 	var source := plan.find_custom(func(row): return row.position == selected)
 	if cell == selected or cell == NONE:
 		selected = NONE
-		column.get_node("Selected").text = "请选择部署位置"
+		column.get_node("Selected").hide()
 	elif source >= 0:
 		var target := plan.find_custom(func(row): return row.position == cell)
 		var previous := selected
@@ -192,32 +192,35 @@ func _can_place(id: String, source: int, target: int) -> bool:
 func _refresh() -> void:
 	var target := plan.find_custom(func(row): return row.position == selected)
 	if selected != NONE:
+		column.get_node("Selected").show()
 		column.get_node("Selected").text = "位置 (%d, %d) · %s" % [selected.x, selected.y,
 			units[plan[target].id].name if target >= 0 else "空位"]
-	var roster := column.get_node("Scroll/Roster")
 	var focused := get_viewport().gui_get_focus_owner()
 	var return_focus := focused != null and roster.is_ancestor_of(focused)
-	for child in roster.get_children():
-		roster.remove_child(child)
-		child.queue_free()
+	Ui.clear_children(deployed)
+	Ui.clear_children(reserve)
 	for id: String in units:
 		if units[id].get("absent", false):
 			continue
 		var source := plan.find_custom(func(row): return row.id == id)
-		var action := "替补" if source < 0 else ("必出" if source < options.required else "出征")
+		var action := "必出" if source >= 0 and source < options.required else ""
 		var enabled := _can_place(id, source, target)
 		if enabled:
 			action = "替换" if source < 0 else ("换位" if target >= 0 else "移动")
-		var title := str(units[id].name) + (" · 关键" if units[id].get("critical", false) else "")
-		var button := Ui.button("%s    %s" % [title, action])
+		var member: Dictionary = units[id].duplicate()
+		member.deployed = source >= 0
+		var button := _rows.create(member, source >= 0 and source == target, action)
 		if selected == NONE and source >= 0:
 			button.pressed.connect(_select_cell.bind(plan[source].position))
 		else:
 			button.disabled = not enabled
 			button.pressed.connect(_place.bind(id, source, target))
-		roster.add_child(button)
+		var group := deployed if source >= 0 else reserve
+		group.add_child(button)
+	roster.get_node("DeployedTitle").text = "出征  %d" % deployed.get_child_count()
+	roster.get_node("ReserveTitle").text = "未出征  %d" % reserve.get_child_count()
 	if return_focus:
-		for button: Button in roster.get_children():
+		for button: Button in deployed.get_children() + reserve.get_children():
 			if not button.disabled:
 				button.grab_focus()
 				return

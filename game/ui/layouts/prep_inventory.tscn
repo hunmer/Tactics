@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="gradient"]
+[ext_resource type="StyleBoxTexture" path="res://ui/layouts/prep_heading_silver.tres" id="silver"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="scroll"]
 [ext_resource type="Script" path="res://ui/components/pixel_grid.gd" id="grid"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_swords.png" id="swords"]
@@ -75,12 +77,21 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="Heading" type="HBoxContainer" parent="Equipment"]
+[node name="EquipmentHeading" parent="Equipment" instance=ExtResource("gradient")]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 40)
+theme_override_styles/normal = ExtResource("silver")
+text = ""
+
+[node name="Row" type="HBoxContainer" parent="Equipment/EquipmentHeading"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = -4.0
+mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="Icon" type="TextureRect" parent="Equipment/Heading"]
+[node name="Icon" type="TextureRect" parent="Equipment/EquipmentHeading/Row"]
 layout_mode = 2
 custom_minimum_size = Vector2(20, 20)
 size_flags_vertical = 4
@@ -89,13 +100,14 @@ texture = ExtResource("swords")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Title" type="Label" parent="Equipment/Heading"]
+[node name="Title" type="Label" parent="Equipment/EquipmentHeading/Row"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"SrpgGold"
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 22
 text = "装备"
 
-[node name="Hint" type="Label" parent="Equipment/Heading"]
+[node name="Hint" type="Label" parent="Equipment/EquipmentHeading/Row"]
 layout_mode = 2
 theme_type_variation = &"SrpgCaption"
 text = "点击替换"

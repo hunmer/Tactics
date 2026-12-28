@@ -132,7 +132,7 @@ var _chapter_id: String = ""
 var _page_index: int = 0
 var _closed: bool = false
 var _root: Control = null
-var _panel: PanelContainer = null
+var _heading: Label = null
 var _page_title: Label = null
 var _body_label: Label = null
 var _scroll: ScrollContainer = null
@@ -252,7 +252,7 @@ func _ensure_built() -> void:
 	_root = preload("res://ui/layouts/tutorial.tscn").instantiate()
 	_root.theme = ComponentThemeScript.create()
 	add_child(_root)
-	_panel = _root.get_node("%TutorialPanel")
+	_heading = _root.get_node("%TutorialHeading")
 	_page_title = _root.get_node("%TutorialPageTitle")
 	_scroll = _root.get_node("%TutorialScroll")
 	_body_label = _root.get_node("%TutorialBody")
@@ -275,7 +275,7 @@ func _update_hints() -> void:
 
 
 func _refresh_page() -> void:
-	if _panel == null:
+	if _heading == null:
 		return
 	var chapter_entry: Dictionary = PAGES_BY_CHAPTER.get(_chapter_id, {})
 	var pages: Array = chapter_entry.get("pages", []) if _guide_pages.is_empty() else _guide_pages
@@ -283,7 +283,7 @@ func _refresh_page() -> void:
 		return
 	_page_index = clampi(_page_index, 0, pages.size() - 1)
 	var page: Dictionary = pages[_page_index]
-	_panel.set("title", "战术指南" if not _guide_pages.is_empty() else String(chapter_entry.get("heading", "战术教学")))
+	_heading.text = "战术指南" if not _guide_pages.is_empty() else String(chapter_entry.get("heading", "战术教学"))
 	_page_title.text = String(page.get("title", ""))
 	_body_label.text = String(page.get("body", ""))
 	_update_hints()

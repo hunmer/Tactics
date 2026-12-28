@@ -41,6 +41,7 @@ var _pointer_hovered := false
 var _outlined := false
 var _hover_outline: Sprite3D
 var _outline_source: Texture2D
+var _outline_region := Rect2()
 var _hover_marker: Node3D
 var _hover_material: StandardMaterial3D
 var _hover_phase := 0.0
@@ -77,7 +78,7 @@ const WeaponVisual = preload("res://scripts/iso/weapon_visual.gd")
 var weapon_chapter: Dictionary = {}
 var show_idle_weapon := true
 var _weapon_key := ""
-var _idle_action := "idle_front"
+var _directional_action := "idle_front"
 var _held: WeaponVisual
 var _attack_frame := 0
 var _attack_has_aim := false
@@ -200,6 +201,11 @@ func _sync_held_weapon() -> void:
 	var face_left := _stage_camera != null and _pose == CharacterSheet.POSE_IDLE and portrait.flip_h
 	if _board != null and not _switch_mount.is_empty():
 		_held.sync(portrait, &"hidden", 0)
+	elif (_pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_RUN] and _studio_eight_way
+			and unit.get("assetId") == &"unit_imperial_cavalry" and _held.equipment.kind == "lance"):
+		_held.sync(portrait, _pose, 0, "", "cavalry_" + _directional_action)
+	elif _pose == CharacterSheet.POSE_RUN and _ride_gait in [0, 1]:
+		_held.sync(portrait, _pose, 0, _mount, "gallop" if _ride_gait == 1 else "ride", _ride_direction)
 	elif _board != null and _pose == CharacterSheet.POSE_RUN:
 		var camera := _active_camera()
 		var delta := _map_direction(camera, _facing_world) if _last_map_perspective else CharacterSheet.facing_screen_delta(camera, global_position, _facing_world)
@@ -209,15 +215,12 @@ func _sync_held_weapon() -> void:
 		_held.sync(portrait, _pose, 0, _mount, "back", Riding.direction(delta))
 	elif _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_RUN] and _ride_gait >= 0:
 		_held.sync(portrait, _pose, 0, _mount, "ride", _ride_direction)
-	elif (_pose == CharacterSheet.POSE_IDLE and _studio_eight_way
-			and unit.get("assetId") == &"unit_imperial_cavalry" and _held.equipment.kind == "lance"):
-		_held.sync(portrait, _pose, 0, "", "cavalry_" + _idle_action)
 	elif (_pose == CharacterSheet.POSE_IDLE and _animator != null
 			and portrait.texture is AtlasTexture and Sheet.layered(_character_id)):
 		# 换装待机是独立的六帧横条，直接取身体当前列。
 		var strip := portrait.texture as AtlasTexture
 		var column := int(strip.region.position.x / strip.region.size.x)
-		_held.sync(portrait, _pose, column, "", _idle_action, 0, face_left)
+		_held.sync(portrait, _pose, column, "", _directional_action, 0, face_left)
 	else:
 		_held.sync(portrait, _pose, _attack_frame, _mount, "", 0, face_left)
 
@@ -666,14 +669,19 @@ func _sync_hover_outline() -> void:
 	_hover_outline.flip_h = portrait.flip_h
 	_hover_outline.offset = portrait.offset
 	var tex := portrait.texture
-	if _outline_source == tex:
+	var region: Rect2 = tex.region if tex is AtlasTexture else Rect2()
+	if _outline_source == tex and _outline_region == region:
 		return
 	_outline_source = tex
+	_outline_region = region
 	if tex == null:
 		_hover_outline.texture = null
 		return
-	# 每帧独立缓存轮廓，随源纹理释放，避免图集换帧时采样到其他区域。
-	if not tex.has_meta(&"hover_outline"):
+	# 工作台角色转向和换帧会原地修改 AtlasTexture.region。
+	if not tex.has_meta(&"hover_outlines"):
+		tex.set_meta(&"hover_outlines", {})
+	var outlines: Dictionary = tex.get_meta(&"hover_outlines")
+	if not outlines.has(region):
 		var mask := CharacterSheet.frame_mask(tex)
 		var radius := maxi(1, roundi(float(tex.get_height()) / Sheet.FRAME_HEIGHT))
 		var pad := Vector2i.ONE * radius
@@ -687,8 +695,8 @@ func _sync_hover_outline() -> void:
 					edge.blit_rect_mask(ink, mask, area, pad + Vector2i(x, y))
 		ink.fill(Color.TRANSPARENT)
 		edge.blit_rect_mask(ink, mask, area, pad)
-		tex.set_meta(&"hover_outline", ImageTexture.create_from_image(edge))
-	_hover_outline.texture = tex.get_meta(&"hover_outline")
+		outlines[region] = ImageTexture.create_from_image(edge)
+	_hover_outline.texture = outlines[region]
 
 
 ## 复用体素路径箭头，立起后尖端朝下；只在第一次悬浮时创建。
@@ -1281,7 +1289,7 @@ func _refresh_pose_texture() -> void:
 	var frame: int = resolved[&"frame"]
 	portrait.flip_h = resolved[&"flip"]
 	if _pose == CharacterSheet.POSE_IDLE:
-		_idle_action = Sheet.Outfits.ROWS[CharacterSheet.POSE_CELLS[frame].y]
+		_directional_action = Sheet.Outfits.ROWS[CharacterSheet.POSE_CELLS[frame].y]
 	if _last_map_perspective and _pose == CharacterSheet.POSE_IDLE:
 		_idle_frames = Sheet.idle_frames(_character_id, CharacterSheet.POSE_CELLS[frame].y)
 		if _idle_frames != null:
@@ -1306,8 +1314,8 @@ func _apply_diagonal_frame() -> void:
 		frame = maxi(2, int((_pose_elapsed - _hurt_hold) * _diagonal_clip.z))
 	# 工坊斜向待机有六帧，直接读取以免越过旧图集四帧待机区进入奔跑段。
 	if _pose == CharacterSheet.POSE_IDLE and Sheet.layered(_character_id):
-		_idle_action = "idle_ne" if _diagonal_clip.x == CharacterSheet.DIAGONAL_DIRECTION_FRAMES else "idle_se"
-		portrait.texture = Sheet.Outfits.frame(_character_id, _idle_action, frame)
+		_directional_action = "idle_ne" if _diagonal_clip.x == CharacterSheet.DIAGONAL_DIRECTION_FRAMES else "idle_se"
+		portrait.texture = Sheet.Outfits.frame(_character_id, _directional_action, frame)
 		_diagonal_cell = -1
 		return
 	if _pose == CharacterSheet.POSE_IDLE or _pose == CharacterSheet.POSE_RUN:
@@ -1381,8 +1389,7 @@ func _advance_studio_loop(delta: float) -> void:
 	portrait.flip_h = false
 	if _studio_eight_way:
 		var action := _studio_directional_action()
-		if _pose == CharacterSheet.POSE_IDLE:
-			_idle_action = action
+		_directional_action = action
 		decl = actions.get(action, decl)
 	elif strolling or _last_map_perspective or _studio_run_directional:
 		var camera := _active_camera()

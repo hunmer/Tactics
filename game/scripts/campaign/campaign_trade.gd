@@ -115,8 +115,8 @@ func buy_item(item_id: String, count: Variant = 1) -> Dictionary:
 	return {ok = true, staged = staged, receipt = receipt}
 
 
-## 按原型半价回收一件货架商品。卖出不返还本周期购买额度。
-func sell_item(item_id: String) -> Dictionary:
+## 按单件半价批量回收货架商品。卖出不返还本周期购买额度。
+func sell_item(item_id: String, count: Variant = 1) -> Dictionary:
 	if _state.is_empty():
 		return {"ok": false, "error": "尚未加载冒险档案"}
 	if _in_battle:
@@ -127,16 +127,23 @@ func sell_item(item_id: String) -> Dictionary:
 	var price := _shop_sell_price(int(entry.price))
 	if price == 0:
 		return {"ok": false, "error": "该物品不能卖出"}
-	var inventory: Array = _state.inventory.duplicate()
-	var index := inventory.find_custom(func(item: Dictionary) -> bool: return str(item.get("id", "")) == item_id)
-	if index < 0:
-		return {"ok": false, "error": "没有可卖出的该物品"}
-	inventory.remove_at(index)
+	if count is not int or count < 1:
+		return {ok = false, error = "卖出数量必须是正整数"}
+	var inventory: Array = []
+	var sold := 0
+	for item: Dictionary in _state.inventory:
+		if sold < count and str(item.get("id", "")) == item_id:
+			sold += 1
+		else:
+			inventory.append(item)
+	if sold != count:
+		return {ok = false, error = "持有数量不足"}
+	price *= sold
 	var staged := _state.duplicate()
 	staged["inventory"] = inventory
 	staged["gold"] = int(_state.gold) + price
 	staged["saved_at"] = Time.get_unix_time_from_system()
-	var receipt := {ok = true, id = item_id, total_gain = price, gold = int(staged.gold)}
+	var receipt := {ok = true, id = item_id, count = sold, total_gain = price, gold = int(staged.gold)}
 	return {ok = true, staged = staged, receipt = receipt}
 
 
@@ -173,23 +180,27 @@ func weapon_offers() -> Array[Dictionary]:
 	return offers
 
 
-func purchase_weapon_offer(offer_id: String) -> Dictionary:
+func purchase_weapon_offer(offer_id: String, count: Variant = 1) -> Dictionary:
 	for offer in weapon_offers():
 		if offer.id != offer_id:
 			continue
-		if _state.gold < offer.price:
+		if count is not int or count < 1 or (offer.slot >= 0 and count != 1):
+			return {ok = false, error = "无效的交易数量"}
+		if count > int(_state.gold / offer.price):
 			return {ok = false, error = "金币不足"}
 		var staged := _state.duplicate(true)
 		var unit := Roster.find_unit(staged, offer.unit_id)
 		if offer.slot < 0:
-			WeaponData.add_weapon(unit, offer.weapon_id, -1, offer.quality)
+			for i in count:
+				WeaponData.add_weapon(unit, offer.weapon_id, -1, offer.quality)
 		elif offer.category == "forge":
 			var entry: Dictionary = unit.weaponBag[offer.slot]
 			entry.upgrade = int(entry.get("upgrade", 0)) + 1
 		else:
 			unit.weaponBag[offer.slot].uses = WeaponData.WEAPONS[offer.weapon_id].uses
-		staged.gold -= offer.price
-		var receipt := {ok = true, gold = staged.gold, cost = offer.price}
+		var cost := int(offer.price) * int(count)
+		staged.gold -= cost
+		var receipt := {ok = true, gold = staged.gold, cost = cost, count = count}
 		return {ok = true, staged = staged, receipt = receipt, offer = offer}
 	return {ok = false, error = "报价已失效，请重新选择"}
 

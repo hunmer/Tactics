@@ -16,7 +16,11 @@ const PAD_SHORTCUTS := {
 
 
 func _refresh_keycap() -> void:
-	$Keycap/Key.text = Bindings.label(PAD_SHORTCUTS[hotkey]) if Bindings.using_pad and PAD_SHORTCUTS.has(hotkey) else hotkey
+	$Keycap/Key.text = key_label(hotkey)
+
+
+static func key_label(key: String) -> String:
+	return Bindings.label(PAD_SHORTCUTS[key]) if Bindings.using_pad and PAD_SHORTCUTS.has(key) else key
 
 
 func _ready() -> void:
@@ -39,23 +43,27 @@ func set_phone_layout(phone: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Engine.is_editor_hint() or disabled or not is_visible_in_tree():
+	handle_shortcut(self, hotkey, event)
+
+
+static func handle_shortcut(button: BaseButton, key: String, event: InputEvent) -> void:
+	if Engine.is_editor_hint() or button.disabled or not button.is_visible_in_tree():
 		return
 	if event is InputEventKey:
-		if not event.pressed or event.echo or event.get_modifiers_mask() != 0 or event.keycode != OS.find_keycode_from_string(hotkey):
+		if not event.pressed or event.echo or event.get_modifiers_mask() != 0 or event.keycode != OS.find_keycode_from_string(key):
 			return
 	elif event is InputEventJoypadButton:
-		if not PAD_SHORTCUTS.has(hotkey) or not Bindings.pressed(event, PAD_SHORTCUTS[hotkey]):
+		if not PAD_SHORTCUTS.has(key) or not Bindings.pressed(event, PAD_SHORTCUTS[key]):
 			return
 	else:
 		return
-	var focus := get_viewport().gui_get_focus_owner()
-	if focus != null and (focus is LineEdit or focus is TextEdit or not owner.is_ancestor_of(focus)):
+	var focus := button.get_viewport().gui_get_focus_owner()
+	if focus != null and (focus is LineEdit or focus is TextEdit or not button.owner.is_ancestor_of(focus)):
 		return
-	var host := owner.get_parent()
+	var host := button.owner.get_parent()
 	while host != null:
-		if host.has_method("blocks_footer_input") and host.blocks_footer_input(self):
+		if host.has_method("blocks_footer_input") and host.blocks_footer_input(button):
 			return
 		host = host.get_parent()
-	get_viewport().set_input_as_handled()
-	pressed.emit()
+	button.get_viewport().set_input_as_handled()
+	button.pressed.emit()

@@ -618,7 +618,10 @@ func _group_resident_idle() -> void:
 		_expect(fighter.portrait.flip_h == (facing == Vector3.LEFT), "舞台八向角色受击朝向 %s" % facing)
 	fighter.free()
 	# 样章六列战斗图集，第 0 帧受击与第 84 帧待机均朝左。
-	descriptor.sha256 = _write_blob(_sheet_png(64, 64 * 23, 6))
+	var sheet := Image.create_empty(384, 64 * 23, false, Image.FORMAT_RGBA8)
+	sheet.fill_rect(Rect2i(8, 14 * 64, 12, 64), Color.WHITE)
+	sheet.fill_rect(Rect2i(64 + 44, 14 * 64, 12, 64), Color.WHITE)
+	descriptor.sha256 = _write_blob(sheet.save_png_to_buffer())
 	descriptor.width = 384
 	descriptor.height = 64 * 23
 	actions.idle_left = {"frames": [84, 85], "fps": 5}
@@ -626,12 +629,16 @@ func _group_resident_idle() -> void:
 	root.add_child(fighter)
 	fighter.set_studio_frame(StudioUnitVisual.resolve_frame(TMP, descriptor))
 	fighter.setup_stage(_make_unit(), board.camera)
+	fighter.set_pointer_hovered(false, true)
 	for facing: Vector3 in [Vector3.LEFT, Vector3.RIGHT]:
 		fighter.set_pose(CharacterSheet.POSE_HURT, facing)
 		_expect(fighter.portrait.flip_h == (facing == Vector3.RIGHT), "六列图集受击朝向 %s" % facing)
 		fighter.set_pose(CharacterSheet.POSE_IDLE)
 		for elapsed: float in [0.0, 0.21]:
 			fighter._process(elapsed)
+			var outline := fighter._hover_outline
+			_expect(outline.flip_h == fighter.portrait.flip_h and outline.texture.get_image().get_used_rect().position.x == (8 if elapsed == 0 else 44),
+				"目标描边跟随待机帧和左右翻转 %s %s" % [facing, elapsed])
 			_expect(fighter.portrait.flip_h == (facing == Vector3.RIGHT), "受击后待机朝向 %s" % facing)
 	fighter.free()
 	board.camera.free()

@@ -31,6 +31,8 @@ func _check(condition: bool, message: String) -> void:
 
 
 func _run() -> void:
+	var ui_font := preload("res://assets/fonts/pixel_theme.tres").default_font as FontVariation
+	_check(ui_font != null and ui_font.base_font == preload("res://assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf"), "主题应使用缝合像素字体简体中文版")
 	# 与 campaign_ui_contract 相同：隔离 Sfx 的全局按钮 lambda；headless 密集 pressed 会滞留 MP3 playback。
 	var sfx := root.get_node_or_null("Sfx")
 	if sfx != null and node_added.is_connected(Callable(sfx, "_on_node_added")):
@@ -38,6 +40,10 @@ func _run() -> void:
 	var items := preload("res://scripts/campaign/srpg_campaign_adapter.gd")._inventory_model([
 		{"id": "hpPotion", "uses": 1}, {"id": "hpPotion", "uses": 2}])
 	_check(items.size() == 1 and items[0].total_uses == 3 and items[0].count == 2, "同名物品合并时逐件累加剩余次数")
+	var mage := SrpgCampaignAdapter._unit_model({"id": "mage", "classId": "mage", "attackRange": [1, 2],
+		"skills": [&"fireball", &"blizzard", &"heal"]}, 0)
+	_check(mage.skills.map(func(skill): return skill.element) == ["fire", "ice", "holy"],
+		"整备技能保留火球术、暴风雪和治疗术的属性")
 	_assert_world_map()
 	var assets: Array = Assets.list_ui_assets()
 	_check(assets.size() == 137, "SRPG UI asset count = %d, expected 137" % assets.size())
@@ -82,7 +88,7 @@ func _run() -> void:
 			if id != "battle" and viewport.x == 1024:
 				for control in view.find_children("*", "Control", true, false):
 					if control is Label or control is Button:
-						_check(control.get_theme_font("font") == preload("res://assets/fonts/Nightgazer12.ttf"), id + " 字体不一致 " + str(control.name))
+						_check(control.get_theme_font("font") == ui_font, id + " 字体不一致 " + str(control.name))
 			_assert_scroll_direction(view, id)
 			await _assert_regions(view, id, viewport, bounds)
 		_stop_audio(screen)
@@ -113,6 +119,24 @@ func _run() -> void:
 	if _actions.size() == 1:
 		_check(_actions[0]["action"] == "title.start", "Wrong forwarded action")
 		_check(_actions[0]["payload"].get("screen_id") == "title", "Missing screen_id")
+	routing_screen.show_screen("prep", _model("prep"))
+	_silence_buttons(routing_screen.get_view("prep"))
+	await process_frame
+	key.ctrl_pressed = false
+	var shortcuts := {KEY_X: "prep.skilltree", KEY_S: "prep.shop", KEY_D: "prep.deploy", KEY_A: "prep.launch", KEY_B: "prep.back"}
+	for code in shortcuts:
+		_actions.clear()
+		key.keycode = code
+		root.push_input(key)
+		_check(_actions.size() == 1 and _actions[0].action == shortcuts[code], "整备指令牌快捷键 " + shortcuts[code])
+	var search := routing_screen.get_view("prep").find_child("InventorySearch", true, false) as LineEdit
+	search.grab_focus()
+	search.edit()
+	_actions.clear()
+	key.unicode = "a".unicode_at(0)
+	key.keycode = KEY_A
+	root.push_input(key)
+	_check(search.text == "a" and _actions.is_empty(), "背包搜索时不触发出征 %s %s" % [search.text, _actions])
 	_stop_audio(routing_screen)
 	routing_screen.queue_free()
 	await process_frame
@@ -147,8 +171,9 @@ func _assert_footer(view: Control, id: String, bounds: Rect2) -> void:
 	_check(description != null and not description.text.is_empty() and description.size.x > 60, id + " 左侧说明")
 	var keys := []
 	for child in row.get_children():
-		if child is Button and child.visible:
-			_check(child.hotkey not in keys and child.get_node("Keycap/Key").text == child.hotkey, id + " 快捷键冲突或标注不一致")
+		if child is BaseButton and child.visible:
+			var key_path := "Art/Key" if child is SrpgCommandTag else "Keycap/Key"
+			_check(child.hotkey not in keys and child.get_node(key_path).text == child.hotkey, id + " 快捷键冲突或标注不一致")
 			keys.append(child.hotkey)
 			_check(child.global_position.x >= description.get_global_rect().end.x, id + " 按钮应在说明右侧")
 	_check(not keys.is_empty(), id + " 缺少操作按钮")
@@ -330,7 +355,9 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var inspector := _assert_inside(view, "ShopDetails", bounds, label)
 			_assert_inside(view, "ShopFunds", bounds, label)
 			if catalog != null and keeper != null and inspector != null and commands != null:
-				_check(keeper.texture == Assets.portrait("hilde", true), "Shop keeper should use prototype art")
+				_check(keeper.texture != null and keeper.texture == Assets.portrait("res://assets/characters/busts/mystery_merchant.webp", true), "商店应显示神秘商店店主")
+				var overlap := keeper.get_global_rect().end.y - inspector.global_position.y
+				_check(overlap >= 0 and overlap <= 4, "店主立绘贴紧详情框 " + label)
 				_check(commands.global_position.y >= inspector.get_global_rect().end.y, "商店操作应在详情下方")
 				_check(inspector.get_global_rect().position.y >= catalog.get_global_rect().end.y, "Shop details should sit below the shelf")
 				_assert_inside(view, "ShopBuy", commands.get_global_rect(), label)
@@ -343,9 +370,14 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_assert_inside(view, "ShopItem_item_15", _scroll_rect(catalog), label)
 		"prep":
 			var header := view.find_child("Frame", true, false) as Control
+			var backdrop := header.get_node("PrepHeaderHeading") as Label
+			_check(not header.has_node("Border") and backdrop.scene_file_path == "res://ui/layouts/gradient_heading.tscn"
+				and backdrop.get_theme_stylebox("normal") == preload("res://ui/layouts/prep_heading_silver.tres")
+				and backdrop.text.is_empty() and backdrop.get_global_rect() == header.get_global_rect(),
+				"整备页头无边框，银灰渐变铺满页头 " + label)
 			var inner := header.get_global_rect().grow(-12)
 			var banner := _assert_inside(view, "Banner04", inner, label) as TextureRect
-			_check(banner.size.x == banner.size.y and banner.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "整备徽记正方形等比居中")
+			_check(banner.size.x == banner.size.y and banner.stretch_mode == TextureRect.STRETCH_SCALE, "整备徽记铺满正方形区域")
 			var chapter := _assert_inside(view, "Chapter", inner, label)
 			var stars := _assert_inside(view, "SkillTreeButton", inner, label)
 			var shop := _assert_inside(view, "ShopButton", inner, label)
@@ -353,10 +385,24 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				and stars.get_global_rect().end.x < shop.global_position.x
 				and absf(shop.get_global_rect().end.x - inner.end.x) <= 1
 				and stars.get("hotkey") == "X" and shop.get("hotkey") == "S", "整备右上角依次显示星盘和商店 " + label)
+			var compact := root.size.x < 1200 or root.size.y < 720
+			for tag in [stars, shop]:
+				var symbol := tag.get_node("Art/Symbol") as TextureRect
+				_check(tag is SrpgCommandTag and symbol.is_visible_in_tree()
+					and symbol.scale == Vector2.ONE and tag.size.x == (108 if compact else 144)
+					and not tag.get_node("Art/Key").visible, "顶部使用图标指令牌 " + label)
 			var footer := _assert_inside(view, "ActionFooter", bounds, label)
 			for button_name in ["Back", "PrepDeployButton", "PrepLaunchButton"]:
-				_assert_inside(view, button_name, footer.get_global_rect(), label)
+				var tag := _assert_inside(view, button_name, footer.get_global_rect(), label)
+				_check(tag is SrpgCommandTag and tag.get_node("Art/Key").is_visible_in_tree()
+					and tag.size.x == (126 if compact else 144)
+					and tag.get_node("Art/Key").text == tag.get("hotkey"), "底部使用字母指令牌 " + label)
+			for tag: SrpgCommandTag in view.find_children("*", "SrpgCommandTag", true, false):
+				var caption := tag.get_node("Art/Caption") as Label
+				_check(caption.get_theme_font("font").get_string_size(caption.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+					caption.get_theme_font_size("font_size")).x <= caption.size.x, "指令牌文字完整显示 " + caption.text)
 			var roster := _assert_inside(view, "PrepRoster", bounds, label)
+			_check(not roster.has_node("Border2") and roster.has_node("Background2"), "出击名单保留底纹并移除外框 " + label)
 			var detail := _assert_inside(view, "PrepDetail", bounds, label)
 			var inspector := _assert_inside(view, "PrepInspector", bounds, label)
 			_check(detail.get_global_rect().end.x <= inspector.global_position.x, "整备中栏与右栏不重叠")
@@ -376,7 +422,8 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				_check(rim.texture.resource_path.ends_with("lily_b2.webp") and not rim.draw_center
 					and meter.get_theme_stylebox("background") is StyleBoxEmpty
 					and rim.get_global_rect() == slot.get_global_rect()
-					and meter.get_rect() == Rect2(28, 6, slot.size.x - 56, 16), "红蓝条位于 B2 镂空框内 " + bar_name)
+					and meter.get_rect() == Rect2(18, 5, slot.size.x - 36, 18)
+					and meter.get_rect().position.x < rim.patch_margin_left * rim.scale.x, "红蓝条延伸到 B2 两端花饰下方 " + bar_name)
 			var border := _assert_inside(detail, "PrepTabBorder", detail.get_global_rect(), label)
 			_check(border.size.x == detail.get_node("%Tabs").size.x and border.get_node("Accent").texture.resource_path.ends_with("lattice_a2.png"), "整备页签下方通栏平铺 A2 花纹")
 			_check(inspector.get_node("%PrepHpBar").value == 13 and inspector.get_node("%PrepHpBar").max_value == 20
@@ -406,25 +453,20 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_check(Enums.WEAPON_TYPES.all(func(kind): return seen.has(kind)), "整备显示全部武器类型")
 			_check(view.find_child("PrepPartyMp", true, false) == null, "备战页不显示小队法力池")
 			var item_detail := _assert_inside(view, "ItemDetail", detail.get_global_rect(), label)
-			_check(item_detail.get_node("Body/Heading").text.contains("3/6 次"), "物品详情显示合计次数")
-			var uses := view.find_child("RemainingUses", true, false) as ProgressBar
-			_check(uses != null and uses.value == 3 and uses.max_value == 6, "背包剩余次数进度条")
+			_check(item_detail.get_node("Body/Heading").text == "契约补给·00 · ×2", "物品详情只显示名称和持有数量")
 			var face := _assert_inside(view, "PrepRosterPreview_u0", _scroll_rect(roster), label) as TextureRect
 			_check(face != null and face.texture == Assets.portrait("elwin"), "无表情表时回退到角色头像")
 			var unit_row := roster.find_child("PrepUnit_u0", true, false) as Button
 			var job_icon := _assert_inside(roster, "PrepProfession_u0", _scroll_rect(roster), label) as TextureRect
-			var clip := _assert_inside(unit_row, "ProfessionClip", unit_row.get_global_rect(), label)
 			_check(job_icon.texture == ProfessionVisual.profession_icon(&"knight")
 				and job_icon.size.x >= 48 and job_icon.self_modulate.a < 0.6
 				and job_icon.global_position.x >= face.get_parent().get_global_rect().end.x
-				and job_icon.get_parent() == clip and clip.clip_contents
-				and clip.get_global_rect().end.y <= unit_row.get_global_rect().end.y - 6
-				and clip.get_global_rect().intersection(job_icon.get_global_rect()).size.y >= 30
-				and job_icon.get_global_rect().end.y > unit_row.get_global_rect().end.y + 5,
-				"职业徽记靠右淡化并下移，底部裁切在名册卡片内框")
+				and unit_row.get_global_rect().encloses(job_icon.get_global_rect())
+				and absf(job_icon.get_global_rect().get_center().y - unit_row.get_global_rect().get_center().y) <= 0.5,
+				"职业徽记靠右淡化，垂直居中且完整显示")
 			await _scroll_to_end(roster)
 			var last_row := _assert_inside(roster, "PrepUnit_u11", _scroll_rect(roster), label)
-			_assert_inside(last_row, "ProfessionClip", last_row.get_global_rect(), label)
+			_assert_inside(last_row, "PrepProfession_u11", last_row.get_global_rect(), label)
 			_first_scroll(roster).scroll_vertical = 0
 			_check(view.find_child("Tabs", true, false).get_child_count() == 2
 				and view.find_child("wardrobe", true, false) == null, "整备仅保留单位和背包")
@@ -432,6 +474,8 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_check(view.find_child("DeployCheck_u0", true, false) == null, "Prep roster must not offer a per-unit deploy toggle (all-out sortie): " + label)
 			var grid := view.find_child("PrepInventoryGrid", true, false) as GridContainer
 			var bag := _assert_inside(detail, "PrepInventory", detail.get_global_rect(), label)
+			for heading_name in ["RosterHeading", "EquipmentHeading"]:
+				_check_prep_heading(view, heading_name, label)
 			var items_scroll := _assert_inside(bag, "InventoryScroll", bag.get_global_rect(), label) as ScrollContainer
 			var equipment_scroll := _assert_inside(bag, "EquipmentScroll", bag.get_global_rect(), label) as ScrollContainer
 			var stage := _assert_inside(bag, "OutfitStage", bag.get_global_rect(), label)
@@ -447,10 +491,20 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_check(grid != null, "Prep inventory must render a grid: " + label)
 			if grid != null and items_scroll != null:
 				_check(grid.get_child_count() == 10, "Inventory grid must hold 10 entries: " + label)
-				_check(grid.columns >= 1 and grid.columns <= 6, "Inventory columns out of range: %d (%s)" % [grid.columns, label])
+				_check(grid.columns >= 2 and grid.columns <= 6, "Inventory columns out of range: %d (%s)" % [grid.columns, label])
 				_check(grid.get_global_rect().end.x <= items_scroll.get_global_rect().end.x + 1.0,
 					"Inventory grid must not overflow the detail scroll: " + label)
-				_assert_inside(view, "SelectEntry_item_0", items_scroll.get_global_rect(), label)
+				var tile := _assert_inside(view, "SelectEntry_item_0", items_scroll.get_global_rect(), label)
+				_check(tile.tooltip_text.get_slice("\n", 0) == "契约补给·00 · ×2", "悬停标题只显示名称和持有数量")
+				_check(tile.size.x == tile.size.y and tile.get_node("StackCount").text == "×2",
+					"背包采用方格并标明持有数量 " + label)
+				var art := _assert_inside(tile, "ItemIcon", tile.get_global_rect(), label)
+				var amount := _assert_inside(tile, "StackCount", tile.get_global_rect(), label) as Label
+				_check(art.get_global_rect().get_center().is_equal_approx(tile.get_global_rect().get_center()),
+					"物品图标在格内居中 " + label)
+				_check(amount.horizontal_alignment == HORIZONTAL_ALIGNMENT_RIGHT and amount.vertical_alignment == VERTICAL_ALIGNMENT_BOTTOM
+					and (tile.get_global_rect().end - amount.get_global_rect().end).is_equal_approx(Vector2(5, 3)),
+					"物品数量贴齐格子右下角 " + label)
 				var last_cell := grid.get_child(grid.get_child_count() - 1) as Control
 				if last_cell != null:
 					items_scroll.ensure_control_visible(last_cell)
@@ -469,11 +523,15 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			if viewport == Vector2i(1024, 640):
 				category.select(2)
 				category.item_selected.emit(2)
-				_check(grid.get_child_count() == 5 and not item_detail.get_node("Body/Heading").text.contains("3/6"), "分类筛选后清除隐藏物品详情")
+				_check(grid.get_child_count() == 5 and item_detail.get_node("Body/Heading").text == "共享背包 · 5 种物品", "分类筛选后清除隐藏物品详情")
 				search.grab_focus()
 				search.text = " 03 "
 				search.text_changed.emit(search.text)
 				_check(grid.get_child_count() == 1 and grid.has_node("SelectEntry_item_3") and search.has_focus(), "搜索名称与分类同时生效且保留输入焦点")
+				await process_frame
+				await process_frame
+				var only_item := grid.get_child(0) as Control
+				_check(only_item.size.x == only_item.size.y, "单个搜索结果保持方格")
 				search.text = "02"
 				search.text_changed.emit(search.text)
 				_check(grid.get_child_count() == 0 and bag.get_node("%InventoryEmpty").is_visible_in_tree()
@@ -490,7 +548,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				await process_frame
 				await process_frame
 				_check(grid.get_child_count() == 10 and items_scroll.scroll_vertical == 0
-					and item_detail.get_node("Body/Heading").text.contains("3/6"), "清空搜索恢复列表与所选物品详情")
+					and item_detail.get_node("Body/Heading").text == "契约补给·00 · ×2", "清空搜索恢复列表与所选物品详情")
 				var first_cell := view.find_child("SelectEntry_item_0", true, false) as Control
 				if first_cell != null:
 					_actions.clear()
@@ -528,6 +586,15 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			view._select_tab("units")
 			await process_frame
 			await process_frame
+			for heading_name in ["StatsHeading", "SkillsHeading"]:
+				_check_prep_heading(view, heading_name, label)
+				var heading := view.find_child(heading_name, true, false) as Label
+				var heading_icon := heading.find_child("HeadingIcon", true, false) as TextureRect
+				var icon_file := "icon_shield.png" if heading_name == "StatsHeading" else "icon_flame.png"
+				_check(heading_icon != null and heading_icon.texture == Assets.ui_texture(icon_file)
+					and heading_icon.global_position.x == heading.global_position.x + 8
+					and heading_icon.get_global_rect().get_center().y == heading.get_global_rect().get_center().y,
+					heading_name + " 标题图标左对齐并垂直居中 " + label)
 			var detail_scroll := _first_scroll(detail)
 			_check(not bag.visible and detail_scroll.is_visible_in_tree(), "切换单位页隐藏背包工具栏")
 			var grades := {"hp": "D", "mp": "D", "str": "A", "mag": "E", "skl": "D", "spd": "C", "luk": "B", "def": "A", "res": "S", "mov": "C"}
@@ -555,6 +622,11 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				await process_frame
 			var flame_row := _assert_inside(view, "PrepSkillRow_flame", _scroll_rect(detail), label)
 			_assert_inside(view, "PrepSkillRow_guard", _scroll_rect(detail), label)
+			var element := _assert_inside(flame_row, "SkillElement", flame_row.get_global_rect(), label) as TextureRect
+			_check(element.tooltip_text == "火属性" and (element.texture as AtlasTexture).region.position.x == 32
+				and flame_row.get_global_rect().end.x - element.get_global_rect().end.x <= 10
+				and element.global_position.y - flame_row.global_position.y <= 10
+				and guard_row.find_child("SkillElement", true, false) == null, "技能右上角显示对应属性，缺失时留空 " + label)
 			_check(flame_row.global_position.y == guard_row.global_position.y
 				and flame_row.get_global_rect().end.x < guard_row.global_position.x
 				and absf(flame_row.size.x - guard_row.size.x) <= 1, "技能卡每行两列等宽 " + label)
@@ -773,6 +845,16 @@ func _assert_card_tilt(card: SrpgRingAvatar) -> void:
 	card.reduce_motion = false
 
 
+func _check_prep_heading(view: Node, heading_name: String, label: String) -> void:
+	var heading := view.find_child(heading_name, true, false) as Label
+	_check(heading != null and heading.scene_file_path == "res://ui/layouts/gradient_heading.tscn"
+		and heading.get_theme_stylebox("normal") == preload("res://ui/layouts/prep_heading_silver.tres")
+		and heading.is_visible_in_tree() and heading.size.y == 38, heading_name + " 使用银灰渐变标题栏 " + label)
+	if heading != null:
+		for child: Control in heading.get_children():
+			_check(heading.get_global_rect().encloses(child.get_global_rect()), heading_name + " 内容在标题栏内 " + label)
+
+
 func _assert_inside(root_node: Node, node_name: String, bounds: Rect2, label: String) -> Control:
 	var control := root_node.find_child(node_name, true, false) as Control
 	_check(control != null, "Missing named region %s: %s" % [node_name, label])
@@ -845,7 +927,7 @@ func _model(id: String) -> Dictionary:
 					"type": "consumable" if index % 2 == 0 else "throwable",
 					"count": 2 if index % 2 == 0 else 1, "icon": Assets.ui_texture("icon_potion.png" if index % 3 == 0 else "icon_scroll.png")})
 			var skills: Array = [
-				{"id": "flame", "name": "烈焰斩", "type": "attack", "mp_cost": 3, "cooldown": 0, "range": [1, 2], "power": 8, "desc": _long("战技说明"), "icon": Assets.ui_texture("icon_flame.png")},
+				{"id": "flame", "name": "烈焰斩", "element": "fire", "type": "attack", "mp_cost": 3, "cooldown": 0, "range": [1, 2], "power": 8, "desc": _long("战技说明"), "icon": Assets.ui_texture("icon_flame.png")},
 				{"id": "guard", "name": "铁壁", "type": "support", "mp_cost": 6, "cooldown": 2, "range": [0, 0], "power": 0, "desc": _long("战技说明"), "icon": Assets.ui_texture("icon_crystal.png")},
 			]
 			for index: int in range(12):
@@ -983,12 +1065,12 @@ func _assert_phone_actions() -> void:
 				_assert_inside(view, "Status", screen.get_global_rect(), label)
 			var previous := Rect2()
 			for button in row.get_children():
-				if not button is Button or not button.visible:
+				if not button is BaseButton or not button.visible:
 					continue
 				var rect: Rect2 = button.get_global_rect()
 				_check(screen.get_global_rect().grow(1).encloses(rect) and not previous.intersects(rect), "按钮越界或重叠 %s %s %s" % [label, rect, screen.size])
 				previous = rect
-				if id != "battle":
+				if id != "battle" and button is Button:
 					_check(button.get_node("Keycap").visible != phone, "键帽 " + label)
 				if phone:
 					_check(rect.size.y >= (48 if id == "dialogue" else 80), "触控高度 " + label)
@@ -1000,7 +1082,29 @@ func _assert_phone_actions() -> void:
 	_silence_buttons(shop)
 	await process_frame
 	await process_frame
+	var greeting := shop.find_child("ShopGreeting", true, false) as AudioStreamPlayer
+	shop.hide()
+	_check(not greeting.playing, "离店停止欢迎语")
+	shop.show()
+	_check(greeting.playing and greeting.stream.get_length() > 0, "重新进店播放欢迎语")
+	greeting.stop()
+	var player := shop.find_child("ShopTradeVoice", true, false) as AudioStreamPlayer
+	for selling: bool in [false, true]:
+		var voices: Array = shop.SELL_VOICES if selling else shop.PURCHASE_VOICES
+		_check(voices.size() == 4, "购买和卖出各有四句店主语音")
+		for voice: AudioStream in voices:
+			_check(voice.get_length() > 0 and voices.count(voice) == 1, "交易语音有效且不重复")
+		for i in 8:
+			var previous := player.stream
+			shop.play_trade(100 + i if selling else 100 - i, selling)
+			_check(not player.playing and player.stream in voices and player.stream != previous,
+				"连续交易不重复播放上一句")
+	shop.hide()
+	_check(shop.find_child("TradeVoiceDelay", true, false).is_stopped(), "离店取消待播语音")
+	shop.show()
+	greeting.stop()
 	shop.restore_trade_selection("item_2")
+	_check(not greeting.playing, "切换商品不重播欢迎语")
 	var selected := shop.find_child("ShopItem_item_2", true, false) as Button
 	for pixels in [Vector2i(390, 844), Vector2i(844, 390), Vector2i(1920, 1080)]:
 		root.size = pixels

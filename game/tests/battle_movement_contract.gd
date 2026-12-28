@@ -432,8 +432,18 @@ func _run_b2() -> void:
 	var target_name := "AttackTarget_%s" % enemy.id
 	var first_target := menu.find_child(target_name, true, false) as Button
 	_expect(root.gui_get_focus_owner() == first_target, "目标列表默认选中第一名角色")
-	var idle := first_target.find_child("IdleSprite", true, false) as AnimatedSprite2D
-	_expect(idle != null and idle.is_playing(), "目标行应播放角色待机动画")
+	var idle := first_target.find_child("IdleSprite", true, false) as TextureRect
+	_expect(idle != null and idle.texture == enemy_sprite.portrait.texture and idle.flip_h == enemy_sprite.portrait.flip_h,
+		"目标行应显示战场敌人的实际纹理和朝向")
+	if idle != null:
+		var original := enemy_sprite.portrait.texture
+		enemy_sprite.portrait.texture = ImageTexture.create_from_image(Image.create_empty(64, 64, false, Image.FORMAT_RGBA8))
+		enemy_sprite.portrait.flip_h = not enemy_sprite.portrait.flip_h
+		idle._process(0.0)
+		_expect(idle.texture == enemy_sprite.portrait.texture and idle.flip_h == enemy_sprite.portrait.flip_h,
+			"目标行应跟随战场小人换帧和转身")
+		enemy_sprite.portrait.texture = original
+		enemy_sprite.portrait.flip_h = not enemy_sprite.portrait.flip_h
 	var armed: Dictionary = ui.get_srpg_forecast()
 	_expect(armed.kind == "skill" and armed.attacker.weapon == "钢剑" and armed.defender.damage > -SkillSystem.preview(player, enemy, &"smite").hp_delta, "钢剑应增强重击预测")
 	_expect(not player.has("equipment") and player.mp == 10 and not player.hasActed, "试装不能修改单位")

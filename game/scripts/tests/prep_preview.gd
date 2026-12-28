@@ -15,6 +15,7 @@ class PreviewStore extends CampaignProfileStore:
 		pass
 
 
+var preview_layout := CmdArgs.get_string("preview-layout", "")
 var _preview := Session.new()
 var _owns_context := false
 
@@ -29,7 +30,7 @@ func _ready() -> void:
 	if CampaignConfig.has_context():
 		open_error("无法预览整备", "请在独立窗口中运行整备预览。")
 		return
-	var result := Fixture.setup("prep-preview")
+	var result := Fixture.setup_path(Fixture.FIXTURE_PATH, "prep-preview", {"source_loader": _preview_chapter})
 	if not result.ok:
 		open_error("无法加载示例战役", result.error)
 		return
@@ -45,9 +46,34 @@ func _ready() -> void:
 	_preview.changed.connect(_on_session_changed)
 	_srpg.screen_changed.connect(func(id: String):
 		if id == "prep":
-			_srpg.get_view(id).find_child("Back", true, false).text = "退出预览"
+			_srpg.get_view(id).find_child("Back", true, false).caption = "退出预览"
 	)
-	_enter_chapter(_preview, CampaignConfig.first_level_id())
+	await _enter_chapter(_preview, CampaignConfig.first_level_id())
+	if srpg_screen_id() != "prep":
+		return
+	match preview_layout:
+		"res://ui/layouts/prep_deployment.tscn":
+			_on_srpg_action("prep.deploy", {})
+		"res://ui/layouts/prep_inventory.tscn", "res://ui/layouts/prep_equipment.tscn":
+			_on_srpg_action("prep.tab", {"tab": "inventory"})
+			if preview_layout.ends_with("/prep_equipment.tscn"):
+				_on_srpg_action("prep.open_wardrobe", {})
+		"res://ui/layouts/shop.tscn":
+			_on_srpg_action("prep.shop", {})
+		"res://ui/layouts/skilltree.tscn":
+			_on_srpg_action("prep.skilltree", {"unit_id": _srpg_state.selected_unit_id})
+		"res://ui/layouts/settings.tscn":
+			_on_srpg_action("prep.settings", {})
+
+
+func _preview_chapter(source: String) -> Dictionary:
+	var result := BattlefieldLoader.load_battlefield(source)
+	# 建档时保留完整队伍，之后只固定队长，留两个替补供预览换人。
+	if result.ok and not _preview.get_profile().is_empty():
+		var chapter: Dictionary = result.chapter
+		chapter.deploymentLimit = 5
+		chapter.playerUnits = chapter.playerUnits.slice(0, 1)
+	return result
 
 
 func _launch(_sess: Node) -> void:

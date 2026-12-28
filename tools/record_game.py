@@ -110,7 +110,7 @@ def record(args, driver, params):
         work = Path(folder)
         options = [
             "--path", str(args.game_root.resolve()), "--fixed-fps", fps,
-            "--disable-vsync", "--resolution", args.resolution,
+            "--disable-vsync", "--windowed", "--resolution", args.resolution,
             *(["--write-movie", str(work / "capture.avi")] if args.audio else ["--audio-driver", "Dummy"]),
             "--script", driver, "--", folder, fps, "--record-size=" + args.resolution, *params,
         ]

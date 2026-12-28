@@ -5,8 +5,20 @@ const Ui = preload("res://ui/srpg/srpg_ui.gd")
 const Palette = preload("res://scripts/ui/ui_theme.gd")
 const INK := Color("1a1a24")
 const QUALITY_COLORS := {0: Color("c8bfa9"), 1: Color("68bfdf"), 2: Color("ce98fa")}
+const PURCHASE_VOICES: Array[AudioStream] = [
+	preload("res://assets/audio/voice/shop_purchase.ogg"),
+	preload("res://assets/audio/voice/shop_purchase_2.ogg"),
+	preload("res://assets/audio/voice/shop_purchase_3.ogg"),
+	preload("res://assets/audio/voice/shop_purchase_4.ogg"),
+]
+const SELL_VOICES: Array[AudioStream] = [
+	preload("res://assets/audio/voice/shop_sell_1.ogg"),
+	preload("res://assets/audio/voice/shop_sell_2.ogg"),
+	preload("res://assets/audio/voice/shop_sell_3.ogg"),
+	preload("res://assets/audio/voice/shop_sell_4.ogg"),
+]
 const CATEGORIES := {
-	"items": ["道具", "ITEMS", "哦，你好呀。", "进来看看吧，旅人。药剂刚补过货。"],
+	"items": ["道具", "ITEMS", "药剂刚补过货。", "进来看看吧，旅人。药剂刚补过货。"],
 	"weapons": ["武器", "WEAPONS", "哦，想找件趁手的兵器？", "想找件趁手的兵器？试试右边那几件。"],
 	"repairs": ["维修", "REPAIR", "哪件武器需要维修？", "按缺损耐久收费，编号对应单位背包格。"],
 	"forge": ["强化", "FORGE", "想强化哪一件？", "最高 +3。损坏武器请先维修。"],
@@ -22,13 +34,17 @@ var _catalog: PixelVBox
 var _scroll: PixelScroll
 var _board_title: Label
 var _funds: Label
+var _funds_tween: Tween
+var _funds_target := -1
+var _greeting: AudioStreamPlayer
+var _trade_voice: AudioStreamPlayer
+var _voice_delay: Timer
 var _bubble: Label
 var _footer: Label
 var _detail: HBoxContainer
 var _buy: Button
 var _sell: Button
 var _back: Button
-var _notice_timer: Timer
 var _astrolabe: SrpgMagicCircle
 
 
@@ -37,6 +53,22 @@ func _init() -> void:
 	screen_id = "shop"
 	var layout := preload("res://ui/layouts/shop.tscn").instantiate()
 	add_child(layout)
+	var keeper := layout.get_node("%ShopKeeper") as TextureRect
+	keeper.texture = SrpgAssets.portrait("res://assets/characters/busts/mystery_merchant.webp", true)
+	_greeting = layout.get_node("%ShopGreeting") as AudioStreamPlayer
+	_trade_voice = layout.get_node("%ShopTradeVoice")
+	_voice_delay = layout.get_node("%TradeVoiceDelay")
+	_voice_delay.timeout.connect(_trade_voice.play)
+	visibility_changed.connect(func() -> void:
+		if is_visible_in_tree():
+			_update_greeting("欢迎光临")
+			_greeting.play()
+		else:
+			_greeting.stop()
+			_voice_delay.stop()
+			_trade_voice.stop()
+			_finish_funds()
+	)
 	_touch_size(layout.get_node("%Footer"), 0, 0, ComponentThemeScript.FONT_DIALOGUE)
 	_astrolabe = layout.get_node("%Astrolabe")
 	_funds = layout.get_node("%ShopFunds")
@@ -49,11 +81,9 @@ func _init() -> void:
 	_catalog = layout.get_node("%Catalog")
 	_detail = layout.get_node("%Detail")
 	_footer = layout.get_node("%Footer")
-	_notice_timer = layout.get_node("%NoticeTimer")
 	var bubble := _bubble.get_parent() as PanelContainer
 	var tail := layout.get_node("%BubbleTail") as Polygon2D
 	bubble.resized.connect(func() -> void: tail.position = Vector2(38, bubble.size.y - 1))
-	_notice_timer.timeout.connect(_update_greeting)
 	_buy.pressed.connect(_request.bind("shop.buy"))
 	_sell.pressed.connect(_request.bind("shop.sell"))
 	_back.pressed.connect(_request.bind("shop.back"))
@@ -83,7 +113,8 @@ func _layout_body() -> void:
 func _rebuild() -> void:
 	var focused := get_viewport().gui_get_focus_owner() if is_inside_tree() else null
 	var focused_id := str(focused.get_meta("shop_item_id", "")) if focused != null else ""
-	_funds.text = "%s G" % str(model.get("gold", "—"))
+	if _funds_target != int(model.get("gold", -1)) or reduce_motion:
+		_finish_funds()
 	_back.tooltip_text = str(model.get("back_text", "返回"))
 	_astrolabe.reduce_motion = reduce_motion
 	_stock.clear()
@@ -92,6 +123,37 @@ func _rebuild() -> void:
 	_rebuild_rows()
 	if _rows.has(focused_id):
 		_rows[focused_id].grab_focus()
+
+
+func _finish_funds() -> void:
+	if _funds_tween:
+		_funds_tween.kill()
+	_funds_target = int(model.get("gold", -1))
+	_funds.text = "%s G" % str(model.get("gold", "—"))
+
+
+func play_trade(balance: int, selling: bool) -> void:
+	_greeting.stop()
+	var choices := (SELL_VOICES if selling else PURCHASE_VOICES).duplicate()
+	choices.erase(_trade_voice.stream)
+	_trade_voice.stream = choices.pick_random()
+	# 先听金币声，余额动画结束时店主再开口。
+	_voice_delay.start()
+	if _funds_tween:
+		_funds_tween.kill()
+	var start := _funds.text.to_int()
+	# 上一笔动画尚未结束时，反向交易从上一笔实际余额开始。
+	if (selling and start >= balance) or (not selling and start <= balance):
+		start = _funds_target
+		_funds.text = "%d G" % start
+	_funds_target = balance
+	if reduce_motion:
+		_funds.text = "%d G" % balance
+		return
+	_funds_tween = create_tween()
+	_funds_tween.tween_method(func(value: float) -> void:
+		_funds.text = "%d G" % roundi(value)
+	, float(start), float(balance), 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _rebuild_rows() -> void:
@@ -119,8 +181,6 @@ func _rebuild_rows() -> void:
 	_tabs[_active_category].set_pressed_no_signal(true)
 	var category: Array = CATEGORIES[_active_category]
 	_footer.text = "%s暂未到货。" % category[0] if _rows.is_empty() and _active_category not in ["repairs", "forge"] else str(category[3])
-	if _notice_timer.is_stopped():
-		_update_greeting()
 	_update_selection()
 	_scroll.set_deferred("scroll_vertical", saved_scroll)
 
@@ -135,7 +195,6 @@ func _make_row(entry: Dictionary) -> Button:
 	_touch_size(button, 86)
 	button.pressed.connect(_select.bind(id))
 	button.focus_entered.connect(_select.bind(id))
-	button.mouse_entered.connect(_select.bind(id))
 	button.gui_input.connect(_on_navigation.bind(button, true))
 	var margin := PixelMargin.new()
 	margin.set_margin_all(8)
@@ -238,7 +297,8 @@ func _update_selection() -> void:
 	title.tooltip_text = title.text
 	if entry.is_empty():
 		return
-	_rows[_selected_id].set_pressed_no_signal(true)
+	for id: String in _rows:
+		_rows[id].set_pressed_no_signal(id == _selected_id)
 	frame.self_modulate = _frame_color(entry)
 	_set_icon(frame.get_node("ShopItemIcon"), entry)
 	description.text = str(entry.get("description", ""))
@@ -284,7 +344,7 @@ func _change_category(category: String, focus_rows: bool) -> void:
 	_active_category = category
 	_selected_id = ""
 	_scroll.scroll_vertical = 0
-	_notice_timer.stop()
+	_update_greeting(str(CATEGORIES[category][2]))
 	_rebuild_rows()
 	if focus_rows:
 		focus_first()
@@ -313,15 +373,13 @@ func _request(action: String) -> void:
 	emit_action(action, {"item_id": _selected_id})
 
 
-func _update_greeting() -> void:
-	_bubble.text = str(CATEGORIES[_active_category][2])
-	_bubble.add_theme_color_override("font_color", INK)
+func _update_greeting(message: String, success := true) -> void:
+	_bubble.text = message
+	_bubble.add_theme_color_override("font_color", INK if success else Color("872f36"))
 
 
 func show_feedback(message: String, success: bool) -> void:
-	_bubble.text = message
-	_bubble.add_theme_color_override("font_color", INK if success else Color("872f36"))
-	_notice_timer.start()
+	_update_greeting(message, success)
 	if _buy.disabled and _rows.has(_selected_id):
 		_rows[_selected_id].grab_focus()
 

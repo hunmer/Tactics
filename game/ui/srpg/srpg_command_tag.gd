@@ -3,6 +3,7 @@
 class_name SrpgCommandTag
 extends TextureButton
 
+const Footer := preload("res://ui/srpg/footer_button.gd")
 const DIR := "res://assets/ui/command_tags/"
 const PLATES := [preload(DIR + "key_plate.png"), preload(DIR + "menu_plate.png")]
 const INSETS := [preload(DIR + "key_inset.png"), preload(DIR + "menu_inset.png")]
@@ -17,6 +18,8 @@ const MENU_ICONS := [
 	[preload(DIR + "map_icon.png"), Vector2(158, 20)],
 ]
 
+## 留空使用画廊预设，不接管快捷键。
+@export var hotkey := ""
 @export_enum("A 确认", "B 返回", "Y 切换", "X 菜单", "技能", "装备", "物品", "地图") var preset := 0:
 	set(value):
 		preset = clampi(value, 0, CAPTIONS.size() - 1)
@@ -52,8 +55,24 @@ const MENU_ICONS := [
 
 func _ready() -> void:
 	resized.connect(_fit)
+	if not hotkey.is_empty() and not Engine.is_editor_hint():
+		Footer.Bindings.watch(self, _refresh)
+	else:
+		set_process_input(false)
+		set_process_unhandled_input(false)
 	_refresh()
 	_tint()
+
+
+# A、S、D 也绑定了焦点导航，键盘快捷键需在 GUI 导航前处理。
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		Footer.handle_shortcut(self, hotkey, event)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton:
+		Footer.handle_shortcut(self, hotkey, event)
 
 
 func _refresh() -> void:
@@ -65,7 +84,7 @@ func _refresh() -> void:
 	$Art/Plate.texture = PLATES[style]
 	$Art.size = PLATES[style].get_size()
 	$Art/Key.visible = is_key and custom_icon == null
-	$Art/Key.text = KEYS[preset] if is_key else ""
+	$Art/Key.text = (KEYS[preset] if hotkey.is_empty() else Footer.key_label(hotkey)) if is_key else ""
 	$Art/Symbol.visible = not $Art/Key.visible
 	if is_key:
 		$Art/Symbol.texture = custom_icon

@@ -10,7 +10,7 @@
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="6_hb6p4"]
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="7_pjake"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_trophy.png" id="8_8vel2"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/portraits/hilde_bust.png" id="9_hpjg3"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice/irasai.ogg" id="greeting"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="11_546pn"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_mail.png" id="14_7hnbg"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_02.png" id="15_ntumi"]
@@ -286,14 +286,20 @@ layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="ShopKeeper" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer3/VBoxContainer2/Control"]
+[node name="KeeperFrame" type="AspectRatioContainer" parent="MarginContainer/VBoxContainer/HBoxContainer3/VBoxContainer2/Control"]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -8.0
-offset_bottom = 24.0
+offset_bottom = 14.0
 mouse_filter = 2
-texture = ExtResource("9_hpjg3")
+ratio = 0.8050314
+alignment_vertical = 2
+
+[node name="ShopKeeper" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer3/VBoxContainer2/Control/KeeperFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 flip_h = true
@@ -611,10 +617,6 @@ theme_type_variation = &"SrpgCaption"
 text = "余额  —"
 horizontal_alignment = 2
 
-[node name="NoticeTimer" type="Timer" parent="."]
-unique_name_in_owner = true
-wait_time = 1.8
-one_shot = true
 [node name="ShopCommands" type="BoxContainer" parent="MarginContainer/VBoxContainer" groups=["action_footer"]]
 script = ExtResource("actions_layout")
 layout_mode = 2
@@ -646,3 +648,17 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "返回"
 hotkey = "B"
+
+[node name="ShopGreeting" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("greeting")
+bus = &"Effects"
+
+[node name="ShopTradeVoice" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"Effects"
+
+[node name="TradeVoiceDelay" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.45
+one_shot = true

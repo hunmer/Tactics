@@ -60,7 +60,22 @@ func build(
 	add_child(layout)
 	if srpg_style:
 		theme = ComponentThemeScript.create()
-		layout.get_node("%Trim").visible = bool(presentation.get("ornate", false))
+		var letter := bool(presentation.get("letter_frame", false))
+		var trim := layout.get_node("%Trim") as Control
+		trim.visible = letter or bool(presentation.get("ornate", false))
+		if letter:
+			var heading := layout.get_node("%TradeHeading") as Label
+			heading.text = "◆   " + title
+			heading.show()
+			layout.get_node("%ModalTitle").get_parent().hide()
+			layout.get_node("%Divider02").hide()
+			trim.get_node("OrnateBorder").hide()
+			var frame := layout.get_node("%LetterFrame") as SrpgFrame
+			frame.show()
+			var decor := frame.set_paper_decor(true)
+			decor.floral_opacity = 0.24
+			decor.gold_corner = 20
+			decor.shadow_opacity = 0.35
 		layout.get_node("%ModalTitle").text = title
 		var icon := layout.get_node("%ModalIcon") as TextureRect
 		icon.texture = SrpgAssets.ui_texture(str(presentation.get("icon", "")))

@@ -16,7 +16,7 @@ import { createGodotDebugSdk, outcomes, type DebugList, type DebugOptions, type 
 
 type Kind = DebugTarget["kind"]
 const actions: Record<Kind, [title: string, description: string, empty: string]> = {
-  godotScene: ["快捷打开场景", "在编辑器中打开，或直接运行原场景，不载入档案草稿", "未找到场景，请检查 STUDIO_GAME_ROOT 和 scenes 目录"],
+  godotScene: ["快捷打开场景", "在编辑器中打开原场景，或运行测试。UI 布局预览使用示例数据。", "未找到场景，请检查 STUDIO_GAME_ROOT 和工程目录"],
   battle: ["战场试玩", "检查部署、回合与胜负条件", "请先配置双方阵容"],
   autoBattle: ["AI 对战", "固定种子，自动对比同地图上次走位", "请先配置双方阵容"],
   portals: ["出入口检查", "批量检查落点、阻挡与返回路线", "暂无地图"],
@@ -113,14 +113,16 @@ interface GroupsProps {
   onRun: (target: DebugTarget, options: DebugOptions) => void
 }
 
-function SceneGrid({ targets, running, onRun, latest, onReport }: Pick<GroupsProps, "targets" | "running" | "onRun" | "latest" | "onReport">) {
+function SceneGrid({ targets, running, onRun, latest, onReport, nested = false }: Pick<GroupsProps, "targets" | "running" | "onRun" | "latest" | "onReport"> & { nested?: boolean }) {
   const [title, description, empty] = actions.godotScene
   return (
     <div className="py-3">
-      <h3 className="text-sm font-semibold">{title}
-        <span className="ml-2 text-xs font-normal text-muted-foreground tabular-nums">{targets.length}</span>
-      </h3>
-      <p className="mt-1 text-xs leading-5 text-muted-foreground">{targets.length ? description : empty}</p>
+      {!nested && <>
+        <h3 className="text-sm font-semibold">{title}
+          <span className="ml-2 text-xs font-normal text-muted-foreground tabular-nums">{targets.length}</span>
+        </h3>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">{targets.length ? description : empty}</p>
+      </>}
       {targets.length > 0 && (
         <ul className="mt-3 grid grid-cols-1 gap-3 @min-[480px]:grid-cols-2 @min-[730px]:grid-cols-3 @min-[980px]:grid-cols-4">
           {targets.map(target => (
@@ -172,7 +174,16 @@ export function DemoGroups({ targets, projectId, group, query, running, latest, 
       const choices = targets.filter(item => item.kind === kind && (showAll || matches(item.label) || matches(item.description ?? "")))
       if (!showAll && !choices.length) return null
       if (kind === "godotScene") {
-        return <SceneGrid key={kind} targets={choices} running={running} onRun={onRun} latest={latest} onReport={onReport} />
+        const layouts = choices.filter(item => item.kind === "godotScene" && item.scene.startsWith("res://ui/"))
+        const playable = choices.filter(item => item.kind === "godotScene" && !item.scene.startsWith("res://ui/"))
+        const props = { running, onRun, latest, onReport }
+        return <div key={kind}>
+          {(playable.length > 0 || !layouts.length) && <SceneGrid targets={playable} {...props} />}
+          {layouts.length > 0 && <details key={keyword} open={!!keyword} className="py-2">
+            <summary className="cursor-pointer text-sm font-semibold">UI 布局预览（{layouts.length}）</summary>
+            <SceneGrid targets={layouts} nested {...props} />
+          </details>}
+        </div>
       }
       const target = choices.find(item => item.key === (kind === "autoBattle" ? aiKey : selected[kind])) ?? choices[0]
       if (target && movieKinds.has(kind)) showMovieSettings = true

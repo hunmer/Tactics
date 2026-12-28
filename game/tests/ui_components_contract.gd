@@ -21,7 +21,7 @@
 ##   真实摆位、演示页无说明文本、1024x640 / 1280x720 / 1280x800 / 1920x1080
 ##   铺满与有效布局、焦点回归（720 为发布清单附加档，DESIGN.md 正典三档
 ##   仍为 640/800/1080）。
-## - battle_tutorial.gd：ch01/ch02 教学文案、PixelPanel/PixelButton 组件结构、翻页/回退/
+## - battle_tutorial.gd：ch01/ch02 教学文案、SrpgFrame/PixelButton 组件结构、翻页/回退/
 ##   跳过/完成/Esc/未知章节单次 finished 与释放、再开、三档分辨率不溢出与无残留。
 ##
 ## 只做组件级断言，不启动游戏主场景、不依赖世界/战斗状态。
@@ -1487,7 +1487,7 @@ func _test_battle_tutorial() -> void:
 	await process_frame
 
 	var root_ctrl: Control = card.find_child("TutorialRoot", true, false) as Control
-	var panel: PanelContainer = card.find_child("TutorialPanel", true, false) as PanelContainer
+	var panel: SrpgFrame = card.find_child("TutorialPanel", true, false) as SrpgFrame
 	var page_label: Label = card.find_child("TutorialPageLabel", true, false) as Label
 	var page_title: Label = card.find_child("TutorialPageTitle", true, false) as Label
 	var body_label: Label = card.find_child("TutorialBody", true, false) as Label
@@ -1500,13 +1500,18 @@ func _test_battle_tutorial() -> void:
 		root_ctrl != null and panel != null and page_label != null and page_title != null
 		and body_label != null and hint_label != null and prev_btn != null and next_btn != null
 		and finish_btn != null and skip_btn != null,
-		"教学卡包含根遮罩、PixelPanel、标题/正文/页数/提示与四个操作按钮"
+		"教学卡包含根遮罩、SrpgFrame、标题/正文/页数/提示与四个操作按钮"
 	)
 	if panel == null or root_ctrl == null or prev_btn == null or next_btn == null or finish_btn == null or skip_btn == null:
 		card.queue_free()
 		return
 	_expect(root_ctrl.mouse_filter == Control.MOUSE_FILTER_STOP, "根容器阻止点击穿透")
-	_expect(panel is PixelPanel and panel.call("get_content_slot") != null, "面板为 PixelPanel 并使用 get_content_slot()")
+	var decor := panel.get_node("PaperDecor") as SrpgPaperDecor
+	_expect(decor.visible and not panel.get_node("Border").visible
+		and decor.floral_opacity == 0.0 and decor.gold_corner == 40.0 and decor.shadow_opacity == 0.0
+		and panel.get_node("Background").theme_type_variation == &"SrpgPanelBg", "教学卡使用磨损银边预设")
+	_expect(panel.get_content_slot().get_node("TutorialHeading").text == "第一章 · 基础行动指引"
+		and panel.get_content_slot().is_ancestor_of(body_label), "教学标题和正文位于画框内容槽")
 	_expect(card.call("get_page_index") == 0 and card.call("get_page_count") == 5, "ch01 初始第 1 页共 5 页")
 	_expect(page_label.text == "第 1/5 页" and prev_btn.disabled and not next_btn.disabled, "首页页码与上页禁用状态正确")
 	_expect(
@@ -1642,7 +1647,14 @@ func _test_battle_tutorial() -> void:
 			await process_frame
 			var card_root: Control = layout_card.find_child("TutorialRoot", true, false) as Control
 			var card_margin: Control = layout_card.find_child("TutorialMargin", true, false) as Control
-			var card_panel: PanelContainer = layout_card.find_child("TutorialPanel", true, false) as PanelContainer
+			var card_panel: SrpgFrame = layout_card.find_child("TutorialPanel", true, false) as SrpgFrame
+			var heading := card_panel.get_content_slot().get_node("TutorialHeading") as Label
+			var title_width := heading.get_theme_font("font").get_string_size(
+				heading.text, HORIZONTAL_ALIGNMENT_LEFT, -1, heading.get_theme_font_size("font_size")).x
+			_expect(heading.scene_file_path == "res://ui/layouts/gradient_heading.tscn"
+				and heading.size == Vector2(288, 38)
+				and title_width + heading.get_theme_stylebox("normal").get_minimum_size().x <= heading.size.x,
+				"%s 在 %dx%d 渐变标题栏完整显示章节标题" % [chapter_id, target.x, target.y])
 			var card_next: Button = layout_card.find_child("TutorialNextButton", true, false) as Button
 			var card_prev: Button = layout_card.find_child("TutorialPrevButton", true, false) as Button
 			var card_finish: Button = layout_card.find_child("TutorialFinishButton", true, false) as Button
@@ -1685,7 +1697,7 @@ func _test_battle_tutorial() -> void:
 					if not btn_ctrl.visible:
 						continue
 					var b_rect: Rect2 = btn_ctrl.get_global_rect()
-					if b_rect.size.x <= 0.0 or b_rect.size.y <= 0.0 \
+					if not panel_rect.encloses(b_rect) or b_rect.size.x <= 0.0 or b_rect.size.y <= 0.0 \
 							or b_rect.position.x < -1.0 or b_rect.end.x > viewport_rect.end.x + 1.0 \
 							or b_rect.position.y < -1.0 or b_rect.end.y > viewport_rect.end.y + 1.0:
 						buttons_fit = false

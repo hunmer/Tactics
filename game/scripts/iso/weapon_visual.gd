@@ -174,7 +174,7 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 		flip_h = CharacterSheet.needs_flip(dx, track_facing)
 		if not equipment.cue.is_empty():
 			_sync_cue(frame, mount, ride_track, CharacterSheet.needs_flip(dx, CharacterSheet.FX_FACING))
-	elif idle in ["idle_sw", "idle_back"] or (idle == "ride" and direction > 4):
+	elif idle in ["idle_sw", "idle_back"] or (idle in ["ride", "gallop"] and direction > 4):
 		flip_h = not actor.flip_h
 	var region := (actor.texture as AtlasTexture).region if actor.texture is AtlasTexture else Rect2()
 	var use_far_hand := face_left and float(equipment.track.bakedFrames[0].x) < 32.0
@@ -201,9 +201,9 @@ func sync(actor: Sprite3D, pose: StringName, frame: int, mount := "", idle := ""
 			data.shaft_scale = 0.6 if action.ends_with("_lance") else 1.0
 		elif mounted:
 			grip = _mounted_grip(frame, mount)
-		elif idle == "ride":
+		elif idle in ["ride", "gallop"]:
 			var column := int(region.position.x / 128)
-			grip = _rider_idle_grip(mount, direction, column)
+			grip = _rider_grip(mount, direction, column, idle == "gallop", pose == &"run")
 			if pose == &"run" and not mount.begins_with("horse"):
 				# 飞行帧的骑手比地面待机高 6～10 个武器像素。
 				grip.y -= [6, 6, 7, 8, 9, 9, 10, 10, 10, 10, 8, 7][column]
@@ -237,13 +237,29 @@ const IDLE_SWAY := [0, -1, -1, 0, 1, 0]
 
 
 # 坐骑图集八向、每向十二帧。左侧三向已镜像到右侧坐标。
-static func _rider_idle_grip(mount: String, direction: int, frame: int) -> Vector2:
+const HORSE_WALK_Y := [
+	[0,1,1,0,1,0,1,1,1,1,1,1], [0,0,0,-1,-1,-1,-1,0,0,-1,-1,-1],
+	[0,-1,-1,-1,-2,-2,-1,0,0,-1,-2,-2], [0,0,1,0,-1,-1,0,1,1,0,-1,-1],
+	[0,0,0,0,-1,0,1,0,0,0,-1,0],
+]
+const HORSE_GALLOP_Y := [
+	[0,0,0,1,1,1,3,3,1,-1,-2,-2], [0,0,1,2,2,2,4,4,3,1,0,-1],
+	[0,1,1,2,2,4,4,4,4,1,0,0], [0,0,0,1,0,1,2,3,1,0,0,0],
+	[0,1,1,2,3,5,6,7,6,3,0,-1],
+]
+
+
+static func _rider_grip(mount: String, direction: int, frame: int, gallop: bool, moving: bool) -> Vector2:
 	var side := mini(direction, 8 - direction)
 	if mount == "pegasus":
 		var seat: Vector2 = [Vector2(23, 30), Vector2(34, 30), Vector2(37, 30), Vector2(38, 28), Vector2(24, 29)][side]
 		return seat + Vector2(0, preload("res://scripts/characters/riding_frames.gd").PEGASUS_BOB[frame])
 	if mount.begins_with("horse"):
-		return [Vector2(25, 32), Vector2(34, 31), Vector2(38, 32), Vector2(38, 29), Vector2(25, 30)][side]
+		if gallop:
+			var hand: Vector2 = [Vector2(26, 29), Vector2(39, 28), Vector2(39, 30), Vector2(40, 28), Vector2(25, 26)][side]
+			return hand + Vector2(0, HORSE_GALLOP_Y[side][frame])
+		var seat: Vector2 = [Vector2(25, 32), Vector2(34, 31), Vector2(38, 32), Vector2(38, 29), Vector2(25, 30)][side]
+		return seat + Vector2(0, HORSE_WALK_Y[side][frame] if moving else 0)
 	var grip: Vector2 = [Vector2(25, 36), Vector2(34, 31), Vector2(39, 33), Vector2(39, 30), Vector2(25, 31)][side]
 	if side == 1 and frame == 5:
 		grip.y -= 1
@@ -264,7 +280,18 @@ static func idle_grip(look: String, back: bool, far: bool, frame: int) -> Vector
 
 
 # 帝国重骑的人马共用 64px 原帧。按未镜像的手位和枪尖角度定位，背面由披风遮挡。
+# 移动帧以头盔顶端为纵向基准，跟随骑手起伏。
 const CAVALRY_LANCE := {
+	"cavalry_run_left": Vector3(26, 20, -48),
+	"cavalry_run_se": Vector3(37, 19, 48),
+	"cavalry_run_ne": Vector3(41, 17, 34),
+	"cavalry_run_down": Vector3(25, 20, -20),
+	"cavalry_run_up": Vector3(41, 20, 20),
+	"cavalry_walk_left": Vector3(29, 21, -48),
+	"cavalry_walk_se": Vector3(34, 18, 48),
+	"cavalry_walk_ne": Vector3(39, 18, 34),
+	"cavalry_walk_down": Vector3(25, 22, -20),
+	"cavalry_walk_up": Vector3(41, 21, 20),
 	"cavalry_idle_left": Vector3(29, 37, -48),
 	"cavalry_idle_se": Vector3(35, 38, 48),
 	"cavalry_idle_ne": Vector3(39, 34, 34),
@@ -287,8 +314,10 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 	var factor := float(tf.scale)
 	if CAVALRY_LANCE.has(idle):
 		var hand: Vector3 = CAVALRY_LANCE[idle]
+		if not idle.begins_with("cavalry_idle_"):
+			hand.y += body.get_used_rect().position.y
 		var placement := Transform2D(deg_to_rad(hand.z), Vector2.ONE * factor, 0, Vector2(hand.x, hand.y))
-		return _draw_weapon(layer, data, body, placement, idle == "cavalry_idle_up", {}, true)
+		return _draw_weapon(layer, data, body, placement, idle.ends_with("_up"), {}, true)
 	var angle := float(tf.rot)
 	var behind: bool = tf.zOrder == "behind"
 	var tracked := not idle.is_empty()
@@ -296,7 +325,7 @@ static func render_layer(data: Dictionary, body: Image, frame: int, attacking: b
 		var far := use_far_hand or pos.x >= 32
 		var sway: int = IDLE_SWAY[frame % IDLE_SWAY.size()]
 		match idle:
-			"ride":
+			"ride", "gallop":
 				pos = grip
 				factor *= 0.70
 			"idle_front", "idle_back":

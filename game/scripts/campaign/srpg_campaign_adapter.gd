@@ -670,6 +670,7 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 			"name": String(sk.get(&"name", "")),
 			"desc": String(sk.get(&"desc", "")),
 			"type": String(sk.get(&"type", "")),
+			"element": String(sk.get(&"element", "")),
 			"mp_cost": int(sk.get(&"mpCost", 0)),
 			"cooldown": int(sk.get(&"cooldown", 0)),
 			"cooldown_left": int((unit.get("skillCooldowns", {}) as Dictionary).get(sid, 0)) if unit.get("skillCooldowns", {}) is Dictionary else 0,
@@ -754,6 +755,7 @@ static func shop_model(session: Node) -> Dictionary:
 		var sell_price := int(value.get("sell_price", 0))
 		stock.append({
 			"id": id, "name": str(value.get("name", id)), "price": price, "remaining": remaining,
+			"max_buyable": int(value.get("max_buyable", 1)),
 			"category": "relics" if item.get(&"type") == &"equip" else "items",
 			"description": str(item.get(&"desc", "")), "icon": ItemDataScript.item_icon(StringName(id)),
 			"owned": owned_count, "can_buy": reason.is_empty(), "reason": reason,

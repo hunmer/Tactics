@@ -1348,6 +1348,16 @@
    "evidence": "2026-11-18 W3 按 Lead m00336 规格登记（登记时未实跑，统一验证阶段禁跑 Godot 待首跑）；SceneTree 契约但真实实例化 res://scenes/Battle.tscn + 真实 resolver/Sfx 主路径（非 mock），await 帧驱动，故 scene/不可并行/不进 fast；覆盖：普攻与技能末击双级/单级升级弹窗文本==exp.levels[].gains、ui_levelup 音效与 battle meta 双观测、skip 后 on_done/finished 恰一次、终局判定在弹窗之后、无升级零弹窗零音效（BATTLE_LEVELUP_FLOW_CONTRACT_OK）"
   },
   {
+   "name": "layout_preview",
+   "path": "tests/layout_preview_contract.gd",
+   "group": "ui",
+   "tags": ["scene", "ui"],
+   "known_status": "pass",
+   "parallel_safe": false,
+   "fast_flag_safe": false,
+   "evidence": "工作台独立布局预览，检查示例数据、显示区域和会话隔离。"
+  },
+  {
    "name": "prep_preview",
    "path": "tests/prep_preview_contract.gd",
    "group": "ui",

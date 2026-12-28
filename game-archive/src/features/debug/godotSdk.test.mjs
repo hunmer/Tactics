@@ -263,7 +263,7 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     const path = "res://scenes/test/SkillTest.tscn"
     assert.deepEqual(spawn.mock.calls.map(call => call.arguments.slice(0, 2)), [
       ["mock-godot", ["--path", gameRoot, "--editor", path]],
-      ["mock-godot", ["--path", gameRoot, path]],
+      ["mock-godot", ["--path", gameRoot, path, "--", "--test-scene"]],
     ])
     await assert.rejects(sdk.run({ kind: "godotScene", scene: "../outside.tscn" }), /找不到 Godot 场景/)
     const file = join(gameRoot, "scenes/test/SkillTest.tscn")
@@ -271,6 +271,30 @@ test("调试 SDK 经工作室 HTTP 接口读取和试玩当前档案", async t =
     await assert.rejects(run("godotScene"), /找不到 Godot 场景/)
     assert.equal(spawn.mock.callCount(), 2)
     await save(file, {})
+    const layout = "res://ui/layouts/prep_deployment.tscn"
+    const probe = "res://tests/sub/visual_probe.tscn"
+    const component = "res://ui/layouts/frame.tscn"
+    for (const resource of [layout, probe, component, "res://scenes/test/PrepPreview.tscn", "res://scenes/test/LayoutPreview.tscn"]) {
+      const temporaryScene = join(gameRoot, resource.slice(6))
+      await save(temporaryScene, {})
+      t.after(() => rm(temporaryScene, { force: true }))
+    }
+    const refreshed = (await sdk.list()).targets
+    const find = path => refreshed.find(item => item.scene === path)
+    const search = query => renderToStaticMarkup(createElement(DemoGroups, { targets: refreshed, query }))
+    assert.ok(search("编队配置").includes("运行场景 " + layout))
+    assert.ok(search("frame.tscn").includes("在 Godot 编辑器中打开 " + component))
+    assert.ok(search("通用边框").includes("运行场景 " + component))
+    await sdk.run(find(layout), undefined, { editor: true })
+    await sdk.run(find(layout))
+    await sdk.run(find(probe))
+    await sdk.run(find(component))
+    assert.deepEqual(spawn.mock.calls.slice(2).map(call => call.arguments[1].slice(2)), [
+      ["--editor", layout],
+      ["res://scenes/test/PrepPreview.tscn", "--", "--preview-layout=" + layout],
+      [probe, "--", "--test-scene"],
+      ["res://scenes/test/LayoutPreview.tscn", "--", "--preview-layout=" + component],
+    ])
   })
 
   await t.test("两档阵容、漫步、指定剧场、整段流程、单节点和素材快照均正确分发", async () => {

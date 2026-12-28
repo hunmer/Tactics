@@ -22,6 +22,7 @@ func _run() -> void:
 	_check_tracks()
 	_check_selection()
 	await _check_player(root.get_node("Bgm"))
+	_check_test_music(root.get_node("Bgm"))
 	for label in failures:
 		push_error(label)
 	if failures.is_empty():
@@ -127,3 +128,21 @@ func _check_player(bgm: Player) -> void:
 	while last_playback.get_ref() != null and Time.get_ticks_msec() < deadline:
 		await process_frame
 	_expect(last_playback.get_ref() == null, "混音线程已释放停止的曲目")
+
+
+func _check_test_music(bgm: Player) -> void:
+	for path in ["res://scenes/test/PrepPreview.tscn", "tests/live_visual_probe.tscn", "res://ui/layouts/frame.tscn",
+			ProjectSettings.globalize_path("res://scenes/test/LayoutPreview.tscn")]:
+		_expect(Player._test_launch([path]), "测试场景默认静音 " + path)
+	_expect(not Player._test_launch(["res://scenes/Campaign.tscn"]), "正常启动保留音乐")
+	var original := bgm.capture()
+	bgm._test_muted = true
+	bgm.switch_track("bgm_battle_player_adv")
+	var battle := bgm.capture()
+	bgm.switch_track("bgm_story_choice")
+	bgm.restore(battle)
+	_expect(bgm.track_id == battle.id and not bgm.has_stream_playback() and not bgm._tail.playing, "测试切曲及恢复均不播放")
+	bgm._test_muted = false
+	bgm.switch_track("bgm_battle_player_adv")
+	_expect(bgm.playing, "允许测试音乐时能播放")
+	bgm.restore(original)

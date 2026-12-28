@@ -21,31 +21,46 @@ export function resolveGodotProject(directory = "..") {
   return !existsSync(join(root, "project.godot")) && existsSync(join(nested, "project.godot")) ? nested : root
 }
 
+const prepLayouts = [
+  "prep", "prep_deployment", "prep_inventory", "prep_equipment", "shop", "skilltree", "settings",
+].map(name => "res://ui/layouts/" + name + ".tscn")
+
 export function listGodotScenes(gameRoot) {
-  const root = join(gameRoot, "scenes")
+  if (!existsSync(join(gameRoot, "project.godot"))) return []
   const scenes = []
-  function visit(prefix) {
-    for (const entry of readdirSync(join(root, prefix), { withFileTypes: true })) {
+  function visit(directory, prefix) {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
       if (entry.name.startsWith(".") || entry.name.includes("\\")) continue
       const path = prefix + entry.name
-      if (entry.isDirectory()) visit(path + "/")
+      if (entry.isDirectory()) visit(join(directory, entry.name), path + "/")
       else if (entry.isFile() && /\.t?scn$/i.test(path)) scenes.push(path)
     }
   }
-  try {
-    if (existsSync(join(gameRoot, "project.godot")) && lstatSync(root, { throwIfNoEntry: false })?.isDirectory()) visit("")
-  } catch {
-    // 工程不可读时，仍允许使用档案检查。
-    return []
+  // 保留原有 scenes 相对路径，其他目录用完整资源路径避免重名。
+  for (const folder of ["scenes", "tests", "ui"]) {
+    const root = join(gameRoot, folder)
+    try {
+      if (lstatSync(root, { throwIfNoEntry: false })?.isDirectory()) visit(root, folder === "scenes" ? "" : "res://" + folder + "/")
+    } catch {
+      // 单个目录不可读时仍展示其他目录。
+    }
   }
   return scenes.sort()
 }
 
 export async function openGodotScene(gameRoot, godotBin, scene, editor) {
-  if (!listGodotScenes(gameRoot).includes(scene)) return false
+  const scenes = listGodotScenes(gameRoot)
+  if (!scenes.includes(scene)) return false
   const args = ["--path", gameRoot]
   if (editor) args.push("--editor")
-  args.push("res://scenes/" + scene)
+  if (!editor && scene.startsWith("res://ui/")) {
+    const preview = prepLayouts.includes(scene) ? "test/PrepPreview.tscn" : "test/LayoutPreview.tscn"
+    if (!scenes.includes(preview)) return false
+    args.push("res://scenes/" + preview, "--", "--preview-layout=" + scene)
+  } else {
+    args.push(scene.startsWith("res://") ? scene : "res://scenes/" + scene)
+    if (!editor) args.push("--", "--test-scene")
+  }
   const child = spawn(resolveGodotBinary(godotBin), args, { cwd: gameRoot, detached: true, stdio: "ignore" })
   await once(child, "spawn")
   child.unref()

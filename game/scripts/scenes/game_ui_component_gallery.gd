@@ -13,6 +13,12 @@ const KeyPrompt := preload("res://ui/layouts/key_prompt.tscn")
 const CommandTag := preload("res://ui/layouts/command_tag.tscn")
 const ItemPanel := preload("res://ui/layouts/item_panel.tscn")
 const StarMoonPortrait := preload("res://ui/layouts/star_moon_portrait.tscn")
+const UnitSummary := preload("res://ui/layouts/unit_summary.tscn")
+const SUMMARY_UNITS := [
+	["瑟兰", "天马骑士", 5, [23, 31, 4], preload("res://srpg-ui-prototype/assets/portraits/seran_head.png"), preload("res://assets/ui/pegasus_knight.svg")],
+	["莉雅", "星辉祭司", 8, [19, 26, 3], preload("res://srpg-ui-prototype/assets/portraits/liya_head.png"), preload("res://assets/ui/weapon_types/staff.svg")],
+	["艾尔文", "剑士", 7, [28, 36, 5], preload("res://srpg-ui-prototype/assets/portraits/elwin_head.png"), preload("res://assets/ui/weapon_types/sword.svg")],
+]
 const MeterSample := preload("res://ui/layouts/ornament_meter_sample.tscn")
 const LilyMeterSample := preload("res://ui/layouts/lily_meter_sample.tscn")
 const METER_FRAMES := {
@@ -82,7 +88,9 @@ const ICONS := {
 	"check": "确认", "close": "关闭", "lock": "锁定", "settings": "设置",
 }
 
+var _write_clipboard := DisplayServer.clipboard_set
 var _sheet := BattleUiUnitDetail.new()
+var _summary_index := 0
 var _battle_presets: Array[Callable] = []
 var _buttons: Array[Button] = []
 var _press_tweens: Dictionary[BaseButton, Tween] = {}
@@ -270,6 +278,7 @@ func _build_sheet_sample() -> void:
 	}
 	_sheet.bind_sheet(%SheetSample, unit, TerrainData.get_tile(&"forest"))
 	%SheetSample.get_node("%Close").hide()
+	_bind_copy(%CopySheet, "双栏卡片", %SheetSample, "_build_sheet_sample")
 
 
 func _build_battle_samples() -> void:
@@ -321,6 +330,22 @@ func _build_battle_samples() -> void:
 		_sample("资源与状态", "状态条 " + title, frame.resource_path, pair, 296, 92)
 		_set_meter_sample(0, pair)
 		_battle_presets.append(_set_meter_sample.bind(pair))
+	var summary := UnitSummary.instantiate()
+	_sample("资源与状态", "单位简报", summary.get_node("Accent").texture.resource_path, summary, 596, 176)
+	summary.get_node("Accent/ClassIcon").self_modulate = Palette.SRPG_LEY_BLUE
+	summary.get_node("Accent/Emblem").self_modulate = Palette.SRPG_BLOOD_RED
+	summary.switch_requested.connect(func(direction: int):
+		_summary_index = posmod(_summary_index + direction, SUMMARY_UNITS.size())
+		_set_summary(%BattleStateChoice.selected, summary)
+	)
+	_battle_presets.append(_set_summary.bind(summary))
+	_set_summary(0, summary)
+
+
+func _set_summary(index: int, summary: Control) -> void:
+	var unit: Array = SUMMARY_UNITS[_summary_index]
+	summary.set_unit(unit[0], unit[1], unit[2], unit[3][index], unit[3][1], unit[4], unit[5],
+		preload("res://srpg-ui-prototype/assets/ui/icon_shield.png"))
 
 
 func _set_meter_sample(index: int, pair: Control) -> void:
@@ -338,6 +363,76 @@ func _sample(page: String, title: String, file: String, preview: Control, width:
 	card.setup(title, file, preview, Vector2(width, height))
 	%Tabs.get_node(page + "/Samples").add_child(card)
 	_samples.append(card)
+	var label := "%s / %s（第 %d 张）" % [page, title, card.get_index() + 1]
+	var source := "_build_battle_samples" if page in ["技能与物品", "资源与状态"] else "_ready"
+	_bind_copy(card.get_node("Body/Header/Copy"), label, preview, source, SrpgAssets.ui_path(file), page)
+
+
+func _bind_copy(button: Button, label: String, component: Control, source: String, asset := "", category := "") -> void:
+	var lines := PackedStringArray(["GameUI 组件  " + label, "画廊  " + scene_file_path,
+		"示例代码  " + get_script().resource_path + "  " + source + "()"])
+	if component.scene_file_path:
+		lines.append("组件场景  " + component.scene_file_path)
+	var script := component.get_script() as Script
+	if script:
+		lines.append("组件脚本  " + script.resource_path)
+	var location := "\n".join(lines)
+	button.pressed.connect(func():
+		var current_asset := asset
+		if component.scene_file_path == UnitSummary.resource_path:
+			current_asset = component.get_node("Accent").texture.resource_path
+		var resource_line := "\n资源  " + current_asset if current_asset and current_asset != component.scene_file_path else ""
+		_write_clipboard.call(location + resource_line + "\n当前参数  " + _preview_parameters(component, category))
+		%Status.text = "已复制  " + label
+	)
+
+
+func _preview_parameters(component: Control, category: String) -> String:
+	var params := PackedStringArray(["尺寸 %s px" % Vector2i(component.size)])
+	if component == %SheetSample:
+		for page in ["UnitSkillsCard", "UnitWeaponsCard", "BattleBagCard"]:
+			if component.get_node("%" + page).visible:
+				params.append("当前页 " + page)
+		return "，".join(params)
+
+	params.append("缩放 %d%%" % roundi(SCALES[%ScaleChoice.selected] * 100))
+	params.append("不透明度 %d%%" % roundi(component.modulate.a * 100))
+	var scene := component.scene_file_path
+	if component is SrpgCommandTag:
+		params.append("内衬 #%s，底板 #%s，图标 #%s，文字 #%s" % [
+			component.inset_color.to_html(), component.plate_color.to_html(),
+			component.icon_color.to_html(), component.text_color.to_html()])
+		params.append("英文" if component.caption.is_empty() else component.caption)
+	elif component is SrpgArtwork:
+		params.append("颜色 #" + component.self_modulate.to_html())
+		params.append(%MirrorChoice.text)
+		if component is SrpgMagicCircle:
+			params.append(%MotionChoice.text)
+		elif scene == StarMoonPortrait.resource_path:
+			params.append_array([%FactionChoice.text, %HealthChoice.text, %SelectedChoice.text])
+	elif component is SrpgButton or component is SrpgFrame or component.has_node("Accent") or scene in [MeterSample.resource_path, LilyMeterSample.resource_path]:
+		var tint: Color = TINTS[%TintChoice.selected]
+		params.append("颜色 " + %TintChoice.text if tint == Color.TRANSPARENT else "颜色 #" + tint.to_html())
+		if component is SrpgButton:
+			params.append("皮肤 %s，%s" % [component.skin, %AlignChoice.text])
+			params.append("禁用" if component.disabled else "启用")
+		elif component is SrpgFrame:
+			params.append("背景 " + str(component.background_variation))
+			var decor := component.get_node("PaperDecor") as SrpgPaperDecor
+			if decor.visible:
+				params.append("暗纹 %s，银边 %s，纸影 %s" % [decor.floral_opacity, decor.gold_corner, decor.shadow_opacity])
+		elif scene in [ItemPanel.resource_path, PaperBorder.resource_path]:
+			params.append(%PanelShape.text)
+			if scene == PaperBorder.resource_path:
+				params.append("透明底" if component.color.a == 0 else "有底色")
+	if component is SrpgInfoRow and component.is_status():
+		params.append(%StatusFillChoice.text)
+	if scene == UnitSummary.resource_path:
+		params.append_array([%FactionChoice.text, %RingFillChoice.text])
+		params.append(component.get_node("Accent/UnitName").text + " HP " + component.get_node("Accent/Health").text)
+	if category in ["技能与物品", "资源与状态"]:
+		params.append(%BattleStateChoice.text)
+	return "，".join(params)
 
 
 func _apply_variants(_index: int = 0) -> void:
@@ -358,6 +453,12 @@ func _apply_variants(_index: int = 0) -> void:
 				preview.set_motion(absf(period), period >= 0, period == 0)
 			elif preview.scene_file_path == StarMoonPortrait.resource_path:
 				_apply_portrait_variants(preview)
+		elif preview is SrpgInfoRow and preview.is_status():
+			preview.status_fill = %StatusFillChoice.selected
+		elif preview.scene_file_path == UnitSummary.resource_path:
+			preview.set_faction(FACTIONS[%FactionChoice.selected])
+			preview.class_ring_filled = %RingFillChoice.selected == 1
+			card.set_asset(preview.get_node("Accent").texture.resource_path)
 		elif preview.scene_file_path == OrnamentTitle.resource_path:
 			preview.custom_minimum_size.y = 112
 		elif preview.scene_file_path == ItemPanel.resource_path:
@@ -412,6 +513,7 @@ func _reset_tags() -> void:
 
 
 func _reset_variants() -> void:
+	_summary_index = 0
 	%SheetSample.get_node("%Skills").pressed.emit()
 	_reset_tags()
 	for choice: OptionButton in $Body/Parameters.get_children():
@@ -447,7 +549,9 @@ func _on_tab_changed(index: int) -> void:
 	%BackgroundChoice.visible = index in [1, 5]
 	%MirrorChoice.visible = index in [2, 3, 4]
 	%MotionChoice.visible = index == 4
-	%FactionChoice.visible = index == 4
+	%FactionChoice.visible = index in [4, 7]
+	%RingFillChoice.visible = index == 7
+	%StatusFillChoice.visible = index == 7
 	%HealthChoice.visible = index == 4
 	%SelectedChoice.visible = index == 4
 	%PanelShape.visible = index == 5
@@ -466,7 +570,7 @@ func _on_tab_changed(index: int) -> void:
 	elif index == 6:
 		%Status.text = "点击技能进入冷却，点击物品消耗一次。切换战斗预设或重置可恢复。"
 	elif index == 7:
-		%Status.text = "切换战斗预设查看余量。状态条上红下蓝，尺寸调整宽度，色调只改变边框。"
+		%Status.text = "增益和减益图标可切换原图、镂空或实心。底部单位简报可切换阵营和职业环。"
 	elif index == 8:
 		%Status.text = "双栏卡片 · 左侧固定资料，右侧切换技能、装备和背包。布局文件 unit_detail.tscn"
 	elif index == 9:

@@ -2,11 +2,13 @@
 extends AudioStreamPlayer
 
 const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
+const PreviewCapture := preload("res://scripts/studio/preview_capture.gd")
 const TRACK_PATH := "res://assets/audio/bgm/%s.mp3"
 const VOLUME_DB := -24.0
 const FADE_SECONDS := 0.65
 static var _story_tracks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/story_tracks.json"))
 
+var _test_muted := false
 var _active_worlds := 0
 var _tail := AudioStreamPlayer.new()
 var _tail_id := ""
@@ -21,9 +23,30 @@ func _ready() -> void:
 	_tail.name = "FadingOut"
 	_tail.bus = bus
 	add_child(_tail)
+	# Autoload 先于主场景就绪，启动时确定策略，避免预览切入战斗或剧情后重新响起。
+	_test_muted = _test_launch(OS.get_cmdline_args()) and not CmdArgs.get_bool("test-bgm", false)
 	# 无声 headless 不创建默认播放实例，录制与实际音频输出仍自动播放。
 	var silent := DisplayServer.get_name() == "headless" and AudioServer.get_driver_name() == "Dummy"
 	switch_track("bgm_menu_main", not silent or OS.has_feature("movie"))
+
+
+static func _test_launch(args: PackedStringArray) -> bool:
+	if CmdArgs.has_flag("preview-layout") or CmdArgs.get_bool("test-scene", false):
+		return true
+	for flag in PreviewCapture.FLAGS:
+		if CmdArgs.has_flag(flag):
+			return true
+	for arg in args:
+		var path := arg.replace("\\", "/").trim_prefix("--scene=")
+		if path.begins_with("uid://"):
+			path = ResourceUID.get_id_path(ResourceUID.text_to_id(path))
+		if path.get_extension().to_lower() not in ["tscn", "scn"]:
+			continue
+		path = ProjectSettings.localize_path(path).trim_prefix("res://").trim_prefix("./")
+		if path.begins_with("scenes/test/") or path.begins_with("tests/") or path.begins_with("ui/") \
+				or path == "scenes/StoryFlowPreview.tscn":
+			return true
+	return false
 
 
 static func story_track(id: String) -> String:
@@ -62,6 +85,10 @@ func restore(previous: Dictionary) -> void:
 
 
 func _replace(id: String, next: AudioStream, start: bool, paused: bool, position: float) -> void:
+	# 保留曲目状态供剧情和战斗还原，不创建播放实例。
+	if _test_muted:
+		start = false
+		paused = false
 	if _fade != null:
 		_fade.kill()
 	# 刚进入一幕就跳过时，原曲可能尚未淡出。接回它当前的位置和音量，避免叠播。

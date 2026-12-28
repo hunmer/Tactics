@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://ui/srpg/views/prep_deployment.gd" id="1"]
 [ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="2"]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="heading"]
 [ext_resource type="Script" path="res://scripts/sunlight_system.gd" id="3"]
 
 [sub_resource type="StyleBoxFlat" id="panel"]
@@ -44,7 +45,7 @@ anchor_bottom = 1.0
 clip_contents = true
 
 [node name="Sidebar" type="PanelContainer" parent="."]
-custom_minimum_size = Vector2(280, 0)
+custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("panel")
 
@@ -58,15 +59,10 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 24
 text = "编队配置"
 
-[node name="Hint" type="Label" parent="Sidebar/Column"]
-layout_mode = 2
-text = "先选角色，再点空格移动或点另一角色换位。\n右键拖动地图，滚轮缩放。"
-autowrap_mode = 3
-
 [node name="Selected" type="Label" parent="Sidebar/Column"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "请选择部署位置"
+visible = false
 
 [node name="Scroll" type="ScrollContainer" parent="Sidebar/Column"]
 layout_mode = 2
@@ -77,7 +73,23 @@ horizontal_scroll_mode = 0
 [node name="Roster" type="VBoxContainer" parent="Sidebar/Column/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
+
+[node name="DeployedTitle" parent="Sidebar/Column/Scroll/Roster" instance=ExtResource("heading")]
+layout_mode = 2
+text = "出征"
+
+[node name="Deployed" type="VBoxContainer" parent="Sidebar/Column/Scroll/Roster"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ReserveTitle" parent="Sidebar/Column/Scroll/Roster" instance=ExtResource("heading")]
+layout_mode = 2
+text = "未出征"
+
+[node name="Reserve" type="VBoxContainer" parent="Sidebar/Column/Scroll/Roster"]
+layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Confirm" parent="Sidebar/Column" instance=ExtResource("2")]
 layout_mode = 2
