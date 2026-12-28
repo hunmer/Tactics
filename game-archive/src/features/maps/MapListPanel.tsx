@@ -51,25 +51,43 @@ interface MapListPanelProps {
   chapterOrderOfMap?: (mapId: string) => number | undefined
 }
 
-/** 发布状态徽标：一个地图就是一个关卡，徽标反映该地图关卡的发布状态。 */
-function PublishBadge({ level }: { level: LevelSummary | null | undefined }) {
-  if (level === undefined) return null
-  if (level === null) {
-    return (
-      <Badge variant="outline" title="该地图还没有关卡；在地图编辑器「地图 → 关卡设置…」创建">
-        未建关卡
-      </Badge>
-    )
-  }
-  return level.published ? (
-    <Badge variant="success" title="已勾选发布：纳入「发布战役」的默认选择">
-      已发布
-    </Badge>
-  ) : (
-    <Badge variant="secondary" title="未勾选发布：不会进入战役发布">
-      未发布
-    </Badge>
+const categories = ["全部", "战斗", "场景", "室内", "剧情舞台", "测试"] as const
+type Category = typeof categories[number]
+
+function mapCategory(map: MapMeta, level?: LevelSummary | null): Category {
+  if (level?.testMap) return "测试"
+  if (map.storyStage) return "剧情舞台"
+  if (map.indoor) return "室内"
+  return (level?.mapType ?? map.mapType) === "scene" ? "场景" : "战斗"
+}
+
+function missingPortals(map: MapMeta, category: Category) {
+  return map.hasPortals === false && (category === "室内" || category === "场景")
+}
+
+function MapBadges({ map, level }: { map: MapMeta; level: LevelSummary | null | undefined }) {
+  return (
+    <>
+      <PublishBadge map={map} level={level} />
+      {missingPortals(map, mapCategory(map, level)) && (
+        <Badge variant="warning" title="在地图编辑器的「房门」面板添加出入口">未配置出入口</Badge>
+      )}
+    </>
   )
+}
+
+function PublishBadge({ map, level }: { map: MapMeta; level: LevelSummary | null | undefined }) {
+  if (map.released) {
+    return <Badge variant="success" title="推荐版战役已包含此地图">已发布</Badge>
+  }
+  if (level === undefined) return null
+  if (level?.published || map.storyStage) {
+    return <Badge variant="outline" title="尚未进入推荐版战役">待发布</Badge>
+  }
+  if (!level) {
+    return <Badge variant="outline" title="在地图编辑器「地图 → 关卡设置…」创建">未建关卡</Badge>
+  }
+  return <Badge variant="secondary" title="未勾选发布">未发布</Badge>
 }
 
 // PNG 解码完成前保留色块图，切换修订时立即回退占位。
@@ -178,6 +196,8 @@ function RevealMapButton({ projectId, map, className }: { projectId: string; map
 }
 
 export function MapListPanel({ projectId, maps, mapsError, onRefresh, onOpen, onNew, onImport, onEditMap, levelOfMap, chapterOrderOfMap }: MapListPanelProps) {
+  const [onlyMissingPortals, setOnlyMissingPortals] = useState(false)
+  const [category, setCategory] = useState<Category>("全部")
   const [view, setView] = useState<MapViewMode>(loadViewMode)
   const [sort, setSort] = useState<MapSortMode>(loadSortMode)
 
@@ -202,7 +222,10 @@ export function MapListPanel({ projectId, maps, mapsError, onRefresh, onOpen, on
   // 时间呈现，加载完成后自动切换生效。
   const sortedMaps = useMemo(() => {
     if (maps === null) return null
-    const list = [...maps]
+    const list = maps.filter(map => {
+      const kind = mapCategory(map, levelOfMap?.(map.id))
+      return (category === "全部" || kind === category) && (!onlyMissingPortals || missingPortals(map, kind))
+    })
     if (sort === "chapter" && chapterOrderOfMap) {
       list.sort((a, b) => {
         const rankA = chapterOrderOfMap(a.id)
@@ -216,7 +239,7 @@ export function MapListPanel({ projectId, maps, mapsError, onRefresh, onOpen, on
       list.sort(compareByUpdatedDesc)
     }
     return list
-  }, [maps, sort, chapterOrderOfMap])
+  }, [maps, sort, chapterOrderOfMap, category, onlyMissingPortals, levelOfMap])
 
   // 章节号文案（含尾随「 · 」分隔）：仅章节排序且该地图在战役中有位次时非空。
   const chapterLabelOf = (map: MapMeta): string | null => {
@@ -229,6 +252,17 @@ export function MapListPanel({ projectId, maps, mapsError, onRefresh, onOpen, on
     <section aria-label="战场地图列表" className="rounded-xl border bg-card">
       {maps !== null && maps.length > 0 && (
         <div className="flex flex-wrap items-center justify-end gap-2 border-b px-3 py-2">
+          <div className="inline-flex flex-wrap items-center rounded-md bg-muted p-0.5" role="group" aria-label="地图分类">
+            {categories.map(item => (
+              <button key={item} type="button" onClick={() => setCategory(item)} aria-pressed={category === item} className={sortToggleClass(category === item)}>
+                {item}
+              </button>
+            ))}
+          </div>
+          <label className="mr-auto inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium hover:bg-muted has-checked:bg-amber-100 has-checked:text-amber-900 dark:has-checked:bg-amber-950 dark:has-checked:text-amber-200">
+            <input type="checkbox" className="accent-amber-600" checked={onlyMissingPortals} onChange={event => setOnlyMissingPortals(event.target.checked)} />
+            未配置出入口
+          </label>
           <div className="inline-flex items-center rounded-md bg-muted p-0.5" role="group" aria-label="地图排序方式">
             <button type="button" onClick={() => setSort("chapter")} aria-pressed={sort === "chapter"} title="按战役章节顺序排序（关卡列表顺序，未建关卡的地图排最后）" className={sortToggleClass(sort === "chapter")}>
               按章节
@@ -270,6 +304,9 @@ export function MapListPanel({ projectId, maps, mapsError, onRefresh, onOpen, on
             </div>
           </div>
         )}
+        {!mapsError && !!maps?.length && sortedMaps?.length === 0 && (
+          <p className="py-6 text-center text-sm text-muted-foreground" role="status">没有符合筛选条件的地图</p>
+        )}
         {sortedMaps !== null && sortedMaps.length > 0 && view === "list" && (
           <ul className="divide-y">
             {sortedMaps.map((map) => (
@@ -281,9 +318,9 @@ export function MapListPanel({ projectId, maps, mapsError, onRefresh, onOpen, on
                 >
                   <MapThumbnail key={`${projectId}:${map.id}:${map.revision}`} projectId={projectId} map={map} variant="row" />
                   <span className="min-w-0 flex-1">
-                    <span className="flex min-w-0 items-center gap-2">
+                    <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                       <span className="min-w-0 truncate text-sm font-medium" title={map.name}>{map.name}</span>
-                      {levelOfMap && <PublishBadge level={levelOfMap(map.id)} />}
+                      <MapBadges map={map} level={levelOfMap?.(map.id)} />
                     </span>
                     <span className="block text-xs text-muted-foreground">{chapterLabelOf(map)}修订 {map.revision}</span>
                   </span>
@@ -307,10 +344,10 @@ export function MapListPanel({ projectId, maps, mapsError, onRefresh, onOpen, on
                   className="group flex w-full flex-col overflow-hidden rounded-lg border bg-card text-left transition-colors hover:border-ring hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <MapThumbnail key={`${projectId}:${map.id}:${map.revision}`} projectId={projectId} map={map} variant="tile" />
-                  <span className="flex min-w-0 flex-col gap-0.5 border-t p-2.5">
-                    <span className="flex min-w-0 items-center gap-2">
+                  <span className="flex w-full min-w-0 flex-col gap-0.5 border-t p-2.5">
+                    <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                       <span className="min-w-0 truncate text-sm font-medium" title={map.name}>{map.name}</span>
-                      {levelOfMap && <PublishBadge level={levelOfMap(map.id)} />}
+                      <MapBadges map={map} level={levelOfMap?.(map.id)} />
                     </span>
                     <span className="text-xs text-muted-foreground">
                       {chapterLabelOf(map)}修订 {map.revision} · {dateFormat.format(new Date(map.updatedAt))}

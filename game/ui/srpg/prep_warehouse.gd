@@ -1,13 +1,26 @@
 extends HBoxContainer
 
+signal withdraw_requested(item_id: StringName)
 signal discard_requested(item_id: StringName, count: int)
 
-var _items: Array
+const ITEM_TYPES := {"": "全部物品", "consumable": "消耗品", "throwable": "投掷物", "buff": "增益品", "equip": "装备品", "camp": "营地道具"}
+const Ui = preload("res://ui/srpg/srpg_ui.gd")
+const Styles = preload("res://ui/theme/component_theme.gd")
+
+var _stock: Array = []
+var _cell: SrpgButton
+var _recipient := ""
 var _selected := &""
 
 
 func _ready() -> void:
-	%StockList.item_selected.connect(_select)
+	hidden.connect(_show_item.bind({}, null))
+	for kind: String in ITEM_TYPES:
+		%StockFilter.add_item(ITEM_TYPES[kind])
+		%StockFilter.set_item_metadata(%StockFilter.item_count - 1, kind)
+	%StockFilter.item_selected.connect(_filter.unbind(1))
+	%StockSearch.text_changed.connect(_filter.unbind(1))
+	%Withdraw.pressed.connect(func(): withdraw_requested.emit(_selected))
 	%Discard.pressed.connect(_begin_discard)
 	%Quantity.value_changed.connect(_update_warning)
 	%Cancel.pressed.connect(func():
@@ -16,51 +29,77 @@ func _ready() -> void:
 	%Confirm.pressed.connect(_confirm)
 
 
-func set_items(items: Array) -> void:
-	_items = items
-	%StockList.clear()
-	var index := 0
-	for item: Dictionary in items:
+func set_items(items: Array, recipient := "") -> void:
+	_stock = items
+	_recipient = recipient
+	%Withdraw.tooltip_text = "取到%s的背包" % recipient
+	_filter()
+
+
+func _filter() -> void:
+	var kind := str(%StockFilter.get_item_metadata(%StockFilter.selected))
+	var query: String = %StockSearch.text.strip_edges()
+	Ui.clear_children(%StockList)
+	_cell = null
+	var current := {}
+	for item: Dictionary in _stock:
+		if not kind.is_empty() and item.get("type", "") != kind:
+			continue
+		if not query.is_empty() and str(item.name).findn(query) < 0:
+			continue
+		var cell: SrpgButton = %StockList.make_cell(item, "StockEntry_")
+		%StockList.add_child(cell)
+		cell.pressed.connect(_select.bind(item, cell))
 		if item.id == _selected:
-			index = %StockList.item_count
-		%StockList.add_item("%s  ×%d" % [item.name, item.count], item.icon)
-	if not items.is_empty():
-		%StockList.select(index)
-		%StockList.ensure_current_is_visible()
-	_select(index)
+			current = item
+			_cell = cell
+	if kind.is_empty() and query.is_empty() and not _stock.is_empty():
+		%StockList.fill_empty_slots()
+	%StockEmpty.text = "仓库为空" if _stock.is_empty() else "没有符合条件的物品"
+	%StockEmpty.visible = %StockList.get_child_count() == 0
+	%StockScroll.visible = not %StockEmpty.visible
+	%StockList.update_columns()
+	_show_item(current, _cell)
 
 
-func _select(index: int) -> void:
+func _select(item: Dictionary, cell: SrpgButton) -> void:
+	if cell == _cell:
+		_show_item({}, null)
+	else:
+		_show_item(item, cell)
+	%StockScroll.ensure_control_visible.call_deferred(cell)
+
+
+func _show_item(item: Dictionary, cell: SrpgButton) -> void:
+	if _cell:
+		_cell.skin = Styles.SRPG_PICKER_ROW
+	_cell = cell
+	_selected = item.get("id", &"")
+	$Details.visible = cell != null
 	_cancel()
-	%Icon.visible = not _items.is_empty()
-	if _items.is_empty():
-		_selected = &""
-		%ItemName.text = "物品信息"
-		%Info.text = "仓库为空"
+	if not cell:
 		return
-	var item: Dictionary = _items[index]
-	_selected = item.id
+	cell.skin = Styles.SRPG_ROSTER_SELECTED
+	%Quantity.max_value = item.count
 	%ItemName.text = item.name
 	%Icon.texture = item.icon
 	%Discard.disabled = not ItemData.can_discard(_selected)
 	%Info.text = "持有数量  ×%d\n\n%s" % [item.count, item.get("desc", item.get("description", ""))]
 	if %Discard.disabled:
 		%Info.text += "\n\n重要道具，不可丢弃"
-	$Details.scroll_vertical = 0
+	$Details/Scroll.scroll_vertical = 0
 
 
 func _begin_discard() -> void:
 	if %Discard.disabled or _selected == &"":
 		return
-	var item: Dictionary = _items[%StockList.get_selected_items()[0]]
 	%Discard.hide()
+	%Withdraw.hide()
 	%Confirmation.show()
-	%Quantity.max_value = item.count
 	%Quantity.value = 1
-	%Quantity.visible = item.count > 1
+	%Quantity.visible = %Quantity.max_value > 1
 	_update_warning(1)
 	%Cancel.grab_focus()
-	$Details.ensure_control_visible.call_deferred(%Confirm)
 
 
 func _update_warning(value: float) -> void:
@@ -69,12 +108,13 @@ func _update_warning(value: float) -> void:
 
 func _cancel() -> void:
 	%Confirmation.hide()
-	%Discard.visible = not _items.is_empty()
+	%Discard.visible = _cell != null
+	%Withdraw.visible = _cell != null and not _recipient.is_empty()
 
 
 func _confirm() -> void:
 	if not %Confirmation.is_visible_in_tree() or not ItemData.can_discard(_selected):
 		return
 	_cancel()
-	%StockList.grab_focus()
+	_cell.grab_focus()
 	discard_requested.emit(_selected, int(%Quantity.value))

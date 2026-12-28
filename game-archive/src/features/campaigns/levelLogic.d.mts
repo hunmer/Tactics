@@ -92,6 +92,7 @@ export interface LevelSummary {
   mapRevision?: number
   /** 列表接口返回的发布标记；旧客户端缺省视为未发布。 */
   published?: boolean
+  mapType?: "battle" | "scene"
   testMap?: boolean
   revision: number
   updatedAt: string

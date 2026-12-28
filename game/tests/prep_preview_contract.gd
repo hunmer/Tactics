@@ -42,11 +42,21 @@ func _run() -> void:
 		view.find_child("warehouse", true, false).pressed.emit()
 		await process_frame
 		var storage := view.find_child("PrepWarehouse", true, false)
-		var stock := storage.get_node("%StockList") as ItemList
+		var stock := storage.get_node("%StockList") as PixelGrid
 		var discard := storage.get_node("%Discard") as Button
-		_check(storage.is_visible_in_tree() and stock.item_count == 2 and not discard.disabled, "仓库展示真实公共物品")
+		_check(storage.is_visible_in_tree() and not storage.get_node("Details").visible, "仓库初始未选中")
+		stock.get_node("StockEntry_hpPotion").pressed.emit()
+		_check(not discard.disabled, "药剂可以丢弃")
 		_check(not session.discard_item(ItemData.RECLASS_SEAL, 1).ok and not session.discard_item(&"hpPotion", 3).ok,
 			"不可绕过界面丢弃重要道具或超量丢弃")
+		storage.get_node("%Withdraw").pressed.emit()
+		var cancelled: Node = preview._modal_layer.get_child(0)
+		var amount := cancelled.find_child("TradeQuantity", true, false) as HSlider
+		_check(amount.max_value == 2 and amount.value == 1, "数量选择受仓库实际库存限制")
+		amount.value = 2
+		cancelled.find_child("Action_cancel", true, false).pressed.emit()
+		await process_frame
+		_check(session.get_profile().inventory.size() == 3, "取消批量取出保留原库存")
 		discard.pressed.emit()
 		storage.get_node("%Cancel").pressed.emit()
 		_check(session.get_profile().inventory.size() == 3, "取消丢弃保留库存")
@@ -56,10 +66,28 @@ func _run() -> void:
 		await process_frame
 		await process_frame
 		_check(session.get_profile().inventory.size() == 1 and session.get_profile().gold == gold
-			and stock.item_count == 1 and discard.disabled, "批量丢弃后自动选中剩余转职证，金币不变")
+			and not storage.get_node("Details").visible, "批量丢弃后收起详情，金币不变")
+		stock.get_node("StockEntry_reclassSeal").pressed.emit()
+		_check(discard.disabled, "剩余转职证不可丢弃")
+		storage.get_node("%Withdraw").pressed.emit()
+		var modal: Node = preview._modal_layer.get_child(0)
+		modal.find_child("Action_confirm", true, false).pressed.emit()
+		await process_frame
+		await process_frame
+		_check(session.get_profile().inventory.is_empty() and stock.get_child_count() == 0, "取出转职证后清空仓库")
 		view.find_child("inventory", true, false).pressed.emit()
-		_check(view.find_child("SelectEntry_hpPotion", true, false) == null
-			and view.find_child("SelectEntry_reclassSeal", true, false) != null, "背包同步仓库库存")
+		_check(view.find_child("SelectEntry_reclassSeal", true, false) != null, "转职证进入第二名队员背包")
+		view._select_unit(model.units[0].id)
+		_check(view.find_child("SelectEntry_reclassSeal", true, false) == null, "第一名队员不共享转职证")
+		view._select_unit(model.units[1].id)
+		view.find_child("SelectEntry_reclassSeal", true, false).pressed.emit()
+		view.find_child("StoreItem", true, false).pressed.emit()
+		modal = preview._modal_layer.get_child(0)
+		modal.find_child("Action_confirm", true, false).pressed.emit()
+		await process_frame
+		await process_frame
+		_check(session.get_profile().inventory.size() == 1 and view.find_child("SelectEntry_reclassSeal", true, false) == null,
+			"存回仓库后个人背包立即扣除")
 		view.find_child("ShopButton", true, false).pressed.emit()
 		_check(preview.srpg_screen_id() == "shop", "打开整备商店")
 		preview._srpg_back()

@@ -1,7 +1,6 @@
 ## campaign_roster.gd — 冒险队伍纯逻辑（初始构建 / 出征部署 / 胜利导入）
 ##
-## reclass_unit 修改传入的单位副本，deploy 会消费 inventory
-## （就地扣减出征物品），其余函数不修改入参（import_victory 对终局 chapter 只读）。
+## 建档分配初始补给，出征只复制个人背包，胜利按单位 ID 回写。
 ##
 ## Hub 归一化约定（_normalize_hub_unit）：满 HP/MP、清除 isDead/hasMoved/hasActed、
 ## buffs 与技能冷却清空 —— 队伍在 Hub 永远是"满状态待命"。
@@ -105,6 +104,17 @@ static func build_initial_from_chapter(chapter: Dictionary) -> Dictionary:
 	}
 
 
+## 难度调整后的补给仅在建档时分配一次，多余的留在公共仓库。
+static func distribute_initial(roster: Array, templates: Array, inventory: Array) -> void:
+	for i in mini(roster.size(), templates.size()):
+		for entry in templates[i]:
+			for n in int(entry.count):
+				var item := _take_inventory_instance(inventory, entry.id)
+				if item.is_empty():
+					break
+				roster[i].items.append(item)
+
+
 ## 预览与实际转职共用基值差，保留已获得的成长，不计装备。
 static func reclass_stats(unit: Dictionary, job: StringName) -> Dictionary:
 	var result := UnitFactory.empty_stats()
@@ -121,7 +131,10 @@ static func reclass_stats(unit: Dictionary, job: StringName) -> Dictionary:
 
 
 static func reclass_unit(unit: Dictionary, job: StringName, inventory: Array = []) -> String:
-	var error := ProfessionDataScript.promotion_error(unit, job, inventory)
+	var seals: Array = unit.get("items", [])
+	if not seals.any(func(item): return item.id == ItemDataScript.RECLASS_SEAL and item.uses > 0):
+		seals = inventory
+	var error := ProfessionDataScript.promotion_error(unit, job, seals)
 	if not error.is_empty():
 		return error
 	var previous := ProfessionDataScript.get_profession(unit.classId)
@@ -130,7 +143,7 @@ static func reclass_unit(unit: Dictionary, job: StringName, inventory: Array = [
 	unit.characterId = FreeCharacterSheet.character_for_unit(unit)
 	var stats := reclass_stats(unit, job)
 	if ProfessionDataScript.same_tier(unit.classId, job):
-		_take_inventory_instance(inventory, ItemDataScript.RECLASS_SEAL)
+		_take_inventory_instance(seals, ItemDataScript.RECLASS_SEAL)
 	ProfessionDataScript.apply_profession(unit, target)
 	unit.stats.merge(stats, true)
 	var old_skills := SkillData.default_skills_for(previous)
@@ -194,7 +207,7 @@ static func deployment_order(chapter: Dictionary, roster: Array) -> Array[int]:
 	return order
 
 
-static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templates: Array, preset := "", plan: Array = [], preview := false, recruited: Array = []) -> Dictionary:
+static func deploy(chapter: Dictionary, roster: Array, _inventory: Array, _templates: Array, preset := "", plan: Array = [], preview := false, recruited: Array = []) -> Dictionary:
 	var selected := Loader.select_formation(chapter, preset)
 	if not selected.ok:
 		return selected
@@ -244,7 +257,6 @@ static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templat
 		if index < 0:
 			unit["storyGuest"] = true
 		_normalize_hub_unit(unit)
-		unit["items"] = []
 		if i < slots.size():
 			var slot: Dictionary = slots[i]
 			for field in ["resistances", "immunities"]:
@@ -289,7 +301,6 @@ static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templat
 					order[i] = index
 					deployed[i] = roster[index].duplicate(true)
 					_normalize_hub_unit(deployed[i])
-					deployed[i].items = []
 				deployed[i].position = cell
 				if i >= slots.size():
 					extra_ids.append(id)
@@ -313,26 +324,11 @@ static func deploy(chapter: Dictionary, roster: Array, inventory: Array, templat
 			var ally: Dictionary = roster[index].duplicate(true)
 			_normalize_hub_unit(ally)
 			ally.position = slot.position
-			ally.items = []
 			wave.units[i] = ally
 	var sit_out: Array = []
 	for i in roster.size():
 		if i not in reserved:
 			sit_out.append(str(roster[i].id))
-	# 补给发放
-	for i in deployed.size():
-		var index := order[i]
-		var tmpl: Array = templates[index] if index >= 0 and index < templates.size() else []
-		for entry: Variant in tmpl:
-			if entry is not Dictionary:
-				continue
-			var iid := StringName(String(entry.get("id", "")))
-			var need := int(entry.get("count", 0))
-			for c in need:
-				var found := _take_inventory_instance(inventory, iid)
-				if found.is_empty():
-					break
-				deployed[i]["items"].append(found)
 	out_chapter["playerUnits"] = deployed
 	out_chapter["all_members_deployed"] = sit_out.is_empty()
 	return {
@@ -403,7 +399,7 @@ static func _min_anchor_dist(cell: Dictionary, slots: Array) -> int:
 
 
 ## 胜利导入：按单位 id 匹配，把终局战场的成长（level/exp/stats/growths/weapon/skills）
-## 吸收进档内队伍，全员 Hub 归一化（复活/满血蓝/清临时态），并回收剩余物品
+## 吸收进档内队伍，全员 Hub 归一化（复活/满血蓝/清临时态），并保留个人物品
 ## （uses>0 的实例，夹到物品最大充）。
 ## 终局 chapter 只读，绝不修改（battle 演出层还要用）。
 ## 返回 {ok, roster_new, recovered, matched} 或 {ok:false, error}。
@@ -428,6 +424,7 @@ static func import_victory(final_chapter: Dictionary, roster: Array, permanent_l
 		if final_unit is Dictionary:
 			matched += 1
 			_absorb_final(unit, final_unit)
+			unit.items = []
 			for raw_item: Variant in final_unit.get("items", []):
 				if raw_item is not Dictionary:
 					continue
@@ -438,11 +435,11 @@ static func import_victory(final_chapter: Dictionary, roster: Array, permanent_l
 				var max_uses := int(ItemDataScript.get_item(iid).get("uses", 0))
 				uses = clampi(uses, 0, maxi(1, max_uses))
 				if uses > 0:
-					recovered.append({"id": iid, "uses": uses})
+					unit.items.append({"id": iid, "uses": uses})
 		if permanent_losses and final_unit is Dictionary and bool(final_unit.get("isDead", false)):
+			recovered.append_array(unit.items)
 			continue
 		_normalize_hub_unit(unit)
-		unit["items"] = []
 		out.append(unit)
 	if matched == 0 and not units.all(func(u): return u is Dictionary and u.get("storyGuest", false)):
 		return {"ok": false, "error": "终局战场与档内队伍没有匹配单位（id 不一致）"}

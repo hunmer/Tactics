@@ -1,6 +1,6 @@
 # 室内场景清单
 
-> 小尺寸室内地图，`mapType: "scene"`（可漫步，无敌方）。已导入 game-archive「内置战棋内容」档案，**尚未关联关卡或发布**。概念图由 http-imagegen（`gemini-nano-banana-3`）按 iso-tactical-map 的网格底图 + 方块表生成，家具逐件提取为四向图集。工作文件在被忽略的 `tactical_maps/in_*/`，脚本为 `tactical_maps/_tools/in_*`。
+> 小尺寸室内地图，`mapType: "scene"`（可漫步，无敌方）。已导入 game-archive「内置战棋内容」档案，已关联场景关卡并勾选发布。概念图由 http-imagegen（`gemini-nano-banana-3`）按 iso-tactical-map 的网格底图 + 方块表生成，家具逐件提取为四向图集。工作文件在被忽略的 `tactical_maps/in_*/`，脚本为 `tactical_maps/_tools/in_*`。
 
 | 地图 ID | 档案地图 UUID | 尺寸 | 剧情依据 | 提取的部件 | 图 |
 |---|---|---|---|---|---|

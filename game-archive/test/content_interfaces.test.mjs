@@ -246,6 +246,11 @@ test("内置地图的门、剧场台词与发布舞台引用可解析", t => {
   for (const map of maps.values()) checkBindings(map)
   const opening = { chapters }
   assert.deepEqual(addStoryStages(dirname(project), FIXED_PROJECT_ID, opening, [], []), [])
+  const stageIds = new Set(Object.values(opening.stages).map(stage => stage.level))
+  for (const [id, map] of maps) {
+    assert.ok(missions.has(id) || stageIds.has(id), map.id + " 未纳入发布")
+    if (map.id.startsWith("in_")) assert.equal(missions.get(id)?.mapType, "scene", map.id)
+  }
   const all = [...maps.values()].flatMap(map => map.cutscenes)
   const bound = new Set(all.filter(c => c.trigger === "story").map(c => c.captions.scene))
   assert.ok(bound.size)

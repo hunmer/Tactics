@@ -1,0 +1,12 @@
+{
+	"id": "cfca4477-3cce-402d-9635-c3a8352cf437",
+	"name": "武器铺与锻炉",
+	"revision": 1,
+	"updatedAt": "2026-12-25T19:07:50.185Z",
+	"document": {
+		"mapId": "4e20d799-c44f-4349-b3a8-caf40f9ca8c0",
+		"name": "武器铺与锻炉",
+		"mapType": "scene",
+		"published": true
+	}
+}

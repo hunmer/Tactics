@@ -148,13 +148,15 @@ static func create_profile(store: StoreScript, profile_name: String, difficulty:
 	var built: Dictionary = Roster.build_initial(first_level, preset_id)
 	if not built.get("ok", false):
 		return {"ok": false, "error": "初始队伍构建失败：%s" % str(built.error)}
+	var inventory := CampaignDifficultyScript.initial_inventory(built.inventory, preset_id)
+	Roster.distribute_initial(built.roster, built.templates, inventory)
 	var now := Time.get_unix_time_from_system()
 	var state := {
 		"id": _gen_profile_id(store),
 		"name": str(name_check.name),
 		"gold": 0,
 		"roster": built.roster,
-		"inventory": CampaignDifficultyScript.initial_inventory(built.inventory, preset_id),
+		"inventory": inventory,
 		"completed_levels": [],
 		"story_cursor": cursor,
 		"carry_templates": built.templates,

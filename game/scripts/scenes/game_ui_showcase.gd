@@ -242,15 +242,17 @@ func _show_layout(id: String, scene: PackedScene) -> void:
 			view.custom_minimum_size = Vector2(640, 408)
 			var sample := SrpgCampaignAdapter._inventory_model([{id = "hpPotion"}, {id = "hpPotion"},
 				{id = "bomb"}, {id = ItemData.RECLASS_SEAL}])
-			view.set_items(sample)
-			view.discard_requested.connect(func(item_id, count):
+			view.set_items(sample, "示例队员")
+			var remove_item := func(item_id, count):
 				for item in sample:
 					if item.id == item_id:
 						item.count -= count
 						if item.count == 0:
 							sample.erase(item)
 						break
-				view.set_items(sample))
+				view.set_items(sample, "示例队员")
+			view.discard_requested.connect(remove_item)
+			view.withdraw_requested.connect(func(item_id): remove_item.call(item_id, 1))
 		"prep_tabs":
 			view.custom_minimum_size.x = 3 * 288 + 16
 			for button: Button in view.get_children():
@@ -347,7 +349,7 @@ func _screen_model(id: String) -> Dictionary:
 					option.stats = CampaignRoster.reclass_stats(source, option.id)
 			return {chapter = chapter, units = units, selected_unit_id = units[0].id, selected_unit = units[0],
 				active_tab = "inventory" if id == "inventory" else "units", can_launch = true, can_return_town = true, deployment_limit = 4,
-				inventory = SrpgCampaignAdapter._inventory_model(_turn.units[0].items)}
+				inventory = units[0].items, warehouse = SrpgCampaignAdapter._inventory_model([{id = "hpPotion"}, {id = "bomb"}])}
 		"shop":
 			return {gold = profile.gold, stock = [{id = "hpPotion", name = "回复药", price = 50,
 				remaining = 5, description = "恢复生命值。", icon = SrpgAssets.ui_texture("icon_potion.png"), can_buy = true}]}

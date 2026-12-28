@@ -319,6 +319,15 @@ test("关卡发布标记 published：布尔校验、列表返回与保存透传"
   assert.equal(levels.find((level) => level.id === created.body.id)?.published, true)
   assert.equal(levels.find((level) => level.id === plain.body.id)?.published, false)
 
+  // 勾选仅影响默认选择，地图徽标以推荐版实际内容为准。
+  const mapReleased = async () => {
+    const response = await request(studio.base, "GET", `/api/v1/projects/${projectId}/maps`)
+    return (await response.json()).maps.find(item => item.id === map.id).released
+  }
+  assert.equal(await mapReleased(), false)
+  assert.equal((await publishCampaign(studio.base, projectId, [created.body.id])).response.status, 201)
+  assert.equal(await mapReleased(), true)
+
   // 取消发布：保存新修订后列表翻转为 false；文档中 false 省略（省略即未发布）。
   const updated = await request(studio.base, "PUT", `/api/v1/projects/${projectId}/levels/${created.body.id}`, {
     revision: created.body.revision,
@@ -329,6 +338,7 @@ test("关卡发布标记 published：布尔校验、列表返回与保存透传"
   const listAfter = await request(studio.base, "GET", `/api/v1/projects/${projectId}/levels`)
   const levelsAfter = (await listAfter.json()).levels
   assert.equal(levelsAfter.find((level) => level.id === created.body.id)?.published, false)
+  assert.equal(await mapReleased(), true)
 })
 
 test("两关同图不同目标：战役发布合成声明式产物，固定修订且幂等", async (t) => {

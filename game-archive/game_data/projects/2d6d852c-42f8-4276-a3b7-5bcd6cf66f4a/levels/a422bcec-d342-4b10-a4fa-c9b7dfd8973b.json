@@ -1,0 +1,12 @@
+{
+	"id": "a422bcec-d342-4b10-a4fa-c9b7dfd8973b",
+	"name": "城镇杂货店",
+	"revision": 1,
+	"updatedAt": "2026-12-25T19:06:39.469Z",
+	"document": {
+		"mapId": "fdaf2df9-9291-431e-ae23-c6a3d230c46d",
+		"name": "城镇杂货店",
+		"mapType": "scene",
+		"published": true
+	}
+}

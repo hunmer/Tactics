@@ -1,3 +1,5 @@
+import { readJsonFile } from "./content_publish_core.mjs"
+import { manifestPath, readCatalog, recommendedCampaignVersion } from "./releases.mjs"
 import { randomUUID } from "node:crypto"
 import { existsSync, lstatSync, readFileSync, readdirSync } from "node:fs"
 import { MAP_FILES, deleteMapEnvelope, mapPath, readMapEnvelope, saveMapEnvelope } from "./map-storage.mjs"
@@ -116,7 +118,7 @@ function contentDisposition(fileName) {
 
 const PERMIT_ALL = { write: () => true, preview: () => true }
 
-export function registerMapRoutes(app, { mapsRoot, assetsRoot, launchMapPreview, projectExists, authorize = PERMIT_ALL, live, projectChanges }) {
+export function registerMapRoutes(app, { releasesRoot, mapsRoot, assetsRoot, launchMapPreview, projectExists, authorize = PERMIT_ALL, live, projectChanges }) {
   const parseMapBody = express.json({ limit: MAP_BODY_LIMIT })
   // 草稿保存后即时重建实时本地视图（失败仅告警，不影响保存响应）。
   const rebuildLive = (projectId) => live?.rebuild(projectId)
@@ -152,11 +154,20 @@ export function registerMapRoutes(app, { mapsRoot, assetsRoot, launchMapPreview,
     if (!requireProject(request, response)) return
     if (!authorize.preview(request, response, request.params.projectId)) return
     const projectId = request.params.projectId
+    // 推荐版清单也包含随剧情附带、没有独立关卡的舞台。
+    const version = recommendedCampaignVersion(readCatalog(releasesRoot, projectId))
+    const manifest = version && readJsonFile(manifestPath(releasesRoot, projectId, version))
+    const released = new Set(manifest?.levels?.map(level => level.mapId))
     const maps = listMapEnvelopes(mapsRoot, projectId)
       .map((envelope) => ({
         id: envelope.id,
         name: envelope.name,
         documentId: envelope.document?.id,
+        released: released.has(envelope.id),
+        hasPortals: (envelope.document?.portals?.length ?? 0) > 0,
+        mapType: envelope.document?.mapType === "scene" ? "scene" : "battle",
+        indoor: envelope.document?.indoor === true || envelope.document?.id?.startsWith("in_") === true,
+        storyStage: envelope.document?.cutscenes?.some(item => item.trigger === "story") ?? false,
         revision: envelope.revision,
         updatedAt: envelope.updatedAt,
         thumbnail: ensureThumbnail(mapsRoot, projectId, envelope),

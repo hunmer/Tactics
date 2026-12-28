@@ -671,15 +671,16 @@ func _setup_b2_render() -> void:
 		renderer.atmosphere.set_weather(chapter.get("weather", "clear"),
 			chapter.get("weather_level", BattlefieldLoaderScript.CutsceneScript.DEFAULT_WEATHER_LEVEL))
 	renderer.set_torch_blocks(chapter.get("torches", []))
-	var animal_cells := {}
-	for entry: Dictionary in chapter.get("animals", []):
-		var animal := preload("res://scripts/iso/map_animal.gd").new()
-		if animal.setup(entry.species, Vector2i(entry.x, entry.y), renderer, animal_cells):
-			board.add_child(animal)
-		else:
-			animal.free()
-	if _spawns_ambient_animals():
-		board.add_child(preload("res://scripts/iso/ambient_animals.gd").new(renderer, board.camera, animal_cells))
+	if not chapter.get("indoor", false):
+		var animal_cells := {}
+		for entry: Dictionary in chapter.get("animals", []):
+			var animal := preload("res://scripts/iso/map_animal.gd").new()
+			if animal.setup(entry.species, Vector2i(entry.x, entry.y), renderer, animal_cells):
+				board.add_child(animal)
+			else:
+				animal.free()
+		if _spawns_ambient_animals():
+			board.add_child(preload("res://scripts/iso/ambient_animals.gd").new(renderer, board.camera, animal_cells))
 	_set_lighting_turn(1.0)
 	# 预建候选不接管全局音频（旧战场 BGM 仍在放；此刻换歌还会打架），
 	# start_prebuilt（旧局已释放）时才应用。

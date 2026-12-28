@@ -73,6 +73,7 @@ func prepare_win(level_id: String, level_name: String, chapter: Dictionary) -> D
 	if first_clear:
 		for member: Dictionary in imported.roster_new.duplicate():
 			if member.name in chapter.get("departures", []):
+				inventory_new.append_array(member.get("items", []))
 				imported.roster_new.erase(member)
 				departed.append(member.name)
 	var templates_final := _templates_for_survivors(imported.roster_new)

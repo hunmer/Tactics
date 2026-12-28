@@ -515,7 +515,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 			_expect(session.get_profile().roster[0].classId == &"swordmaster", "从进化树晋升")
 			_expect(evolution.find_child("Path_swordsman", true, false) == null, "晋升后不显示退阶分支")
 			_expect(evolution.find_child("ConfirmPromotion", true, false) == null, "最高阶不显示进化按钮")
-			session.get("_state").inventory.append({id = ItemData.RECLASS_SEAL, uses = 1})
+			session.get("_state").roster[0].items.append({id = ItemData.RECLASS_SEAL, uses = 1})
 			campaign.show_srpg("evolution")
 			await process_frame
 			_expect(evolution.find_child("PromotionBranches", true, false) == null, "持证时进化页仍不显示同阶分支")
@@ -526,12 +526,12 @@ func _test_campaign_to_battle(session: Node) -> void:
 			await process_frame
 			var use_seal := prep_view.find_child("UseReclassSeal", true, false) as Button
 			_expect(use_seal.is_visible_in_tree() and not use_seal.disabled and prep_view.find_child("Path_sniper", true, false) == null, "选中转职证后须主动使用")
-			var inventory_before: Array = session.get_profile().inventory
+			var inventory_before: Array = session.get_profile().roster[0].items
 			use_seal.pressed.emit()
 			await process_frame
 			prep_view.find_child("PrepPickerClose", true, false).pressed.emit()
 			await process_frame
-			_expect(session.get_profile().inventory == inventory_before and not prep_view.blocks_footer_input(null), "取消转职不扣证")
+			_expect(session.get_profile().roster[0].items == inventory_before and not prep_view.blocks_footer_input(null), "取消转职不扣证")
 			use_seal.pressed.emit()
 			await process_frame
 			var sniper := prep_view.find_child("Path_sniper", true, false) as Button
@@ -543,7 +543,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 			await process_frame
 			await process_frame
 			_expect(session.get_profile().roster[0].classId == &"sniper" and session.get_profile().roster[0].jobOutfit, "同阶转职保留职业皮")
-			_expect(not use_seal.visible and not prep_view.blocks_footer_input(null) and session.get_profile().inventory.size() == inventory_before.size() - 1, "转职完成关闭选择窗并消耗一张证")
+			_expect(not use_seal.visible and not prep_view.blocks_footer_input(null) and session.get_profile().roster[0].items.size() == inventory_before.size() - 1, "转职完成关闭选择窗并消耗一张证")
 			switch.pressed.emit()
 			prep_view.find_child("PrepOutfit_default", true, false).pressed.emit()
 			await process_frame
@@ -592,7 +592,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 	var grid: GridContainer = prep_view.find_child("PrepInventoryGrid", true, false) as GridContainer
 	_expect(grid != null and grid.get_child_count() == ItemData.inventory_slot_count()
 		and grid.find_children("SelectEntry_*", "Button", false, false).size() == inventory_model.size(),
-		"共享背包补齐空位，只有真实物品可以选择")
+		"个人背包补齐空位，只有真实物品可以选择")
 	if not inventory_model.is_empty() and grid != null:
 		var first_entry: Dictionary = inventory_model[0]
 		var first_cell: Button = grid.get_child(0) as Button

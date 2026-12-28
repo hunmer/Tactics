@@ -381,6 +381,8 @@ export function registerLevelRoutes(app, { mapsRoot, assetsRoot, projectExists, 
         mapId: document.mapId,
         mapRevision: document.mapRevision ?? null,
         published: document.published === true,
+        mapType: document.mapType === "scene" ? "scene" : "battle",
+        testMap: document.testMap === true,
         revision: envelope.revision,
         updatedAt: envelope.updatedAt,
       }

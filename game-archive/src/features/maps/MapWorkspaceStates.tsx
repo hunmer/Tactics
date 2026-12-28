@@ -144,6 +144,7 @@ export function MapListStateView({
             maps={maps}
             onClose={() => {
               setShowPublish(false)
+              onRefresh()
               refreshLevels()
             }}
           />

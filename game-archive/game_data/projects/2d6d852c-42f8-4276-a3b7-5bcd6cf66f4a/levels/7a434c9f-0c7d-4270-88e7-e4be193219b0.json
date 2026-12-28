@@ -1,0 +1,12 @@
+{
+	"id": "7a434c9f-0c7d-4270-88e7-e4be193219b0",
+	"name": "冒险者公会大厅",
+	"revision": 1,
+	"updatedAt": "2026-12-25T19:04:33.565Z",
+	"document": {
+		"mapId": "b042e4a7-4cb2-4132-9a9f-c18dfd245a21",
+		"name": "冒险者公会大厅",
+		"mapType": "scene",
+		"published": true
+	}
+}

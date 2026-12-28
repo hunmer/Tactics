@@ -73,7 +73,7 @@ static func _append(state: Dictionary, member: String, built: Dictionary) -> Dic
 			weapon.owner = str(unit.id)
 	state.roster.append(unit)
 	state.carry_templates.append(built.templates[0])
-	state.inventory.append_array(built.inventory)
+	unit.items = built.inventory
 	record.erase("pending")
 	return {"id": str(unit.id), "class": str(unit.classId), "name": member, "level": unit.level}
 

@@ -5,6 +5,8 @@
 ## 从工作区读取目标图，灰石关驿站 ↔ 议事厅往返。
 extends SceneTree
 
+const AmbientAnimals = preload("res://scripts/iso/ambient_animals.gd")
+const MapAnimal = preload("res://scripts/iso/map_animal.gd")
 const Loader := preload("res://scripts/core/battlefield_loader.gd")
 const Portals := preload("res://scripts/core/scene_portals.gd")
 const Layout := preload("res://scripts/core/building_layout.gd")
@@ -117,6 +119,7 @@ func _check_campaign() -> void:
 		"street": {"id": "street", "name": "街道", "mapType": "scene", "rows": ["......", "......"], "playerUnits": hero, "npcUnits": [],
 			"portals": [_door({"x": 3, "y": 0}), _door({"id": "sealed", "label": "封死的门", "x": 5, "y": 1, "to": {"map": "nowhere", "x": 0, "y": 0}})]},
 		"inn": {"id": "inn", "name": "酒馆内", "indoor": true, "mapType": "scene", "rows": ["....", "...."], "playerUnits": hero, "npcUnits": [],
+			"animals": [{"species": "fox", "x": 1, "y": 0}],
 			"portals": [_door({"id": "exit", "label": "回到街道", "x": 3, "y": 0, "to": {"map": "street", "x": 3, "y": 1}})]},
 		"field": {"id": "field", "name": "战场", "rows": ["...."], "playerUnits": hero.map(func(u): return u.merged({"y": 0}, true)),
 			"enemyUnits": [{"class": "soldier", "x": 3, "y": 0}]},
@@ -138,6 +141,7 @@ func _check_campaign() -> void:
 	_check(await main._enter_home(), "进入默认场景")
 	var street = main._town
 	_check(street._portals.size() == 1 and street._markers.doors.size() == 1, "目标未发布的入口不显示")
+	_check(street.board.get_children().any(func(node): return node is AmbientAnimals), "室外启用随机小动物")
 	street.interact()
 	await process_frame
 	_check(main._town == street, "远离门口按 E 不会进门")
@@ -149,6 +153,8 @@ func _check_campaign() -> void:
 		return main._town.chapter.id == &"inn" and not main._loading_town)
 	var inn = main._town
 	_check(inn.chapter.id == &"inn", "走到门口后切到目标地图")
+	_check(not inn.board.get_children().any(func(node): return node is AmbientAnimals or node is MapAnimal),
+		"室内不生成随机或预置小动物")
 	inn.set_lighting_cycle_progress(0.0)
 	_check(not inn._sunlight.sun.is_visible_in_tree() and not inn._sunlight.moon.is_visible_in_tree()
 		and not inn.renderer.atmosphere.visible, "冒险室内不显示日光、月光和天气")

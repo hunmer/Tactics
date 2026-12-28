@@ -91,14 +91,10 @@ func buy_item(item_id: String, count: Variant = 1) -> Dictionary:
 		inventory_new.append({"id": wanted, "uses": max_uses})
 	var counts_new: Dictionary = counts.duplicate(true)
 	counts_new[String(wanted)] = bought + count
-	var templates_new: Array = _state.carry_templates.duplicate(true)
-	if wanted != ItemDataScript.RECLASS_SEAL and not _templates_cover(templates_new, wanted) and not templates_new.is_empty():
-		(templates_new[0] as Array).append({"id": wanted, "count": 1})
 	var staged := _state.duplicate()
 	staged.merge({
 		"gold": int(_state.gold) - cost,
 		"inventory": inventory_new,
-		"carry_templates": templates_new,
 		"shop_purchases": {"clear_index": clear_index, "counts": counts_new},
 		"saved_at": Time.get_unix_time_from_system(),
 	}, true)
@@ -226,14 +222,3 @@ func _cap_buyable(gold_cap: int, limit_cap: int) -> int:
 	if limit_cap < 0:
 		return gold_cap
 	return mini(gold_cap, limit_cap)
-
-
-## 物品是否已被任意携带方案行覆盖（购买补模板的判据）。
-func _templates_cover(templates: Array, item_id: StringName) -> bool:
-	for row: Variant in templates:
-		if row is not Array:
-			continue
-		for entry: Variant in row:
-			if entry is Dictionary and StringName(String((entry as Dictionary).get("id", ""))) == item_id:
-				return true
-	return false

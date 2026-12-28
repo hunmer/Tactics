@@ -1,0 +1,12 @@
+{
+	"id": "054124e8-7df9-4f87-9c1c-ec47b9abb5ac",
+	"name": "军团兵营",
+	"revision": 1,
+	"updatedAt": "2026-12-25T19:09:04.522Z",
+	"document": {
+		"mapId": "f26c7b70-cc96-49d1-a85b-df0cd8b609aa",
+		"name": "军团兵营",
+		"mapType": "scene",
+		"published": true
+	}
+}

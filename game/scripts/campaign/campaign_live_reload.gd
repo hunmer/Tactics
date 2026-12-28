@@ -49,7 +49,7 @@ func prepare(token: String, candidate: Dictionary) -> Dictionary:
 	if not bool(reopened.get("ok", false)) or not (reopened.get("content_snapshot") is Dictionary):
 		return {"ok": false, "error": "热更候选重开实时视图失败（原局继续）：%s" % str(reopened.get("error", ""))}
 	reopened["level_id"] = level_id
-	# deploy 会从 inventory 取走补给。重复准备、取消或提交失败都不能改动原快照。
+	# 个人背包随名册部署，候选仓库独立复制，避免改动原快照。
 	var state: Dictionary = _session._state
 	var snapshot: Dictionary = _session._attempt.snapshot
 	var inventory: Array = snapshot.inventory.duplicate(true)

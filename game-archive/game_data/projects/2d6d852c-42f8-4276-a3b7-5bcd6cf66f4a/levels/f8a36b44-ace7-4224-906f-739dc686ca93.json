@@ -1,0 +1,12 @@
+{
+	"id": "f8a36b44-ace7-4224-906f-739dc686ca93",
+	"name": "军营主帐",
+	"revision": 1,
+	"updatedAt": "2026-12-24T18:33:33.184Z",
+	"document": {
+		"mapId": "aeda4878-f58b-414f-a704-0a529564d8fc",
+		"name": "军营主帐",
+		"mapType": "scene",
+		"published": true
+	}
+}

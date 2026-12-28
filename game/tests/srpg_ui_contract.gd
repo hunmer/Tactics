@@ -456,7 +456,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			_check(Enums.WEAPON_TYPES.all(func(kind): return seen.has(kind)), "整备显示全部武器类型")
 			_check(view.find_child("PrepPartyMp", true, false) == null, "备战页不显示小队法力池")
 			var item_detail := _assert_inside(view, "ItemDetail", detail.get_global_rect(), label)
-			_check(item_detail.get_node("Body/Heading").text == "契约补给·00 · ×2", "物品详情只显示名称和持有数量")
+			_check(item_detail.get_node("Row/Body/Heading").text == "契约补给·00 · ×2", "物品详情只显示名称和持有数量")
 			var face := _assert_inside(view, "PrepRosterPreview_u0", _scroll_rect(roster), label) as TextureRect
 			_check(face != null and face.texture == Assets.portrait("elwin"), "无表情表时回退到角色头像")
 			var unit_row := roster.find_child("PrepUnit_u0", true, false) as Button
@@ -527,7 +527,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			if viewport == Vector2i(1024, 640):
 				category.select(2)
 				category.item_selected.emit(2)
-				_check(grid.get_child_count() == 5 and item_detail.get_node("Body/Heading").text == "共享背包 · 5 种物品", "分类筛选后清除隐藏物品详情")
+				_check(grid.get_child_count() == 5 and item_detail.get_node("Row/Body/Heading").text == "个人背包 · 5 种物品", "分类筛选后清除隐藏物品详情")
 				search.grab_focus()
 				search.text = " 03 "
 				search.text_changed.emit(search.text)
@@ -552,7 +552,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				await process_frame
 				await process_frame
 				_check(grid.get_child_count() == 10 and items_scroll.scroll_vertical == 0
-					and item_detail.get_node("Body/Heading").text == "契约补给·00 · ×2", "清空搜索恢复列表与所选物品详情")
+					and item_detail.get_node("Row/Body/Heading").text == "契约补给·00 · ×2", "清空搜索恢复列表与所选物品详情")
 				var first_cell := view.find_child("SelectEntry_item_0", true, false) as Control
 				if first_cell != null:
 					_actions.clear()
@@ -596,9 +596,15 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			await process_frame
 			await process_frame
 			var warehouse := _assert_inside(detail, "PrepWarehouse", detail.get_global_rect(), label)
-			var stock := _assert_inside(warehouse, "StockList", warehouse.get_global_rect(), label) as ItemList
+			var stock := _assert_inside(warehouse, "StockScroll", warehouse.get_global_rect(), label)
+			var stock_grid := warehouse.get_node("%StockList") as PixelGrid
+			_check(not warehouse.get_node("Details").visible and stock.size.x == warehouse.size.x, "未选择时网格占满仓库 " + label)
+			stock_grid.get_child(0).pressed.emit()
+			await process_frame
+			await process_frame
 			var details := _assert_inside(warehouse, "Details", warehouse.get_global_rect(), label)
-			_check(stock.item_count == 10 and stock.get_global_rect().end.x < details.global_position.x
+			_check(stock_grid.get_child_count() == 10 and warehouse.get_node("%Discard").get_global_rect().end.y == details.get_global_rect().end.y
+				and stock.get_global_rect().end.x < details.global_position.x
 				and not bag.visible and tabs.get_node("warehouse/Heading").get_theme_stylebox("normal") == purple,
 				"仓库左列物品，右列详情，独立于背包筛选 " + label)
 			tabs.get_node("units").pressed.emit()
@@ -968,7 +974,7 @@ func _model(id: String) -> Dictionary:
 			selected["equipment"]["shield"]["stats"] = {"hp": 1, "str": 1}
 			selected["equipment"]["relic"]["stats"] = {"hp": 1}
 			selected["catalog"] = catalog
-			return {"chapter": {"id": "b1", "name": "契约关"}, "units": units, "selected_unit_id": "u0", "selected_unit": selected, "active_tab": "inventory", "selected_entry_id": "item_0", "can_launch": true, "can_return_town": true, "deployment_limit": 4, "inventory": inventory}
+			return {"chapter": {"id": "b1", "name": "契约关"}, "units": units, "selected_unit_id": "u0", "selected_unit": selected, "active_tab": "inventory", "selected_entry_id": "item_0", "can_launch": true, "can_return_town": true, "deployment_limit": 4, "inventory": inventory, "warehouse": inventory}
 		"skilltree":
 			return {"unit_id": "u0", "unit_name": "契约兵", "nodes": [{"id": "n0", "name": "中心", "state": "unlocked", "r": 0.1, "deg": 90.0}, {"id": "n1", "name": "左支", "state": "available", "r": 0.6, "deg": 150.0}, {"id": "n2", "name": "右支", "state": "locked", "r": 0.6, "deg": 30.0}], "links": [{"from": "n0", "to": "n1", "kind": "line"}, {"from": "n1", "to": "n2", "kind": "arc"}], "selected_node_id": "n1", "can_unlock": true}
 		"battle":

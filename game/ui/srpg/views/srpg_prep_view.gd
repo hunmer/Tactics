@@ -28,9 +28,8 @@ const SKILL_TYPE_ICONS := {
 	"attack": "icon_flame.png", "heal": "icon_heart.png",
 	"support": "icon_crystal.png", "debuff": "icon_skull.png",
 }
-const INVENTORY_CELL_SIZE := 72
-const INVENTORY_MAX_COLUMNS := 6
-const ITEM_TYPES := {"": "全部物品", "consumable": "消耗品", "throwable": "投掷物", "buff": "增益品", "equip": "装备品", "camp": "营地道具"}
+const ItemGrid = preload("res://ui/srpg/prep_item_grid.gd")
+const ITEM_TYPES := preload("res://ui/srpg/prep_warehouse.gd").ITEM_TYPES
 
 var _chapter: Label
 var _deployment: Label
@@ -50,7 +49,7 @@ var _warehouse: HBoxContainer
 var _inventory_filter: OptionButton
 var _inventory_search: LineEdit
 var _inventory_scroll: ScrollContainer
-var _inventory_grid: PixelGrid
+var _inventory_grid: ItemGrid
 var _picker_layer: ColorRect
 var _picker_frame: Control
 var _picker_opener: Control
@@ -82,6 +81,10 @@ func _init(id := "prep") -> void:
 		emit_action("prep.use_seal", {"unit_id": _selected_unit().id}))
 	_inventory = layout.get_node("%PrepInventory")
 	_warehouse = layout.get_node("%PrepWarehouse")
+	_warehouse.withdraw_requested.connect(func(item_id: StringName):
+		emit_action("prep.withdraw", {unit_id = _selected_unit().id, item_id = item_id}))
+	layout.get_node("%StoreItem").pressed.connect(func():
+		emit_action("prep.store", {unit_id = _selected_unit().id, item_id = model.selected_entry_id}))
 	_warehouse.discard_requested.connect(func(item_id: StringName, count: int):
 		emit_action("prep.discard", {item_id = item_id, count = count}))
 	_inventory.get_node("%SwitchOutfit").pressed.connect(func(): emit_action("prep.open_wardrobe"))
@@ -94,8 +97,6 @@ func _init(id := "prep") -> void:
 		_inventory_filter.set_item_metadata(_inventory_filter.item_count - 1, kind)
 	_inventory_filter.item_selected.connect(_on_inventory_filter_changed.unbind(1))
 	_inventory_search.text_changed.connect(_on_inventory_filter_changed.unbind(1))
-	_inventory_scroll.resized.connect(_update_inventory_columns)
-	_inventory_scroll.get_v_scroll_bar().visibility_changed.connect(_update_inventory_columns)
 	var skilltree := layout.get_node("%SkillTreeButton") as SrpgCommandTag
 	var shop := layout.get_node("%ShopButton") as SrpgCommandTag
 	for tag: SrpgCommandTag in [skilltree, shop, _deploy, _launch, _town_button, _back]:
@@ -291,7 +292,7 @@ func _rebuild_tabs() -> void:
 	_tab_content.get_parent().visible = not in_inventory and not _warehouse.visible
 	_tabs.set_active(active)
 	if _warehouse.visible:
-		_warehouse.set_items(model.get("inventory", []))
+		_warehouse.set_items(model.get("warehouse", []), str(unit.get("name", "")))
 		return
 	if unit.is_empty():
 		_tab_content.add_child(Ui.placeholder("从名册选择单位"))
@@ -352,11 +353,11 @@ func _on_inventory_filter_changed() -> void:
 
 func _rebuild_inventory(unit: Dictionary) -> void:
 	Ui.clear_children(_inventory_grid)
-	var items: Array = model.get("inventory", [])
+	var items: Array = unit.get("items", model.get("inventory", []))
 	var kind := str(_inventory_filter.get_item_metadata(_inventory_filter.selected))
 	var query := _inventory_search.text.strip_edges()
-	var heading := _item_detail.get_node("Body/Heading") as Label
-	var description := _item_detail.get_node("Body/Description") as Label
+	var heading := _item_detail.get_node("Row/Body/Heading") as Label
+	var description := _item_detail.get_node("Row/Body/Description") as Label
 	var selected := false
 	for value: Variant in items:
 		if not value is Dictionary or (not kind.is_empty() and value.get("type", "") != kind):
@@ -365,91 +366,33 @@ func _rebuild_inventory(unit: Dictionary) -> void:
 		var effect := str(value.get("description", value.get("desc", "")))
 		if not query.is_empty() and item_name.findn(query) < 0 and effect.findn(query) < 0:
 			continue
-		var cell := _make_inventory_cell(value, unit)
+		var cell := _inventory_grid.make_cell(value, "SelectEntry_")
+		cell.pressed.connect(emit_action.bind("prep.select_entry", {"unit_id": str(unit.get("id", "")), "entry_id": str(value.id)}))
 		_inventory_grid.add_child(cell)
 		if value.get("id") == model.get("selected_entry_id", ""):
 			selected = true
 			cell.skin = ComponentThemeScript.SRPG_ROSTER_SELECTED
-			heading.text = "%s · %s" % [item_name, _inventory_caption(value)]
+			heading.text = "%s · %s" % [item_name, ItemGrid.caption(value)]
 			description.text = effect
 	var count := _inventory_grid.get_child_count()
 	if kind.is_empty() and query.is_empty():
-		var style := _inventory_grid.get_theme_stylebox("normal", ComponentThemeScript.SRPG_PICKER_ROW)
-		for index in range(count, ItemData.inventory_slot_count()):
-			var slot := Panel.new()
-			slot.name = "EmptySlot_%d" % index
-			slot.custom_minimum_size = Vector2.ONE * INVENTORY_CELL_SIZE
-			slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			slot.add_theme_stylebox_override("panel", style)
-			_inventory_grid.add_child(slot)
+		_inventory_grid.fill_empty_slots()
 	var empty := _inventory.get_node("%InventoryEmpty") as Label
 	empty.text = "背包为空" if items.is_empty() else "没有符合条件的物品"
 	empty.visible = _inventory_grid.get_child_count() == 0
 	_inventory_scroll.visible = not empty.visible
+	_item_detail.get_node("%StoreItem").visible = selected
 	var use_seal := _item_detail.get_node("%UseReclassSeal") as Button
 	use_seal.visible = selected and model.get("selected_entry_id", "") == ItemData.RECLASS_SEAL
 	if use_seal.visible:
 		use_seal.disabled = not unit.get("can_transfer", false)
-		use_seal.text = "当前角色无法同阶转职" if use_seal.disabled else "对%s使用转职证" % unit.name
+		use_seal.tooltip_text = "当前角色无法同阶转职" if use_seal.disabled else "对%s使用转职证" % unit.name
 	if not selected:
-		heading.text = "共享背包 · %d 种物品" % count
-		description.text = "选择物品查看效果" if count else ("调整筛选或搜索条件" if not items.is_empty() else "暂无物品")
+		heading.text = "个人背包 · %d 种物品" % count
+		description.text = "选择物品查看效果" if count else ("调整筛选或搜索条件" if not items.is_empty() else "可从仓库取出物品")
 	heading.tooltip_text = heading.text if selected else ""
 	description.tooltip_text = description.text if selected else ""
-	_update_inventory_columns()
-
-
-func _update_inventory_columns() -> void:
-	if not _inventory_scroll.visible:
-		return
-	var width := _inventory_scroll.size.x
-	var scrollbar := _inventory_scroll.get_v_scroll_bar()
-	if scrollbar.visible:
-		width -= scrollbar.get_combined_minimum_size().x
-	if width <= 0.0:
-		return
-	var step := INVENTORY_CELL_SIZE + _inventory_grid.h_gap
-	var columns := clampi(int((width + _inventory_grid.h_gap) / step), 1, INVENTORY_MAX_COLUMNS)
-	columns = clampi(columns, 1, maxi(1, _inventory_grid.get_child_count()))
-	if _inventory_grid.columns != columns:
-		_inventory_grid.columns = columns
-
-
-func _make_inventory_cell(entry: Dictionary, unit: Dictionary) -> SrpgButton:
-	var entry_id := str(entry.get("id", ""))
-	var button := Ui.button("", "", ComponentThemeScript.SRPG_PICKER_ROW)
-	button.name = "SelectEntry_%s" % entry_id
-	button.custom_minimum_size = Vector2.ONE * INVENTORY_CELL_SIZE
-	button.tooltip_text = "%s · %s" % [entry.get("name", entry_id), _inventory_caption(entry)]
-	var effect := str(entry.get("description", entry.get("desc", "")))
-	if not effect.is_empty():
-		button.tooltip_text += "\n" + effect
-	button.pressed.connect(func() -> void:
-		emit_action("prep.select_entry", {"unit_id": str(unit.get("id", "")), "entry_id": entry_id}))
-	var art := _entry_icon(entry, "icon_potion.png", 52)
-	art.name = "ItemIcon"
-	button.add_child(art)
-	art.set_anchors_preset(Control.PRESET_CENTER)
-	art.offset_left = -art.custom_minimum_size.x / 2
-	art.offset_top = -art.custom_minimum_size.y / 2
-	art.offset_right = -art.offset_left
-	art.offset_bottom = -art.offset_top
-	var amount := Ui.label(_inventory_caption(entry), ComponentThemeScript.SRPG_CAPTION)
-	amount.name = "StackCount"
-	amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	amount.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	amount.add_theme_color_override("font_color", Color.WHITE)
-	amount.add_theme_color_override("font_outline_color", Color.BLACK)
-	amount.add_theme_constant_override("outline_size", 4)
-	button.add_child(amount)
-	amount.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	amount.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	amount.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	amount.offset_left = -INVENTORY_CELL_SIZE + 5
-	amount.offset_top = -24
-	amount.offset_right = -5
-	amount.offset_bottom = -3
-	return button
+	_inventory_grid.update_columns()
 
 
 func _card_captions(button: Button, art: TextureRect) -> PixelVBox:
@@ -466,20 +409,6 @@ func _card_captions(button: Button, art: TextureRect) -> PixelVBox:
 	captions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(captions)
 	return captions
-
-
-func _inventory_caption(entry: Dictionary) -> String:
-	return "×%d" % int(entry.get("count", 1))
-
-
-func _entry_icon(entry: Dictionary, fallback_file: String, extent: int) -> TextureRect:
-	var art := Ui.icon(fallback_file, UIThemeScript.SRPG_DARK_GOLD, extent)
-	var icon: Variant = entry.get("icon", null)
-	if icon is Texture2D:
-		art.texture = icon
-		art.self_modulate = Color.WHITE
-		art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	return art
 
 
 func _add_stat_grid(parent: PixelVBox, stats: Dictionary, bonuses: Dictionary, equipment: Dictionary) -> void:
@@ -669,7 +598,7 @@ func _make_slot_row(slot: String, entry: Dictionary, unit: Dictionary) -> SrpgBu
 	button.tooltip_text = "%s：%s\n%s" % [slot_label, current_name,
 		"点击选择替换装备" if not equipped_id.is_empty() else "点击选择装备"]
 	button.pressed.connect(func() -> void: _open_equipment_picker(slot, unit, button))
-	var art := _entry_icon(entry, str(SLOT_ICONS.get(slot, "icon_scroll.png")), 32)
+	var art := ItemGrid.entry_icon(entry, str(SLOT_ICONS.get(slot, "icon_scroll.png")), 32)
 	art.name = "PrepSlotIcon_%s" % slot
 	if equipped_id.is_empty():
 		art.self_modulate = Color(UIThemeScript.SRPG_PARCHMENT, 0.45)
@@ -709,7 +638,7 @@ func _make_skill_row(skill: Dictionary) -> Control:
 	card.add_child(body)
 	var header := Ui.hbox(8)
 	body.add_child(header)
-	var icon := _entry_icon(skill, str(SKILL_TYPE_ICONS.get(str(skill.get("type", "")), "icon_scroll.png")), 32)
+	var icon := ItemGrid.entry_icon(skill, str(SKILL_TYPE_ICONS.get(str(skill.get("type", "")), "icon_scroll.png")), 32)
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	header.add_child(icon)
 	var info := Ui.vbox(2)
@@ -999,7 +928,7 @@ func _make_picker_row(entry: Dictionary, unit_id: String, current: Dictionary) -
 	var line := Ui.hbox(8)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(line)
-	line.add_child(_entry_icon(entry, str(SLOT_ICONS.get(str(entry.get("slot", "")), "icon_swords.png")), 30))
+	line.add_child(ItemGrid.entry_icon(entry, str(SLOT_ICONS.get(str(entry.get("slot", "")), "icon_swords.png")), 30))
 	var name_label := Ui.label(str(entry.get("name", entry_id)))
 	var durability := str(entry.get("durability", ""))
 	if not durability.is_empty():

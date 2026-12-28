@@ -508,7 +508,7 @@ static func transfer_options(profile: Dictionary, unit_id: String) -> Array:
 	var source := Roster.find_unit(profile, unit_id)
 	if source.is_empty() or source.get("isDead", false):
 		return []
-	var options := ProfessionDataScript.transfer_options(source, profile.get("inventory", []))
+	var options := ProfessionDataScript.transfer_options(source, source.get("items", []) + profile.get("inventory", []))
 	for option in options:
 		option.stats = Roster.reclass_stats(source, option.id)
 	return options
@@ -530,7 +530,7 @@ static func _prep_for_chapter(profile: Dictionary, chapter: Dictionary, selected
 					model["deployed"] = index in chapter.deployment_order
 				units.append(model)
 	var selected := _selected_unit(units, selected_unit_id)
-	var inventory: Array = _inventory_model(profile.get("inventory", []))
+	var inventory: Array = selected.get("items", [])
 	var selected_entry := _selected_entry(selected, inventory, selected_entry_id)
 	return {
 		"chapter": chapter,
@@ -542,6 +542,7 @@ static func _prep_for_chapter(profile: Dictionary, chapter: Dictionary, selected
 		"active_tab": active_tab if active_tab in ["inventory", "warehouse"] else "units",
 		"tabs": ["units", "inventory", "warehouse"],
 		"inventory": inventory,
+		"warehouse": _inventory_model(profile.get("inventory", [])),
 		"selected_entry_id": String(selected_entry.get("id", "")),
 		"selected_entry": selected_entry,
 		"funds": CampaignFormatScript.as_int(profile.get("gold", 0), 0),
@@ -811,7 +812,7 @@ static func _inventory_model(raw: Variant) -> Array:
 	var out: Array = []
 	if raw is not Array:
 		return out
-	# 共享背包里同 id 多实例合并计数，保持首次出现序。
+	# 同一容器里同 id 多实例合并计数，保持首次出现序。
 	var order: Array = []
 	var merged := {}
 	for entry: Variant in raw:

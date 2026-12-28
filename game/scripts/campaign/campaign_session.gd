@@ -619,6 +619,34 @@ func edit_stars(roster_id: String, node_id: String, reset: bool) -> Dictionary:
 	return _commit_preparation(staged, result, "stars")
 
 
+## 在副本上移动完整实例，保留剩余使用次数。存档成功后才发布两个容器的变化。
+func transfer_item(unit_id: String, item_id: StringName, count: int, withdraw: bool) -> Dictionary:
+	if _state.is_empty() or not _attempt.is_empty():
+		return {ok = false, error = "当前不可存取物品"}
+	if count < 1 or ItemData.get_item(item_id).get("id") != item_id:
+		return {ok = false, error = "物品或数量无效"}
+	var staged := _state.duplicate(true)
+	var member := Roster.find_unit(staged, unit_id)
+	if member.is_empty() or member.get("isDead", false):
+		return {ok = false, error = "队员不可用"}
+	var bag: Array = member.get_or_add("items", [])
+	var source: Array = staged.inventory if withdraw else bag
+	var target: Array = bag if withdraw else staged.inventory
+	var remaining := count
+	var kept := []
+	for item: Dictionary in source:
+		if remaining > 0 and item.id == item_id:
+			target.append(item)
+			remaining -= 1
+		else:
+			kept.append(item)
+	if remaining > 0:
+		return {ok = false, error = "持有数量不足"}
+	source.assign(kept)
+	staged.saved_at = Time.get_unix_time_from_system()
+	return _commit_preparation(staged, {ok = true, count = count}, "item_moved")
+
+
 func discard_item(item_id: StringName, count: int) -> Dictionary:
 	if _state.is_empty() or not _attempt.is_empty():
 		return {ok = false, error = "当前不可丢弃物品"}
@@ -652,7 +680,7 @@ func _commit_preparation(staged: Dictionary, receipt: Dictionary, reason: String
 		return receipt
 	var persisted := _persist(staged)
 	if not persisted.ok:
-		if reason in ["appearance", "discarded"]:
+		if reason in ["appearance", "discarded", "item_moved"]:
 			return persisted
 		var action := "装备" if reason == "equipped" else "卸下"
 		return {ok = false, error = "%s落盘失败，未生效（可重试）：%s" % [action, persisted.error]}
@@ -665,7 +693,7 @@ func _commit_preparation(staged: Dictionary, receipt: Dictionary, reason: String
 # 出征与结算
 # ============================================================
 
-## 出征：校验解锁与无挂起战斗 -> 部署档内队伍到战场（按难度布阵，自动补给）->
+## 出征：校验解锁与无挂起战斗 -> 部署档内队伍到战场（按难度布阵，携带个人背包）->
 ## 落盘出征前快照 + attempt 标记（失败则回滚并取消出征）。返回 {ok, chapter,
 ## token, level_id, deployed_count, extra_ids, sit_out_ids(恒空), difficulty
 ## (档案难度档，出征注入战斗)}。chapter 为深拷贝，可直传战斗。

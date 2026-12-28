@@ -338,16 +338,20 @@ visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("item_detail")
 
-[node name="Body" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail"]
+[node name="Row" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail"]
 layout_mode = 2
 
-[node name="Heading" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail/Body"]
+[node name="Body" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Heading" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail/Row/Body"]
 layout_mode = 2
 theme_type_variation = &"SrpgGold"
-text = "共享背包"
+text = "个人背包"
 text_overrun_behavior = 3
 
-[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail/Body"]
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail/Row/Body"]
 layout_mode = 2
 theme_type_variation = &"SrpgText"
 text = "选择物品查看效果"
@@ -356,9 +360,20 @@ max_lines_visible = 2
 text_overrun_behavior = 3
 mouse_filter = 1
 
-[node name="UseReclassSeal" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail/Body"]
+[node name="StoreItem" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail/Row"]
 unique_name_in_owner = true
 visible = false
+size_flags_vertical = 4
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "存回仓库"
+script = ExtResource("6_rwtgy")
+skin = &"SrpgTabActive"
+
+[node name="UseReclassSeal" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail/Row"]
+unique_name_in_owner = true
+visible = false
+size_flags_vertical = 4
 layout_mode = 2
 custom_minimum_size = Vector2(0, 42)
 text = "使用转职证"

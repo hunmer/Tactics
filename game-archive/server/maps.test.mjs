@@ -171,7 +171,8 @@ test("草稿全流程：创建、列表、读取、更新、冲突与导出", as
     assert.equal(listResponse.status, 200)
     const { maps } = await listResponse.json()
     assert.equal(maps.length, 1)
-    assert.deepEqual(Object.keys(maps[0]).sort(), ["documentId", "id", "name", "revision", "thumbnail", "updatedAt"])
+    assert.deepEqual(Object.keys(maps[0]).sort(), ["documentId", "hasPortals", "id", "indoor", "mapType", "name", "released", "revision", "storyStage", "thumbnail", "updatedAt"])
+    assert.equal(maps[0].hasPortals, false)
     assert.equal(maps[0].documentId, rowsDocument.id)
     assert.equal(maps[0].id, created.id)
     assert.equal(maps[0].name, "字符画草稿")
@@ -180,13 +181,15 @@ test("草稿全流程：创建、列表、读取、更新、冲突与导出", as
     const detail = await (await request(studio.base, "GET", mapsPath(projectId, `/${created.id}`))).json()
     assert.deepEqual(detail, created)
 
-    const renamed = { ...rowsDocument, name: "改名草稿" }
+    const renamed = { ...rowsDocument, name: "改名草稿", portals: [{ id: "door", label: "进入旅店", x: 0, y: 0, to: { map: "inn", x: 0, y: 0 } }] }
     const updateResponse = await request(studio.base, "PUT", mapsPath(projectId, `/${created.id}`), { revision: 1, document: renamed })
     assert.equal(updateResponse.status, 200)
     const updated = await updateResponse.json()
     assert.equal(updated.id, created.id)
     assert.equal(updated.revision, 2)
     assert.deepEqual(updated.document, renamed)
+    const refreshed = await request(studio.base, "GET", mapsPath(projectId))
+    assert.equal((await refreshed.json()).maps[0].hasPortals, true)
 
     const staleResponse = await request(studio.base, "PUT", mapsPath(projectId, `/${created.id}`), { revision: 1, document: rowsDocument })
     assert.equal(staleResponse.status, 409)

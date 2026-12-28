@@ -781,6 +781,10 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 				return
 			_srpg_state.active_tab = tab
 			_refresh_srpg()
+		"prep.withdraw", "prep.store":
+			var withdraw := action == "prep.withdraw"
+			if _srpg_screen_id == "prep" and not modal_open() and _srpg_state.active_tab == ("warehouse" if withdraw else "inventory"):
+				_confirm_item_move(str(payload.unit_id), StringName(payload.item_id), withdraw)
 		"prep.discard":
 			if _srpg_screen_id != "prep" or _srpg_state.active_tab != "warehouse" or modal_open():
 				return
@@ -884,6 +888,40 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 			show_srpg("title")
 		_:
 			push_warning("SrpgScreen 未处理的动作：%s（屏 %s）" % [action, screen])
+
+
+func _confirm_item_move(unit_id: String, item_id: StringName, withdraw: bool) -> void:
+	var prep := _build_srpg_model("prep")
+	if prep.selected_unit_id != unit_id:
+		return
+	var source: Array = prep.warehouse if withdraw else prep.inventory
+	for item: Dictionary in source:
+		if item.id != item_id:
+			continue
+		var verb := "取到背包" if withdraw else "存回仓库"
+		var route := "仓库 → %s" % prep.selected_unit.name if withdraw else "%s → 仓库" % prep.selected_unit.name
+		var modal := open_modal(verb, "%s\n%s" % [item.name, route], [
+			{id = "confirm", text = verb, semantic = 0, focus = true},
+			{id = "cancel", text = "取消", semantic = 1},
+		], false, "", "", true, [], "", {letter_frame = true, icon = "icon_potion.png"})
+		var slider := modal.find_child("TradeQuantity", true, false) as HSlider
+		slider.max_value = item.count
+		slider.value = 1
+		slider.editable = item.count > 1
+		slider.get_parent().show()
+		var amount := slider.get_node("../Amount") as Label
+		var update := func(value: float): amount.text = "%d / %d" % [int(value), item.count]
+		slider.value_changed.connect(update)
+		update.call(1.0)
+		modal.chosen.connect(func(choice: String):
+			if choice != "confirm" or _srpg_screen_id != "prep":
+				return
+			var result := CampaignFormatScript.call_dict(session(), "transfer_item", [unit_id, item_id, int(slider.value), withdraw])
+			if not result.get("ok", false):
+				open_error("存取失败", result.get("error", "无法保存物品"))
+			elif withdraw:
+				_srpg_state.selected_entry_id = item_id)
+		return
 
 
 func _confirm_shop_trade(sess: Node, item_id: String, selling: bool) -> void:

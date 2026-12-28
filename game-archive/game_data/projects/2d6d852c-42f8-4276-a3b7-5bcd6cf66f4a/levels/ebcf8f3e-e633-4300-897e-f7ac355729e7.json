@@ -1,0 +1,12 @@
+{
+	"id": "ebcf8f3e-e633-4300-897e-f7ac355729e7",
+	"name": "城镇医馆",
+	"revision": 1,
+	"updatedAt": "2026-12-25T19:11:21.166Z",
+	"document": {
+		"mapId": "12742bc7-56cc-430a-8e15-0a1e85988685",
+		"name": "城镇医馆",
+		"mapType": "scene",
+		"published": true
+	}
+}

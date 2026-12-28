@@ -75,7 +75,7 @@ func _check_layouts() -> void:
 		"skilltree_attribute": "Direction",
 		"prep_weapon_rank": "Row/Values/Level",
 		"prep_inventory": "%InventorySearch",
-		"prep_warehouse": "%Discard",
+		"prep_warehouse": "%StockList",
 		"town_letterbox": "Bottom", "town_tracker": "%Progress", "town_journal": "%Track", "town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
 	}
 	var pixel_font := preload("res://assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf")
@@ -1051,18 +1051,37 @@ func _check_showcase() -> void:
 						prep._rebuild_outfit_preview(member)
 						_expect(preview.find_child("HeldWeapon", true, false) == null, "清空装备后不残留旧武器")
 				"仓库":
-					var stock := page.get_node("%StockList") as ItemList
-					_expect(stock.item_count == 3 and page.get_node("%Info").text.contains("×2"), "仓库合并同类物品")
+					var stock := page.get_node("%StockList") as PixelGrid
+					var potion := stock.get_node("StockEntry_hpPotion") as Button
+					_expect(not page.get_node("Details").visible and potion.get_node("StackCount").text == "×2"
+						and stock.has_node("EmptySlot_3"), "仓库网格合并同类物品，初始隐藏详情")
+					potion.pressed.emit()
+					_expect(page.get_node("%Info").text.contains("×2"), "仓库显示选中物品数量")
+					potion.pressed.emit()
+					_expect(not page.get_node("Details").visible, "再次点击收起仓库详情")
+					potion.pressed.emit()
 					page.get_node("%Discard").pressed.emit()
 					page.get_node("%Confirm").pressed.emit()
 					_expect(page.get_node("%Info").text.contains("×1"), "画廊丢弃只修改样例")
-					stock.select(2)
-					stock.item_selected.emit(2)
+					var category := page.get_node("%StockFilter") as OptionButton
+					var search := page.get_node("%StockSearch") as LineEdit
+					category.select(2)
+					category.item_selected.emit(2)
+					_expect(stock.get_child_count() == 1 and stock.get_child(0).tooltip_text.contains("炸弹"), "仓库按类别过滤")
+					search.text = "药剂"
+					search.text_changed.emit(search.text)
+					_expect(stock.get_child_count() == 0 and not page.get_node("%Withdraw").visible, "仓库名称与分类叠加过滤")
+					category.select(0)
+					category.item_selected.emit(0)
+					_expect(stock.get_child_count() == 1 and stock.get_child(0).tooltip_text.contains("生命药剂"), "切换分类保留名称过滤")
+					search.clear()
+					search.text_changed.emit("")
+					stock.get_node("StockEntry_reclassSeal").pressed.emit()
 					_expect(page.get_node("%Discard").disabled and page.get_node("%Info").text.contains("重要道具"),
 						"转职证禁止丢弃")
 					page.set_items([])
-					_expect(stock.item_count == 0 and not page.get_node("%Discard").visible
-						and page.get_node("%Info").text == "仓库为空", "空仓库清除详情和丢弃入口")
+					_expect(stock.get_child_count() == 0 and not page.get_node("%Discard").visible
+						and page.get_node("%StockEmpty").text == "仓库为空", "空仓库清除详情和丢弃入口")
 				"整备页签":
 					var units := page.get_node("units/Heading") as Label
 					var bag := page.get_node("inventory/Heading") as Label

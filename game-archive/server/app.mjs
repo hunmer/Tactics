@@ -133,6 +133,7 @@ export function createApp({
   // 地图草稿路由必须先于 /api/v1 的 16KB 解析器注册：地图负载走独立上限（见 maps.mjs）。
   registerBalanceRoutes(app, { mapsRoot: mapsDirectory, assetsRoot: assetsDirectory, projectExists, authorize })
   registerMapRoutes(app, {
+    releasesRoot: releaseDirectory,
     mapsRoot: mapsDirectory,
     assetsRoot: assetsDirectory,
     launchMapPreview: launchMapPreview ?? createGodotPreview({ gameRoot, godotBin, mapsRoot: mapsDirectory, assetsRoot: assetsDirectory }),
