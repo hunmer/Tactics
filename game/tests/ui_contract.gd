@@ -975,6 +975,10 @@ func _finish() -> void:
 		quit(1)
 
 
+func _fills_divider_width(line: Control) -> bool:
+	return line.size == Vector2(line.get_parent().size.x, 16) and line.size.x > 0
+
+
 func _check_showcase() -> void:
 	var gallery: Control = load("res://scenes/test/GameUIShowcase.tscn").instantiate()
 	root.add_child(gallery)
@@ -995,17 +999,16 @@ func _check_showcase() -> void:
 			match title:
 				"更新确认":
 					_expect(page.get_node("%Heading").scene_file_path.ends_with("/gradient_heading.tscn")
-						and page.get_node("%Divider").size == Vector2(288, 32)
+						and _fills_divider_width(page.get_node("%Divider"))
 						and page.get_node("%BattleHotReloadApply").get_theme_stylebox("focus") is StyleBoxEmpty,
 						"更新确认沿用弹窗标题、分隔线与无描边按钮")
 				"关卡简报":
 					var heading := page.find_child("ModalTitle", true, false) as Label
-					var line := page.find_child("ModalDivider", true, false) as SrpgArtwork
+					var line := page.find_child("ModalDivider", true, false) as Control
 					_expect(heading.is_visible_in_tree() and heading.text.contains("松风村")
 						and heading.scene_file_path.ends_with("/gradient_heading.tscn") and heading.size == Vector2(288, 38), "简报使用渐变标题栏")
-					_expect(line.is_visible_in_tree() and line.texture.resource_path.ends_with("/divider_07.png")
-						and line.size == Vector2(288, 32) and line.self_modulate.is_equal_approx(Color("d4d4d4"))
-						and not line.flip_h and not line.flip_v, "简报分隔线尺寸与颜色")
+					_expect(line.is_visible_in_tree() and line.scene_file_path.ends_with("/modal_divider.tscn")
+						and _fills_divider_width(line) and line.self_modulate.is_equal_approx(Color("d4d4d4")), "简报分隔线尺寸与颜色")
 					for action in ["Action_cancel", "Action_enter"]:
 						var option := page.find_child(action, true, false) as Button
 						_expect(option.theme_type_variation == &"SrpgPlaqueSecondary"
@@ -1165,11 +1168,11 @@ func _check_showcase() -> void:
 						var heading := picker.find_child("Heading", true, false) as Label
 						var line := picker.find_child("Divider", true, false) as Control
 						_expect(heading.scene_file_path.ends_with("/gradient_heading.tscn") and heading.size == Vector2(288, 38)
-							and line.scene_file_path.ends_with("/modal_divider.tscn") and line.size == Vector2(288, 32), title + " 共用标题与分隔线")
+							and line.scene_file_path.ends_with("/modal_divider.tscn") and _fills_divider_width(line), title + " 共用标题与分隔线")
 						if equipment:
 							_expect(picker.find_child("PrepPick_*", true, false) != null, "装备预览列出候选装备")
 						if title == "战技选择":
-							_expect(page.find_child("SkillDetails", true, false).get_node("%Divider").size == Vector2(288, 32), "战技说明使用统一分隔线")
+							_expect(_fills_divider_width(page.find_child("SkillDetails", true, false).get_node("%Divider")), "战技说明使用统一分隔线")
 				"交战预测", "预测详情":
 					_expect(page.srpg_hud.forecast.visible, title + " 显示交战数据")
 					var forecast: Control = page.srpg_hud.forecast

@@ -87,6 +87,12 @@ func _run() -> void:
 	_expect(not bad_version.get("ok", true), "带前导零版本号拒绝")
 	_expect(stub.requests.is_empty(), "参数预校验不发请求")
 
+	# 内置战役从 v8 起清单超过 256 KiB。使用合法 JSON 尾随空白模拟大清单。
+	var large_manifest := _json_handler_bytes(JSON.stringify(m1) + " ".repeat(280 * 1024))
+	stub.handlers = {StudioClient.CATALOG_PATH: large_manifest}
+	var oversized := await client.fetch_catalog(base)
+	_expect(not oversized.ok and "超过" in oversized.error, "目录仍受独立大小限制：%s" % oversized.get("error", ""))
+
 	print("phase C")
 	# ---- C 组：安装成功流 v1 ----
 	var progress := {count = 0, last = ""}
@@ -94,7 +100,7 @@ func _run() -> void:
 		progress.count += 1
 		progress.last = path)
 	stub.handlers = {
-		"/api/v1/catalog/%s/releases/1/manifest" % PROJECT_A: _json_handler(m1),
+		"/api/v1/catalog/%s/releases/1/manifest" % PROJECT_A: large_manifest,
 		"/api/v1/blobs/%s" % StudioManifest.sha256_hex(t1.to_utf8_buffer()): _json_handler_bytes(t1),
 		"/api/v1/blobs/%s" % StudioManifest.sha256_hex(level.to_utf8_buffer()): _json_handler_bytes(level),
 	}

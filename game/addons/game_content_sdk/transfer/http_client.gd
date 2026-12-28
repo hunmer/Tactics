@@ -24,7 +24,9 @@ const BLOB_PATH_FMT := "/api/v1/blobs/%s"
 const TIMEOUT_SECONDS := 15
 const AWAIT_TIMEOUT_MS := 20000
 const WORK_SLICE_MS := 8
-const JSON_BODY_LIMIT := 262144
+const CATALOG_BODY_LIMIT := 256 * 1024
+# 清单逐项登记关卡和素材，随战役规模增长。
+const MANIFEST_BODY_LIMIT := 4 * 1024 * 1024
 const PREFERENCES := "user://studio_projects.cfg"
 
 static var _UUID_RE := RegEx.create_from_string("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
@@ -60,7 +62,7 @@ func fetch_catalog(base_url: String) -> Dictionary:
 	var base := _normalize_base_url(base_url)
 	if base.is_empty():
 		return _err("基础地址无效。")
-	var got := await _get_json(base + CATALOG_PATH)
+	var got := await _get_json(base + CATALOG_PATH, CATALOG_BODY_LIMIT)
 	if not got.ok:
 		return got
 	var d: Dictionary = got.data
@@ -135,7 +137,7 @@ func install_release(base_url: String, server_id: String, project_id: String, ve
 		return _err("版本号必须是不带前导零的正整数。")
 	# 1) 读取发布清单并校验协议/能力/路径/大小。
 	install_progress.emit("读取清单", 0, 0)
-	var got := await _get_json(base + (MANIFEST_PATH_FMT % [project_id, version]))
+	var got := await _get_json(base + (MANIFEST_PATH_FMT % [project_id, version]), MANIFEST_BODY_LIMIT)
 	if not got.ok:
 		return got
 	var raw: Dictionary = got.data
@@ -287,14 +289,16 @@ func _get_raw(url: String, body_limit: int, progress := Callable()) -> Dictionar
 		return _err_cancelled()
 	if result == HTTPRequest.RESULT_TIMEOUT:
 		return _err("网络请求超时，请检查连接后重试。")
+	if result == HTTPRequest.RESULT_BODY_SIZE_LIMIT_EXCEEDED:
+		return _err("响应大小超过客户端上限（%d KiB）。" % (body_limit >> 10))
 	if result != HTTPRequest.RESULT_SUCCESS:
 		return _err("网络请求失败（result=%d）。" % result)
 	return {ok = true, code = code, body = body}
 
 
 ## GET + JSON：非 200 或解析失败均报错。返回 {ok:true, data} / {ok:false, error}。
-func _get_json(url: String) -> Dictionary:
-	var got := await _get_raw(url, JSON_BODY_LIMIT)
+func _get_json(url: String, body_limit: int) -> Dictionary:
+	var got := await _get_raw(url, body_limit)
 	if not got.ok:
 		return got
 	if int(got.code) != 200:

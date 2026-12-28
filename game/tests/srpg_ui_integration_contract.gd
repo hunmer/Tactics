@@ -265,6 +265,11 @@ func _test_campaign_to_battle(session: Node) -> void:
 	_expect(locked != null and session.list_profiles().is_empty(), "难度确认前不得创建档案")
 	if locked == null:
 		return
+	await process_frame
+	await process_frame
+	var divider := locked.find_child("ModalDivider", true, false) as Control
+	var body := locked.find_child("ModalBody", true, false) as Control
+	_expect(divider.size == Vector2(body.size.x, 16) and divider.position.x == body.position.x, "难度确认分隔线与正文等宽且高 16")
 	(locked.find_child("Action_cancel", true, false) as Button).pressed.emit()
 	_expect(veteran.button_pressed and (adventure_view.get("_overrides") as Dictionary).size() == 3, "重新选择应保留档位和自定义")
 	create.pressed.emit()
