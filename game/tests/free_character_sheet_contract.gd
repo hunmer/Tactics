@@ -29,6 +29,7 @@ func _frame_has_alpha(image: Image, row: int, frame: int) -> bool:
 
 
 func _run() -> void:
+	var actions: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/outfit_frames.json")).actions
 	var manifest := Sheet.manifest()
 	_expect(not manifest.is_empty(), "free character manifest parses")
 	_expect(Sheet.character_ids().size() == 16, "exactly 16 story character ids")
@@ -53,20 +54,17 @@ func _run() -> void:
 		_expect(texture != null, "%s sheet loads" % character_id)
 		if texture == null:
 			continue
-		var expected_height := CharacterSheet.DIAGONAL_ATLAS_HEIGHT
-		_expect(texture.get_width() == 384 and texture.get_height() == expected_height,
-			"%s sheet dimensions are 384x%d" % [character_id, expected_height])
+		_expect(texture.get_size() == Vector2(1024, 2304), "%s native outfit layout" % character_id)
 		var image := texture.get_image()
 		_expect(image != null and not image.is_empty(), "%s source image decodes" % character_id)
 		if image == null or image.is_empty():
 			continue
-		for row_value: Variant in manifest.get("rows", []):
-			var row_spec: Dictionary = row_value
-			var row := int(row_spec.get("row", -1))
-			for frame in range(6):
-				var expected := Sheet.valid_frames(row).has(frame)
-				_expect(_frame_has_alpha(image, row, frame) == expected,
-					"%s row %d frame %d alpha matches valid_frames" % [character_id, row, frame])
+		for action in actions:
+			var spec: Array = actions[action]
+			var row := int(spec[0]) >> 4
+			for frame in range(16):
+				_expect(_frame_has_alpha(image, row, frame) == (frame < int(spec[1])),
+					"%s %s frame %d alpha matches outfit action" % [character_id, action, frame])
 
 	var first := Sheet.frame_texture(&"hero", 7, 0)
 	var same := Sheet.frame_texture(&"hero", 7, 0)

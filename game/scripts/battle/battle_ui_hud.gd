@@ -25,6 +25,7 @@
 class_name BattleUiHud
 extends RefCounted
 
+const BattleCommands = preload("res://ui/srpg/battle_commands.gd")
 const CharacterNames := preload("res://scripts/story/character_names.gd")
 
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
@@ -112,7 +113,7 @@ func build(end_turn_cb: Callable, toggle_hosting_cb: Callable, open_pref_cb: Cal
 		_intel_panel = sidebar.get_node("%BattleIntelPanel")
 		_intel_tabs = sidebar.get_node("%InfoTabs")
 		for button: Button in _intel_menu.get_children():
-			SrpgBattleHud.add_action_background(button)
+			BattleCommands.add_action_background(button)
 			if button.name == &"Back":
 				button.pressed.connect(back_from_intel)
 			else:

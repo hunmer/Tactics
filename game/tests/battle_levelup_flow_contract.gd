@@ -29,9 +29,9 @@ const Loader = preload("res://scripts/core/battlefield_loader.gd")
 ## Phase A 期望成长文本：基础 stats {hp50 mp40 str30 mag20 skl99 spd10 luk99 def5 res5}
 ## 连升两级（exp 157 + 击杀 33 = 190 = 80(L1→2) + 110(L2→3)，WeaponData.exp_to_next
 ## = 50+level*30），growths 全 100 → 每属性每级 +1，余 0。
-const EXPECT_GAINS_A := "▶ Lv.2\nHP 50 → 51\nMP 40 → 41\n力 30 → 31\n魔 20 → 21\n技 99 → 100\n速 10 → 11\n运 99 → 100\n防 5 → 6\n魔防 5 → 6\n▶ Lv.3\nHP 51 → 52\nMP 41 → 42\n力 31 → 32\n魔 21 → 22\n技 100 → 101\n速 11 → 12\n运 100 → 101\n防 6 → 7\n魔防 6 → 7"
+const EXPECT_GAINS_A := "Lv.2　HP 50 → 51　　MP 40 → 41　　力 30 → 31　　魔 20 → 21　　技 99 → 100　　速 10 → 11　　运 99 → 100　　防 5 → 6　　魔防 5 → 6\nLv.3　HP 51 → 52　　MP 41 → 42　　力 31 → 32　　魔 21 → 22　　技 100 → 101　　速 11 → 12　　运 100 → 101　　防 6 → 7　　魔防 6 → 7"
 ## Phase C（exp 47 + 33 = 80 → 恰好一级）单段成长文本。
-const EXPECT_GAINS_C := "HP 50 → 51\nMP 40 → 41\n力 30 → 31\n魔 20 → 21\n技 99 → 100\n速 10 → 11\n运 99 → 100\n防 5 → 6\n魔防 5 → 6"
+const EXPECT_GAINS_C := "HP 50 → 51　　MP 40 → 41　　力 30 → 31　　魔 20 → 21　　技 99 → 100　　速 10 → 11　　运 99 → 100　　防 5 → 6　　魔防 5 → 6"
 
 var failures: Array[String] = []
 
@@ -216,6 +216,7 @@ func _phase_a_attack_kill() -> void:
 	var ts0 := _sfx_last_play(&"ui_levelup")
 	var counts0 := _meta_levelup_count(battle)
 	# 真实普攻主路径（fire-and-forget，便于弹窗期间断言"控制未返还"）。
+	battle.turn_director.set_pref(attacker.id, &"anim_speed", 2.0)
 	battle._resolve_combat(attacker, defender, func() -> void:
 		cb_count.n += 1
 		battle.mode = battle.Mode.IDLE
@@ -413,6 +414,7 @@ func _phase_d_no_level() -> void:
 	var ts0 := _sfx_last_play(&"ui_levelup")
 	var counts0 := _meta_levelup_count(battle)
 	battle.turn_director.set_pref(attacker.id, &"anim_speed", 1.0)
+	var bond_before := _sfx_last_play(&"ui_bond")
 	await battle._resolve_combat(attacker, defender, Callable())
 	await _flush_frames()
 	var first = battle._unit_sprites[attacker.id].get_node_or_null("SupportHeart")
@@ -421,6 +423,7 @@ func _phase_d_no_level() -> void:
 		and first.sprite_frames.get_frame_count(&"default") == 61 and first.sprite_frames == second.sprite_frames
 		and first.frame > 0 and first.frame == second.frame,
 		"D 相邻作战双方同步播放爱心")
+	_expect(_sfx_last_play(&"ui_bond") > bond_before, "D 爱心出现时播放好感提升音效")
 	_expect(not battle._unit_sprites[defender.id].has_node("SupportHeart"), "D 敌人不显示爱心")
 	var hearts_gone := func() -> bool:
 		return not battle._unit_sprites[attacker.id].has_node("SupportHeart") \

@@ -84,65 +84,76 @@
 			"id": "char_best_friend",
 			"kind": "character",
 			"name": "best_friend",
-			"image": "res://assets/characters/story_cast/best_friend.png",
-			"sha256": "9142d06fa48db7b932431c028a794894a905809c09f306a5dcee3e5ca03b2e3a",
-			"bytes": 222472,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/best_friend.webp",
+			"sha256": "7df8d528347754a7d410a5fb8c2686b271d5bc64433b3f271edc39e7131a1fc8",
+			"bytes": 603310,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -313,79 +324,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "f4792e7a09640ed6e90465e963d2523b97cf8ec4c4c0624f2b0935b3c8acac9f",
-				"bytes": 61644,
-				"width": 384,
-				"height": 1600,
+				"sha256": "b2c0963603a921532897235dd54b5937449cf9b89819eb944f46a661a6042455",
+				"bytes": 162352,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_best_friend/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/best_friend.webp"
+			"source_file": "content/characters/outfit_actions/best_friend.webp"
 		},
 		{
 			"id": "char_elf_companion",
 			"kind": "character",
 			"name": "elf_companion",
-			"image": "res://assets/characters/story_cast/elf_companion.png",
-			"sha256": "bf60be2d758ddf8a8fccf84f62b3fde8843046697290af5d278f545ef2a32736",
-			"bytes": 215578,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/elf_companion.webp",
+			"sha256": "e12e5be3452f4c809fe155eb57e28bf9a0a6897627384b94a21b710e53977740",
+			"bytes": 547418,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -562,79 +584,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "b32105cdaba6d3bc080d40cf38766c7f7e5f388a67fd3b019a869c5c2284d210",
-				"bytes": 63768,
-				"width": 384,
-				"height": 1600,
+				"sha256": "c03171014d5a47bdc3af9095d0b8542f840241e4182c2c2c4869301a25d56bd3",
+				"bytes": 153778,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_elf_companion/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/elf_companion.webp"
+			"source_file": "content/characters/outfit_actions/elf_companion.webp"
 		},
 		{
 			"id": "char_emperor",
 			"kind": "character",
 			"name": "emperor",
-			"image": "res://assets/characters/story_cast/emperor.png",
-			"sha256": "baa67cb8864b7091fb0467ef48ca6f4436a7c449b670512e6a97e4a4212f381c",
-			"bytes": 191772,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/emperor.webp",
+			"sha256": "c24e416be02e445666fab3c75afa8cd25fa3416f83bcdb45f7f2898b4c6017b7",
+			"bytes": 528566,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -805,79 +838,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "441d98dfba0e68607ab20bf997bb56505afa6b06ad793ddc0bf9b68497cb2e8b",
-				"bytes": 66522,
-				"width": 384,
-				"height": 1600,
+				"sha256": "3f143dae6db07767698563c3963e66ac85deb93d40d0720c7905f427adbbdda7",
+				"bytes": 168104,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_emperor/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/emperor.webp"
+			"source_file": "content/characters/outfit_actions/emperor.webp"
 		},
 		{
 			"id": "char_hero",
 			"kind": "character",
 			"name": "hero",
-			"image": "res://assets/characters/story_cast/hero.png",
-			"sha256": "16c6139cd71727108cde692cebba18fa30ff8d7350a1399da8d70bd7c79653fa",
-			"bytes": 157174,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/hero.webp",
+			"sha256": "507e2259553e06d637c2f1d3435e830168cc35032eed3ed1d4aeffe292c6b6fc",
+			"bytes": 400554,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -1054,79 +1098,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "2cb04b0007a395752ca2d13d0fbe956276646b120950f59ff01394f1e65c431c",
-				"bytes": 224504,
-				"width": 384,
-				"height": 1600,
+				"sha256": "14298bcd758c8514b53a97618426bf0e946e3545621a7d3d4fc6d8026824b723",
+				"bytes": 252796,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "LibTV General Image 3 (nebula-3); resampled and vector-normalized; exact source alpha; silhouette normals fill uncovered pixels",
 				"source_file": "content/characters/char_hero/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/hero.webp"
+			"source_file": "content/characters/outfit_actions/hero.webp"
 		},
 		{
 			"id": "char_hierarch",
 			"kind": "character",
 			"name": "hierarch",
-			"image": "res://assets/characters/story_cast/hierarch.png",
-			"sha256": "957fc1a5a549722466f427a76e9d951cf141bf73e9836104954aac1972a32199",
-			"bytes": 202270,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/hierarch.webp",
+			"sha256": "a964091efc2c48166e8e03af1607d0860a23f9723b85593ae64d11882c2dd06d",
+			"bytes": 559032,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -1303,79 +1358,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "40c0b95dd45c35e873eb02db3897321623decaf55b3aa81fba20eb67a5dce7f5",
-				"bytes": 59508,
-				"width": 384,
-				"height": 1600,
+				"sha256": "580c364b2cfe0e80dcaf89f4afc6f5505312d4afa4466449c76108fa987e36ec",
+				"bytes": 151398,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_hierarch/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/hierarch.webp"
+			"source_file": "content/characters/outfit_actions/hierarch.webp"
 		},
 		{
 			"id": "char_imperial_friend",
 			"kind": "character",
 			"name": "imperial_friend",
-			"image": "res://assets/characters/story_cast/imperial_friend.png",
-			"sha256": "4ffea1e1555c6b6dc3d53298faf3d07345d59cb98688c83d96a759348294fdd4",
-			"bytes": 175326,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/imperial_friend.webp",
+			"sha256": "86684b1a359a18d745f103ade5b2d3f8b53fe047cf2aa056f2a4366aeaf33ec1",
+			"bytes": 496202,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -1546,79 +1612,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "a1545244215675b8afa630f80fc816ba375ba317b700c1592f79e41ecca46fe3",
-				"bytes": 62700,
-				"width": 384,
-				"height": 1600,
+				"sha256": "f1cd4c8eb7ac8ea83d1308f51af7171b9594e78c7edfbbe20a4f296fdb6a35c1",
+				"bytes": 156860,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_imperial_friend/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/imperial_friend.webp"
+			"source_file": "content/characters/outfit_actions/imperial_friend.webp"
 		},
 		{
 			"id": "char_knight_officer",
 			"kind": "character",
 			"name": "knight_officer",
-			"image": "res://assets/characters/story_cast/knight_officer.png",
-			"sha256": "dfd33015a10e340c05661a7901e098cfd3f455ed749c4fcfadd205665ddf7ad5",
-			"bytes": 176148,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/knight_officer.webp",
+			"sha256": "e45cf56850a3c45786da89d367dbbf3c3b23080bdb6f356bee64dbb9c2bbe155",
+			"bytes": 465550,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -1789,79 +1866,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "c55c056a42fdad4c1d0b1056cdf09db8a7c543383add551a16c982131e777444",
-				"bytes": 54936,
-				"width": 384,
-				"height": 1600,
+				"sha256": "9f926bbfafbc6af5dd3f3950c8a882356898123cea9735bfe3860bf238bd2b8c",
+				"bytes": 135496,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_knight_officer/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/knight_officer.webp"
+			"source_file": "content/characters/outfit_actions/knight_officer.webp"
 		},
 		{
 			"id": "char_mercenary",
 			"kind": "character",
 			"name": "mercenary",
-			"image": "res://assets/characters/story_cast/mercenary.png",
-			"sha256": "0c1116c932f55599d691366d84c00cb54ee27aa59c4988d5d5ef597143286895",
-			"bytes": 164994,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/mercenary.webp",
+			"sha256": "e3c7db707d765d6b53b75dc4bbd943ba57ea662febd6a215b48446dc21e39e37",
+			"bytes": 443468,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -2038,79 +2126,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "1bb7d33a8446cbf5ec4443db0204a922ed942b9e40880231b7e21a54db2ba2cc",
-				"bytes": 53722,
-				"width": 384,
-				"height": 1600,
+				"sha256": "9c7c568574f004f947e49430598415edb6a5c78ff8a7389e477e0ef2ae550a76",
+				"bytes": 133314,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_mercenary/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/mercenary.webp"
+			"source_file": "content/characters/outfit_actions/mercenary.webp"
 		},
 		{
 			"id": "char_pegasus",
 			"kind": "character",
 			"name": "pegasus",
-			"image": "res://assets/characters/story_cast/pegasus.png",
-			"sha256": "fc3e0031e850fe250615f81ab6bbcafb8a44c2cf9fa6325fff1a301fb094d1db",
-			"bytes": 226820,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/pegasus.webp",
+			"sha256": "20a10c225d9c10e1f00a65f74dc10ae3439e2e2c2b93441a92a794e295d04c13",
+			"bytes": 607996,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -2287,79 +2386,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "ee77f74c3649cc97c7495b5fb26f1943a2db388f5a6739486c9dd989363e12f5",
-				"bytes": 67172,
-				"width": 384,
-				"height": 1600,
+				"sha256": "02f778dca519625cec061d9a88c855ef3dea5d0b7d4cc9bb150c5e2e8e1d1b42",
+				"bytes": 164566,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_pegasus/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/pegasus.webp"
+			"source_file": "content/characters/outfit_actions/pegasus.webp"
 		},
 		{
 			"id": "char_priest",
 			"kind": "character",
 			"name": "priest",
-			"image": "res://assets/characters/story_cast/priest.png",
-			"sha256": "974be60465dcfaded84fc3596bb80fee3c740a9aa307c565ba70422ab8489c78",
-			"bytes": 206474,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/priest.webp",
+			"sha256": "878947c7818e366cdb3c0020778a493636c749dea5f55629e26479b41c5f2340",
+			"bytes": 541070,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -2536,79 +2646,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "5e9661e69ed1f3a2ebe10a907c44d3a7723160db2bf2daabe763d37063b4049a",
-				"bytes": 59640,
-				"width": 384,
-				"height": 1600,
+				"sha256": "2d54eb231e91f9dec864a2307aca3bbae467b973d683f8af7754ec9c61bea5cf",
+				"bytes": 145924,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_priest/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/priest.webp"
+			"source_file": "content/characters/outfit_actions/priest.webp"
 		},
 		{
 			"id": "char_young_crusader",
 			"kind": "character",
 			"name": "young_crusader",
-			"image": "res://assets/characters/story_cast/young_crusader.png",
-			"sha256": "d5cbaa91f9839dc7a6026175307d6e0e9e706cbb5a96136a40579e0aba255a58",
-			"bytes": 224398,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/young_crusader.webp",
+			"sha256": "35ad613893cf87a09109f34451c810372ff3e5b859e8ce13bb6a1f0d3d15c4cb",
+			"bytes": 587480,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -2779,79 +2900,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "7a0cb84ffd2e75e6ec442972eb357f13807625dcbd7fdc1c8c9d1f149a8ae384",
-				"bytes": 64182,
-				"width": 384,
-				"height": 1600,
+				"sha256": "329481e708bf76aea654064d17a8ee4d6a4e2b8a1bdc0a919bda841ccfbd128b",
+				"bytes": 157066,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_young_crusader/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/young_crusader.webp"
+			"source_file": "content/characters/outfit_actions/young_crusader.webp"
 		},
 		{
 			"id": "char_ash_berserker",
 			"kind": "character",
 			"name": "ash_berserker",
-			"image": "res://assets/characters/story_cast/ash_berserker.png",
-			"sha256": "e68dd50fbad8ca5e05444e1be060b101309b356bdbb3beaf6e6b97aedd1bdcc8",
-			"bytes": 159094,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/ash_berserker.webp",
+			"sha256": "c75af25731c279ddb4f3c8cc331f8b382ccf4ff904470d61c59d64b8b66adc0d",
+			"bytes": 430742,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -3022,79 +3154,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "e3ab1e1477bf6ad19e085c4d617a597207f5352c8eed38971caa292a98a43962",
-				"bytes": 58326,
-				"width": 384,
-				"height": 1600,
+				"sha256": "dbc513e44b97d7da79fa88751ca7251e688bf9b219b3c98731046362f3445985",
+				"bytes": 140972,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_ash_berserker/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/ash_berserker.webp"
+			"source_file": "content/characters/outfit_actions/ash_berserker.webp"
 		},
 		{
 			"id": "char_hero_brother",
 			"kind": "character",
 			"name": "hero_brother",
-			"image": "res://assets/characters/story_cast/hero_brother.png",
-			"sha256": "7efdf0859bf953ca2d532b08f6f0bb28721c5872b1c35221051d80b5111897dc",
-			"bytes": 216664,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/hero_brother.webp",
+			"sha256": "094e8371ed11c2264a3ff7b71b21d3bdd86038024df61d5b2d96d85173654624",
+			"bytes": 570540,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -3265,79 +3408,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "6dc279b5332f88d8997f83179a6fa2c03c25211188899261cbcc0c25d83f00eb",
-				"bytes": 65610,
-				"width": 384,
-				"height": 1600,
+				"sha256": "c734762076f8f0a51c265e5ae4aef251692a9111e42cfa10c209edddbc67cbcc",
+				"bytes": 160998,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_hero_brother/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/hero_brother.webp"
+			"source_file": "content/characters/outfit_actions/hero_brother.webp"
 		},
 		{
 			"id": "char_mystery_merchant",
 			"kind": "character",
 			"name": "mystery_merchant",
-			"image": "res://assets/characters/story_cast/mystery_merchant.png",
-			"sha256": "703741979356e5bb605dd6244dac9a7c8bc476c9839392e1d46be4f0754fac06",
-			"bytes": 199782,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/mystery_merchant.webp",
+			"sha256": "4e0c82670e9bb6e17a3b537c81cb2848271b73214019fad6af34444492d878ee",
+			"bytes": 530288,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -3388,79 +3542,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "7b4a266c2708a63221417fbd76b14b6cdc803d56a3a3c411e8a48f3002a05fac",
-				"bytes": 63322,
-				"width": 384,
-				"height": 1600,
+				"sha256": "1c30bd7ba527ce44c60343e2027c21eb80bf44821bdd4d913f0adfe2cc9a0a28",
+				"bytes": 157886,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_mystery_merchant/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/mystery_merchant.webp"
+			"source_file": "content/characters/outfit_actions/mystery_merchant.webp"
 		},
 		{
 			"id": "char_thief",
 			"kind": "character",
 			"name": "thief",
-			"image": "res://assets/characters/story_cast/thief.png",
-			"sha256": "f6c6b7e20db73277576c51f343a65fa54209bdb2fe6cc5462ff4e2b6f46e04ed",
-			"bytes": 182956,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/thief.webp",
+			"sha256": "85ff063fc281820058ef03a9a0214fbe0fb4774f37a580284750966685431f85",
+			"bytes": 490758,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -3631,79 +3796,90 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "ecaf89672c3e073da444b2316be81eb3f376547905ed34ced47bdf2d860a12e7",
-				"bytes": 60254,
-				"width": 384,
-				"height": 1600,
+				"sha256": "6f9963400f1b2ed3bcd97b9118371a635e1d73f60f0f4ab9aaa1d4a7ec4420bf",
+				"bytes": 152050,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_thief/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/thief.webp"
+			"source_file": "content/characters/outfit_actions/thief.webp"
 		},
 		{
 			"id": "char_veteran_shieldbearer",
 			"kind": "character",
 			"name": "veteran_shieldbearer",
-			"image": "res://assets/characters/story_cast/veteran_shieldbearer.png",
-			"sha256": "5e50f4f53efa5dea2729709e86cb1fe8d6eaca7f1ad03fa99a6f9d62d49922d3",
-			"bytes": 207054,
-			"width": 384,
-			"height": 1600,
+			"image": "res://assets/characters/outfit_actions/veteran_shieldbearer.webp",
+			"sha256": "45d349c64abe1dc70fb235e4a5c48687b4566e7cf2fc28ef5bb6b173709fbcbe",
+			"bytes": 540994,
+			"width": 1024,
+			"height": 2304,
 			"animation": {
 				"frame_width": 64,
 				"frame_height": 64,
 				"actions": {
 					"idle": {
 						"frames": [
-							60,
-							61,
-							62,
-							63,
-							64,
-							65
+							0,
+							1,
+							2,
+							3,
+							4,
+							5
 						],
 						"fps": 8
 					},
 					"run": {
 						"frames": [
-							42,
-							43,
-							44,
-							45,
-							46,
-							47
+							160,
+							161,
+							162,
+							163,
+							164,
+							165
 						],
 						"fps": 10
 					},
 					"hurt": {
 						"frames": [
-							0
+							432,
+							433,
+							434,
+							435,
+							436,
+							437
 						]
 					},
 					"downed": {
 						"frames": [
-							24
+							416,
+							417,
+							418,
+							419,
+							420,
+							421,
+							422
 						]
 					},
 					"attack": {
 						"frames": [
-							132,
-							133,
-							134,
-							135,
-							136,
-							137,
-							138,
-							139,
-							140,
-							141,
-							142,
-							143,
-							144,
-							145,
-							146,
-							147
+							512,
+							513,
+							514,
+							515,
+							516,
+							517,
+							518,
+							519,
+							520,
+							521,
+							522,
+							523,
+							524,
+							525,
+							526,
+							527
 						],
 						"fps": 24
 					}
@@ -3874,15 +4050,15 @@
 				}
 			},
 			"normal_map": {
-				"sha256": "46033e53d697a55bd83339d05f233fb981d0011d7adea53c0e4706f09f348274",
-				"bytes": 61550,
-				"width": 384,
-				"height": 1600,
+				"sha256": "495141984ee33cef1a96c9c0058195501136528f6dba0bbe90d064a97d3f2ac3",
+				"bytes": 149206,
+				"width": 1024,
+				"height": 2304,
 				"mime": "image/webp",
 				"source": "Per-frame silhouette distance-field bake from source sprite; OpenGL +Y; exact source alpha",
 				"source_file": "content/characters/char_veteran_shieldbearer/normal.webp"
 			},
-			"source_file": "content/characters/outfit_sheets/veteran_shieldbearer.webp"
+			"source_file": "content/characters/outfit_actions/veteran_shieldbearer.webp"
 		},
 		{
 			"id": "terrain_plain",
@@ -29595,6 +29771,19 @@
 							185
 						],
 						"fps": 20
+					},
+					"dodge_back": {
+						"frames": [
+							186,
+							187,
+							188,
+							189,
+							190,
+							191,
+							192,
+							193
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -29606,10 +29795,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "79dc26a2edf9512dda0754261af0273dcccac3c51f56bbe3e170f5b142903ed9",
-			"bytes": 636268,
+			"sha256": "3a54960b89f16c7c2a2b5d5fd3b5c37e41dffc4ac17b0ec4940b4c645318302c",
+			"bytes": 673358,
 			"width": 384,
-			"height": 1984,
+			"height": 2112,
 			"profile": {
 				"avatar": {
 					"sha256": "959c76f55265850a55d6990dec3b3a655a4f708a0dd051b750eb3a079221347b",
@@ -29870,6 +30059,19 @@
 							133
 						],
 						"fps": 10
+					},
+					"dodge_back": {
+						"frames": [
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -29881,10 +30083,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "6bb37ab8b1958470a3398e3b07825d4ddd86d7a654ae739d7085be85105cbb2a",
-			"bytes": 200938,
+			"sha256": "cf1c397624d0e37d27884173e1edb86fbb4299c3c54095f3ee102ae5add84ede",
+			"bytes": 219672,
 			"width": 384,
-			"height": 1472,
+			"height": 1600,
 			"profile": {
 				"avatar": {
 					"sha256": "0561188b2bf3397186c800ab9f17a25c6555d46b88e9a886c132ecb6e6d05364",
@@ -30145,6 +30347,19 @@
 							133
 						],
 						"fps": 10
+					},
+					"dodge_back": {
+						"frames": [
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -30156,10 +30371,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "99dcdff2fbc4e8429e0b3f6d30db80af8626844ecc720f45e671a17da20645b6",
-			"bytes": 146882,
+			"sha256": "1d072318ca6017171c14c82800077b546cf87e142f164771380440a8163f50a3",
+			"bytes": 165156,
 			"width": 384,
-			"height": 1472,
+			"height": 1600,
 			"profile": {
 				"avatar": {
 					"sha256": "6d65fc5ea7695f0c14de120e471680587e061c0cdf9d068c891479759d1ce376",
@@ -30420,6 +30635,19 @@
 							133
 						],
 						"fps": 10
+					},
+					"dodge_back": {
+						"frames": [
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -30431,10 +30659,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "06baf2d50f975ca6d3d75f541456d7387caa8389eef77bcec952dd6e579e26e3",
-			"bytes": 145920,
+			"sha256": "db6991d09a4953f8673a39d6ad2c8f821b5ffd39994f947dbd1e06713fef4b75",
+			"bytes": 163434,
 			"width": 384,
-			"height": 1472,
+			"height": 1600,
 			"profile": {
 				"avatar": {
 					"sha256": "de5500fefad190cb20511dd02b58980938f2e7379a033e43f80ff7b91eaf4774",
@@ -30695,6 +30923,19 @@
 							133
 						],
 						"fps": 10
+					},
+					"dodge_back": {
+						"frames": [
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -30706,10 +30947,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "64fc71769101eba697a07cc1e1ae42b760c8e0702324f32025c756b89d8a6d12",
-			"bytes": 147286,
+			"sha256": "cafd4c8a9ad4becaa932550e0e5609b977495aeabd64d775390be95544015cc5",
+			"bytes": 164542,
 			"width": 384,
-			"height": 1472,
+			"height": 1600,
 			"profile": {
 				"avatar": {
 					"sha256": "08316e0967c475443daa400ed7bcad3efe1a5d408075985de43f94aaaf5c9000",
@@ -30970,6 +31211,19 @@
 							133
 						],
 						"fps": 10
+					},
+					"dodge_back": {
+						"frames": [
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -30981,10 +31235,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "cb905eb15233faafe892ccf0d861eee0cc107bae94c1263782f3efa19781bd17",
-			"bytes": 149396,
+			"sha256": "cbe7085066f6ed551fc77d51927998383cd1dd4633190f2d62003dcff2a4067d",
+			"bytes": 164792,
 			"width": 384,
-			"height": 1472,
+			"height": 1600,
 			"profile": {
 				"avatar": {
 					"sha256": "3ff9a71fba85c6b34caff423141b993a19e8bef27acb27350818cf3da27b9fd1",
@@ -31245,6 +31499,19 @@
 							133
 						],
 						"fps": 10
+					},
+					"dodge_back": {
+						"frames": [
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -31256,10 +31523,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "301955cec8bb9f4780121464dbb827098ec4cc26a428055db8f61c4d6c5446e4",
-			"bytes": 142708,
+			"sha256": "6e0a17265f1702919924919763e232182bc44dd0bcece22bc74d1518b41a6df5",
+			"bytes": 159782,
 			"width": 384,
-			"height": 1472,
+			"height": 1600,
 			"profile": {
 				"avatar": {
 					"sha256": "331f6b088433a047842375426f4133978f7f719b40fa5bfba70569b4af7c6da3",
@@ -31520,6 +31787,19 @@
 							133
 						],
 						"fps": 10
+					},
+					"dodge_back": {
+						"frames": [
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -31531,10 +31811,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "fed39fdcddde09e30d458acca7bc894caf576aa6c9bb42aab51e93ce621c454e",
-			"bytes": 153788,
+			"sha256": "a0a1af88a83d8886c8791ca2a3b9640e57475e73dcebc09e67ba09ff5345cda8",
+			"bytes": 170632,
 			"width": 384,
-			"height": 1472,
+			"height": 1600,
 			"profile": {
 				"avatar": {
 					"sha256": "8a3c1c0772308bb5a0b5e6ca87a45427afa1727f3cde772b3ce39bd51d416d5c",
@@ -31795,6 +32075,19 @@
 							133
 						],
 						"fps": 10
+					},
+					"dodge_back": {
+						"frames": [
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -31806,10 +32099,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "2d9ffc8933b7bd66635f9ce1dcc68352c7e19f0c101482f4d62cddb987f6a4e9",
-			"bytes": 145362,
+			"sha256": "d3e2748b7937797431b5248d9113796dda057f8583cbf932040ce8a6ec5bc138",
+			"bytes": 163562,
 			"width": 384,
-			"height": 1472,
+			"height": 1600,
 			"profile": {
 				"avatar": {
 					"sha256": "858a0bf3e3c588576b57ca0cf0fe392cfff9d94238b79d52cb82e3fb3c968bf9",
@@ -37167,6 +37460,19 @@
 						"frames": [
 							24
 						]
+					},
+					"dodge_back": {
+						"frames": [
+							120,
+							121,
+							122,
+							123,
+							124,
+							125,
+							126,
+							127
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -37320,10 +37626,10 @@
 					}
 				}
 			},
-			"sha256": "90f97b0cbca0d26f5b4186d0388e10fdc452bbf7398b9dbc33a614e44c4b27b4",
-			"bytes": 552732,
+			"sha256": "d468b0f33789d665f886f15f161af9b4ecfc387139308b4459a8a1a268185ce8",
+			"bytes": 597088,
 			"width": 768,
-			"height": 640,
+			"height": 704,
 			"source_file": "content/characters/unit_wyvern_rider/sheet.webp"
 		},
 		{

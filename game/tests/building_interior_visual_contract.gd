@@ -36,14 +36,19 @@ func _run() -> void:
 		town.board.camera.zoom = 3.0
 		await process_frame
 		check(town.grid == old_grid and not battle._room_transition.busy, "缩放不触发切图")
+		var sfx := root.get_node("Sfx")
+		sfx._last_play_at.erase(&"spotlight")
 		town._enter_portal(portal)
 		await process_frame
+		var played_at: float = sfx._last_play_at.get(&"spotlight", -1.0)
+		check(played_at >= 0.0, "进入门点闭幕时播放聚焦音效")
 		var deadline := Time.get_ticks_msec() + 5000
 		while Time.get_ticks_msec() < deadline:
 			if not battle._room_transition.busy and battle.get_node("Town").grid != old_grid:
 				break
 			await process_frame
 		var next = battle.get_node("Town")
+		check(sfx._last_play_at.get(&"spotlight") == played_at, "揭幕不重复播放聚焦音效")
 		check(next.grid != old_grid and str(next.chapter.id) == portal.map and next.hero.position == portal.arrival, "独立地图与到达格")
 		var style: int = battle._room_transition._style
 		check(style in [0, 1, 2] and previous != style and not battle._room_transition.busy, "随机转场完成且连续不重复")

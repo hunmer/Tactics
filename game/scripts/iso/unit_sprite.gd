@@ -81,6 +81,8 @@ var _weapon_key := ""
 var _directional_action := "idle_front"
 var _held: WeaponVisual
 var _attack_frame := 0
+var _dodge_frame := 0
+var _studio_dodge_frames := PackedInt32Array()
 var _attack_has_aim := false
 var _native_pixel_size := 0.0
 var _studio_loop_elapsed := 0.0
@@ -328,6 +330,7 @@ func _configure_studio_normal_material() -> void:
 func set_studio_frame(frame: Dictionary) -> void:
 	_studio_frame = frame if frame.get("texture", null) is Texture2D else {}
 	var actions: Dictionary = _studio_frame.get("actions", {})
+	_studio_dodge_frames = actions.get("dodge_back", {}).get("frames", PackedInt32Array())
 	_studio_eight_way = actions.has_all(["idle_se", "idle_ne"])
 	_studio_run_directional = actions.has_all(["run_left", "run_up", "run_down"])
 	# 六列战斗图集的第 0 帧与侧身待机同朝左，其他八向图集沿用朝右原帧。
@@ -1017,6 +1020,8 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 		portrait.offset = Vector2.ZERO
 	if pose != CharacterSheet.POSE_IDLE:
 		_switch_mount = ""
+	if pose == CharacterSheet.POSE_DODGE:
+		_dodge_frame = 0
 	if pose == CharacterSheet.POSE_DOWNED:
 		_fall_index = 0
 		if not _status_effects.is_empty():
@@ -1083,6 +1088,22 @@ func prepare_attack_visual() -> void:
 	elif _studio_frame.is_empty() and Sheet.layered(_character_id):
 		var action := String(_held.equipment.action) if _held != null else "sword_slash"
 		Sheet.Outfits.frame(_character_id, action, 0)
+
+
+func has_dodge_frames() -> bool:
+	if not _studio_frame.is_empty():
+		return _studio_dodge_frames.size() == 8
+	return _animator != null and not is_riding() and Sheet.layered(_character_id)
+
+
+func set_dodge_frame(value: float) -> void:
+	if _pose != CharacterSheet.POSE_DODGE:
+		return
+	_dodge_frame = clampi(floori(value), 0, 7)
+	if not _studio_frame.is_empty():
+		_apply_studio_frame_index(_studio_dodge_frames[_dodge_frame])
+	else:
+		portrait.texture = Sheet.Outfits.frame(_character_id, "dodge_back", _dodge_frame)
 
 
 func set_attack_frame(value: float) -> void:
@@ -1237,6 +1258,13 @@ func _refresh_pose_texture() -> void:
 		return
 	if _animator != null and _mount.is_empty():
 		portrait.pixel_size = _native_pixel_size
+	if _pose == CharacterSheet.POSE_DODGE and has_dodge_frames():
+		_diagonal_clip = Vector3i.ZERO
+		_diagonal_cell = -1
+		var dx := CharacterSheet.facing_screen_delta(_active_camera(), global_position, _facing_world).x
+		portrait.flip_h = CharacterSheet.needs_flip(dx, CharacterSheet.Facing.RIGHT)
+		set_dodge_frame(_dodge_frame)
+		return
 	if _pose == CharacterSheet.POSE_ATTACK and _apply_attack_frame():
 		_diagonal_clip = Vector3i.ZERO
 		_diagonal_cell = -1

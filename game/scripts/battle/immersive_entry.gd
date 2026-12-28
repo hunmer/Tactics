@@ -25,7 +25,7 @@ func play(event: Dictionary, speed: float, stage: ImmersiveStage, camera: Camera
 	container.modulate.a = 0.0
 	_mask.set_shader_parameter("style", 0)
 	_mask.set_shader_parameter("cover", 0.0)
-	_cover.show()
+	_show_cover(&"immersive_push", rate)
 	while not stage.is_skip_requested() and elapsed < PUSH_SECONDS + HALF_SECONDS:
 		await get_tree().process_frame
 		if not is_inside_tree() or not is_instance_valid(camera):

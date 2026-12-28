@@ -93,7 +93,7 @@ func _ready() -> void:
 			expect = String(arg).substr(9)
 	var out: Array[String] = []
 	out.append("MOUNT %s" % str(ProjectSettings.load_resource_pack(pck, false)))
-	var hero := "res://archive_content/characters/outfit_sheets/hero.webp"
+	var hero := "res://archive_content/characters/outfit_actions/hero.webp"
 	var tower := "res://archive_content/buildings/medieval_watchtower/sheet.webp"
 	var b := FileAccess.get_file_as_bytes(hero)
 	out.append("HERO_BYTES %d" % b.size())
@@ -103,7 +103,7 @@ func _ready() -> void:
 	var img := Image.new()
 	out.append("HERO_DECODE %s %dx%d" % [error_string(img.load_webp_from_buffer(b)), img.get_width(), img.get_height()])
 	var tex := ImageTexture.create_from_image(img)
-	out.append("HERO_TEX %s" % str(tex != null and tex.get_width() == 384))
+	out.append("HERO_TEX %s" % str(tex != null and tex.get_size() == Vector2(1024, 2304)))
 	out.append("EXPECT_MATCH %s" % str(_sha256(b) == expect))
 	var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
 		"res://archive_content/media_manifest.json")) if FileAccess.file_exists(
@@ -243,7 +243,7 @@ def build_main_pack(godot: str, dist_dir: str) -> str:
 
 
 def verify_seed_pack(godot: str, pck: str) -> None:
-    hero = os.path.join(SEED_CONTENT_DIR, "characters", "outfit_sheets", "hero.webp")
+    hero = os.path.join(SEED_CONTENT_DIR, "characters", "outfit_actions", "hero.webp")
     expect = shasum(hero)
     probe = tempfile.mkdtemp(prefix="seed_pack_probe_")
     try:

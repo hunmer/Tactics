@@ -31,7 +31,7 @@ func _run() -> void:
 	for raw in ProfessionData.PROFESSION_LIST:
 		var class_id: StringName = raw[&"id"]
 		var tex := CharacterSheet.sheet_texture(class_id)
-		_expect(tex != null and tex.get_size() == Vector2(384, CharacterSheet.DIAGONAL_ATLAS_HEIGHT),
+		_expect(tex != null and tex.get_size() == Vector2(1024, 2304),
 			"%s 职业图集尺寸错误" % class_id)
 		for frame in CharacterSheet.FRAME_ORDER.size():
 			var atlas := CharacterSheet.frame_texture(class_id, frame)

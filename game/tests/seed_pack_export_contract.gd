@@ -14,7 +14,7 @@ const Adapter := preload("res://scripts/assets/user_asset_visual_adapter.gd")
 const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
 const SeedPack := preload("res://scripts/studio/seed_content_pack.gd")
 
-const HERO_SEED := "res://archive_content/characters/outfit_sheets/hero.webp"
+const HERO_SEED := "res://archive_content/characters/outfit_actions/hero.webp"
 const TOWER_SEED := "res://archive_content/buildings/medieval_watchtower/sheet.webp"
 const FIXTURE_DIR := "user://seed_pack_export_contract_tmp"
 const FIXTURE_PCK := FIXTURE_DIR + "/fixture.pck"
@@ -73,7 +73,7 @@ func _run() -> void:
 	var tex := Sheet.sheet_texture(&"hero")
 	_expect(tex != null, "sheet_texture hero")
 	if tex != null:
-		_expect(tex.get_width() == 384 and tex.get_height() == 1600, "hero texture dims")
+		_expect(tex.get_size() == Vector2(1024, 2304), "hero texture dims")
 	_expect(SeedPack.status()["attempted"], "sheet_texture triggered ensure_mounted")
 	SeedPack._reset_for_tests()
 	var tower_path := Adapter.seed_content_building_path(TOWER_SEED)

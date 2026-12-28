@@ -773,9 +773,9 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 				_silence_buttons(view)
 				await process_frame
 				await process_frame
-				var strip := hud.get_node("%TurnScroll") as ScrollContainer
-				_check(hud.get_node("%BattleTurnOrder").get_child_count() == 16 and strip.scroll_horizontal == 0, "行动序单行展示全部单位，选中首位回到开头")
-				_assert_card_tilt(hud.get_node("%BattleTurnOrder/TurnUnit_u0"))
+				var strip := hud.get_node("BattleTurnOrderBar/%TurnScroll") as ScrollContainer
+				_check(hud.get_node("BattleTurnOrderBar/%BattleTurnOrder").get_child_count() == 16 and strip.scroll_horizontal == 0, "行动序单行展示全部单位，选中首位回到开头")
+				_assert_card_tilt(hud.get_node("BattleTurnOrderBar/%BattleTurnOrder/TurnUnit_u0"))
 				var wheel := InputEventMouseButton.new()
 				wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
 				wheel.pressed = true

@@ -264,10 +264,14 @@ func present_rewards(unit: Dictionary, outcome: Dictionary, options: Dictionary)
 	var info: Dictionary = outcome.get(&"exp", {})
 	var gold := BattleActionResolver.dropped_gold(outcome.deaths)
 	if not options.skip:
+		var showed_heart := false
 		for id in outcome.get("support_ids", []):
 			var sprite: UnitSprite3D = _unit_sprites.get(id)
 			if is_instance_valid(sprite):
 				sprite.play_support_heart(options.get("anim_speed", 1.0))
+				showed_heart = true
+		if showed_heart:
+			get_node("/root/Sfx").play(&"ui_bond")
 		var items := {}
 		for victim: Dictionary in outcome.deaths:
 			if victim.faction == &"enemy" and victim.get(&"gold_drop", 0) > 0:

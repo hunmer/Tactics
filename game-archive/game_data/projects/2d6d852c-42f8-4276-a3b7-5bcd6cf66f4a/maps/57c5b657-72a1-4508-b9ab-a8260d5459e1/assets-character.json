@@ -286,6 +286,19 @@
 							185
 						],
 						"fps": 20
+					},
+					"dodge_back": {
+						"frames": [
+							186,
+							187,
+							188,
+							189,
+							190,
+							191,
+							192,
+							193
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -297,10 +310,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "79dc26a2edf9512dda0754261af0273dcccac3c51f56bbe3e170f5b142903ed9",
-			"bytes": 636268,
+			"sha256": "3a54960b89f16c7c2a2b5d5fd3b5c37e41dffc4ac17b0ec4940b4c645318302c",
+			"bytes": 673358,
 			"width": 384,
-			"height": 1984,
+			"height": 2112,
 			"profile": {
 				"avatar": {
 					"sha256": "959c76f55265850a55d6990dec3b3a655a4f708a0dd051b750eb3a079221347b",
@@ -560,6 +573,19 @@
 							133
 						],
 						"fps": 10
+					},
+					"dodge_back": {
+						"frames": [
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -571,10 +597,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "6bb37ab8b1958470a3398e3b07825d4ddd86d7a654ae739d7085be85105cbb2a",
-			"bytes": 200938,
+			"sha256": "cf1c397624d0e37d27884173e1edb86fbb4299c3c54095f3ee102ae5add84ede",
+			"bytes": 219672,
 			"width": 384,
-			"height": 1472,
+			"height": 1600,
 			"profile": {
 				"avatar": {
 					"sha256": "0561188b2bf3397186c800ab9f17a25c6555d46b88e9a886c132ecb6e6d05364",
@@ -834,6 +860,19 @@
 							133
 						],
 						"fps": 10
+					},
+					"dodge_back": {
+						"frames": [
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -845,10 +884,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "2d9ffc8933b7bd66635f9ce1dcc68352c7e19f0c101482f4d62cddb987f6a4e9",
-			"bytes": 145362,
+			"sha256": "d3e2748b7937797431b5248d9113796dda057f8583cbf932040ce8a6ec5bc138",
+			"bytes": 163562,
 			"width": 384,
-			"height": 1472,
+			"height": 1600,
 			"profile": {
 				"avatar": {
 					"sha256": "858a0bf3e3c588576b57ca0cf0fe392cfff9d94238b79d52cb82e3fb3c968bf9",
@@ -1108,6 +1147,19 @@
 							133
 						],
 						"fps": 10
+					},
+					"dodge_back": {
+						"frames": [
+							138,
+							139,
+							140,
+							141,
+							142,
+							143,
+							144,
+							145
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -1119,10 +1171,10 @@
 				"pivot_space": "frame",
 				"scale": 1
 			},
-			"sha256": "cb905eb15233faafe892ccf0d861eee0cc107bae94c1263782f3efa19781bd17",
-			"bytes": 149396,
+			"sha256": "cbe7085066f6ed551fc77d51927998383cd1dd4633190f2d62003dcff2a4067d",
+			"bytes": 164792,
 			"width": 384,
-			"height": 1472,
+			"height": 1600,
 			"profile": {
 				"avatar": {
 					"sha256": "3ff9a71fba85c6b34caff423141b993a19e8bef27acb27350818cf3da27b9fd1",

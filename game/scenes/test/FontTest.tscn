@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/font_test.gd" id="1"]
+
+[sub_resource type="SystemFont" id="system"]
+font_names = PackedStringArray("Songti SC", "Noto Serif CJK SC", "serif")
+
+[node name="FontTest" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0706, 0.0980, 0.1333, 1)
+script = ExtResource("1")
+system_font = SubResource("system")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 28.0
+offset_right = -32.0
+offset_bottom = -28.0
+
+[node name="Content" type="VBoxContainer" parent="Scroll"]
+custom_minimum_size = Vector2(820, 0)
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Scroll/Content"]
+theme_override_font_sizes/font_size = 24
+text = "字体测试   /   缩放采样对照"
+
+[node name="Controls" type="HBoxContainer" parent="Scroll/Content"]
+theme_override_constants/separation = 16
+
+[node name="Sample" type="LineEdit" parent="Scroll/Content/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 42)
+size_flags_horizontal = 3
+text = "骑士团  HP 23/31"
+placeholder_text = "输入测试文字"
+
+[node name="Zoom" type="HSlider" parent="Scroll/Content/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+size_flags_vertical = 4
+min_value = 25.0
+max_value = 200.0
+step = 5.0
+value = 75.0
+ticks_on_borders = true
+
+[node name="Percent" type="Label" parent="Scroll/Content/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+horizontal_alignment = 1
+
+[node name="Reset" type="Button" parent="Scroll/Content/Controls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(108, 0)
+text = "原始比例"
+
+[node name="Hint" type="Label" parent="Scroll/Content"]
+theme_override_colors/font_color = Color(0.6706, 0.7412, 0.8118, 1)
+text = "拖动滑块比较两列的笔画和数字边缘。100% 时两列应一致。"
+
+[node name="Rows" type="GridContainer" parent="Scroll/Content"]
+unique_name_in_owner = true
+columns = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 8
+
+[node name="Size" type="Label" parent="Scroll/Content/Rows"]
+custom_minimum_size = Vector2(160, 36)
+text = "字体 / 原始字号"
+
+[node name="Fixed" type="Label" parent="Scroll/Content/Rows"]
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9608, 0.7922, 0.5137, 1)
+text = "固定采样"
+
+[node name="Adaptive" type="Label" parent="Scroll/Content/Rows"]
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.4431, 0.8902, 0.7608, 1)
+text = "跟随缩放采样"

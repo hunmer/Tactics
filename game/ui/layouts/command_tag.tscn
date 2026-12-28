@@ -16,6 +16,7 @@ ignore_texture_size = true
 script = ExtResource("tag")
 
 [node name="Art" type="Control" parent="."]
+oversampling_with_scale = 2
 layout_mode = 0
 mouse_filter = 2
 

@@ -12,6 +12,7 @@
 // 稳定关卡 ID：战役发布带 campaignLevelIds（= data/campaign.json 的源关卡 ID，
 // 如 plains_skirmish），新档案的存档/进度引用不随发布版本漂移；已存在的发布
 // 不重发（旧档案的 UUID 关卡 ID 已被存档引用，改 ID 会孤儿化玩家进度）。
+import outfitFrames from "../../game/data/outfit_frames.json" with { type: "json" }
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { probeImage } from "./assets.mjs"
@@ -32,7 +33,7 @@ const BATTLEFIELDS_DIR = "data/battlefields"
 /** 战役关卡定义（相对游戏仓库根）。 */
 const CAMPAIGN_FILE = "data/campaign.json"
 /** 角色图集目录（相对种子内容根）：目录内全部 PNG 入库（64px 帧格）。 */
-const CHARACTER_SHEETS_DIR = "characters/outfit_sheets"
+const CHARACTER_SHEETS_DIR = "characters/outfit_actions"
 /** 角色半身立绘目录（相对种子内容根）：<id>.png = 角色头像。 */
 const CHARACTER_BUSTS_DIR = "characters/busts"
 /** 角色表情集目录（相对种子内容根）：<id>.webp = 整张表情集图（profile.expressions.sheet）。 */
@@ -46,12 +47,12 @@ const BUILDING_SHEETS_DIR = "buildings"
 /** 角色图集描述符常量：与 scripts/iso/character_sheet.gd 的 64px 帧格语义一致。 */
 const CHARACTER_FRAME = 64
 /** idle 动作帧：front 立绘行（row 10）整行 6 帧；run：row 7 整行。 */
-const CHARACTER_ACTIONS = (frontRow, runRow, height) => ({
+const CHARACTER_ACTIONS = (frontRow, runRow) => ({
 	idle: { frames: Array.from({ length: 6 }, (_, i) => frontRow * 6 + i), fps: 8 },
 	run: { frames: Array.from({ length: 6 }, (_, i) => runRow * 6 + i), fps: 10 },
 	hurt: { frames: [0] },
 	downed: { frames: [24] },
-	attack: height === 1600 ? { frames: Array.from({ length: 16 }, (_, i) => 132 + i), fps: 24 } : { frames: [9] },
+	attack: { frames: [9] },
 })
 
 /** 语音注册表（相对游戏仓库根）：characters.<id>.sample = 样本语音 wav 路径。 */
@@ -122,11 +123,6 @@ function buildingSheetPath(contentRoot, resUrl) {
 		throw new Error(`预期内置建筑路径 ${marker}…: ${resUrl}`)
 	}
 	return imagePath(join(contentRoot, BUILDING_SHEETS_DIR, resUrl.slice(marker.length)))
-}
-
-/** 角色描述符 image：纯来源标识（历史 Godot 路径，无运行时字节解析）。 */
-function characterImageProvenance(characterId) {
-	return `res://assets/characters/story_cast/${characterId}.png`
 }
 
 function sha256Of(bytes) {
@@ -572,6 +568,20 @@ async function seed({ baseUrl, gameRoot, contentRoot, includePlaceables, fetchIm
 }
 
 /** 角色图集描述符：64px 帧格 + idle/run/hurt/downed/attack 动作（帧索引行优先）。 */
+function outfitActions() {
+	const frames = (action) => {
+		const [start, count] = outfitFrames.actions[action]
+		return Array.from({ length: count }, (_, i) => start + i)
+	}
+	return {
+		idle: { frames: frames("idle_front"), fps: 8 },
+		run: { frames: frames("run_front"), fps: 10 },
+		hurt: { frames: frames("diag_se_hurt") },
+		downed: { frames: frames("diag_se_downed") },
+		attack: { frames: frames("sword_slash"), fps: 24 },
+	}
+}
+
 function characterDescriptor(characterId, bytes) {
 	const sheet = probeImage(bytes)
 	if (!["png", "webp"].includes(sheet.format)) throw new Error("角色图集必须是 PNG 或 WebP")
@@ -579,7 +589,7 @@ function characterDescriptor(characterId, bytes) {
 		id: `char_${characterId}`,
 		kind: "character",
 		name: characterId,
-		image: characterImageProvenance(characterId),
+		image: `res://assets/${CHARACTER_SHEETS_DIR}/${characterId}.${sheet.format}`,
 		sha256: sha256Of(bytes),
 		bytes: bytes.length,
 		width: sheet.width,
@@ -587,7 +597,7 @@ function characterDescriptor(characterId, bytes) {
 		animation: {
 			frame_width: CHARACTER_FRAME,
 			frame_height: CHARACTER_FRAME,
-			actions: CHARACTER_ACTIONS(10, 7, sheet.height),
+			actions: sheet.width === 1024 && sheet.height === 2304 ? outfitActions() : CHARACTER_ACTIONS(10, 7),
 		},
 		render: { pivot: { x: 0.5, y: 1 }, pivot_space: "frame", scale: 1 },
 		tags: ["story_cast"],

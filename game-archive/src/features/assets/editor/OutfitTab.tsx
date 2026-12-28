@@ -23,6 +23,9 @@ const data = JSON.parse(frames) as {
   actions: Record<string, [number, number]>
 }
 
+export const outfitFrameIndices = Object.values(data.actions).flatMap(([start, count]) =>
+  Array.from({ length: count }, (_, index) => start + index))
+
 export function outfitActor(projectId: string, assetId?: string) {
   if (projectId !== project || !assetId?.startsWith("char_")) return ""
   const actor = assetId.slice(5)

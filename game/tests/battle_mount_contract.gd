@@ -103,7 +103,7 @@ func _run() -> void:
 	sprite.update_state()
 	battle._record_player_action("等待")
 	var ui: Node = battle.battle_ui
-	var undo: Button = ui.srpg_hud.get_node("%UndoButton")
+	var undo: Button = ui.srpg_hud.get_node("BattleTurnControls/%UndoButton")
 	undo.pressed.emit()
 	var history: VBoxContainer = ui._hud.history_list
 	_expect(ui.is_intel_modal_open() and history.is_visible_in_tree() and rider.moveType == &"foot", "行动回溯先弹出记录菜单")

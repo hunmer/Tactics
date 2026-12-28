@@ -101,8 +101,24 @@ func _run() -> void:
 	_expect(player_status.text.contains("测试勇者 未行动 HP%d/%d" % [player.hp, initial_hp]),
 		"HP变化后顶部状态没有自动刷新：%s" % player_status.text)
 
+	# 友军位于玩家正前一格。正视时遮住躯干，斜视时两人错开。
+	camera.snap_to_angle(0)
+	battle._select_unit(player)
+	_expect(is_equal_approx(absf(angle_difference(0.0, camera.target_yaw_radians)), PI / 2.0),
+		"选中被前排友军遮挡的角色时应自动侧转")
+	await create_timer(0.5).timeout
+	_expect(absf(angle_difference(camera.yaw_radians, camera.target_yaw_radians)) < 0.02
+		and camera.focus_position.is_equal_approx(battle._unit_sprites[player.id].global_position),
+		"转动后镜头应聚焦选中角色")
+	camera.snap_to_angle(0)
+	battle._select_unit(player)
+	_expect(is_zero_approx(camera.target_yaw_radians), "同一单位刷新范围时保留手动镜头")
+	_tap_key(KEY_K)
+	camera.reset_rotation(false)
+	camera.focus_position = initial_focus
 	battle.cursor_pos = player.position
 	_tap_key(KEY_J)
+	_expect(is_equal_approx(camera.target_yaw_radians, battle.IsoProjection.CAMERA_YAW), "无遮挡时保持当前视角")
 	await process_frame
 	_expect(battle.mode == battle.Mode.UNIT_SELECTED and battle.selected_unit.get(&"id") == player.id
 		and not battle.battle_ui.has_open_menu() and not battle._movement.has_pending(), "J 选人不打开行动菜单")
@@ -248,6 +264,11 @@ func _run() -> void:
 	quit(0 if failures == 0 else 1)
 
 
+func _expect_skill_cursor(battle: Node, unit: Dictionary, message: String) -> void:
+	_expect(battle.cursor_visible and battle.cursor_pos == unit.position
+		and battle.range_overlay._cursor_marker.visible and battle.range_overlay._cursor_cell == unit.position, message)
+
+
 func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary) -> void:
 	var ui = battle.battle_ui
 	caster.skills = [&"haste"]
@@ -272,6 +293,7 @@ func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary
 	battle._on_tile_click_at_screen(caster_pos)
 	_expect(ui.is_picking_skill_target() and caster.mp == 20, "空地和非法角色不能提交技能目标")
 	await process_frame
+	_expect_skill_cursor(battle, target, "默认技能目标脚下应显示棋盘光标")
 	var picker := ui.menu_container.find_child("BattleMenuList", true, false) as VBoxContainer
 	_expect(picker.is_ancestor_of(root.gui_get_focus_owner()), "技能目标列表应自动聚焦")
 	await create_timer(0.35).timeout
@@ -286,7 +308,9 @@ func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary
 	_expect(camera._view_focus().is_equal_approx(caster_sprite.global_position + Vector3.UP * caster_sprite.get_head_y() * 0.5)
 		and caster_sprite._outlined and caster_sprite._hover_marker.visible and not sprite._outlined and not sprite._hover_marker.visible,
 		"切换技能预览时镜头、描边和光标应一起转移，鼠标停在旧角色上也不重复描边")
+	ui._show_skill_preview(caster, target, &"haste")
 	_tap_key(KEY_K)
+	_expect_skill_cursor(battle, caster, "取消技能目标后光标回到施法者")
 	await create_timer(0.65).timeout
 	battle._refresh_pointer_hover(Vector2.ZERO)
 	_expect(camera.preview_focus == Vector3.INF and absf(camera.zoom - original_zoom) < 0.01 and not sprite._outlined,
@@ -318,11 +342,13 @@ func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary
 		_expect(sfx._last_play_at.has(&"ui_focus") and sfx._pool_cursor == (before + 1) % sfx._pool.size(),
 			"每次切换技能目标只播放一次焦点音效")
 		var expected: StringName = {KEY_A: &"extra_ally_2", KEY_RIGHT: target.id, KEY_D: &"extra_ally_1", KEY_LEFT: target.id}[key]
+		_expect_skill_cursor(battle, battle._unit_sprites[expected].unit, "键盘切换目标时同步脚下光标")
 		_expect(ui.skill_target_sprite == battle._unit_sprites[expected] and root.gui_get_focus_owner().get_meta("hover_target_id") == expected,
 			"%s 应同步切换目标列表与角色预览" % OS.get_keycode_string(key))
 	var other := ui.menu_container.find_child("AttackTarget_extra_ally_1", true, false) as Button
 	var before_hover: int = sfx._pool_cursor
 	other.mouse_entered.emit()
+	_expect_skill_cursor(battle, battle._unit_sprites[&"extra_ally_1"].unit, "鼠标悬停目标时同步脚下光标")
 	other.mouse_entered.emit()
 	_expect(sfx._pool_cursor == (before_hover + 1) % sfx._pool.size(), "鼠标切换目标不叠加悬停声，重复进入同一目标静音")
 	_tap_key(KEY_LEFT)
@@ -354,6 +380,7 @@ func _test_skill_map_target(battle: Node, caster: Dictionary, target: Dictionary
 	root.push_input(click, true)
 	_expect(not ui.is_picking_skill_target() and ui.get_srpg_forecast().get("kind") == "skill",
 		"点击战场立绘应关闭选目标列表并显示技能预览")
+	_expect_skill_cursor(battle, target, "确认施放前光标应保留在技能目标脚下")
 	# 技能扣费早于演出收尾，等行动写入历史再销毁场景。
 	var count: int = battle._action_history.entries.size()
 	ui.menu_container.find_child("PlanConfirm", true, false).pressed.emit()

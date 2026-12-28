@@ -131,7 +131,7 @@
 
 把立繪、影片、戰場小人和地圖擺在一起看，有幾處對不上：
 
-- **主角**　[立繪](../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/characters/busts/hero.webp)和第一章影片是灰髮、銀白甲，[戰場小人](../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/characters/outfit_sheets/hero.webp)是黑髮、深灰甲。[帝國舊友](../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/characters/outfit_sheets/imperial_friend.webp)的小人也是黑髮、深灰甲、深色披風，而他正是第一關的敵方首領。現在主要靠他騎著馬，才分得出誰是誰。
+- **主角**　[立繪](../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/characters/busts/hero.webp)和第一章影片是灰髮、銀白甲，[戰場小人](../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/characters/outfit_actions/hero.webp)是黑髮、深灰甲。[帝國舊友](../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/content/characters/outfit_actions/imperial_friend.webp)的小人也是黑髮、深灰甲、深色披風，而他正是第一關的敵方首領。現在主要靠他騎著馬，才分得出誰是誰。
 - **隨軍司祭**　立繪是短鬚中年人，戰場小人是大鬍子老人，台詞又自稱「老朽」。
 - **地圖**　前五章和概念圖很接近。第十章和 12A 落差最大：12A 的[概念圖](../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/maps/7d079e92-de52-4cd9-96b4-538e374deea8/4k.webp)是有起伏的山崖營寨，[做出來的圖](../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/maps/7d079e92-de52-4cd9-96b4-538e374deea8/thumbnail.png)大半是平地和筆直的色塊。
 

@@ -91,7 +91,7 @@ def chapter_media(groups):
     talk = json.loads((ROOT / "game/data/battle_talk.json").read_bytes())
     for chapter, cast in actors_by_chapter.items():
         for actor in cast:
-            for folder in ("busts", "expressions", "outfit_sheets"):
+            for folder in ("busts", "expressions", "outfit_actions"):
                 need(f"characters/{folder}/{actor}.webp", chapter)
             voice = registry["characters"][actor].get("voice_id", actor)
             for clip in voices["characters"].get(voice, {}).get("voices", {}).values():
@@ -121,7 +121,7 @@ def seed_group(name, riding):
         return None
     if name.startswith("audio/bgm/") and not name.endswith("bgm_menu_main.mp3"):
         return None
-    if name.startswith(("characters/busts/", "characters/expressions/", "characters/outfit_sheets/",
+    if name.startswith(("characters/busts/", "characters/expressions/", "characters/outfit_actions/",
                         "backgrounds/", "audio/voice/")):
         return None
     if name.startswith(("terrain/", "buildings/")):

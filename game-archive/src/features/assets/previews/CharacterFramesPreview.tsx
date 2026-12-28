@@ -18,7 +18,7 @@ import { PIXELATED, type AssetPreviewProps } from "./shared"
 
 const CHECKERBOARD = "rounded-md bg-[repeating-conic-gradient(hsl(var(--muted))_0%_25%,transparent_0%_50%)] bg-[length:16px_16px]"
 
-export function CharacterFramesPreview({ form, blobUrl, hasImage }: AssetPreviewProps) {
+export function CharacterFramesPreview({ form, blobUrl, hasImage, indices }: AssetPreviewProps & { indices?: number[] }) {
 	const [frame, setFrame] = useState(0)
 	const [pose, setPose] = useState<string | null>(null)
 	const [playIndex, setPlayIndex] = useState(0)
@@ -60,6 +60,7 @@ export function CharacterFramesPreview({ form, blobUrl, hasImage }: AssetPreview
 		)
 	}
 
+	const visibleFrames = indices ?? Array.from({ length: total }, (_, index) => index)
 	const activeFrame = activeDecl ? activeDecl.frames[playIndex % activeDecl.frames.length] : frame
 	const clampedFrame = Math.min(activeFrame, total - 1)
 	const col = clampedFrame % grid.cols
@@ -70,7 +71,7 @@ export function CharacterFramesPreview({ form, blobUrl, hasImage }: AssetPreview
 		<div className="space-y-4">
 			<div className="flex flex-wrap items-center gap-2">
 				<span className="text-xs text-muted-foreground">
-					动画帧展示 · 帧格 {grid.cols} × {grid.rows}（单帧 {grid.frameWidth} × {grid.frameHeight}，共 {total} 帧）
+					动画帧展示 · 帧格 {grid.cols} × {grid.rows}（单帧 {grid.frameWidth} × {grid.frameHeight}，共 {visibleFrames.length} 帧）
 				</span>
 				{poseList.length > 0 && (
 					<span className="ml-auto flex flex-wrap items-center gap-1">
@@ -122,7 +123,7 @@ export function CharacterFramesPreview({ form, blobUrl, hasImage }: AssetPreview
 				{/* 逐帧缩略条：精灵图按帧格拆为独立帧，点击放大查看 */}
 				<div className="min-w-0 flex-1">
 					<div className="flex flex-wrap gap-2">
-						{Array.from({ length: total }, (_, index) => {
+						{visibleFrames.map((index) => {
 							const fcol = index % grid.cols
 							const frow = Math.floor(index / grid.cols)
 							const inPose = activeSet?.has(index) ?? false
@@ -161,7 +162,7 @@ export function CharacterFramesPreview({ form, blobUrl, hasImage }: AssetPreview
 						})}
 					</div>
 					<p className="mt-2 text-xs text-muted-foreground">
-						精灵图已按帧格拆为 {total} 个动画帧；点击任一帧放大查看，配置动作后可按动作连续播放。
+						点击任一帧放大查看，选择动作可连续播放。
 					</p>
 				</div>
 			</div>

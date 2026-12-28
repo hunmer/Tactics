@@ -128,7 +128,10 @@ function SceneGrid({ targets, running, onRun, latest, onReport, nested = false }
           {targets.map(target => (
             <li key={target.key} className="@container flex min-w-0 flex-col gap-3 rounded-xl border bg-background/60 p-3">
               <div className="grow">
-                <p className="break-all text-[13px] font-semibold">{target.label}</p>
+                <p className="break-all text-[13px] font-semibold">
+                  {target.kind === "godotScene" && target.scene === "test/FontTest.tscn" && <span className="mr-2 text-teal-accent">字体测试</span>}
+                  {target.label}
+                </p>
                 <p className="mt-1 text-xs leading-5 text-muted-foreground">{target.description}</p>
               </div>
               <div className="grid grid-cols-[3fr_2fr] gap-2">

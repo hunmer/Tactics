@@ -967,7 +967,8 @@ export function profileEntryOf(descriptor, slotKind, key) {
 // 输入一致（不依赖运行时丢弃）。
 
 export const UNIT_ACTION_POSES = [
-  "idle", "run", "attack", "hurt", "downed",
+  "idle", "run", "attack", "hurt", "downed", "dodge_back",
+  "idle_se", "idle_ne", "walk_se", "walk_ne", "run_se", "run_ne",
   "idle_down", "idle_left", "idle_up", "walk", "walk_down", "walk_left", "walk_up",
   "run_down", "run_left", "run_up",
 ]
@@ -977,6 +978,10 @@ export const ACTION_POSE_LABELS = {
   attack: "攻击",
   hurt: "受击",
   downed: "倒地",
+  dodge_back: "后跃闪避",
+  idle_se: "待机·右前", idle_ne: "待机·右后",
+  walk_se: "步行·右前", walk_ne: "步行·右后",
+  run_se: "奔跑·右前", run_ne: "奔跑·右后",
   idle_down: "待机·正面", idle_left: "待机·侧面", idle_up: "待机·背面",
   walk: "步行", walk_down: "步行·正面", walk_left: "步行·侧面", walk_up: "步行·背面",
   run_down: "奔跑·正面", run_left: "奔跑·侧面", run_up: "奔跑·背面",

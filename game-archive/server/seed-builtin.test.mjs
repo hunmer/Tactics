@@ -124,8 +124,9 @@ test("播种内置战棋内容到固定 UUID 档案，且幂等不覆盖用户�
 		const hero = library.library.assets.find((asset) => asset.id === "char_hero")
 		assert.ok(hero, "角色 hero 图集应入库")
 		assert.equal(hero.kind, "character")
-		assert.equal(hero.height, 1600)
-		assert.deepEqual(hero.animation.actions.attack.frames, Array.from({length:16}, (_,i)=>132+i))
+		assert.equal(hero.width, 1024)
+		assert.equal(hero.height, 2304)
+		assert.deepEqual(hero.animation.actions.attack.frames, Array.from({length:16}, (_,i)=>512+i))
 		const weapons = library.library.assets.filter(asset=>asset.kind==="weapon")
 		assert.equal(weapons.length, 36)
 		for (const {weapon} of weapons) assert.equal(weapon.tracks[weapon.action].bakedFrames.length,16)
@@ -313,9 +314,9 @@ test("种子内容根独立注入：素材字节读 contentRoot 而非 gameRoot�
 			}),
 		)
 		// 种子内容根：独立目录持有素材字节（角色 1 张 + 建筑 1 张），与 gameRoot 无任何重叠。
-		await mkdir(join(contentRoot, "characters", "outfit_sheets"), { recursive: true })
+		await mkdir(join(contentRoot, "characters", "outfit_actions"), { recursive: true })
 		await mkdir(join(contentRoot, "buildings", "synth_tower"), { recursive: true })
-		await writeFile(join(contentRoot, "characters", "outfit_sheets", "hero.png"), heroSheet)
+		await writeFile(join(contentRoot, "characters", "outfit_actions", "hero.png"), heroSheet)
 		await writeFile(join(contentRoot, "buildings", "synth_tower", "sheet.png"), towerSheet)
 
 		server = startServer(join(directory, "projects.json"))
@@ -361,7 +362,7 @@ test("目录列举收集保留必需校验：战场引用的角色缺图集时�
 	const contentRoot = join(directory, "content")
 	let server
 	try {
-		// 合成战场引用 hero，但内容根 outfit_sheets 只放了另一张图集。
+		// 合成战场引用 hero，但内容根 outfit_actions 只放了另一张图集。
 		await mkdir(join(gameRootDir, "data", "battlefields"), { recursive: true })
 		const battlefield = {
 			id: "synth_missing",
@@ -371,8 +372,8 @@ test("目录列举收集保留必需校验：战场引用的角色缺图集时�
 			playerUnits: [{ class: "swordsman", level: 3, name: "主角", x: 1, y: 0, characterId: "hero" }],
 		}
 		await writeFile(join(gameRootDir, "data", "battlefields", "synth_missing.json"), JSON.stringify(battlefield))
-		await mkdir(join(contentRoot, "characters", "outfit_sheets"), { recursive: true })
-		await writeFile(join(contentRoot, "characters", "outfit_sheets", "rogue.png"), fakePng(384, 832, "ROGUESHT"))
+		await mkdir(join(contentRoot, "characters", "outfit_actions"), { recursive: true })
+		await writeFile(join(contentRoot, "characters", "outfit_actions", "rogue.png"), fakePng(384, 832, "ROGUESHT"))
 
 		server = startServer(join(directory, "projects.json"))
 		await server.started
@@ -381,7 +382,7 @@ test("目录列举收集保留必需校验：战场引用的角色缺图集时�
 		const seeded = await seedBuiltinContent({ baseUrl: base, gameRoot: gameRootDir, contentRoot, includePlaceables: false })
 		assert.equal(seeded.seeded, false)
 		assert.ok(
-			typeof seeded.error === "string" && seeded.error.includes("种子内容缺失必需角色图集: characters/outfit_sheets/hero.png"),
+			typeof seeded.error === "string" && seeded.error.includes("种子内容缺失必需角色图集: characters/outfit_actions/hero.png"),
 			`应报缺失必需图集，实际: ${seeded.error}`,
 		)
 	} finally {

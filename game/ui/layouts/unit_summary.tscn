@@ -25,6 +25,7 @@ mouse_filter = 2
 script = ExtResource("script")
 
 [node name="Accent" type="TextureRect" parent="."]
+oversampling_with_scale = 2
 layout_mode = 0
 offset_right = 978.0
 offset_bottom = 280.0

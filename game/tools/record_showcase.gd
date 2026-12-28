@@ -693,7 +693,7 @@ func _rewind(battle, unit: Dictionary, origin: Vector2i) -> bool:
 	_notice("hourglass", "悔棋")
 	var start: Vector3 = battle._unit_sprites[unit.id]._b2_cell_world(origin)
 	await _shot(battle, 0.55, 3.0, start.lerp(battle._unit_sprites[unit.id].global_position, 0.5))
-	if not await _press(ui.srpg_hud.get_node("%UndoButton")):
+	if not await _press(ui.srpg_hud.get_node("BattleTurnControls/%UndoButton")):
 		return false
 	await _wait_seconds(0.22)
 	if not await _press(ui._hud.history_list.get_node_or_null("RewindLatest"), 0.42):

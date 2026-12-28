@@ -64,7 +64,7 @@ func _check_media_catalog() -> void:
 	for sample: String in ["audio/ambience/amb_ashen_pillars.mp3", "audio/bgm/bgm_menu_title.mp3",
 			"audio/sfx/combat/sfx_crit.ogg", "audio/voice/cut/voice_hero_attack.ogg",
 			"bg/home-background.webp", "bg/battle_pine_clearing.webp", "characters/busts/hero.webp",
-			"characters/expressions/hero.webp", "characters/outfit_sheets/hero.webp",
+			"characters/expressions/hero.webp", "characters/outfit_actions/hero.webp",
 			"buildings/building_relief.png", "buildings/cottage_normals.png",
 			"buildings/spacious_house/variants/sheet_brick.webp", "ui/items/01.webp", "ui/equipment/11.webp",
 			"ui/skills/01.webp", "ui/status/buff.webp"]:
@@ -156,7 +156,7 @@ func _run() -> void:
 		"migrated sound effect OGG decodes")
 	_expect(Resolver.resolve("res://assets/does_not_exist.png") == "", "unknown media resolves to empty")
 	# ---- 1. 实体迁移：种子目录持有全部角色图集，旧 Godot 目录只留 manifest ----
-	var seed_dir := seed_root.path_join("characters/outfit_sheets")
+	var seed_dir := seed_root.path_join("characters/outfit_actions")
 	_expect(DirAccess.dir_exists_absolute(seed_dir), "seed content sheet dir exists")
 	var registry: Dictionary = FreeCharacterSheet.registry()
 	var characters: Dictionary = registry.get("characters", {})

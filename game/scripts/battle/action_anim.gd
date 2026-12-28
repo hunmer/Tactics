@@ -735,7 +735,7 @@ func _spawn_float_text(unit_id: StringName, text: String, color: Color, font_siz
 
 func _react_to_impact(impact: Dictionary, hitstop: float) -> void:
 	var blocked := AttackEventScript.is_blocked(impact)
-	if not blocked and (not bool(impact.get(&"hit", false)) or int(impact.get(&"damage", 0)) <= 0):
+	if not blocked and impact.get(&"hit", true) and int(impact.get(&"damage", 0)) <= 0:
 		return
 	var unit_id := StringName(impact.get(&"target_id", &""))
 	var sprite := _sprite(unit_id)
@@ -743,6 +743,22 @@ func _react_to_impact(impact: Dictionary, hitstop: float) -> void:
 		return
 	var start := sprite.global_position
 	var direction: Vector3 = _impact_world_direction(impact)
+	if not impact.get(&"hit", true):
+		# 原战场可能把反击与追击合在同一拍，不能打断正在出手或受击的角色。
+		if sprite.get_pose() in [CharacterSheet.POSE_ATTACK, CharacterSheet.POSE_HURT, CharacterSheet.POSE_DOWNED]:
+			return
+		var dodge := _effect_tween()
+		if sprite.has_dodge_frames():
+			sprite.set_pose(CharacterSheet.POSE_DODGE, -direction)
+			dodge.tween_method(sprite.set_dodge_frame, 0.0, 8.0, 0.30)
+		else:
+			sprite.set_pose(CharacterSheet.POSE_IDLE, -direction)
+		# NPC 和坐骑沿用各自立绘，退让后回到原格。只移动表现节点。
+		var step := 0.14 if sprite.is_riding() else 0.26
+		var retreat := start + direction * step
+		dodge.parallel().tween_property(sprite, "global_position", retreat, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		dodge.parallel().tween_property(sprite, "global_position", start, 0.16).from(retreat).set_delay(0.14).set_trans(Tween.TRANS_SINE)
+		return
 	# 面向攻击来源，后仰方向与来袭方向一致。
 	sprite.set_pose(CharacterSheet.POSE_HURT, -direction)
 	var weakness := bool(impact.get(&"weakness", false))

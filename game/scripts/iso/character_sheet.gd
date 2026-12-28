@@ -29,6 +29,7 @@ const POSE_IDLE := &"idle"
 const POSE_RUN := &"run"
 const POSE_ATTACK := &"attack"
 const POSE_HURT := &"hurt"
+const POSE_DODGE := &"dodge_back"
 const POSE_DOWNED := &"downed"
 
 const DIAGONAL_START_ROW := 13

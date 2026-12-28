@@ -304,9 +304,9 @@ func _run() -> void:
 		ui.show_hovered_unit(enemy)
 		await _settle()
 		_expect_hud_corners(ui, viewport, enemy.name)
-		_expect(ui.srpg_hud.get_node("%SelectedName").text == player.name, "悬停敌人时保留选中单位名称")
-		_expect(ui.srpg_hud.get_node("%HoverHp").value == enemy.hp
-			and ui.srpg_hud.get_node("%HoverMp").value == enemy.mp, "悬停卡显示目标生命和魔力")
+		_expect(ui.srpg_hud.get_node("BattleTurnOrderBar/%SelectedName").text == player.name, "悬停敌人时保留选中单位名称")
+		_expect(ui.srpg_hud.get_node("BattleHoverUnit/%HoverHp").value == enemy.hp
+			and ui.srpg_hud.get_node("BattleHoverUnit/%HoverMp").value == enemy.mp, "悬停卡显示目标生命和魔力")
 		ui.show_hovered_unit({})
 		ui.toggle_sidebar()
 		await _settle()
@@ -419,13 +419,13 @@ func _run() -> void:
 
 func _test_static_layouts() -> void:
 	var hud := preload("res://scenes/BattleHud.tscn").instantiate() as SrpgBattleHud
-	var host := hud.get_node("%HostButton") as Button
+	var host := hud.get_node("BattleTurnControls/%HostButton") as Button
 	var actions: Array = []
 	hud.action_requested.connect(func(action: String, payload: Dictionary): actions.append([action, payload]))
 	root.add_child(hud)
 	hud.set_model({"can_host": true})
 	hud.set_model({"can_host": true, "hosting": true})
-	_expect(host == hud.get_node("%HostButton") and host.text == "取消托管", "HUD 刷新复用托管按钮")
+	_expect(host == hud.get_node("BattleTurnControls/%HostButton") and host.text == "取消托管", "HUD 刷新复用托管按钮")
 	host.pressed.emit()
 	_expect(actions == [["battle.host", {"screen_id": "battle", "enabled": false}]], "托管按钮只发送一次最新状态")
 	hud.free()

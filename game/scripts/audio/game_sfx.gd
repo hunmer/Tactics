@@ -22,6 +22,8 @@ const CUES := {
 	&"zero": ["tactics/sfx_zero.wav", -11.0, 0.3],
 	&"shield": ["tactics/sfx_shield.wav", -9.0, 0.25],
 	&"door": ["tactics/sfx_door.wav", -6.0, 0.25],
+	&"spotlight": ["tactics/sfx_spotlight.wav", -9.0, 0.0],
+	&"immersive_push": ["tactics/sfx_immersive_push.wav", -9.0, 0.0],
 	&"step_wood": ["tactics/sfx_wood.wav", -10.0, 1.25],
 	&"step_stone": ["tactics/sfx_stone.wav", -8.0, 1.25],
 	&"ui_page": ["tactics/sfx_page.wav", -10.0, 0.25],

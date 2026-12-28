@@ -41,6 +41,12 @@ test("调试总台按组展示 19 项操作，空目标不可执行，搜索可�
   assert.equal((empty.match(/<button[^>]+disabled/g) ?? []).length, 18)
   assert.match(empty, /未找到场景/)
   const scenes = ["Battle.tscn", "test/SkillTest.tscn"].map(scene => ({ kind: "godotScene", label: scene, key: scene, scene }))
+  const fontScene = "test/FontTest.tscn"
+  const fontGrid = render({ group: "Godot 工程", query: "字体", targets: [
+    ...scenes, { kind: "godotScene", label: fontScene, key: fontScene, scene: fontScene, description: "字体测试" },
+  ] })
+  assert.match(fontGrid, /运行场景 test\/FontTest.tscn/)
+  assert.doesNotMatch(fontGrid, /SkillTest.tscn/)
   const grid = render({ group: "Godot 工程", targets: scenes })
   assert.doesNotMatch(grid, /<select/)
   assert.match(grid, /<ul class="[^"]*grid/)

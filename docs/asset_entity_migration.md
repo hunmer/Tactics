@@ -8,7 +8,7 @@
 
 | 媒体 | 内置档案目录（种子根下） |
 | --- | --- |
-| 角色图集、立绘、表情、设定图 | `characters/story_cast/`、`characters/busts/`、`characters/expressions/`、`characters/turnarounds/` |
+| 角色图集、立绘、表情、设定图 | `characters/outfit_actions/`、`characters/outfits/`、`characters/busts/`、`characters/expressions/`、`characters/turnarounds/` |
 | 瞭望塔、房屋图集与变体 | `buildings/` |
 | 标题、营地、战斗舞台背景和遮罩 | `bg/` |
 | 道具、装备、技能、状态图标 | `ui/items/`、`ui/equipment/`、`ui/skills/`、`ui/status/` |

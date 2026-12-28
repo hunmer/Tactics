@@ -829,6 +829,7 @@ func _inject_battle_ui_callables() -> void:
 	battle_ui.on_cancel_move = _movement.cancel
 	battle_ui.on_toggle_mount = _movement.toggle_mount
 	battle_ui.on_area_preview = _show_area_preview
+	battle_ui.skill_target_changed.connect(_on_skill_target_changed)
 	battle_ui.on_show_support_range = _range_preview.show_support_range
 	battle_ui.on_clear_support_range = _range_preview.clear_support_range
 	battle_ui.on_select_unit = _select_unit
@@ -1738,6 +1739,10 @@ func _select_unit(u: Dictionary) -> void:
 	if selection_changed:
 		Sfx.play(&"ui_select")
 		_sfx.play_selection(u)
+		if u.faction == &"player" and not turn_director.is_hosting() and _handoff.reveal_selected(
+				board, _unit_sprites.get(u.id), _unit_sprites, _immersive_camera.query_occlusion_candidates):
+			_sync_building_view()
+			_focus_next_unit(u)
 	var res: Dictionary = BattleThreatDataScript.unit_ranges(grid, u)
 	current_move_range = res.moveRange
 	current_attack_tiles = res.attackTiles
@@ -1773,6 +1778,18 @@ func _update_hover_path(hover_cell: Vector2i) -> void:
 	_range_preview.update_hover_path(hover_cell, unit, current_move_range)
 
 
+func _on_skill_target_changed(target: Dictionary) -> void:
+	var unit := selected_unit if target.is_empty() else target
+	if not unit.is_empty():
+		_set_preview_cursor(unit.position)
+
+
+func _set_preview_cursor(cell: Vector2i) -> void:
+	cursor_pos = cell
+	cursor_visible = true
+	range_overlay.update_cursor_particles(cell.x, cell.y, true)
+
+
 func _show_area_preview(unit: Dictionary, skill_id: StringName, center: Vector2i, valid: bool) -> void:
 	if unit.is_empty():
 		range_overlay.clear_area_tiles()
@@ -1781,9 +1798,7 @@ func _show_area_preview(unit: Dictionary, skill_id: StringName, center: Vector2i
 		return
 	if cursor_pos != center:
 		Sfx.play(&"ui_grid", 0.045)
-	cursor_pos = center
-	cursor_visible = true
-	range_overlay.update_cursor_particles(center.x, center.y, true)
+	_set_preview_cursor(center)
 	_range_preview.show_area_preview(unit, skill_id, center, valid)
 
 

@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="h_box"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_paper_decor.gd" id="paper"]
+[ext_resource type="Script" path="res://ui/srpg/battle_turn_order.gd" id="binder"]
+
+[node name="BattleTurnOrderBar" type="Control"]
+layout_mode = 1
+script = ExtResource("binder")
+anchor_top = 1.0
+anchor_bottom = 1.0
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = -152.0
+offset_right = -208.0
+offset_bottom = -24.0
+mouse_filter = 1
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchor_bottom = 1.0
+offset_right = 128.0
+mouse_filter = 2
+theme_type_variation = &"SrpgDialogBg"
+
+[node name="PaperTrim" type="Control" parent="Background"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("paper")
+floral_opacity = 0.2
+shadow_depth = 22.0
+gold_corner = 24.0
+
+[node name="Selection" type="VBoxContainer" parent="Background"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_right = -14.0
+mouse_filter = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="Background/Selection"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "行动顺序"
+horizontal_alignment = 1
+
+[node name="SelectedName" type="Label" parent="Background/Selection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "未选择"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="RoundNumber" type="Label" parent="Background/Selection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "第 1 轮"
+horizontal_alignment = 1
+
+[node name="MapTime" type="Label" parent="Background/Selection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+text = "--:--"
+horizontal_alignment = 1
+
+[node name="TurnScroll" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 136.0
+follow_focus = true
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+scroll_deadzone = 6
+
+[node name="BattleTurnOrder" type="HBoxContainer" parent="TurnScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+script = ExtResource("h_box")
+gap = 4
+
+[node name="Placeholder" type="Label" parent="TurnScroll/BattleTurnOrder"]
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text = "等待战斗单位"

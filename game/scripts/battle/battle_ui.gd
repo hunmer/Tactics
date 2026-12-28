@@ -76,6 +76,7 @@ const SrpgUiScript = preload("res://ui/srpg/srpg_ui.gd")
 const SrpgBattleAdapterScript = preload("res://scripts/battle/srpg_battle_adapter.gd")
 
 ## 开战/结算演出事件；场景集成者连接这些信号驱动音效与单位视觉钩子。
+signal skill_target_changed(target: Dictionary)
 signal lesson_requested(topic: String)
 signal loot_shown(entry: Dictionary, index: int)
 signal cheer_requested(unit: Dictionary)
@@ -645,6 +646,7 @@ func update_unit_sprite(u: Dictionary) -> void:
 func _clear_skill_target() -> void:
 	if skill_target_sprite != null:
 		skill_target_sprite = null
+		skill_target_changed.emit({})
 		_sync_preview_camera()
 
 
@@ -667,6 +669,7 @@ func _show_skill_preview(caster: Dictionary, target: Dictionary, skill_id: Strin
 		close_preview()
 	_preview_detail_request = { &"kind": &"skill", &"a": caster, &"b": target, &"skill": skill_id }
 	skill_target_sprite = unit_sprites.get(target.id) as UnitSprite3D
+	skill_target_changed.emit(target)
 	_sync_preview_camera()
 	srpg_set_forecast(SrpgBattleAdapterScript.forecast_skill(
 		caster, target, skill_id, SkillSystem.preview(caster, target, skill_id, grid), grid))

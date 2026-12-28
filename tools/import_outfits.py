@@ -12,8 +12,6 @@ OUTPUT = DATA / "projects" / PROJECT / "content/characters/outfits"
 # 工坊每行一个动作。末尾仅保留工坊尚未提供的独立武器轨道。
 WEAPONS = ("sword_slash", "greatsword_cleave", "axe_sweep", "dagger_stab")
 SIZE = (1024, 64 * (32 + len(WEAPONS)))
-ROWS = ("diag_se_hurt", "attack_left", "walk_front", "walk_sw", "diag_se_downed",
-        "use_item", "walk_back", "run_front", "run_sw", "run_back", "idle_front", "idle_sw", "idle_back")
 
 
 def read(path):
@@ -39,24 +37,24 @@ def update_media():
         if name not in listed:
             media["files"].append(dict(path=name))
     for entry in media["files"]:
-        if entry["path"].startswith(("characters/outfits/", "characters/outfit_sheets/")):
+        if entry["path"].startswith(("characters/outfits/", "characters/outfit_actions/")):
             raw = (content / entry["path"]).read_bytes()
             entry.update(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
     catalog.write_text(json.dumps(media, ensure_ascii=False, indent=2) + "\n")
 
 
 def outfit_sheet(actor, meta, entry):
-    """用当前换装图层生成动画编辑器和旧六列接口需要的兼容帧。"""
+    """按换装动作的原生帧序合成发布用主图，和各图层共用索引。"""
     import numpy as np
     from scipy.ndimage import distance_transform_edt
 
-    path = OUTPUT.parent / "outfit_sheets" / (actor + ".webp")
+    path = OUTPUT.parent / "outfit_actions" / (actor + ".webp")
     path.parent.mkdir(exist_ok=True)
     info = meta["actors"][actor]
     frames = {k: list(range(start, start + n)) for k, (start, n) in meta["actions"].items()}
     head, outfit, front = [Image.open(OUTPUT / f"{actor}_{part}.webp").convert("RGBA")
                            for part in ("head", "outfit", "front")]
-    original = Image.new("RGBA", SIZE)
+    sheet = Image.new("RGBA", SIZE)
     for indices in frames.values():
         for index in indices:
             source = info["swaps"].get(str(index), index)
@@ -67,28 +65,18 @@ def outfit_sheet(actor, meta, entry):
             merged.alpha_composite(tile(head, source), shift)
             merged.alpha_composite(tile(front, index))
             assert merged.getbbox(), (actor, index)
-            original.paste(merged, cell(index))
-    sheet = Image.new("RGBA", (384, 1600))
-    for row, action in enumerate(ROWS):
-        indices = frames[action]
-        if row == 4:
-            indices = indices[-3:]
-        elif row == 6:
-            indices = indices[:3]
-        for col, index in enumerate(indices[:6]):
-            sheet.paste(tile(original, index), (col * 64, row * 64))
-    diagonal = []
-    for direction in ("se", "ne"):
-        diagonal.extend(frames["idle_" + direction][:4] + frames["run_" + direction]
-                        + frames[f"diag_{direction}_hurt"] + frames[f"diag_{direction}_downed"])
-    assert len(diagonal) == 50
-    for i, index in enumerate(diagonal):
-        sheet.paste(tile(original, index), cell(13 * 6 + i, 6))
-    for i, index in enumerate(frames["sword_slash"]):
-        sheet.paste(tile(original, index), cell(132 + i, 6))
+            sheet.paste(merged, cell(index))
     sheet.save(path, lossless=True, method=2)
-    entry.update(source_file="content/characters/outfit_sheets/" + path.name, height=sheet.height)
-    entry["animation"]["actions"]["attack"] = dict(frames=list(range(132, 148)), fps=24)
+    entry.update(source_file="content/characters/outfit_actions/" + path.name,
+                 image="res://assets/characters/outfit_actions/" + path.name,
+                 width=SIZE[0], height=SIZE[1])
+    entry["animation"]["actions"] = {
+        "idle": dict(frames=frames["idle_front"], fps=8),
+        "run": dict(frames=frames["run_front"], fps=10),
+        "hurt": dict(frames=frames["diag_se_hurt"]),
+        "downed": dict(frames=frames["diag_se_downed"]),
+        "attack": dict(frames=frames["sword_slash"], fps=24),
+    }
     normal = entry.get("normal_map")
     if normal and normal.get("source_file"):
         pixels = np.array(sheet)
@@ -106,7 +94,7 @@ def outfit_sheet(actor, meta, entry):
                 pixels[covered, :3] = prior[covered, :3]
         Image.fromarray(pixels).save(target, lossless=True, method=2)
         raw = target.read_bytes()
-        normal.update(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw), height=sheet.height)
+        normal.update(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw), width=sheet.width, height=sheet.height)
     raw = path.read_bytes()
     return dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
 
@@ -192,7 +180,6 @@ def main(jobs=None):
         art["characters"][actor]["sha256"] = info["sha256"]
         entry = chars["char_" + actor]
         entry.update(info)
-        entry["animation"]["actions"]["downed"]["frames"] = [24]
         print(actor, flush=True)
     import_jobs(actions, jobs)
     meta.write_text(json.dumps(dict(actions=actions, actors=actors), separators=(',', ':')) + "\n")

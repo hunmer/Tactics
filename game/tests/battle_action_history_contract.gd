@@ -111,7 +111,7 @@ func _run_b2() -> void:
 	battle._process(1.0)
 	battle.battle_ui.update_hud()
 	var bar: Control = battle.battle_ui.srpg_hud
-	_expect(bar.get_node("%RoundNumber").text == "第 2 轮" and bar.get_node("%MapTime").text == "23:30",
+	_expect(bar.get_node("BattleTurnOrderBar/%RoundNumber").text == "第 2 轮" and bar.get_node("BattleTurnOrderBar/%MapTime").text == "23:30",
 		"行动顺序栏同步第 2 轮和地图时间")
 	_expect(is_equal_approx(battle._lighting_progress * 24, 23.5), "T2 应推进半小时")
 	_expect(battle._action_history.labels().size() == 1,
@@ -189,12 +189,12 @@ func _run_b2() -> void:
 	_expect(is_equal_approx(battle._lighting_progress * 24, 2.0), "读档立即定位到 T7 的次日凌晨两点")
 	await process_frame
 	await process_frame
-	_expect(bar.get_node("%RoundNumber").text == "第 7 轮" and bar.get_node("%MapTime").text == "02:00",
+	_expect(bar.get_node("BattleTurnOrderBar/%RoundNumber").text == "第 7 轮" and bar.get_node("BattleTurnOrderBar/%MapTime").text == "02:00",
 		"读档后行动顺序栏显示次日凌晨时间")
-	var time_label: Label = bar.get_node("%MapTime")
+	var time_label: Label = bar.get_node("BattleTurnOrderBar/%MapTime")
 	var order_bar: Control = bar.get_node("BattleTurnOrderBar")
 	_expect(order_bar.get_global_rect().encloses(time_label.get_global_rect())
-		and not time_label.get_global_rect().intersects(bar.get_node("%TurnScroll").get_global_rect()),
+		and not time_label.get_global_rect().intersects(bar.get_node("BattleTurnOrderBar/%TurnScroll").get_global_rect()),
 		"时间应在行动顺序栏内且不覆盖头像区")
 
 

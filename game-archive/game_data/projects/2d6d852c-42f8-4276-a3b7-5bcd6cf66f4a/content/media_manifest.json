@@ -1377,84 +1377,84 @@
       "bytes": 589472
     },
     {
-      "path": "characters/outfit_sheets/ash_berserker.webp",
-      "sha256": "e68dd50fbad8ca5e05444e1be060b101309b356bdbb3beaf6e6b97aedd1bdcc8",
-      "bytes": 159094
+      "path": "characters/outfit_actions/ash_berserker.webp",
+      "sha256": "c75af25731c279ddb4f3c8cc331f8b382ccf4ff904470d61c59d64b8b66adc0d",
+      "bytes": 430742
     },
     {
-      "path": "characters/outfit_sheets/best_friend.webp",
-      "sha256": "9142d06fa48db7b932431c028a794894a905809c09f306a5dcee3e5ca03b2e3a",
-      "bytes": 222472
+      "path": "characters/outfit_actions/best_friend.webp",
+      "sha256": "7df8d528347754a7d410a5fb8c2686b271d5bc64433b3f271edc39e7131a1fc8",
+      "bytes": 603310
     },
     {
-      "path": "characters/outfit_sheets/elf_companion.webp",
-      "sha256": "bf60be2d758ddf8a8fccf84f62b3fde8843046697290af5d278f545ef2a32736",
-      "bytes": 215578
+      "path": "characters/outfit_actions/elf_companion.webp",
+      "sha256": "e12e5be3452f4c809fe155eb57e28bf9a0a6897627384b94a21b710e53977740",
+      "bytes": 547418
     },
     {
-      "path": "characters/outfit_sheets/emperor.webp",
-      "sha256": "baa67cb8864b7091fb0467ef48ca6f4436a7c449b670512e6a97e4a4212f381c",
-      "bytes": 191772
+      "path": "characters/outfit_actions/emperor.webp",
+      "sha256": "c24e416be02e445666fab3c75afa8cd25fa3416f83bcdb45f7f2898b4c6017b7",
+      "bytes": 528566
     },
     {
-      "path": "characters/outfit_sheets/hero.webp",
-      "sha256": "16c6139cd71727108cde692cebba18fa30ff8d7350a1399da8d70bd7c79653fa",
-      "bytes": 157174
+      "path": "characters/outfit_actions/hero.webp",
+      "sha256": "507e2259553e06d637c2f1d3435e830168cc35032eed3ed1d4aeffe292c6b6fc",
+      "bytes": 400554
     },
     {
-      "path": "characters/outfit_sheets/hero_brother.webp",
-      "sha256": "7efdf0859bf953ca2d532b08f6f0bb28721c5872b1c35221051d80b5111897dc",
-      "bytes": 216664
+      "path": "characters/outfit_actions/hero_brother.webp",
+      "sha256": "094e8371ed11c2264a3ff7b71b21d3bdd86038024df61d5b2d96d85173654624",
+      "bytes": 570540
     },
     {
-      "path": "characters/outfit_sheets/hierarch.webp",
-      "sha256": "957fc1a5a549722466f427a76e9d951cf141bf73e9836104954aac1972a32199",
-      "bytes": 202270
+      "path": "characters/outfit_actions/hierarch.webp",
+      "sha256": "a964091efc2c48166e8e03af1607d0860a23f9723b85593ae64d11882c2dd06d",
+      "bytes": 559032
     },
     {
-      "path": "characters/outfit_sheets/imperial_friend.webp",
-      "sha256": "4ffea1e1555c6b6dc3d53298faf3d07345d59cb98688c83d96a759348294fdd4",
-      "bytes": 175326
+      "path": "characters/outfit_actions/imperial_friend.webp",
+      "sha256": "86684b1a359a18d745f103ade5b2d3f8b53fe047cf2aa056f2a4366aeaf33ec1",
+      "bytes": 496202
     },
     {
-      "path": "characters/outfit_sheets/knight_officer.webp",
-      "sha256": "dfd33015a10e340c05661a7901e098cfd3f455ed749c4fcfadd205665ddf7ad5",
-      "bytes": 176148
+      "path": "characters/outfit_actions/knight_officer.webp",
+      "sha256": "e45cf56850a3c45786da89d367dbbf3c3b23080bdb6f356bee64dbb9c2bbe155",
+      "bytes": 465550
     },
     {
-      "path": "characters/outfit_sheets/mercenary.webp",
-      "sha256": "0c1116c932f55599d691366d84c00cb54ee27aa59c4988d5d5ef597143286895",
-      "bytes": 164994
+      "path": "characters/outfit_actions/mercenary.webp",
+      "sha256": "e3c7db707d765d6b53b75dc4bbd943ba57ea662febd6a215b48446dc21e39e37",
+      "bytes": 443468
     },
     {
-      "path": "characters/outfit_sheets/mystery_merchant.webp",
-      "sha256": "703741979356e5bb605dd6244dac9a7c8bc476c9839392e1d46be4f0754fac06",
-      "bytes": 199782
+      "path": "characters/outfit_actions/mystery_merchant.webp",
+      "sha256": "4e0c82670e9bb6e17a3b537c81cb2848271b73214019fad6af34444492d878ee",
+      "bytes": 530288
     },
     {
-      "path": "characters/outfit_sheets/pegasus.webp",
-      "sha256": "fc3e0031e850fe250615f81ab6bbcafb8a44c2cf9fa6325fff1a301fb094d1db",
-      "bytes": 226820
+      "path": "characters/outfit_actions/pegasus.webp",
+      "sha256": "20a10c225d9c10e1f00a65f74dc10ae3439e2e2c2b93441a92a794e295d04c13",
+      "bytes": 607996
     },
     {
-      "path": "characters/outfit_sheets/priest.webp",
-      "sha256": "974be60465dcfaded84fc3596bb80fee3c740a9aa307c565ba70422ab8489c78",
-      "bytes": 206474
+      "path": "characters/outfit_actions/priest.webp",
+      "sha256": "878947c7818e366cdb3c0020778a493636c749dea5f55629e26479b41c5f2340",
+      "bytes": 541070
     },
     {
-      "path": "characters/outfit_sheets/thief.webp",
-      "sha256": "f6c6b7e20db73277576c51f343a65fa54209bdb2fe6cc5462ff4e2b6f46e04ed",
-      "bytes": 182956
+      "path": "characters/outfit_actions/thief.webp",
+      "sha256": "85ff063fc281820058ef03a9a0214fbe0fb4774f37a580284750966685431f85",
+      "bytes": 490758
     },
     {
-      "path": "characters/outfit_sheets/veteran_shieldbearer.webp",
-      "sha256": "5e50f4f53efa5dea2729709e86cb1fe8d6eaca7f1ad03fa99a6f9d62d49922d3",
-      "bytes": 207054
+      "path": "characters/outfit_actions/veteran_shieldbearer.webp",
+      "sha256": "45d349c64abe1dc70fb235e4a5c48687b4566e7cf2fc28ef5bb6b173709fbcbe",
+      "bytes": 540994
     },
     {
-      "path": "characters/outfit_sheets/young_crusader.webp",
-      "sha256": "d5cbaa91f9839dc7a6026175307d6e0e9e706cbb5a96136a40579e0aba255a58",
-      "bytes": 224398
+      "path": "characters/outfit_actions/young_crusader.webp",
+      "sha256": "35ad613893cf87a09109f34451c810372ff3e5b859e8ce13bb6a1f0d3d15c4cb",
+      "bytes": 587480
     },
     {
       "path": "characters/riding/pegasus.webp",

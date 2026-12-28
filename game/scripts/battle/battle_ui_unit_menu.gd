@@ -23,6 +23,7 @@
 class_name BattleUiUnitMenu
 extends RefCounted
 
+const BattleCommands = preload("res://ui/srpg/battle_commands.gd")
 const CharacterNames := preload("res://scripts/story/character_names.gd")
 
 const Riding = preload("res://scripts/characters/riding_frames.gd")
@@ -31,7 +32,6 @@ const ACTION_MENU_WIDTH := 384.0
 const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const SrpgUiScript = preload("res://ui/srpg/srpg_ui.gd")
-const SrpgBattleHudScript = preload("res://ui/srpg/srpg_battle_hud.gd")
 const SrpgBattleAdapterScript = preload("res://scripts/battle/srpg_battle_adapter.gd")
 const PixelButtonScript = preload("res://ui/components/pixel_button.gd")
 # 用预加载脚本作类型，避免干净 headless 尚未生成 global class cache 时无法解析。
@@ -143,7 +143,7 @@ func _add_action(list: VBoxContainer, id: String, caption: String, icon: String,
 	button.disabled = not enabled
 	if _ui.srpg_ui:
 		button.autowrap_mode = TextServer.AUTOWRAP_OFF
-		SrpgBattleHudScript.add_action_background(button)
+		BattleCommands.add_action_background(button)
 		button.icon = SrpgUiScript.Assets.ui_texture(icon)
 		button.set_meta("battle_action_key", shortcut)
 		var binding: String = {KEY_1: "attack", KEY_3: "item", KEY_4: "wait", KEY_ESCAPE: "cancel"}.get(shortcut, "")

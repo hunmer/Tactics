@@ -3,7 +3,7 @@
 // 动作帧表单：本地文本中间态，素材切换时回读描述符（无 effect）。
 // 立绘/语音/对话页：角色档案（profile）= 头像 + 表情集 + 语音集 + 对话组，与精灵图同描述符整合。
 import { useState } from "react"
-import { OutfitTab, outfitActor } from "./OutfitTab"
+import { OutfitTab, outfitActor, outfitFrameIndices } from "./OutfitTab"
 import { Input } from "@/components/ui/input"
 import { Field, NumberInput } from "./formControls"
 import { ModeAndCropFields, PivotFields, ScaleField } from "./renderFields"
@@ -46,9 +46,10 @@ function AnimationTab({
 	if (!form) return null
 	const animation = (form.animation as { frame_width?: number; frame_height?: number } | undefined) ?? {}
 	const grid = frameGrid(form)
+	const nativeOutfit = grid?.cols === 16 && grid.rows === 36 && outfitActor(controller.projectId, form.id)
 	return (
 		<div className="space-y-5">
-			{preview && <CharacterFramesPreview {...preview} />}
+			{preview && <CharacterFramesPreview {...preview} indices={nativeOutfit ? outfitFrameIndices : undefined} />}
 
 			<div className="border-t pt-4">
 				<UploadPanel controller={controller} />

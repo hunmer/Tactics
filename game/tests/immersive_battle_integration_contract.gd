@@ -186,9 +186,13 @@ func _run() -> void:
 	var cam: Camera3D = backdrop_battle.board.camera
 	var before := _snapshot(cam)
 	var entry = backdrop_battle.get_node("ImmersiveEntry")
+	var entry_sfx := root.get_node("Sfx")
+	entry_sfx._last_play_at.erase(&"immersive_push")
 	var seen := {}
 	var watch := func():
 		if entry._cover.visible:
+			if not seen.has("sound"):
+				seen.sound = entry_sfx._last_play_at.get(&"immersive_push", -1.0)
 			if cam.size < before.size * 0.8:
 				seen.zoom = true
 			if entry._mask.get_shader_parameter("cover") >= 0.99:
@@ -208,6 +212,8 @@ func _run() -> void:
 	process_frame.disconnect(watch)
 	backdrop_stage._anim.phase_started.disconnect(check_phase)
 	_check(seen.has_all(["zoom", "closed", "windup"]), "沉浸入场经过放大、闭幕和起手")
+	_check(seen.get("sound", -1.0) >= 0.0 and entry_sfx._last_play_at.get(&"immersive_push") == seen.sound,
+		"沉浸推近开始即播放聚焦音效，闭幕和揭幕不重复")
 	_check(backdrop_battle._sfx._action_voice.stream != null, "沉浸对战播放出手语音")
 	_check(backdrop_battle._sfx._reaction_voice.stream != null, "沉浸对战播放目标反应")
 	_check(bd_finished.size() == 1, "背景舞台演出恰完成一次")

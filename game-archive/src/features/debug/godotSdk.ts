@@ -160,6 +160,7 @@ const sceneDescriptions: Record<string, string> = {
   "test/ImmersiveStagePreview.tscn": "预览舞台背景、参战角色和技能特效。",
   "test/LayoutPreview.tscn": "查看示例单位详情。其他布局可从 UI 布局列表直接运行。",
   "test/PrepPreview.tscn": "预览战前整备，切换队员、调整装备和编队，不写入玩家存档。",
+  "test/FontTest.tscn": "字体测试 · 输入文字，对比像素字体与系统字体在不同缩放比例下的采样效果。",
   "test/SkillTest.tscn": "自动检查技能、物品、魔力消耗和冷却规则。",
   "test/UIComponentGallery.tscn": "体验按钮、卡片、输入框等基础组件的交互。",
   "test/gameuicomponentgallery.tscn": "查看战棋游戏界面的标题、提示条和属性图标。",

@@ -22,8 +22,14 @@ func close() -> void:
 	busy = true
 	_style = _rng.randi_range(0, 2) if _style < 0 else (_style + _rng.randi_range(1, 2)) % 3
 	_mask.set_shader_parameter("style", _style)
-	_cover.show()
+	# 风声峰值在 0.48 秒，随短转场加速到闭幕时落下。
+	_show_cover(&"spotlight", 0.48 / HALF_SECONDS)
 	await _wipe(false)
+
+
+func _show_cover(cue: StringName, rate: float) -> void:
+	_cover.show()
+	get_node("/root/Sfx").play(cue, 0.0, rate)
 
 
 func reveal() -> void:

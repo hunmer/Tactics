@@ -63,6 +63,52 @@ func _press_shift(pressed: bool) -> void:
 	Input.flush_buffered_events()
 
 
+func _check_npc_dodges(camera: Camera3D) -> void:
+	const Paths = preload("res://scripts/studio/archive_paths.gd")
+	const Visual = preload("res://scripts/studio/studio_unit_visual.gd")
+	var data := Paths.data_root()
+	var library: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(data.path_join("assets/" + Paths.BUILTIN_PROJECT_ID + "/library.json")))
+	var preview := "user://studio-godot-preview-dodge-%s" % OS.get_process_id()
+	DirAccess.make_dir_recursive_absolute(preview)
+	var sources := {}
+	var npcs := []
+	for asset in library.assets:
+		if not asset.id.begins_with("unit_") or asset.kind != "character":
+			continue
+		var path := data.path_join("projects/" + Paths.BUILTIN_PROJECT_ID).path_join(asset.source_file)
+		_expect(FileAccess.get_sha256(path) == asset.sha256, asset.id + " 图集哈希")
+		sources[asset.sha256] = path
+		npcs.append(asset)
+	var index := preview.path_join("sources.json")
+	var file := FileAccess.open(index, FileAccess.WRITE)
+	file.store_string(JSON.stringify(sources))
+	file.close()
+	_expect(npcs.size() >= 10, "内置战斗 NPC 闪避覆盖")
+	for asset in npcs:
+		var visual := Visual.resolve_frame(preview, asset)
+		var actor := UnitSprite3D.new()
+		root.add_child(actor)
+		actor.set_studio_frame(visual)
+		var unit := _unit(&"npc", &"enemy", Vector2i.RIGHT)
+		unit.assetId = asset.id
+		actor.setup_stage(unit, camera, Vector3.RIGHT)
+		_expect(actor.has_dodge_frames(), asset.id + " 解析八帧闪避")
+		var regions := {}
+		for facing in [Vector3.LEFT, Vector3.RIGHT]:
+			actor.set_pose(CharacterSheet.POSE_DODGE, facing)
+			_expect(actor.portrait.flip_h == (facing == Vector3.LEFT), asset.id + " 闪避朝向")
+			for i in 8:
+				actor.set_dodge_frame(i)
+				var texture := actor.portrait.texture as AtlasTexture
+				_expect(texture.get_image().get_used_rect().has_area(), asset.id + " 闪避帧非空")
+				regions[texture.region] = true
+		actor.set_pose(CharacterSheet.POSE_IDLE)
+		_expect(regions.size() == 8 and not regions.has(actor.portrait.texture.region), asset.id + " 闪避后复位")
+		actor.free()
+	DirAccess.remove_absolute(index)
+	DirAccess.remove_absolute(preview)
+
+
 func _check_enemy_archers(camera: Camera3D) -> void:
 	const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
 	for asset in ["unit_crossbowman", "unit_elf_archer"]:
@@ -228,6 +274,7 @@ func _run() -> void:
 	root.add_child(striker)
 	root.add_child(guard)
 	striker.setup_stage(attacker_unit, camera, Vector3.RIGHT)
+	target_unit.characterId = &"hero"
 	guard.setup_stage(target_unit, camera, Vector3.LEFT)
 	striker.global_position = attacker_position
 	guard.global_position = target_position
@@ -248,7 +295,26 @@ func _run() -> void:
 	_expect(reactions == [true], "格挡短促后倾且不闪白")
 	_expect(guard.get_pose() == initial_pose and guard.global_position.is_equal_approx(target_position),
 		"格挡结束恢复姿态和位置")
+	var missed := guarded.duplicate(true)
+	missed.impacts[0].hit = false
+	missed.hitstop = 0.0
+	var dodges := []
+	anim.impact_presented.connect(func(_hit):
+		_expect(guard.get_pose() == CharacterSheet.POSE_DODGE and guard.portrait.flip_h, "未命中时面朝左侧攻击者闪避")
+		await create_timer(0.12).timeout
+		dodges.append(guard.portrait.texture == FreeCharacterSheet.Outfits.frame("hero", "dodge_back", guard._dodge_frame)
+			and guard._dodge_frame > 0 and guard.global_position.x > target_position.x)
+	, CONNECT_ONE_SHOT)
+	await anim.play(missed)
+	_expect(dodges == [true] and guard.get_pose() == initial_pose and guard.global_position.is_equal_approx(target_position),
+		"闪避播放真实后跳帧并恢复原位")
 	anim.setup({&"attacker": attacker, &"target": target}, camera, Callable())
+	anim.impact_presented.connect(func(_hit):
+		await create_timer(0.12).timeout
+		dodges.append(target.global_position.x > target_position.x and target.get_pose() != CharacterSheet.POSE_HURT)
+	, CONNECT_ONE_SHOT)
+	await anim.play(missed)
+	_expect(dodges == [true, true] and target.global_position.is_equal_approx(target_position), "缺少闪避帧时后撤复位")
 	striker.free()
 
 	for spec in [&"slash", &"projectile:fire", &"burst:ice", &"beam:dark"]:
@@ -258,6 +324,7 @@ func _run() -> void:
 		await anim.play(event, 8.0, false)
 		_expect(camera.size == camera_size and attacker.global_position.is_equal_approx(attacker_position), "%s 倍速播放后状态恢复" % spec)
 
+	_check_npc_dodges(camera)
 	_check_enemy_archers(camera)
 	var archer := UnitSprite3D.new()
 	root.add_child(archer)

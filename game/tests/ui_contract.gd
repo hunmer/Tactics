@@ -50,8 +50,8 @@ func _check_source(path: String, must_have: Array, must_not_have: Array) -> void
 # 固定布局单独打开时必须可实例化，关键节点在入树及注入数据前就存在。
 func _check_layouts() -> void:
 	var battle_hud := preload("res://scenes/BattleHud.tscn").instantiate()
-	_expect(battle_hud.get_node_or_null("%RoundNumber") is Label and battle_hud.get_node_or_null("%MapTime") is Label, "行动顺序栏应预置轮数和地图时间")
-	var warning := battle_hud.get_node_or_null("%ReinforcementWarning") as Label
+	_expect(battle_hud.get_node_or_null("BattleTurnOrderBar/%RoundNumber") is Label and battle_hud.get_node_or_null("BattleTurnOrderBar/%MapTime") is Label, "行动顺序栏应预置轮数和地图时间")
+	var warning := battle_hud.get_node_or_null("BattleTurnControls/%ReinforcementWarning") as Label
 	_expect(warning != null and not warning.visible, "战场应预置默认隐藏的增援警告")
 	battle_hud.free()
 	var result_page := preload("res://scenes/BattleResult.tscn").instantiate()
@@ -77,6 +77,12 @@ func _check_layouts() -> void:
 		"prep_inventory": "%InventorySearch",
 		"town_letterbox": "Bottom", "town_tracker": "%Progress", "town_journal": "%Track", "town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
 	}
+	var pixel_font := preload("res://assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf")
+	_expect(is_zero_approx(pixel_font.oversampling), "像素字体应允许按视口和节点比例采样")
+	var scaled_text := {
+		"command_tag.tscn": ["Art"], "unit_summary.tscn": ["Accent"], "level_up_badge.tscn": ["Accent"],
+		"unit_detail.tscn": ["UnitDetailCard"], "immersive_hud.tscn": ["Left", "Right", "SkillBanner"],
+	}
 	var directory := "res://ui/layouts/"
 	for file in DirAccess.get_files_at(directory):
 		if not file.ends_with(".tscn"):
@@ -86,6 +92,10 @@ func _check_layouts() -> void:
 		if packed == null:
 			continue
 		var layout := packed.instantiate()
+		for path: String in scaled_text.get(file, []):
+			var layer := layout.get_node_or_null(path) as CanvasItem
+			_expect(layer != null and layer.oversampling_with_scale == CanvasItem.OVERSAMPLING_WITH_SCALE_ENABLED,
+				"%s/%s 字体采样跟随图层缩放" % [file, path])
 		if file == "turn_card.tscn":
 			_expect(layout.get_node_or_null("Frame/Profession") is TextureRect
 				and layout.get_node_or_null("Window/Emblem") is TextureRect, "手牌应预置职业和国徽图层")
@@ -179,7 +189,28 @@ func _check_button_list_wrap() -> void:
 	list.free()
 
 
+func _check_font_test() -> void:
+	var preview := preload("res://scenes/test/FontTest.tscn").instantiate()
+	root.add_child(preview)
+	var zoom := preview.get_node("%Zoom") as HSlider
+	var input := preview.get_node("%Sample") as LineEdit
+	input.text = "战术 123"
+	input.text_changed.emit(input.text)
+	zoom.value = 125
+	_expect(preview.samples.size() == 12, "两种字体各有三组采样对照")
+	for index in range(0, preview.samples.size(), 2):
+		var left: Label = preview.samples[index]
+		var right: Label = preview.samples[index + 1]
+		_expect(left.text == input.text and right.text == input.text and left.scale == Vector2.ONE * 1.25
+			and left.scale == right.scale and left.oversampling_with_scale == CanvasItem.OVERSAMPLING_WITH_SCALE_DISABLED
+			and right.oversampling_with_scale == CanvasItem.OVERSAMPLING_WITH_SCALE_ENABLED, "两列同步文字和倍率，采样模式不同")
+	preview.get_node("%Reset").pressed.emit()
+	_expect(zoom.value == 100 and preview.samples[0].scale == Vector2.ONE, "恢复字体原始比例")
+	preview.free()
+
+
 func _run() -> void:
+	_check_font_test()
 	_check_button_list_wrap()
 	_check_skill_card()
 	_check_layouts()
@@ -342,6 +373,7 @@ func _run() -> void:
 	]:
 		_check_source(path, [], ["Button.new(", "CheckButton.new(", "OptionButton.new("])
 
+	await _check_showcase()
 	await _check_game_ui_gallery()
 	_expect(await preload("res://tests/fixtures/sfx_cleanup.gd").release(self), "释放交互音效播放实例")
 	_finish()
@@ -935,3 +967,45 @@ func _finish() -> void:
 		for failure in failures:
 			push_error(failure)
 		quit(1)
+
+
+func _check_showcase() -> void:
+	var gallery: Control = load("res://scenes/test/GameUIShowcase.tscn").instantiate()
+	root.add_child(gallery)
+	var groups: TabBar = gallery.get_node("%Groups")
+	var tabs: TabBar = gallery.get_node("%Tabs")
+	_expect(groups.tab_count == 8 and tabs.tab_count >= 3, "画廊应加载分组和组件标签")
+	for group in groups.tab_count:
+		groups.current_tab = group
+		for tab in tabs.tab_count:
+			tabs.current_tab = tab
+			await process_frame
+			await process_frame
+			var page: Node = gallery.current
+			var title := tabs.get_tab_title(tab)
+			_expect(page != null and page.is_inside_tree(), title + " 应挂载真实页面")
+			if page is Control:
+				_expect(page.is_visible_in_tree() and page.size.x > 0 and page.size.y > 0, title + " 应可见且有尺寸")
+			match title:
+				"行动指令菜单":
+					var menu := page.find_child("SrpgBattleActionMenu", true, false)
+					_expect(menu != null and menu.get_node("%BattleMenuList").get_child_count() > 0, "行动指令应有可用列表")
+				"战场小地图":
+					_expect(page.get_node("Map").cells.size() >= 6, "小地图显示战场单位")
+				"行动顺序候选":
+					_expect(page is SrpgRingAvatar and page.unit_id == "hero", "候选应使用正式头像按钮")
+					page.pressed.emit()
+					_expect(page.unit_id == "soldier", "点击候选切换到下一位单位")
+				"行动顺序栏":
+					_expect(page.size.x > page.size.y, "行动栏应横向展示")
+					var row := page.get_node("%BattleTurnOrder")
+					_expect(row.get_child_count() == 6, "显示全部候选")
+					var second: Button = row.get_child(1)
+					second.pressed.emit()
+					_expect(page.model.selected_unit_id != "hero", "切换候选同步行动栏")
+				"战技选择", "物品选择":
+					_expect(page.find_child("SrpgBattlePicker", true, false) != null, title + " 应展开选择器")
+				"交战预测", "预测详情":
+					_expect(page.srpg_hud.forecast.visible, title + " 显示交战数据")
+	gallery.queue_free()
+	await process_frame

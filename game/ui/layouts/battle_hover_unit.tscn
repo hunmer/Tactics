@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://ui/srpg/srpg_portrait.gdshader" id="portrait"]
+[ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="h_box"]
+[ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_progress_bar.gd" id="meter"]
+[ext_resource type="Script" path="res://ui/srpg/battle_hover_unit.gd" id="binder"]
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.08, 0.08, 0.93)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.84, 0.84, 0.84, 1)
+
+[sub_resource type="ShaderMaterial" id="Portrait"]
+shader = ExtResource("portrait")
+
+[node name="BattleHoverUnit" type="PanelContainer"]
+layout_mode = 1
+script = ExtResource("binder")
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -236.0
+offset_bottom = -160.0
+grow_vertical = 0
+mouse_behavior_recursive = 1
+theme_override_styles/panel = SubResource("Hover")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+script = ExtResource("h_box")
+gap = 8
+
+[node name="Portrait" type="TextureRect" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+material = SubResource("Portrait")
+custom_minimum_size = Vector2(72, 72)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Info" type="VBoxContainer" parent="Row"]
+layout_mode = 2
+script = ExtResource("v_box")
+gap = 2
+
+[node name="Identity" type="HBoxContainer" parent="Row/Info"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HoverUnitName" type="Label" parent="Row/Info/Identity"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgGold"
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+text = "单位名称"
+
+[node name="HoverUnitClass" type="Label" parent="Row/Info/Identity"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SrpgCaption"
+text_overrun_behavior = 3
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "职业 · Lv.1"
+
+[node name="Hp" type="HBoxContainer" parent="Row/Info"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="Row/Info/Hp"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 0)
+theme_type_variation = &"SrpgCaption"
+text = "HP"
+
+[node name="HoverHp" type="ProgressBar" parent="Row/Info/Hp"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 9)
+layout_mode = 2
+size_flags_vertical = 4
+value = 72.0
+show_percentage = false
+mouse_filter = 2
+script = ExtResource("meter")
+skin = &"SrpgHpBar"
+
+[node name="HoverHpValue" type="Label" parent="Row/Info/Hp"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+theme_type_variation = &"SrpgText"
+text = "72 / 100"
+horizontal_alignment = 2
+
+[node name="Mp" type="HBoxContainer" parent="Row/Info"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="Row/Info/Mp"]
+layout_mode = 2
+custom_minimum_size = Vector2(28, 0)
+theme_type_variation = &"SrpgCaption"
+text = "MP"
+
+[node name="HoverMp" type="ProgressBar" parent="Row/Info/Mp"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 9)
+layout_mode = 2
+size_flags_vertical = 4
+value = 36.0
+show_percentage = false
+mouse_filter = 2
+script = ExtResource("meter")
+skin = &"SrpgMpBar"
+
+[node name="HoverMpValue" type="Label" parent="Row/Info/Mp"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+theme_type_variation = &"SrpgText"
+text = "36 / 100"
+horizontal_alignment = 2

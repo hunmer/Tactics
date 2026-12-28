@@ -322,6 +322,19 @@
 						"frames": [
 							24
 						]
+					},
+					"dodge_back": {
+						"frames": [
+							120,
+							121,
+							122,
+							123,
+							124,
+							125,
+							126,
+							127
+						],
+						"fps": 26.666666666666668
 					}
 				}
 			},
@@ -475,10 +488,10 @@
 					}
 				}
 			},
-			"sha256": "90f97b0cbca0d26f5b4186d0388e10fdc452bbf7398b9dbc33a614e44c4b27b4",
-			"bytes": 552732,
+			"sha256": "d468b0f33789d665f886f15f161af9b4ecfc387139308b4459a8a1a268185ce8",
+			"bytes": 597088,
 			"width": 768,
-			"height": 640,
+			"height": 704,
 			"source_file": "content/characters/unit_wyvern_rider/sheet.webp"
 		}
 	}

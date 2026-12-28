@@ -8,6 +8,8 @@ LibTV · Seed Audio 1.5 · Sound-Effect · 分组 `g-1jHsmdMoxE`
 |---|---|---:|---|
 |棋格轻点|sfx_grid.wav|0.14|`a-5QzVGM3p1m`|
 |路线延伸|sfx_route.wav|0.22|`a-u2RRrsNWUU`|
+|场景闭幕|sfx_spotlight.wav|0.78|`a-TjX50M4NlN`（画布 `41ff5b64d3374907972ef12149232e14`）|
+|沉浸攻击推近|sfx_immersive_push.wav|0.60|`a-TjX50M4NlN`，保留前 0.38 秒，闭幕时快速淡出|
 |零伤害|sfx_zero.wav|0.55|`a-FOiLrgcWh0`|
 |护盾破碎|sfx_shield.wav|1.21|`a-lIsRblaKjl`|
 |木门开启|sfx_door.wav|1.46|`a-PetZ6G3u7m`|

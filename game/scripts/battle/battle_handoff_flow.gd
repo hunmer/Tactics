@@ -55,6 +55,35 @@ func _has_legal_move(grid: GridSystem, unit: Dictionary) -> bool:
 	return false
 
 
+## 只在换人时判一次。以躯干下部为视线落点，脚边少量重叠不触发旋转。
+func reveal_selected(board: IsoBoard, sprite: UnitSprite3D, sprites: Dictionary, terrain_query: Callable) -> bool:
+	if not is_instance_valid(sprite) or not is_instance_valid(board.camera):
+		return false
+	var camera := board.camera
+	var point := sprite.global_position + Vector3.UP * sprite.visible_body_height() * 0.35
+	var cell: Vector2i = sprite.unit.position
+	var radius := Vector2i(10, 10)
+	var candidates: Array = terrain_query.call(cell - radius, cell + radius)
+	for other: UnitSprite3D in sprites.values():
+		if not is_instance_valid(other) or other == sprite or not other.is_visible_in_tree() or other.unit.isDead:
+			continue
+		var feet := other.global_position
+		candidates.append({"cell": other.unit.position, "center": feet, "top": feet.y + other.visible_body_height()})
+	# 正交镜头的视线平行，沿候选方向反推相机位置，无需实际旋转或隐藏场景节点。
+	var query := func(_lo: Vector2i, _hi: Vector2i) -> Array: return candidates
+	var pitch: float = camera.target_elevation_radians
+	for degrees in [0, 90, -90, 180, 45, -45, 135, -135]:
+		var yaw: float = camera.target_yaw_radians + deg_to_rad(degrees)
+		var eye := point + Vector3(sin(yaw), tan(pitch), cos(yaw)) * 8.0
+		var hits := BattleOccluder.compute(eye, [point], query)
+		if hits.columns.is_empty() and hits.props.is_empty():
+			if degrees == 0:
+				return false
+			camera.set_view_angle(rad_to_deg(yaw))
+			return true
+	return false
+
+
 func focus(owner: Node, board: IsoBoard, sprite: UnitSprite3D) -> void:
 	if not is_instance_valid(sprite):
 		return

@@ -16,6 +16,7 @@ mouse_filter = 2
 script = ExtResource("badge")
 
 [node name="Accent" type="TextureRect" parent="."]
+oversampling_with_scale = 2
 texture_filter = 4
 layout_mode = 0
 offset_right = 1728.0

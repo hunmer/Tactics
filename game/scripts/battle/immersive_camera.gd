@@ -382,7 +382,7 @@ func _apply_occlusion(points: Array[Vector3]) -> void:
 	poses.append(_shot_camera_position(_lerp_shot(_from, _to, 0.5)))
 	var columns := {}
 	var props := {}
-	var query := Callable(self, "_query_occlusion_candidates")
+	var query := Callable(self, "query_occlusion_candidates")
 	for pose_value in poses:
 		var result: Dictionary = BattleOccluderScript.compute(pose_value, points, query)
 		for cell_value in result["columns"]:
@@ -420,7 +420,9 @@ func _restore_occlusion() -> void:
 
 ## 候选格查询（BattleOccluder 回调）：柱用地形查询 API；植物取格内最高实例，
 ## top = billboard 中心 + 半高。只收集 bounds 内的格，不遍历无限世界。
-func _query_occlusion_candidates(bounds_min: Vector2i, bounds_max: Vector2i) -> Array:
+func query_occlusion_candidates(bounds_min: Vector2i, bounds_max: Vector2i) -> Array:
+	if not is_instance_valid(_occlusion_terrain):
+		return []
 	var items: Array = _occlusion_terrain.get_column_occlusion_data(bounds_min, bounds_max)
 	for cell_value in _occlusion_terrain.get_prop_cells():
 		var cell: Vector2i = cell_value
