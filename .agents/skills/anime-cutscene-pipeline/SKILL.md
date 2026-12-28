@@ -5,7 +5,8 @@ description: >-
   通过 ego-browser 操作 Midjourney（niji 8 + 固定风格提示词 + --sref + 角色三视图 Attachments）
   批量生成 16:9 首尾关键帧，质检选优后通过 libtv CLI 调用 Kling 4.5 Preview 首尾帧模式（480P 样片
   → 可一键转 1080P 正片，无 BGM、日文对白、多镜头硬切分镜提示词）批量生成片段，并用 ffmpeg 自动合成完整预览成片。
-  适用于游戏过场动画、片头 OP、多镜头首尾帧图生视频制作。
+  支持把分镜提示词和首尾帧打包成 JSON，导入 Flow Spaces 视频分镜 Miniapp。
+  适用于游戏过场动画、片头 OP、多镜头首尾帧图生视频制作和分镜项目交接。
 ---
 
 # 日漫过场动画首尾帧制作流水线（anime-cutscene-pipeline）
@@ -89,6 +90,55 @@ High-budget Japanese dark fantasy anime movie cutscene still, Fire Emblem Three 
 2. 将选中的最佳变体转为无损 PNG（约 `1141×640`，满足 Kling ≥ 300px 要求）保存为：
    - `outputs/cvXX_keyframes/C01_01_start.png`
    - `outputs/cvXX_keyframes/C01_02_end.png`
+
+---
+
+## 分镜交接：转成 JSON 并导入视频分镜 Miniapp
+
+首尾帧选定、视频提示词写好后即可交接。只需交付 JSON 时，完成转换和校验即可。要求导入时再打开目标应用。导入本身不触发生成，已在 Miniapp 提交的镜头无需再运行下方 CLI 批次。
+
+### 整理输入
+
+1. 按剧本播放顺序把镜头归并成生成片段。每个片段分配唯一 ID，保留原编号和分支，例如 `C01`、`CA1`、`E1_C01`。同一条视频提示词内的硬切仍属于一个片段。
+2. 提示词总档和 `cvXX_keyframes/` 放在同一目录。总档开头用独立行写 `[STYLE_PREFIX]`、`[PARAMS_LOCK]`，各自下一行写具体内容。按下例记录每段，三行提示词分别放进一对反引号。使用 5.3 节的格式标记日语对白。未标镜头时间且没有原片的片段要明确写时长。
+
+```markdown
+## CV10 · 风雪渡口（1 组 / 2 帧）
+
+### C01
+- 时长：7 秒
+- **MJ 首帧（Start）**
+  `A snow-covered wooden pier at dusk.`
+- **MJ 尾帧（End）**
+  `A lone lantern swinging above the frozen river.`
+- **Kling 4.5 首尾帧视频提示词**
+  `日式赛璐璐动画。【镜头1（0-3秒）】远景，雪落渡口。【硬切→镜头2（3-7秒）】特写，灯笼轻晃。无文字无字幕，无背景音乐。风声中传来日文男声「ここで待つ。」`
+```
+
+3. 每段只使用选定的 `<ID>_01_start.png` 和 `<ID>_02_end.png`。若有旧样片，按 `cvXX_videos/<ID>_kling45_480p.mp4` 命名。脚本核对显式时长、最后一个镜头结束秒数和样片视频流时长，容许不超过 0.1 秒的编码偏差。时长冲突、缺失或超出现有模型表单支持的 5–10 整数秒时，核对原分镜后再转换。
+
+### 转换和检查
+
+在 Tactics 仓库根目录执行 [转换脚本](scripts/storyboard.mjs)。需要 Node.js 22、`cwebp`，有原片时还需要 `ffprobe`。以下示例沿用《余烬与四卷》的目录。末尾可只传一个编号，重新生成时用 `--out` 指向新目录，避免覆盖原文件。
+
+```bash
+node ".agents/skills/anime-cutscene-pipeline/scripts/storyboard.mjs" \
+  --prompts "../cv00_cv09_cutscenes/cv00_cv09_prompts.md" \
+  --app "../flow-spaces-mini-apps/video_storyboard" \
+  --out "../cv00_cv09_cutscenes/review" \
+  CV00 CV01 CV02 CV03 CV04 CV05 CV06
+```
+
+- 省略 `--out` 时，`cvXX_storyboard.json` 写入总档所在目录。每份项目从 0 秒起顺排，`start` 累加前段 `duration`，工程与片段分辨率均为 `854x480`。原 MP4 仅用于核时。首尾帧以 WebP 数据地址内嵌，无需保留本机路径。
+- `assets` 中每张图保留实际尺寸及完整图片提示词。片段 `sourceId` 指向首帧，`videoPrompt.assetIds` 固定为首帧、尾帧，`videoPrompt.prompt` 原文保留。使用 `kling-v4-5`、`frames2video`、`16:9`、`480`、原声开启，时长为秒数字符串。首尾帧模式无需添加 Mixed 标记。
+- `subtitle` 提取视频提示词内的「」台词，多句分行，无对白留空。核对引号中没有场景名或道具名。字幕轨开启，音乐轨关闭。原提示词若自带配乐要求，关闭音乐轨不会去掉模型生成的配乐。
+- 脚本调用目标 Miniapp 的 `normalize`、`batchPlan` 和 `generation` 检查导入及生成参数，未上传素材。CV05 额外输出战前主段 `main` 和战后 `end_a`、`end_b`，CV09 额外输出 `e1` 到 `e4`。合集供检查，游戏分支分别导出，各自从 0 秒开始。
+
+### 导入和恢复
+
+1. 打开 Flow Spaces 的「视频分镜」应用（`video_storyboard`）。点击项目标签旁的「＋」→「从 JSON 导入」→「选择文件」，选择生成的 JSON，点击「导入项目」。
+2. 核对项目标题、素材库中每段两张缩略图、底栏片段数和总时长。选中片段，检查「片段信息」的参考素材顺序、日语字幕和视频生成参数。重开应用，通过「＋」→「打开历史项目」确认恢复。每次重新导入均分配独立 `boardId`，继续编辑时直接打开历史项目。
+3. 需要生成视频时，选「批量生成」→「仅生成视频」，核对勾选范围后再加入后台队列。该步骤会调用 `video_generator` 工作流（`5130958f-a78e-4c36-8f03-1f2f733b87d7`），可能产生费用。项目标签「…」→「导出 JSON」可保存修改后的分镜，右上角「导出」用于生成成片。
 
 ---
 
