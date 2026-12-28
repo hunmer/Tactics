@@ -33,7 +33,7 @@ func _run() -> void:
 	var board := IsoBoard.new()
 	root.add_child(board)
 	ui.board = board
-	var map := ui.srpg_hud.get_node("BattleMinimap").get_child(0) as SrpgMinimap
+	var map := ui.srpg_hud.get_node("BattleMinimap/Content/Map") as SrpgMinimap
 	var original := board.camera.position
 	var press := InputEventMouseButton.new()
 	press.button_index = MOUSE_BUTTON_LEFT
@@ -54,12 +54,16 @@ func _run() -> void:
 	_expect(distance > 0.0 and distance < travel.length(), "预览平滑移入")
 	var drag := InputEventMouseMotion.new()
 	drag.button_mask = MOUSE_BUTTON_MASK_LEFT
-	drag.position = map.global_position + map.size * 0.25
+	drag.position = map.global_position + map.size * (5.5 / 21.0)
 	Input.parse_input_event(drag)
 	await _settle()
 	await create_timer(0.12).timeout
 	var destination := original + IsoBoard.IsoProjection.grid_to_world(Vector2i(5, 5))
 	_expect(board.camera.position.is_equal_approx(destination), "拖动更新预览")
+	drag.position += map.size * Vector2(0.25, -0.25) / 21.0
+	Input.parse_input_event(drag)
+	await _settle()
+	_expect(board.camera.preview_focus.is_equal_approx(IsoBoard.IsoProjection.visual_to_world(Vector2(5.25, 4.75))), "格内拖动按比例移动")
 	release.position = Vector2.ZERO
 	Input.parse_input_event(release)
 	await create_timer(0.10).timeout
@@ -67,6 +71,19 @@ func _run() -> void:
 	_expect(distance > 0.0 and distance < original.distance_to(destination), "松开平滑回位")
 	await create_timer(0.20).timeout
 	_expect(board.camera.preview_focus == Vector3.INF and board.camera.position == original, "图外松开恢复镜头")
+	var before := map.size
+	var wheel := press.duplicate() as InputEventMouseButton
+	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
+	wheel.ctrl_pressed = true
+	Input.parse_input_event(wheel)
+	await _settle()
+	_expect(map.size.x > before.x and map.size.y > before.y, "Ctrl＋滚轮放大小地图")
+	_expect(map._point_at(map.size * 0.25).is_equal_approx(Vector2(4.75, 4.75)), "缩放后保持比例定位")
+	wheel.position = map.get_global_rect().get_center()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	Input.parse_input_event(wheel)
+	await _settle()
+	_expect(map.size == before, "Ctrl＋滚轮缩回原尺寸")
 	hud.set_model({"minimap": {"columns": 56, "rows": 56, "objective_cell": Vector2i(24, 25),
 		"reinforcement_cells": [Vector2i(37, 7)]}})
 	await _settle()

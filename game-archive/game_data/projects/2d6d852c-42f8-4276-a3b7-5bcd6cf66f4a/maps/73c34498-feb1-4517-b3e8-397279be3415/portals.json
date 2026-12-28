@@ -10,6 +10,28 @@
 				"x": 9,
 				"y": 13
 			}
+		},
+		{
+			"id": "royal_palace",
+			"label": "进入皇宫觐见大殿",
+			"x": 16,
+			"y": 7,
+			"to": {
+				"map": "in_royal_palace",
+				"x": 17,
+				"y": 8
+			}
+		},
+		{
+			"id": "grand_library",
+			"label": "进入王立图书馆",
+			"x": 4,
+			"y": 11,
+			"to": {
+				"map": "in_grand_library",
+				"x": 13,
+				"y": 8
+			}
 		}
 	]
 }

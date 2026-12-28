@@ -400,13 +400,26 @@ func _test_death_categories() -> void:
 	iv[&"drop_table"] = [drop_entry]
 	var user: Dictionary = (chapter["playerUnits"][0] as Dictionary).duplicate(true)
 	user[&"items"] = [{ "id": &"bomb", "uses": 1 }]
+	var grid := _mk_grid(chapter)
+	var adjacent := iv.duplicate(true)
+	adjacent.id = &"adjacent"
+	var diagonal := iv.duplicate(true)
+	diagonal.id = &"diagonal"
+	var ally := user.duplicate(true)
+	ally.id = &"ally"
+	ally.hp = 1
+	grid.place_unit(user, 0, 1)
+	grid.place_unit(iv, 2, 1)
+	grid.place_unit(adjacent, 3, 1)
+	grid.place_unit(diagonal, 3, 2)
+	grid.place_unit(ally, 2, 2)
 	var i_loot: Array = []
 	seed(303)
-	var io := Resolver.resolve_item(user, [iv], { "id": &"bomb", "uses": 1 }, _mk_ctx(3, i_loot))
-	if (io[&"deaths"] as Array).is_empty():
-		failures.append("seed 303 bomb 未致死（前提破坏）")
-	else:
-		_expect(i_loot.size() == 1, "投掷物致死掷落（got %s）" % str(i_loot))
+	var io := Resolver.resolve_item(user, [iv], user.items[0], _mk_ctx(3, i_loot), grid)
+	_expect(io.deaths.size() == 2 and iv.isDead and adjacent.isDead, "炸弹命中中心及射程外相邻敌人")
+	_expect(ally.hp == 1 and diagonal.hp == 1, "炸弹不伤友军和斜角敌人")
+	_expect(user.items.is_empty() and user.hasActed, "范围投掷仅消耗最后一次使用和一次行动")
+	_expect(i_loot.size() == 1 and i_loot[0].id == &"bomb" and i_loot[0].count == 2, "两名敌人独立掷落（got %s）" % str(i_loot))
 
 
 # ------------------------------------------------------------------

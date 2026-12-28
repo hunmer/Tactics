@@ -2708,13 +2708,13 @@
     },
     {
       "path": "audio/voice/char_elf_companion/attack.ogg",
-      "sha256": "d41fc854c8e9f43a9b4478f2297ec8494f7a3e81e604bead90156ccb06d5829f",
-      "bytes": 12815
+      "sha256": "1f12430d0d3ec0cd3f0718dc595fe4a709cdd97774802523f3d7b9a8dd4228b7",
+      "bytes": 9495
     },
     {
       "path": "audio/voice/char_elf_companion/battle_all.ogg",
-      "sha256": "32346b839073385e26329d0e98968cbc7af79fed90391e7dcfc331344e6e6cea",
-      "bytes": 78981
+      "sha256": "78d70af44305add51c212e7d15f60e388bae8de77ca6a4cc63f635a7af6581b7",
+      "bytes": 84197
     },
     {
       "path": "audio/voice/char_elf_companion/confused.ogg",

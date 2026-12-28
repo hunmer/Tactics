@@ -592,6 +592,8 @@ func _configure_action_modules() -> void:
 	add_child(_presentation)
 	_story_flow.talk_voice.connect(_sfx.play_talk)
 	_story_flow.retreat_started.connect(_sfx.play_retreat)
+	_presentation.item_used.connect(_sfx.play_item_use)
+	_presentation.item_damage_presented.connect(_sfx.play_item_damage)
 	_presentation.player_defeated.connect(func(unit: Dictionary):
 		_story_flow.queue_retreat(unit, _sfx.retreat_line(unit)))
 	_presentation.setup(_unit_sprites, action_anim, _immersive_stage, _fx, _result_stage,

@@ -1,8 +1,8 @@
 {
 	"id": "8db0bb54-95e8-4871-a9a4-ad9c96fc0a5f",
 	"name": "皇宫觐见大殿",
-	"revision": 1,
-	"updatedAt": "2026-12-25T19:05:28.628Z",
+	"revision": 2,
+	"updatedAt": "2026-12-28T10:47:29.791Z",
 	"document": {
 		"id": "in_royal_palace",
 		"name": "皇宫觐见大殿",
@@ -14,6 +14,7 @@
 		"buildings.json",
 		"units.json",
 		"battle.json",
+		"portals.json",
 		"assets-building.json",
 		"assets-terrain.json"
 	]

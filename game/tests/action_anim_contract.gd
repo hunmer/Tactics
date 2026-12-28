@@ -326,6 +326,38 @@ func _run() -> void:
 
 	_check_npc_dodges(camera)
 	_check_enemy_archers(camera)
+	var thrower := UnitSprite3D.new()
+	root.add_child(thrower)
+	var mage := _unit(&"thrower", &"player", Vector2i.ZERO)
+	mage.classId = &"mage"
+	mage.jobOutfit = true
+	thrower.setup_stage(mage, camera)
+	_expect(thrower.has_throw_frames(), "换装术士具有专属投掷条")
+	for side in [Vector3.LEFT, Vector3.RIGHT]:
+		thrower.set_pose(CharacterSheet.POSE_THROW, side)
+		var grip := thrower.throw_grip(5)
+		var release := thrower.throw_grip(6)
+		_expect((release - grip).dot(camera.global_basis.x) * side.x > 0, "松手点跟随投掷朝向")
+		for i in 16:
+			thrower.set_throw_frame(i)
+			_expect(thrower.portrait.texture == UnitSprite3D.Sheet.Outfits.frame(thrower._character_id, "throw", i)
+				and (thrower._held == null or not thrower._held.visible), "投掷帧 %d 空手" % i)
+		thrower.set_pose(CharacterSheet.POSE_IDLE)
+		_expect(thrower.get_pose() == CharacterSheet.POSE_IDLE and thrower.global_position == Vector3.ZERO, "投掷后归位")
+	var presentation := preload("res://scripts/battle/battle_action_presentation.gd").new()
+	root.add_child(presentation)
+	await presentation._throw_item(thrower, Vector3.RIGHT, null, 2.0)
+	_expect(thrower.get_pose() == CharacterSheet.POSE_THROW and thrower._throw_frame >= 6, "手里剑命中时已挥臂离手")
+	await create_timer(0.3).timeout
+	_expect(thrower.get_pose() == CharacterSheet.POSE_IDLE, "手里剑收势自动恢复待机")
+	var grenade := preload("res://scripts/battle/grenade_fx.gd").new()
+	root.add_child(grenade)
+	await presentation._throw_item(thrower, Vector3.LEFT, grenade, 2.0)
+	_expect(thrower.get_pose() == CharacterSheet.POSE_IDLE and grenade.frame == grenade.IMPACT
+		and grenade.global_position.is_equal_approx(Vector3.LEFT), "炸弹落点与收势时序")
+	grenade.free()
+	presentation.free()
+	thrower.free()
 	var archer := UnitSprite3D.new()
 	root.add_child(archer)
 	var archer_unit := attacker_unit.duplicate(true)

@@ -1,8 +1,8 @@
 {
 	"id": "39aa97a6-64f0-43e1-bddf-fbb8052a02b4",
 	"name": "鹿角酒馆",
-	"revision": 1,
-	"updatedAt": "2026-12-25T19:02:45.510Z",
+	"revision": 2,
+	"updatedAt": "2026-12-28T10:47:29.790Z",
 	"document": {
 		"id": "in_stag_inn",
 		"name": "鹿角酒馆",
@@ -14,6 +14,7 @@
 		"buildings.json",
 		"units.json",
 		"battle.json",
+		"portals.json",
 		"assets-building.json",
 		"assets-terrain.json"
 	]

@@ -1,8 +1,8 @@
 {
 	"id": "4e20d799-c44f-4349-b3a8-caf40f9ca8c0",
 	"name": "武器铺与锻炉",
-	"revision": 1,
-	"updatedAt": "2026-12-25T19:07:50.185Z",
+	"revision": 2,
+	"updatedAt": "2026-12-28T10:47:29.790Z",
 	"document": {
 		"id": "in_weapon_shop",
 		"name": "武器铺与锻炉",
@@ -14,6 +14,7 @@
 		"buildings.json",
 		"units.json",
 		"battle.json",
+		"portals.json",
 		"assets-building.json",
 		"assets-terrain.json"
 	]

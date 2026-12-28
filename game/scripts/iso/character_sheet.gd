@@ -27,6 +27,7 @@ const POSE_CELLS: Array[Vector2i] = [
 
 const POSE_IDLE := &"idle"
 const POSE_RUN := &"run"
+const POSE_THROW := &"throw"
 const POSE_ATTACK := &"attack"
 const POSE_HURT := &"hurt"
 const POSE_DODGE := &"dodge_back"

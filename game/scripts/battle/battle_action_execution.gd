@@ -87,11 +87,11 @@ func item(user: Dictionary, targets: Array, item_entry: Dictionary) -> void:
 	if not await _begin(user, [] if item_entry.is_empty() else targets):
 		return
 	# 结算先行（execute+死亡标志+hasActed）走共享 resolver；投掷致死在演出后收尾。
-	var outcome := BattleActionResolver.resolve_item(user, targets, item_entry, _battle._drop_ctx)
+	var outcome := BattleActionResolver.resolve_item(user, targets, item_entry, _battle._drop_ctx, _battle.grid)
 	_battle._sync_sprite_facing(user)
 	# 演出与奖励共用同一次采样（普攻/技能同款：只影响表现，不动结算）。
 	var options: Dictionary = _battle.turn_director.get_action_anim_options(user.id)
-	for participant in targets:
+	for participant in outcome.get("targets", targets):
 		_battle._story_flow.queue_low(participant)
 	await _battle._presentation.present_item(user, outcome, options)
 	await _finish_effect(user, outcome, options)

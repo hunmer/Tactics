@@ -1,8 +1,8 @@
 {
 	"id": "6016ecf9-f026-4468-a11f-804679f8afd7",
 	"name": "新王城 · 石砌王座厅",
-	"revision": 1,
-	"updatedAt": "2026-12-24T18:29:30.696Z",
+	"revision": 2,
+	"updatedAt": "2026-12-28T10:47:29.795Z",
 	"document": {
 		"indoor": true,
 		"id": "in_throne_room",
@@ -15,6 +15,7 @@
 		"buildings.json",
 		"units.json",
 		"battle.json",
+		"portals.json",
 		"assets-building.json",
 		"assets-terrain.json"
 	]

@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "exit",
+			"label": "返回帝国边镇",
+			"x": 12,
+			"y": 7,
+			"to": {
+				"map": "fr_imperial_border_town",
+				"x": 21,
+				"y": 13
+			}
+		}
+	]
+}

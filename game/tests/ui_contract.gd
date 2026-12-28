@@ -51,6 +51,7 @@ func _check_source(path: String, must_have: Array, must_not_have: Array) -> void
 func _check_layouts() -> void:
 	var battle_hud := preload("res://scenes/BattleHud.tscn").instantiate()
 	_expect(battle_hud.get_node_or_null("BattleTurnOrderBar/%RoundNumber") is Label and battle_hud.get_node_or_null("BattleTurnOrderBar/%MapTime") is Label, "行动顺序栏应预置轮数和地图时间")
+	_expect(battle_hud.get_node_or_null("BattleMinimap/Content/Zoom/In") is Button and battle_hud.get_node_or_null("BattleMinimap/Content/Zoom/Out") is Button, "小地图预置缩放按钮")
 	var warning := battle_hud.get_node_or_null("BattleTurnControls/%ReinforcementWarning") as Label
 	_expect(warning != null and not warning.visible, "战场应预置默认隐藏的增援警告")
 	battle_hud.free()
@@ -1138,7 +1139,13 @@ func _check_showcase() -> void:
 					_expect(menu != null and menu.get_node("%BattleMenuList").get_child_count() > 0, "行动指令应有可用列表")
 					_expect(menu != null and menu.get_child(0) == menu.get_node("%BattleActionScroll"), "行动指令预览顶部直接显示列表")
 				"战场小地图":
-					_expect(page.get_node("Map").cells.size() >= 6, "小地图显示战场单位")
+					var minimap := page.get_node("Content/Map") as SrpgMinimap
+					_expect(minimap.cells.size() >= 6, "小地图显示战场单位")
+					var initial := minimap.custom_minimum_size
+					page.get_node("Content/Zoom/In").pressed.emit()
+					_expect(minimap.custom_minimum_size == initial * 1.25, "小地图按钮放大")
+					page.get_node("Content/Zoom/Out").pressed.emit()
+					_expect(minimap.custom_minimum_size == initial, "小地图按钮缩小")
 				"行动顺序候选":
 					_expect(page is SrpgRingAvatar and page.unit_id == "hero", "候选应使用正式头像按钮")
 					page.pressed.emit()

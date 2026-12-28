@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "exit",
+			"label": "返回圣城艾尔萨 · 下城区",
+			"x": 18,
+			"y": 8,
+			"to": {
+				"map": "fr_elsath_lower_city",
+				"x": 17,
+				"y": 7
+			}
+		}
+	]
+}

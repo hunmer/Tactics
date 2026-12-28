@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"updated_ms": 1798365765910,
+	"updated_ms": 1798455399177,
 	"settings": {},
 	"assets": [
 		{
@@ -462,8 +462,8 @@
 						"source_file": "content/audio/voice/char_elf_companion/sample.ogg"
 					},
 					"attack": {
-						"sha256": "d41fc854c8e9f43a9b4478f2297ec8494f7a3e81e604bead90156ccb06d5829f",
-						"bytes": 12815,
+						"sha256": "1f12430d0d3ec0cd3f0718dc595fe4a709cdd97774802523f3d7b9a8dd4228b7",
+						"bytes": 9495,
 						"mime": "audio/ogg",
 						"source_file": "content/audio/voice/char_elf_companion/attack.ogg"
 					},

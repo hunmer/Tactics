@@ -1,8 +1,8 @@
 {
 	"id": "b042e4a7-4cb2-4132-9a9f-c18dfd245a21",
 	"name": "冒险者公会大厅",
-	"revision": 1,
-	"updatedAt": "2026-12-25T19:04:33.565Z",
+	"revision": 2,
+	"updatedAt": "2026-12-28T10:47:29.795Z",
 	"document": {
 		"id": "in_adventurers_guild",
 		"name": "冒险者公会大厅",
@@ -14,6 +14,7 @@
 		"buildings.json",
 		"units.json",
 		"battle.json",
+		"portals.json",
 		"assets-building.json",
 		"assets-terrain.json"
 	]

@@ -1,8 +1,8 @@
 {
 	"id": "f26c7b70-cc96-49d1-a85b-df0cd8b609aa",
 	"name": "军团兵营",
-	"revision": 1,
-	"updatedAt": "2026-12-25T19:09:04.522Z",
+	"revision": 2,
+	"updatedAt": "2026-12-28T10:47:29.789Z",
 	"document": {
 		"id": "in_barracks",
 		"name": "军团兵营",
@@ -14,6 +14,7 @@
 		"buildings.json",
 		"units.json",
 		"battle.json",
+		"portals.json",
 		"assets-building.json",
 		"assets-terrain.json"
 	]

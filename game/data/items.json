@@ -52,7 +52,7 @@
     {
       "id": "bomb",
       "name": "炸弹",
-      "desc": "投掷对范围内所有敌人造成伤害",
+      "desc": "投掷1～2格，伤害目标及上下左右一格内的敌人",
       "type": "throwable",
       "target": "aoe_enemy",
       "effect": "damage",

@@ -1,0 +1,37 @@
+{
+	"portals": [
+		{
+			"id": "barracks",
+			"label": "进入军团兵营",
+			"x": 10,
+			"y": 8,
+			"to": {
+				"map": "in_barracks",
+				"x": 13,
+				"y": 10
+			}
+		},
+		{
+			"id": "weapon_shop",
+			"label": "进入武器铺",
+			"x": 21,
+			"y": 12,
+			"to": {
+				"map": "in_weapon_shop",
+				"x": 11,
+				"y": 7
+			}
+		},
+		{
+			"id": "stag_inn",
+			"label": "进入鹿角酒馆",
+			"x": 7,
+			"y": 25,
+			"to": {
+				"map": "in_stag_inn",
+				"x": 13,
+				"y": 11
+			}
+		}
+	]
+}

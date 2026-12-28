@@ -50,7 +50,7 @@ const MAX_ACTION_FPS := 30.0
 
 ## 单位姿态全集（与 CharacterSheet.POSE_* 对应；未知 pose 名的声明被忽略）。
 const KNOWN_UNIT_POSES: Array[String] = [
-	"idle", "run", "attack", "hurt", "downed", "dodge_back",
+	"idle", "run", "attack", "hurt", "downed", "dodge_back", "throw",
 	"idle_down", "idle_left", "idle_up", "idle_se", "idle_ne",
 	"walk_down", "walk_left", "walk_up", "walk_se", "walk_ne",
 	"run_down", "run_left", "run_up", "run_se", "run_ne",

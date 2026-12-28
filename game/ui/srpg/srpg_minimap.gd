@@ -3,7 +3,13 @@
 class_name SrpgMinimap
 extends Control
 
-signal preview_changed(cell: Vector2i)
+signal preview_changed(point: Vector2)
+signal zoom_changed
+
+const ZOOM_STEPS := [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0]
+var _zoom_index := 2
+var _edge_limit := 320.0
+var _preview_point := Vector2.INF
 
 const HOLD_SECONDS := 0.25
 const NO_CELL := Vector2i(-1, -1)
@@ -12,7 +18,7 @@ const UIThemeScript = preload("res://scripts/ui/ui_theme.gd")
 
 var _elapsed := 0.0
 var _pointer := Vector2.ZERO
-var _preview_cell := NO_CELL
+var _press_position := Vector2.ZERO
 var columns: int = 8
 var rows: int = 7
 var cells: Array = []
@@ -28,12 +34,35 @@ func _init() -> void:
 	custom_minimum_size = Vector2(columns, rows) * ComponentThemeScript.SRPG_MINIMAP_CELL
 
 
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+	$"../Zoom/In".pressed.connect(_zoom.bind(1))
+	$"../Zoom/Out".pressed.connect(_zoom.bind(-1))
+
+
+func _zoom(direction: int) -> void:
+	if direction > 0 and $"../Zoom/In".disabled:
+		return
+	var next := clampi(_zoom_index + direction, 0, ZOOM_STEPS.size() - 1)
+	if next == _zoom_index:
+		return
+	_zoom_index = next
+	fit_to_edge(_edge_limit)
+	zoom_changed.emit()
+
+
 func _gui_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint():
 		return
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+	if event is InputEventMouseButton and event.ctrl_pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		if event.pressed:
+			_zoom(1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1)
+		accept_event()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			_pointer = event.position
+			_press_position = _pointer
 			_elapsed = 0.0
 			set_process(true)
 		else:
@@ -50,10 +79,15 @@ func _process(delta: float) -> void:
 	_elapsed += delta
 	if _elapsed < HOLD_SECONDS:
 		return
-	var cell := _cell_at(_pointer)
-	if cell != _preview_cell:
-		_preview_cell = cell
-		preview_changed.emit(cell)
+	# 静止长按可命中符号边缘，拖动时始终跟随连续坐标。
+	var point := _point_at(_pointer)
+	if _pointer == _press_position:
+		var cell := _cell_at(_pointer)
+		if cell == objective_cell or cell in reinforcement_cells:
+			point = Vector2(cell)
+	if point != _preview_point:
+		_preview_point = point
+		preview_changed.emit(point)
 		queue_redraw()
 
 
@@ -64,9 +98,9 @@ func _notification(what: int) -> void:
 
 func _end_preview() -> void:
 	set_process(false)
-	if _preview_cell != NO_CELL:
-		_preview_cell = NO_CELL
-		preview_changed.emit(NO_CELL)
+	if _preview_point.is_finite():
+		_preview_point = Vector2.INF
+		preview_changed.emit(Vector2.INF)
 		queue_redraw()
 
 
@@ -82,8 +116,22 @@ func set_model(value: Dictionary) -> void:
 
 
 func fit_to_edge(edge: float) -> void:
-	var cell_size := minf(ComponentThemeScript.SRPG_MINIMAP_CELL, edge / maxi(columns, rows))
-	custom_minimum_size = Vector2(columns, rows) * cell_size
+	_edge_limit = edge
+	var longest := maxi(columns, rows)
+	# 小窗口也为放大保留一档，窗口缩小时跳过超出可用空间的档位。
+	var base := minf(minf(160.0, edge / 1.25), longest * ComponentThemeScript.SRPG_MINIMAP_CELL)
+	while _zoom_index > 0 and base * ZOOM_STEPS[_zoom_index] > edge + 0.001:
+		_zoom_index -= 1
+	var ratio: float = ZOOM_STEPS[_zoom_index]
+	custom_minimum_size = Vector2(columns, rows) * (base * ratio / longest)
+	$"../Zoom/Ratio".text = "%d%%" % roundi(ratio * 100.0)
+	$"../Zoom/In".disabled = _zoom_index == ZOOM_STEPS.size() - 1 or base * ZOOM_STEPS[_zoom_index + 1] > edge + 0.001
+	$"../Zoom/Out".disabled = _zoom_index == 0
+
+
+func _point_at(pointer: Vector2) -> Vector2:
+	var grid_size := Vector2(columns, rows)
+	return (pointer / size * grid_size - Vector2.ONE * 0.5).clamp(Vector2.ZERO, grid_size - Vector2.ONE)
 
 
 ## 大地图单格不足三像素时，按住符号边缘也要预览对应目标。
@@ -162,8 +210,8 @@ func _draw() -> void:
 		_draw_marker(cell, cell_size, true)
 	if objective_cell != NO_CELL:
 		_draw_marker(objective_cell, cell_size, false)
-	if _preview_cell != NO_CELL:
-		draw_rect(Rect2(Vector2(_preview_cell) * cell_size, cell_size), UIThemeScript.SRPG_BONE, false, 1.5)
+	if _preview_point.is_finite():
+		draw_rect(Rect2(_preview_point * cell_size, cell_size), UIThemeScript.SRPG_BONE, false, 1.5)
 
 
 func _draw_zone(zone: Array, cell_size: Vector2, color: Color) -> void:

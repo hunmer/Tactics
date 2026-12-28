@@ -265,9 +265,9 @@ func _show_layout(id: String, scene: PackedScene) -> void:
 			view.get_node("%BattleHotReloadSummary").text = "河谷守卫战 · 初始部署已更新"
 			view.get_node("%BattleHotReloadBody").text = "重新部署后，当前战斗将从第一回合开始。"
 		"battle_minimap":
-			var map := view.get_node("Map") as SrpgMinimap
+			var map := view.get_node("Content/Map") as SrpgMinimap
 			map.set_model(_model.minimap)
-			map.fit_to_edge(160.0)
+			map.fit_to_edge(320.0)
 		"turn_card":
 			view.custom_minimum_size = Vector2(ComponentTheme.SRPG_TURN_CARD_WIDTH, ComponentTheme.SRPG_TURN_BAR_HEIGHT)
 			view.set_unit(_model.units[0], true)

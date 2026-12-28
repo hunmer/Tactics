@@ -255,8 +255,8 @@
       "voices": {
         "attack": {
           "path": "res://assets/audio/voice/char_elf_companion/attack.ogg",
-          "line_ja": "風よ！",
-          "duration_s": 1.61
+          "line_ja": "そこっ！",
+          "duration_s": 0.674
         },
         "hurt": {
           "path": "res://assets/audio/voice/char_elf_companion/hurt.ogg",

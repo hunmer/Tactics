@@ -35,13 +35,14 @@ func _bind_layout() -> void:
 	_commands.action_requested.connect(action_requested.emit)
 	_side_frame = $BattleTurnControls
 	_minimap_frame = $BattleMinimap
-	_minimap = $BattleMinimap/Map
+	_minimap = $BattleMinimap/Content/Map
 	_hover_card = $BattleHoverUnit
 	_hover_card.hide()
 	forecast = $BattleForecast
 	_side_frame.minimum_size_changed.connect(_layout_corners)
-	_minimap.preview_changed.connect(func(cell: Vector2i) -> void:
-		action_requested.emit("battle.minimap_preview", {"cell": cell})
+	_minimap.zoom_changed.connect(_layout_corners)
+	_minimap.preview_changed.connect(func(point: Vector2) -> void:
+		action_requested.emit("battle.minimap_preview", {"point": point})
 	)
 	forecast.action_requested.connect(action_requested.emit)
 	_side_frame.action_requested.connect(action_requested.emit)
@@ -101,9 +102,12 @@ func _layout_corners() -> void:
 	if forecast.visible:
 		bottom_limit -= ComponentThemeScript.SRPG_FORECAST_HEIGHT + ComponentThemeScript.SPACE_SM
 	var map_space := bottom_limit - _side_frame.get_rect().end.y - 3.0 * ComponentThemeScript.SPACE_SM
+	map_space -= _minimap_frame.get_theme_stylebox("panel").get_minimum_size().y
+	map_space -= $BattleMinimap/Content/Zoom.get_combined_minimum_size().y + $BattleMinimap/Content.get_theme_constant("separation")
 	_turn_order_bar.visible = not forecast.visible
 	_minimap_frame.visible = not forecast.visible and not _intel_open and map_space > 0.0
-	_minimap.fit_to_edge(clampf(map_space, 1.0, 160.0))
+	if _minimap_frame.visible:
+		_minimap.fit_to_edge(map_space)
 	_minimap_frame.reset_size()
 	_minimap_frame.position = Vector2(size.x - margin - _minimap_frame.size.x, bottom_limit - _minimap_frame.size.y)
 	# 行动序条与小地图同一行（共享底边），右边界让开小地图。

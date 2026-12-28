@@ -1,8 +1,8 @@
 {
 	"id": "4cfeadca-a502-47a8-8036-eeb3b06844ef",
 	"name": "帝国边镇",
-	"revision": 3,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 4,
+	"updatedAt": "2026-12-28T10:47:29.788Z",
 	"document": {
 		"id": "fr_imperial_border_town",
 		"name": "帝国边镇",
@@ -15,6 +15,7 @@
 		"units.json",
 		"battle.json",
 		"cutscenes.json",
+		"portals.json",
 		"assets-building.json",
 		"assets-terrain.json"
 	]

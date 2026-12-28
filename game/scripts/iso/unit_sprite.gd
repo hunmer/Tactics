@@ -83,6 +83,8 @@ var _directional_action := "idle_front"
 var _held: WeaponVisual
 var _attack_frame := 0
 var _dodge_frame := 0
+var _throw_frame := 0
+var _studio_throw_frames := PackedInt32Array()
 var _studio_dodge_frames := PackedInt32Array()
 var _attack_has_aim := false
 var _native_pixel_size := 0.0
@@ -331,6 +333,7 @@ func _configure_studio_normal_material() -> void:
 func set_studio_frame(frame: Dictionary) -> void:
 	_studio_frame = frame if frame.get("texture", null) is Texture2D else {}
 	var actions: Dictionary = _studio_frame.get("actions", {})
+	_studio_throw_frames = actions.get("throw", {}).get("frames", PackedInt32Array())
 	_studio_dodge_frames = actions.get("dodge_back", {}).get("frames", PackedInt32Array())
 	_studio_eight_way = actions.has_all(["idle_se", "idle_ne"])
 	_studio_run_directional = actions.has_all(["run_left", "run_up", "run_down"])
@@ -1023,6 +1026,8 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 		portrait.offset = Vector2.ZERO
 	if pose != CharacterSheet.POSE_IDLE:
 		_switch_mount = ""
+	if pose == CharacterSheet.POSE_THROW:
+		_throw_frame = 0
 	if pose == CharacterSheet.POSE_DODGE:
 		_dodge_frame = 0
 	if pose == CharacterSheet.POSE_DOWNED:
@@ -1091,6 +1096,40 @@ func prepare_attack_visual() -> void:
 	elif _studio_frame.is_empty() and Sheet.layered(_character_id):
 		var action := String(_held.equipment.action) if _held != null else "sword_slash"
 		Sheet.Outfits.frame(_character_id, action, 0)
+
+
+# 工坊 64×64 右向投掷条，前六帧握持，第七帧松手。坐标相对帧中心，Y 向上。
+const THROW_GRIP := [Vector2(-6, -11), Vector2(-9, -15), Vector2(-12, -14),
+	Vector2(-12, -2), Vector2(-11, 4), Vector2(-13, 1), Vector2(19, 2)]
+const THROW_RELEASE := 6
+const THROW_COUNT := 16
+const THROW_STEP := 0.08
+
+
+func has_throw_frames() -> bool:
+	if not _studio_frame.is_empty():
+		return _studio_throw_frames.size() == THROW_COUNT
+	return _animator != null and not is_riding() and Sheet.layered(_character_id)
+
+
+func set_throw_frame(value: float) -> void:
+	if _pose != CharacterSheet.POSE_THROW:
+		return
+	_throw_frame = clampi(floori(value), 0, THROW_COUNT - 1)
+	if _studio_frame.is_empty():
+		portrait.texture = Sheet.Outfits.frame(_character_id, "throw", _throw_frame)
+	else:
+		_apply_studio_frame_index(_studio_throw_frames[_throw_frame])
+
+
+func throw_grip(index: int) -> Vector3:
+	var point: Vector2 = THROW_GRIP[clampi(index, 0, THROW_RELEASE)]
+	if portrait.flip_h:
+		point.x = -point.x
+	var camera := _active_camera()
+	var axes := camera.global_basis if camera != null else Basis.IDENTITY
+	var pixel := portrait.pixel_size * portrait.texture.get_height() / 64.0 * global_basis.get_scale().y
+	return portrait.global_position + (axes.x * point.x + axes.y * point.y) * pixel
 
 
 func has_dodge_frames() -> bool:
@@ -1271,6 +1310,13 @@ func _refresh_pose_texture() -> void:
 	if _animator != null and _mount.is_empty():
 		portrait.pixel_size = _native_pixel_size
 		portrait.position.y = Sheet.foot_offset().y * _native_pixel_size
+	if _pose == CharacterSheet.POSE_THROW and has_throw_frames():
+		_diagonal_clip = Vector3i.ZERO
+		_diagonal_cell = -1
+		var dx := CharacterSheet.facing_screen_delta(_active_camera(), global_position, _facing_world).x
+		portrait.flip_h = CharacterSheet.needs_flip(dx, CharacterSheet.Facing.RIGHT)
+		set_throw_frame(_throw_frame)
+		return
 	if _pose == CharacterSheet.POSE_DODGE and has_dodge_frames():
 		_diagonal_clip = Vector3i.ZERO
 		_diagonal_cell = -1

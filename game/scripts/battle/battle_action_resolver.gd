@@ -196,11 +196,20 @@ static func resolve_skill(
 ## drop_ctx 可选（见文件头）；投掷物致死在此覆盖。
 static func resolve_item(
 		user: Dictionary, targets: Array, item_entry: Dictionary,
-		drop_ctx: Dictionary = {}
+		drop_ctx: Dictionary = {}, grid: GridSystem = null
 ) -> Dictionary:
 	if targets.is_empty() or item_entry.is_empty():
 		user[&"hasActed"] = true
 		return { item = {}, deaths = [] }
+	# 首目标是落点，爆炸可越过投掷射程。只展开一次，消耗和掉落沿用同一次结算。
+	if grid != null and ItemData.get_item(item_entry.id).target == &"aoe_enemy":
+		var center: Dictionary = targets[0]
+		targets = [center]
+		for other: Dictionary in grid.units.values():
+			if other.faction == user.faction or other.isDead or other.id == center.id:
+				continue
+			if SkillSystem.area_contains({areaRadius = 1, areaShape = "diamond"}, user.position, center.position, other.position):
+				targets.append(other)
 	# 出手转身（同 resolve_attack：面向首个目标，只转使用者）。
 	FacingRules.face_toward(user, targets[0][&"position"])
 	var result: Dictionary = ItemSystem.execute(user, targets, item_entry)
@@ -217,7 +226,7 @@ static func resolve_item(
 	if user.faction == &"enemy":
 		user[&"hasMoved"] = true
 	_settle_drop_loot(deaths, drop_ctx)
-	return { item = result, deaths = deaths }
+	return { item = result, deaths = deaths, targets = targets }
 
 
 ## 夹击追击结算（resolve_attack / resolve_skill 共用；条件与契约见文件头）。

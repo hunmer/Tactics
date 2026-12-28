@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "exit",
+			"label": "返回回声深渊 · 岩族故都",
+			"x": 9,
+			"y": 14,
+			"to": {
+				"map": "fr_stoneborn_deep_city",
+				"x": 5,
+				"y": 8
+			}
+		}
+	]
+}

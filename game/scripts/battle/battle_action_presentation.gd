@@ -3,7 +3,10 @@
 extends Node
 
 signal player_defeated(unit: Dictionary)
+signal item_used(unit: Dictionary, throwable: bool)
+signal item_damage_presented(hp_deltas: Array)
 
+const GrenadeFx := preload("res://scripts/battle/grenade_fx.gd")
 const StarFx := preload("res://scripts/battle/star_skill_fx.gd")
 const IsoProjection = preload("res://scripts/iso/iso_projection_3d.gd")
 
@@ -181,6 +184,39 @@ func skill_atlas(skill_id: StringName) -> Dictionary:
 	return _skill_atlases[skill_id]
 
 
+func _throw_item(actor: UnitSprite3D, landing: Vector3, grenade: GrenadeFx, speed: float) -> void:
+	var animated := actor.has_throw_frames()
+	var grip := actor.global_position.lerp(landing, 0.16) + Vector3.UP * 0.95
+	if animated:
+		actor.set_pose(CharacterSheet.POSE_THROW, landing - actor.global_position)
+		grip = actor.throw_grip(0)
+	if grenade != null:
+		grenade.ignite(grip, speed)
+	var release := UnitSprite3D.THROW_RELEASE
+	var step := UnitSprite3D.THROW_STEP
+	var windup := create_tween().set_speed_scale(speed)
+	windup.tween_method(func(f: float):
+		if animated:
+			actor.set_throw_frame(f)
+		if grenade != null:
+			grenade.hold(f / release, actor.throw_grip(int(f)) if animated else grip)
+	, 0.0, float(release), release * step)
+	await windup.finished
+	item_used.emit(actor.unit, true)
+	if animated:
+		var recovery := actor.create_tween().set_speed_scale(speed)
+		var count := UnitSprite3D.THROW_COUNT
+		recovery.tween_method(actor.set_throw_frame, float(release), float(count), (count - release) * step)
+		recovery.tween_callback(func():
+			if actor.get_pose() == CharacterSheet.POSE_THROW:
+				actor.set_pose(CharacterSheet.POSE_IDLE))
+	if grenade != null:
+		await grenade.launch(landing, speed)
+	else:
+		# 轻型投掷物先命中，收势与伤害飘字并行。
+		await get_tree().create_timer(0.4 / speed).timeout
+
+
 ## options：{anim_speed: float, skip: bool}（turn_director.get_action_anim_options 采样）。
 ## 倍速压缩抬升 tween 与收尾停顿；skip 跳过抬升/飘字/震动/等待等纯表现。
 ## sprite 刷新、on_unit_death 移除死者与结算收尾照常（与演出节奏无关）。
@@ -189,8 +225,22 @@ func present_item(user: Dictionary, outcome: Dictionary, options: Dictionary = {
 	var skipped := bool(options.get("skip", false))
 	var us: UnitSprite3D = _unit_sprites.get(user.id)
 	var result: Dictionary = outcome[&"item"]
-	# 简短使用动画：沿真实世界 Y 轴上抬 6 个美术像素。
-	if us != null and not skipped:
+	var grenade: GrenadeFx
+	var throwable: bool = not result.is_empty() and ItemData.get_item(result.id).type == &"throwable"
+	var victim_sprite: UnitSprite3D
+	if throwable and not result.hp_deltas.is_empty():
+		victim_sprite = _unit_sprites.get(result.hp_deltas[0].unit.id)
+	var can_throw := us != null and victim_sprite != null
+	if not skipped and not can_throw and not result.is_empty():
+		item_used.emit(user, throwable)
+	if not skipped and can_throw:
+		if result.id == &"bomb":
+			grenade = GrenadeFx.new()
+			us.get_parent().add_child(grenade)
+		await _throw_item(us, victim_sprite.global_position, grenade, speed)
+		if not is_inside_tree():
+			return
+	elif us != null and not skipped:
 		var start: Vector3 = us.global_position
 		var tween := create_tween()
 		tween.tween_property(us, "global_position", start + Vector3(0, 6.0 / 32.0, 0), 0.12 / speed)
@@ -199,6 +249,8 @@ func present_item(user: Dictionary, outcome: Dictionary, options: Dictionary = {
 		if not is_inside_tree():
 			return
 	if not skipped:
+		if not result.get("hp_deltas", []).is_empty():
+			item_damage_presented.emit(result.hp_deltas)
 		# HP 变化飘字（治疗绿 / 伤害红）
 		for h in result.get(&"hp_deltas", []):
 			var t: Dictionary = h[&"unit"]
@@ -219,7 +271,10 @@ func present_item(user: Dictionary, outcome: Dictionary, options: Dictionary = {
 	for h in result.get(&"hp_deltas", []):
 		_refresh(h[&"unit"])
 	if not skipped:
-		await get_tree().create_timer(0.4 / speed).timeout
+		if grenade != null:
+			await grenade.dissipate(speed)
+		else:
+			await get_tree().create_timer(0.4 / speed).timeout
 		if not is_inside_tree():
 			return
 	# 结算（execute+死亡标志+hasActed）走共享 resolver；投掷致死在演出后收尾。

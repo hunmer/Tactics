@@ -79,6 +79,33 @@ func _run() -> void:
 			_check(player != null and player.playing and player.stream.resource_path == path, id + "/" + slot)
 			if player != null:
 				player.stop()
+	var hero := {"characterId": &"hero", "faction": &"player"}
+	var presentation := preload("res://scripts/battle/battle_action_presentation.gd").new()
+	root.add_child(presentation)
+	presentation.item_used.connect(sfx.play_item_use)
+	presentation.item_damage_presented.connect(sfx.play_item_damage)
+	hero.id = &"hero"
+	var potion := {item = {id = &"hpPotion", hp_deltas = []}, deaths = []}
+	await presentation.present_item(hero, potion, {skip = true})
+	_check(not sfx._action_voice.playing, "跳过演出时不触发物品语音")
+	await presentation.present_item(hero, potion, {anim_speed = 4.0})
+	presentation.free()
+	_check(sfx._action_voice.playing and sfx._action_voice.stream.resource_path == registry.characters.hero.voices.select.path,
+		"使用普通物品播放行动应答")
+	sfx.play_item_use(hero, true)
+	_check(sfx._action_voice.playing and sfx._action_voice.stream.resource_path == registry.characters.hero.voices.attack.path,
+		"投掷离手播放出手语音")
+	var enemy := {"assetId": &"unit_wyvern_rider", "faction": &"enemy"}
+	var other := {"assetId": &"unit_elf_archer", "faction": &"enemy"}
+	sfx.play_item_damage([{unit = hero, delta = 3}, {unit = enemy, delta = -10}, {unit = other, delta = -5, died = true}])
+	var extra := sfx.get_node("ItemReaction1") as AudioStreamPlayer
+	_check(sfx._reaction_voice.playing and not extra.playing, "范围受击错峰起音")
+	await create_timer(0.18).timeout
+	_check(sfx._reaction_voice.playing and sfx._reaction_voice.stream.resource_path == registry.units.unit_male.voices.hurt.path
+		and extra.playing and extra.stream.resource_path == registry.units.unit_female.voices.death.path, "男声受击和女声退场互不截断")
+	sfx._reaction_voice.stop()
+	sfx.play_item_damage([{unit = hero, delta = 0}, {unit = hero, delta = -5, died = true}])
+	_check(not sfx._reaction_voice.playing and not extra.playing, "零伤害和我方退场不额外触发")
 	sfx.free()
 	# 等混音线程释放连续 stop 的播放实例后再退出。
 	await create_timer(0.4).timeout

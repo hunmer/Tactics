@@ -1,8 +1,8 @@
 {
 	"id": "12742bc7-56cc-430a-8e15-0a1e85988685",
 	"name": "城镇医馆",
-	"revision": 1,
-	"updatedAt": "2026-12-25T19:11:21.166Z",
+	"revision": 2,
+	"updatedAt": "2026-12-28T10:47:29.797Z",
 	"document": {
 		"id": "in_infirmary",
 		"name": "城镇医馆",
@@ -14,6 +14,7 @@
 		"buildings.json",
 		"units.json",
 		"battle.json",
+		"portals.json",
 		"assets-building.json",
 		"assets-terrain.json"
 	]

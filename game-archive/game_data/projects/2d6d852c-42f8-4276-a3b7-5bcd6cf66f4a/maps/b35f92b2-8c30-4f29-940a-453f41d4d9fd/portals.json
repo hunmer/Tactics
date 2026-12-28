@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "throne_room",
+			"label": "进入石砌王座厅",
+			"x": 5,
+			"y": 7,
+			"to": {
+				"map": "in_throne_room",
+				"x": 9,
+				"y": 13
+			}
+		}
+	]
+}

@@ -21,6 +21,28 @@
 				"x": 17,
 				"y": 7
 			}
+		},
+		{
+			"id": "adventurers_guild",
+			"label": "进入冒险者公会",
+			"x": 17,
+			"y": 14,
+			"to": {
+				"map": "in_adventurers_guild",
+				"x": 13,
+				"y": 9
+			}
+		},
+		{
+			"id": "general_store",
+			"label": "进入杂货店",
+			"x": 16,
+			"y": 5,
+			"to": {
+				"map": "in_general_store",
+				"x": 11,
+				"y": 7
+			}
 		}
 	]
 }

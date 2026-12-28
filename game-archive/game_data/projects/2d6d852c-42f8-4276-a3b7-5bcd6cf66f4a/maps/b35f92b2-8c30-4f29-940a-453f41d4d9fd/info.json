@@ -1,8 +1,8 @@
 {
 	"id": "b35f92b2-8c30-4f29-940a-453f41d4d9fd",
 	"name": "回声深渊 · 岩族故都",
-	"revision": 3,
-	"updatedAt": "2026-12-24T09:20:32.311Z",
+	"revision": 4,
+	"updatedAt": "2026-12-28T10:47:29.794Z",
 	"document": {
 		"id": "fr_stoneborn_deep_city",
 		"name": "回声深渊 · 岩族故都",
@@ -15,6 +15,7 @@
 		"units.json",
 		"battle.json",
 		"cutscenes.json",
+		"portals.json",
 		"assets-building.json",
 		"assets-terrain.json"
 	]

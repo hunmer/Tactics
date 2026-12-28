@@ -361,7 +361,7 @@ func _exec_item(user: Dictionary, payload: Dictionary, source: StringName) -> vo
 				_steps + 1, String(tid), String(item_id)]
 			return
 		targets.append(t)
-	var outcome := Resolver.resolve_item(user, targets, entry, _drop_ctx)
+	var outcome := Resolver.resolve_item(user, targets, entry, _drop_ctx, _grid)
 	_emit_item_event(user, item_id, entry, outcome, source)
 
 
@@ -396,7 +396,7 @@ func _exec_ai_decision(faction: StringName, u: Dictionary, decision: Dictionary)
 		_emit_skill_event(u, action[&"skillId"], outcome, source)
 	elif atype == &"item" and action.has(&"itemId"):
 		var entry: Dictionary = action.get(&"entry", {})
-		var outcome := Resolver.resolve_item(u, action.get(&"targets", []), entry, _drop_ctx)
+		var outcome := Resolver.resolve_item(u, action.get(&"targets", []), entry, _drop_ctx, _grid)
 		_emit_item_event(u, entry.get(&"id", &""), entry, outcome, source)
 	elif decision.get("attackTarget", {}) is Dictionary and not (decision["attackTarget"] as Dictionary).is_empty() and not bool((decision["attackTarget"] as Dictionary).get(&"isDead", true)):
 		_resolve_and_emit_attack(u, decision["attackTarget"], source)

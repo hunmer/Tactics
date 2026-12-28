@@ -1,8 +1,8 @@
 {
 	"id": "fdaf2df9-9291-431e-ae23-c6a3d230c46d",
 	"name": "城镇杂货店",
-	"revision": 1,
-	"updatedAt": "2026-12-25T19:06:39.469Z",
+	"revision": 2,
+	"updatedAt": "2026-12-28T10:47:29.796Z",
 	"document": {
 		"id": "in_general_store",
 		"name": "城镇杂货店",
@@ -14,6 +14,7 @@
 		"buildings.json",
 		"units.json",
 		"battle.json",
+		"portals.json",
 		"assets-building.json",
 		"assets-terrain.json"
 	]

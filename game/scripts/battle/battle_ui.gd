@@ -433,12 +433,13 @@ func _on_srpg_hud_action(action: String, payload: Dictionary) -> void:
 		"battle.minimap_preview":
 			if not is_instance_valid(board) or not is_instance_valid(board.camera):
 				return
-			var cell: Vector2i = payload.cell
-			if cell == SrpgMinimap.NO_CELL:
+			var point: Vector2 = payload.point
+			if not point.is_finite():
 				_minimap_focus = Vector3.INF
 			else:
+				var cell := Vector2i(point.round())
 				var level := float(level_fn.call(cell.x, cell.y)) if level_fn.is_valid() else 0.0
-				_minimap_focus = IsoBoard.IsoProjection.grid_to_world(cell, level)
+				_minimap_focus = IsoBoard.IsoProjection.visual_to_world(point, level)
 			_sync_preview_camera()
 		"battle.end_turn":
 			if _end_turn_cb.is_valid():

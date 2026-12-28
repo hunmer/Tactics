@@ -31,6 +31,8 @@ var _next_selection: Dictionary = {}
 static var _next_level_up: Dictionary = {}
 var _action_voice: AudioStreamPlayer
 var _reaction_voice: AudioStreamPlayer
+var _item_reactions: Array[AudioStreamPlayer] = []
+var _item_chorus: Tween
 var grid: GridSystem
 var audio_player: AudioStreamPlayer = null
 var sound_cache: Dictionary = {}
@@ -101,7 +103,49 @@ func _play_voice(player: AudioStreamPlayer, voice_id: String, slot: String) -> A
 	return null
 
 
+func play_item_use(unit: Dictionary, throwable: bool) -> void:
+	var id := _voice_id(unit)
+	var slot := "attack" if throwable else "select"
+	if not _voices.get(id, {}).get("voices", {}).has(slot):
+		slot = "attack"
+	_play_voice(_action_voice, id, slot)
+
+
+func _stop_item_reactions() -> void:
+	if _item_chorus != null:
+		_item_chorus.kill()
+		_item_chorus = null
+	for player in _item_reactions:
+		player.stop()
+
+
+func play_item_damage(hp_deltas: Array) -> void:
+	# 同时命中的同兵种可能共用一条录音，错开起音，避免被下一人截断或叠成同一声。
+	_stop_item_reactions()
+	var index := 0
+	for change: Dictionary in hp_deltas:
+		if change.delta >= 0:
+			continue
+		var target: Dictionary = change.unit
+		var died: bool = change.get("died", false)
+		if died and target.faction == &"player":
+			continue # 我方退场对白由剧情接管。
+		var id := _voice_id(target)
+		var slot := "death" if died else "hurt"
+		if index == 0:
+			_play_voice(_reaction_voice, id, slot)
+		else:
+			if _item_chorus == null:
+				_item_chorus = create_tween()
+			if index > _item_reactions.size():
+				_item_reactions.append(_voice_player("ItemReaction%d" % index))
+			_item_chorus.tween_interval(0.13)
+			_item_chorus.tween_callback(_play_voice.bind(_item_reactions[index - 1], id, slot))
+		index += 1
+
+
 func play_talk(clip: String) -> void:
+	_stop_item_reactions()
 	_reaction_voice.stop()
 	if clip.is_empty():
 		return

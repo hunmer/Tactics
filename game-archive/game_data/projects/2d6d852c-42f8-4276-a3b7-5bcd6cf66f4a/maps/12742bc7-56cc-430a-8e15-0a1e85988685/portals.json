@@ -1,0 +1,15 @@
+{
+	"portals": [
+		{
+			"id": "exit",
+			"label": "返回松溪行营",
+			"x": 12,
+			"y": 7,
+			"to": {
+				"map": "pinebrook_camp_56",
+				"x": 45,
+				"y": 28
+			}
+		}
+	]
+}
