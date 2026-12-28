@@ -92,7 +92,7 @@ func buy_item(item_id: String, count: Variant = 1) -> Dictionary:
 	var counts_new: Dictionary = counts.duplicate(true)
 	counts_new[String(wanted)] = bought + count
 	var templates_new: Array = _state.carry_templates.duplicate(true)
-	if not _templates_cover(templates_new, wanted) and not templates_new.is_empty():
+	if wanted != ItemDataScript.RECLASS_SEAL and not _templates_cover(templates_new, wanted) and not templates_new.is_empty():
 		(templates_new[0] as Array).append({"id": wanted, "count": 1})
 	var staged := _state.duplicate()
 	staged.merge({

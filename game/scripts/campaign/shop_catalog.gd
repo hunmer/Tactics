@@ -41,6 +41,7 @@ static func load_catalog(force_reload := false) -> Dictionary:
 		_cache.error = "商店配置根节点必须是对象"
 		return _cache
 	_cache = parse_catalog(json.data)
+	_add_camp_stock(_cache)
 	return _cache
 
 
@@ -112,6 +113,7 @@ static func set_context(data: Dictionary, item_known: Callable, context_id: Stri
 		return parsed
 	_context_active = true
 	_context_id = context_id
+	_add_camp_stock(parsed)
 	_cache = parsed
 	_cache_loaded = true
 	return parsed
@@ -139,6 +141,16 @@ static func context_status() -> Dictionary:
 		context_id = _context_id,
 		count = count,
 	}
+
+
+# 兼容使用内置货架的旧战役，自定义商店不自动添加商品。
+static func _add_camp_stock(parsed: Dictionary) -> void:
+	if not parsed.ok:
+		return
+	var entries: Array = parsed.catalog.stock
+	var ids := entries.map(func(entry): return entry.id)
+	if ids.has(&"hpPotion") and ids.has(&"mpPotion") and not ids.has(ItemDataScript.RECLASS_SEAL):
+		entries.append({id = ItemDataScript.RECLASS_SEAL, price = 100, limit_per_clear = 0})
 
 
 ## 货架列表（已校验）。配置无效时为空数组。

@@ -2,7 +2,7 @@
 ##
 ## 纯表现层：只消费调用方传入的 unit 与 levels（BattleActionResolver.gain_exp
 ## 顶层的 [{level:int, gains:{statKey:{from,to}}}] 列表），展示单位名 / 等级跨度 /
-## 中文九属性 from → to 成长行；绝不重算经验、不改写结算结果或 RNG。
+## 中文九属性最终值与累计增量；绝不重算经验、不改写结算结果或 RNG。
 ## 音效不直连 Sfx：发出 sound_requested(&"ui_levelup")，由宿主（battle.gd
 ## _on_presentation_sound → BattleSfx.on_presentation_sound）走真实素材链播放。
 ##
@@ -68,10 +68,6 @@ var _phase_label: Label
 var _generation := 0
 var _active := false
 var _dialogue: Control = null
-var _title_label: Label = null
-var _level_label: Label = null
-var _gains_label: Label = null
-var _gains_scroll: ScrollContainer = null
 
 
 func _ready() -> void:
@@ -152,10 +148,6 @@ func _ensure_widgets() -> void:
 		return
 	_dialogue = preload("res://ui/layouts/level_up.tscn").instantiate()
 	_dialogue.theme = ComponentThemeScript.create()
-	_title_label = _dialogue.get_node("%LevelTitle")
-	_level_label = _dialogue.get_node("%LevelRange")
-	_gains_scroll = _dialogue.get_node("%GainsScroll")
-	_gains_label = _dialogue.get_node("%GainsText")
 	_dialogue.get_node("%ContinueButton").pressed.connect(skip)
 	_dialogue.hide()
 	add_child(_dialogue)
@@ -163,20 +155,51 @@ func _ensure_widgets() -> void:
 
 func _show(unit: Dictionary, levels: Array) -> void:
 	_ensure_widgets()
-	var display_name := CharacterNames.display(String(unit.get(&"name", unit.get(&"id", "未知单位"))))
-	_title_label.text = "%s 升级！" % display_name
-	_level_label.text = level_range_text(levels)
-	_dialogue.get_node("%LevelUpBadge").level = int(levels.back().level)
-	var portrait := BattleAdapter.portrait_for(unit, true)
-	_dialogue.get_node("%LevelPortrait").texture = Assets.portrait(portrait.portrait, true)
-	var rows: Array[String] = []
-	for entry in levels:
-		var prefix := "Lv.%d　" % entry.level if levels.size() > 1 else ""
-		rows.append(prefix + "　　".join(gain_lines([entry])))
-	_gains_label.text = "\n".join(rows)
-	_gains_scroll.scroll_vertical = 0
+	bind_layout(_dialogue, unit, levels)
 	_dialogue.visible = true
 	_active = true
+
+
+## 战斗与画廊共用。连升只占一张卡，未增长项保留单位基础值。
+static func bind_layout(layout: Control, unit: Dictionary, levels: Array) -> void:
+	var display_name := CharacterNames.display(String(unit.get(&"name", unit.get(&"id", "未知单位"))))
+	layout.get_node("%LevelTitle").text = display_name
+	layout.get_node("%UnitName").text = display_name
+	layout.get_node("%ClassName").text = BattleAdapter.class_name_of(unit)
+	layout.get_node("%ClassIcon").texture = ProfessionVisual.profession_icon(unit.get("classId", &""))
+	layout.get_node("%LevelRange").text = level_range_text(levels)
+	layout.get_node("%LevelUpBadge").level = int(levels.back().level)
+	var portrait := BattleAdapter.portrait_for(unit, true)
+	layout.get_node("%LevelPortrait").texture = Assets.portrait(portrait.portrait, true)
+	var stats: Dictionary = unit.get("stats", {}).duplicate()
+	var deltas := {}
+	var keys := _STAT_ORDER.duplicate()
+	for entry in levels:
+		var gains: Dictionary = entry.get("gains", {})
+		for key in gains:
+			if not keys.has(key):
+				keys.append(key)
+			var change: Dictionary = gains[key]
+			stats[key] = int(change.to)
+			deltas[key] = int(deltas.get(key, 0)) + int(change.to) - int(change.from)
+	layout.get_node("%GainsText").text = "没有属性成长" if deltas.is_empty() else "我又变强了！"
+	var columns := [layout.get_node("%StatsLeft"), layout.get_node("%StatsRight")]
+	for column in columns:
+		for child in column.get_children():
+			column.remove_child(child)
+			child.queue_free()
+	for i in keys.size():
+		var key: StringName = keys[i]
+		var row := layout.get_node("%StatTemplate").duplicate() as Control
+		row.unique_name_in_owner = false
+		row.name = key
+		row.get_node("Cells/Caption").text = stat_label(key)
+		row.get_node("Cells/Value").text = str(stats.get(key, "—"))
+		var delta := int(deltas.get(key, 0))
+		row.get_node("Cells/Delta").text = "+%d ↑" % delta if delta > 0 else ""
+		columns[0 if i * 2 < keys.size() else 1].add_child(row)
+		row.show()
+	layout.get_node("%GainsScroll").scroll_vertical = 0
 
 
 # ---------- 静态纯函数（文本组装，契约测试直测） ----------

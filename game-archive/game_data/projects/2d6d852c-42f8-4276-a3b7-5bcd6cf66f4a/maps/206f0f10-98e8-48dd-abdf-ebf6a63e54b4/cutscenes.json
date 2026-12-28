@@ -21,6 +21,11 @@
 					"on": true
 				},
 				{
+					"op": "place",
+					"actor": "pegasus",
+					"to": null
+				},
+				{
 					"op": "camera",
 					"focus": "hero",
 					"seconds": 0.8
@@ -32,6 +37,28 @@
 				{
 					"op": "say",
 					"line": 1
+				},
+				{
+					"op": "place",
+					"actor": "pegasus",
+					"to": [
+						6,
+						21
+					]
+				},
+				{
+					"op": "move",
+					"actor": "pegasus",
+					"to": [
+						6,
+						17
+					],
+					"run": true
+				},
+				{
+					"op": "face",
+					"actor": "pegasus",
+					"to": "hero"
 				},
 				{
 					"op": "say",
@@ -118,6 +145,14 @@
 					"on": true
 				},
 				{
+					"op": "place",
+					"actor": "pegasus",
+					"to": [
+						8,
+						14
+					]
+				},
+				{
 					"op": "camera",
 					"focus": "young_paladin",
 					"seconds": 1
@@ -183,6 +218,11 @@
 					"on": true
 				},
 				{
+					"op": "place",
+					"actor": "pegasus",
+					"to": null
+				},
+				{
 					"op": "camera",
 					"focus": "young_paladin",
 					"seconds": 0.8
@@ -199,6 +239,28 @@
 				{
 					"op": "say",
 					"line": 1
+				},
+				{
+					"op": "place",
+					"actor": "pegasus",
+					"to": [
+						6,
+						21
+					]
+				},
+				{
+					"op": "move",
+					"actor": "pegasus",
+					"to": [
+						6,
+						17
+					],
+					"run": true
+				},
+				{
+					"op": "face",
+					"actor": "pegasus",
+					"to": "hero"
 				},
 				{
 					"op": "say",

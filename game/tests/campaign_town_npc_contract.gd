@@ -104,6 +104,7 @@ func _run() -> void:
 	await process_frame
 	_check(not prompt.visible and not prompt.is_playing() and prompt.frame == 0, "交谈期间隐藏并重置互动提示")
 	var modal = main._modal_layer.get_child(0)
+	_check(markers.is_visible_in_tree() and markers.z_index < modal.z_index, "交谈时头顶标志保留在对话框下层")
 	_check(modal.model.choices.is_empty(), "村民没有商店")
 	_check("麦子" in modal.find_child("DialogueText", true, false).text, "村民有专属对白")
 	var before: Dictionary = town._waits.duplicate()
@@ -171,12 +172,20 @@ func _run() -> void:
 	_check(main.srpg_screen_id() == "town" and town.visible, "进化返回原营地")
 	main._use_facility("inventory")
 	_check(main.srpg_screen_id() == "prep" and not town.visible, "从营地打开整备")
+	var prep = main._srpg.get_view("prep")
+	var camp_button := prep.find_child("PrepTownButton", true, false) as SrpgCommandTag
+	_check(not camp_button.visible and prep._back.caption == "返回营地", "营地整备只显示一个返回营地入口")
 	_check(not ambience.chatter.playing and not ambience.water.playing, "隐藏营地停止环境音")
 	main._on_srpg_action("prep.shop", {})
 	main._on_srpg_action("shop.back", {})
 	_check(main.srpg_screen_id() == "prep" and not town.visible, "整备中的商店先返回整备")
 	main._on_srpg_action("prep.back", {})
 	_check(main.srpg_screen_id() == "town" and town.visible, "整备返回营地")
+	main.show_srpg("prep")
+	_check(camp_button.is_visible_in_tree() and prep._back.caption == "返回沙盘", "战前整备可分别返回营地或沙盘")
+	camp_button.pressed.emit()
+	_check(main.srpg_screen_id() == "town" and main._town == town and town.visible
+		and town.hero.position == Vector2i(3, 1), "战前整备直接返回原营地并保留站位")
 	main.show_srpg("worldmap")
 	session._last_result = {"result": "win"}
 	await main._continue_results(session)

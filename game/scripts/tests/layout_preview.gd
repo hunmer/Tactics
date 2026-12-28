@@ -7,7 +7,7 @@ const Samples := preload("res://scripts/tests/layout_samples.gd")
 const EXTENTS := {
 	"battle_actions": Vector2(280, 410), "battle_picker": Vector2(360, 420),
 	"battle_skill": Vector2(340, 240), "battle_objectives": Vector2(420, 0),
-	"frame": Vector2(360, 220), "footer_button": Vector2(220, 44),
+	"frame": Vector2(360, 220), "result_frame": Vector2(320, 192), "footer_button": Vector2(220, 44),
 	"gradient_heading": Vector2(360, 38), "lily_meter": Vector2(320, 18),
 	"ornament_meter": Vector2(320, 22), "prep_weapon_rank": Vector2(180, 38),
 	"prep_promotion": Vector2(960, 310), "result_banner": Vector2(480, 112),

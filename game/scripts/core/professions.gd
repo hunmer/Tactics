@@ -98,7 +98,7 @@ static func _apply_config(config: Dictionary) -> void:
 		var d := _normalize(p)
 		_professions[d[&"id"]] = d
 	# 旧版战役完整职业表缺少进阶职业。仅补全内置体系，保留自定义职业表。
-	var base_ids := PROMOTIONS.keys().filter(func(id): return not ADVANCED_BASE.has(id))
+	var base_ids := PROMOTIONS.keys() + [&"recruitKnight"]
 	if _professions.has_all(base_ids) and not _professions.has_all(ADVANCED_BASE.keys()):
 		var builtin: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/professions.json"))
 		for job in builtin.professions:
@@ -190,27 +190,13 @@ const ADVANCED_BASE := {
 	&"warlord": &"berserker",
 	&"highPriest": &"priest",
 }
-# 按当前职业的主武器熟练度依次开放。跨武器路线无需预先装备目标武器。
-const PROMOTION_COSTS := [5, 10, 15, 20, 30]
+# 见习职业按熟练度选择起始路线，普通职业按主武器晋升。同阶转职仅消耗转职证。
+const RECRUIT_PATHS := {&"swordsman": 5, &"soldier": 10, &"archer": 15, &"lancer": 20, &"swordmaster": 30}
 const PROMOTIONS := {
-	"swordsman": ["recruitKnight", "archer", "soldier", "assassin", "swordmaster"],
-	"knight": ["soldier", "lancer", "recruitKnight", "berserker", "paladin"],
-	"archer": ["swordsman", "soldier", "assassin", "mage", "sniper"],
-	"mage": ["priest", "archer", "swordsman", "assassin", "archmage"],
-	"berserker": ["soldier", "swordsman", "knight", "lancer", "warlord"],
-	"assassin": ["swordsman", "archer", "mage", "berserker", "swordmaster"],
-	"lancer": ["soldier", "recruitKnight", "knight", "archer", "paladin"],
-	"priest": ["mage", "soldier", "archer", "pegasusKnight", "highPriest"],
-	"recruitKnight": ["swordsman", "soldier", "archer", "lancer", "swordmaster"],
-	"soldier": ["swordsman", "archer", "knight", "lancer", "paladin"],
-	"pegasusKnight": ["lancer", "knight", "archer", "bishop", "paladin"],
-	"bishop": ["priest", "mage", "knight", "pegasusKnight", "archmage"],
-	"swordmaster": ["swordsman", "assassin", "recruitKnight", "archer", "berserker"],
-	"paladin": ["lancer", "knight", "soldier", "pegasusKnight", "priest"],
-	"sniper": ["archer", "swordsman", "assassin", "lancer", "mage"],
-	"archmage": ["mage", "bishop", "priest", "archer", "assassin"],
-	"warlord": ["berserker", "soldier", "knight", "swordsman", "lancer"],
-	"highPriest": ["priest", "bishop", "mage", "pegasusKnight", "knight"],
+	&"swordsman": &"swordmaster", &"assassin": &"swordmaster",
+	&"knight": &"paladin", &"lancer": &"paladin", &"soldier": &"paladin", &"pegasusKnight": &"paladin",
+	&"archer": &"sniper", &"mage": &"archmage", &"bishop": &"archmage",
+	&"berserker": &"warlord", &"priest": &"highPriest",
 }
 
 
@@ -218,23 +204,46 @@ static func base_job(job: StringName) -> StringName:
 	return ADVANCED_BASE.get(job, job)
 
 
+static func same_tier(source: StringName, target: StringName) -> bool:
+	return (PROMOTIONS.has(source) and PROMOTIONS.has(target)) or (ADVANCED_BASE.has(source) and ADVANCED_BASE.has(target))
+
+
 static func promotion_options(unit: Dictionary) -> Array:
 	var source := StringName(unit.classId)
+	var paths := {}
+	if source == &"recruitKnight":
+		paths = RECRUIT_PATHS
+	elif PROMOTIONS.has(source):
+		paths[PROMOTIONS[source]] = WeaponData.MAX_MASTERY
 	var kind: StringName = get_profession(source).weaponType
 	var points := WeaponData.mastery(unit, kind)
-	var choices: Array = []
-	var targets: Array = PROMOTIONS.get(source, [])
-	for i in targets.size():
-		var target := StringName(targets[i])
-		if not has_profession(target):
-			continue
-		var required: int = PROMOTION_COSTS[i]
-		choices.append({id = target, name = profession_name(target), kind = kind,
-			points = points, required = required, available = points >= required})
+	var choices := []
+	for target in paths:
+		if has_profession(target):
+			choices.append({id = target, name = profession_name(target), kind = kind,
+				points = points, required = paths[target], transfer = false, available = points >= paths[target]})
 	return choices
 
 
-static func promotion_error(unit: Dictionary, job: StringName) -> String:
+static func transfer_options(unit: Dictionary, inventory: Array) -> Array:
+	var seals := inventory.filter(func(item): return item.id == ItemData.RECLASS_SEAL and item.uses > 0).size()
+	if seals == 0:
+		return []
+	var source := StringName(unit.classId)
+	var peers := ADVANCED_BASE.keys() if ADVANCED_BASE.has(source) else PROMOTIONS.keys()
+	var choices := []
+	for target in peers:
+		if target != source and same_tier(source, target) and has_profession(target):
+			choices.append({id = target, name = profession_name(target), transfer = true, seals = seals, available = true})
+	return choices
+
+
+static func promotion_error(unit: Dictionary, job: StringName, inventory: Array = []) -> String:
+	if same_tier(unit.classId, job) and job != unit.classId:
+		for option in transfer_options(unit, inventory):
+			if option.id == job:
+				return ""
+		return "同阶转职需要一张转职证"
 	for option in promotion_options(unit):
 		if option.id == job:
 			if option.available:

@@ -1,9 +1,9 @@
 ## scripts/scenes/campaign_modal.gd — 冒险 UI 模态弹层（确认/输入/通知）
 ##
-## PixelPanel + PixelCenter 组合。打开时对背景层做确定性焦点陷阱：
+## 统一战棋弹窗 组合。打开时对背景层做确定性焦点陷阱：
 ## 收集并临时禁用背景层全部可聚焦控件（不依赖引擎版本的递归焦点开关），
 ## 关闭时恢复并把焦点还给打开前的焦点控件；ESC 等价「取消」。
-## 按钮一律 UIFactory（禁直预加载 pixel_button，全局 Sfx 发声）。
+## 操作按钮统一使用副按钮皮肤，保留焦点与快捷键。
 extends Control
 
 signal chosen(action_id: String)
@@ -13,9 +13,8 @@ const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 const ComponentThemeScript = preload("res://ui/theme/component_theme.gd")
 const CampaignFormatScript = preload("res://scripts/scenes/campaign_format.gd")
 const PixelHBoxScript = preload("res://ui/components/pixel_h_box.gd")
-const SrpgUi = preload("res://ui/srpg/srpg_ui.gd")
+const ModalAction = preload("res://ui/components/modal_action.tscn")
 
-var srpg_style := false
 var _input_edit: LineEdit
 var _difficulty_group: ButtonGroup
 var _difficulty_buttons: Array[Button] = []
@@ -30,7 +29,7 @@ var _closing := false
 
 
 ## 构建弹层视觉树（加入场景树前调用）。
-## actions: [{text:String, semantic:int(0/1/2), id:String, focus:bool}]；
+## actions: [{text:String, id:String, focus:bool}]；
 ## want_input 时提供输入框并默认聚焦输入框；scope_focus 为要屏蔽焦点的背景层。
 ## difficulty_options（可选）：[{id, label}] 选项组，非空时渲染互斥 toggle 按钮
 ## （PixelButton 语义变体 + ButtonGroup），difficulty_default 为默认选中 id。
@@ -55,36 +54,13 @@ func build(
 	# 整层拦截鼠标，屏蔽下方屏幕的点击（子内容在其上正常接收）。
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
-	var scene := preload("res://ui/layouts/modal.tscn") if srpg_style else preload("res://ui/layouts/pixel_modal.tscn")
-	var layout := scene.instantiate()
+	theme = ComponentThemeScript.create()
+	var layout := preload("res://ui/layouts/modal.tscn").instantiate()
 	add_child(layout)
-	if srpg_style:
-		theme = ComponentThemeScript.create()
-		var letter := bool(presentation.get("letter_frame", false))
-		var trim := layout.get_node("%Trim") as Control
-		trim.visible = letter or bool(presentation.get("ornate", false))
-		if letter:
-			var heading := layout.get_node("%TradeHeading") as Label
-			heading.text = "◆   " + title
-			heading.show()
-			layout.get_node("%ModalTitle").get_parent().hide()
-			layout.get_node("%Divider02").hide()
-			trim.get_node("OrnateBorder").hide()
-			var frame := layout.get_node("%LetterFrame") as SrpgFrame
-			frame.show()
-			var decor := frame.set_paper_decor(true)
-			decor.floral_opacity = 0.24
-			decor.gold_corner = 20
-			decor.shadow_opacity = 0.35
-		layout.get_node("%ModalTitle").text = title
-		var icon := layout.get_node("%ModalIcon") as TextureRect
-		icon.texture = SrpgAssets.ui_texture(str(presentation.get("icon", "")))
-		icon.visible = icon.texture != null
-		var close_button := layout.get_node("%CloseButton") as Button
-		close_button.visible = _cancel_on_b
-		close_button.pressed.connect(close.bind("cancel"))
-	else:
-		layout.get_node("%ModalPanel").title = title
+	layout.get_node("%ModalTitle").text = "◆   " + title
+	var close_button := layout.get_node("%CloseButton") as Button
+	close_button.visible = _cancel_on_b
+	close_button.pressed.connect(close.bind("cancel"))
 	var body := layout.get_node("%ModalBody") as VBoxContainer
 	var message_label := layout.get_node("%ModalMessage") as Label
 	message_label.text = message
@@ -131,16 +107,8 @@ func build(
 	for action: Variant in actions:
 		var spec: Dictionary = action
 		var action_id := String(spec.get("id", "ok"))
-		var button: Button
-		var semantic := clampi(int(spec.get("semantic", 1)), 0, 2)
-		var text := str(spec.get("text", "确定"))
-		if srpg_style:
-			var skins := [ComponentThemeScript.SRPG_PLAQUE_BUTTON, ComponentThemeScript.SRPG_PLAQUE_SECONDARY, ComponentThemeScript.SRPG_PLAQUE_DANGER]
-			button = SrpgUi.button(text, "", skins[semantic])
-			button.custom_minimum_size.x = 116
-		else:
-			button = UIFactoryScript.button(text, Callable(), "", false)
-			button.set("semantic", semantic)
+		var button := ModalAction.instantiate() as Button
+		button.text = str(spec.get("text", "确定"))
 		button.name = "Action_%s" % action_id
 		if _first_button == null:
 			_first_button = button

@@ -74,6 +74,7 @@ var _animator: FreeCharacterAnimator
 # anchor（render.pivot 解析出的帧内锚点像素）落在单位原点；actions 为声明的
 # 动作帧（未声明的姿态回落帧 0，run 按 fps 轮播）。
 var _studio_frame: Dictionary = {}
+const MAP_MOUNT_SCALE := 1.2
 const WeaponVisual = preload("res://scripts/iso/weapon_visual.gd")
 var weapon_chapter: Dictionary = {}
 var show_idle_weapon := true
@@ -394,6 +395,8 @@ func _build_visual() -> void:
 			_apply_studio_pose_frame()
 		portrait.pixel_size = Sheet.pixel_size() * float(Sheet.FRAME_HEIGHT) / float(fh) \
 				* float(_studio_frame.get("scale", 1.0))
+		if _board != null and unit.get("assetId") in [&"unit_imperial_cavalry", &"unit_wyvern_rider"]:
+			portrait.pixel_size *= MAP_MOUNT_SCALE
 		# 锚点像素（render.pivot/pivot_space 解析）落在单位原点：
 		# position = (anchor - frame/2) * pixel_size。
 		# 默认 anchor = (fw/2, fh-1)，与内置 foot_anchor [w/2, h-1] 数值一致
@@ -1174,6 +1177,15 @@ func _start_ride(delta: Vector2) -> bool:
 	return _apply_ride_frame()
 
 
+# 以脚底为缩放原点，武器和描边从 portrait 读取同一像素尺寸。
+func _set_ride_size(mount: String) -> void:
+	var size := Sheet.pixel_size()
+	if _board != null and (Riding.is_horse(mount) or mount.begins_with("wyvern")):
+		size *= MAP_MOUNT_SCALE
+	portrait.position.y = Sheet.foot_offset().y * size
+	portrait.pixel_size = size * Sheet.FRAME_HEIGHT / Riding.SIZE
+
+
 func _apply_ride_frame() -> bool:
 	var index := int(_pose_elapsed * Riding.FPS[_ride_gait])
 	if _ride_gait == 0 and _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_HURT]:
@@ -1184,7 +1196,7 @@ func _apply_ride_frame() -> bool:
 		return false
 	portrait.flip_h = false
 	portrait.texture = image
-	portrait.pixel_size = Sheet.pixel_size() * Sheet.FRAME_HEIGHT / Riding.SIZE
+	_set_ride_size(_mount)
 	return true
 
 
@@ -1238,7 +1250,7 @@ func _apply_special_ride() -> bool:
 	var facing := _facing_world if _attack_has_aim or _stage_visual_facing == Vector3.ZERO else _stage_visual_facing
 	var dx := CharacterSheet.facing_screen_delta(_active_camera(), global_position, facing).x
 	portrait.flip_h = CharacterSheet.needs_flip(dx, CharacterSheet.MOUNT_ATTACK_FACING)
-	portrait.pixel_size = Sheet.pixel_size() * Sheet.FRAME_HEIGHT / Riding.SIZE
+	_set_ride_size(mount)
 	if action in [Riding.Special.ATTACK, Riding.Special.FALL]:
 		var layout := Riding.HORSE_ATTACK_LAYOUT if Riding.is_horse(mount) else Riding.WYVERN_ATTACK_LAYOUT
 		portrait.pixel_size *= layout.x
@@ -1258,6 +1270,7 @@ func _refresh_pose_texture() -> void:
 		return
 	if _animator != null and _mount.is_empty():
 		portrait.pixel_size = _native_pixel_size
+		portrait.position.y = Sheet.foot_offset().y * _native_pixel_size
 	if _pose == CharacterSheet.POSE_DODGE and has_dodge_frames():
 		_diagonal_clip = Vector3i.ZERO
 		_diagonal_cell = -1

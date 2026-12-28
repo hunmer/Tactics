@@ -10,10 +10,6 @@ const Ui = preload("res://ui/srpg/srpg_ui.gd")
 func set_model(model: Dictionary) -> void:
 	Ui.clear_children(self)
 	var selected_id := str(model.get("selected_unit_id", ""))
-	for unit: Dictionary in model.get("units", []):
-		if unit.get("id") == selected_id:
-			add_child(action_heading("行动指令", str(unit.get("portrait", ""))))
-			break
 	var commands: Array = model.get("commands", [])
 	if commands.is_empty():
 		add_child(Ui.placeholder("选择单位后显示指令"))
@@ -48,16 +44,3 @@ static func add_action_background(button: Button) -> void:
 		])
 	button.resized.connect(fit)
 	fit.call()
-
-
-static func action_heading(title: String, portrait_value: String) -> HBoxContainer:
-	var header := Ui.hbox(ComponentThemeScript.SPACE_SM)
-	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var title_label := Ui.label(title, ComponentThemeScript.SRPG_GOLD)
-	title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(title_label)
-	var portrait := Ui.portrait(portrait_value, false, "left", true, Vector2.ONE * 40.0)
-	portrait.name = "ActiveUnitPortrait"
-	header.add_child(portrait)
-	return header

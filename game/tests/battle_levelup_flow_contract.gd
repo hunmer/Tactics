@@ -2,7 +2,7 @@
 ## 运行：godot --headless --path . --script res://tests/battle_levelup_flow_contract.gd
 ##
 ## 覆盖（真实 Battle.tscn 装配 + 真实 resolver 主路径，非 mock）：
-##   Phase A 普攻末击双级连升：弹窗文本与 exp.levels[].gains 逐行一致、真实
+##   Phase A 普攻末击双级连升：弹窗显示 exp.levels[].gains 累计成长、真实
 ##          Sfx.play(&"ui_levelup") 与 battle meta 双观测、弹窗期 on_done 未返还
 ##          （控制未回）、终局判定与结算演出均在弹窗之后（末击弹窗先于终局）、
 ##          skip 后 on_done 恰一次（phase 返还）、finished 恰一次。
@@ -26,12 +26,7 @@ extends SceneTree
 
 const Loader = preload("res://scripts/core/battlefield_loader.gd")
 
-## Phase A 期望成长文本：基础 stats {hp50 mp40 str30 mag20 skl99 spd10 luk99 def5 res5}
-## 连升两级（exp 157 + 击杀 33 = 190 = 80(L1→2) + 110(L2→3)，WeaponData.exp_to_next
-## = 50+level*30），growths 全 100 → 每属性每级 +1，余 0。
-const EXPECT_GAINS_A := "Lv.2　HP 50 → 51　　MP 40 → 41　　力 30 → 31　　魔 20 → 21　　技 99 → 100　　速 10 → 11　　运 99 → 100　　防 5 → 6　　魔防 5 → 6\nLv.3　HP 51 → 52　　MP 41 → 42　　力 31 → 32　　魔 21 → 22　　技 100 → 101　　速 11 → 12　　运 100 → 101　　防 6 → 7　　魔防 6 → 7"
-## Phase C（exp 47 + 33 = 80 → 恰好一级）单段成长文本。
-const EXPECT_GAINS_C := "HP 50 → 51　　MP 40 → 41　　力 30 → 31　　魔 20 → 21　　技 99 → 100　　速 10 → 11　　运 99 → 100　　防 5 → 6　　魔防 5 → 6"
+const BASE_STATS := {hp = 50, mp = 40, str = 30, mag = 20, skl = 99, spd = 10, luk = 99, def = 5, res = 5}
 
 var failures: Array[String] = []
 
@@ -39,6 +34,14 @@ var failures: Array[String] = []
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		failures.append(message)
+
+
+func _check_growth(battle, amount: int) -> void:
+	var card: Control = battle._level_up.find_child("GrowthCard", true, false)
+	for key in BASE_STATS:
+		var row := card.find_child(key, true, false)
+		_expect(row != null and row.get_node("Cells/Value").text == str(BASE_STATS[key] + amount)
+			and row.get_node("Cells/Delta").text == "+%d ↑" % amount, "%s 显示最终值和累计成长 +%d" % [key, amount])
 
 
 func _initialize() -> void:
@@ -229,11 +232,10 @@ func _phase_a_attack_kill() -> void:
 		_expect(battle.mode == battle.Mode.ANIMATING, "A 弹窗期 mode=ANIMATING（实际 %d）" % battle.mode)
 		_expect(not battle._battle_ended, "A 弹窗先于终局判定")
 		_expect(not battle.battle_ui.is_presentation_active(), "A 弹窗期结算演出未开始")
-		var gains_text := _popup_label(battle, "GainsText").text
-		_expect(gains_text == EXPECT_GAINS_A, "A gains 文本与 levels[].gains 逐行一致（实际 %s）" % gains_text)
+		_check_growth(battle, 2)
 		var range_text := _popup_label(battle, "LevelRange").text
 		_expect(range_text == "Lv.1 → Lv.3", "A 双级跨度 Lv.1 → Lv.3（实际 %s）" % range_text)
-		_expect(_popup_label(battle, "LevelTitle").text == "%s 升级！" % String(attacker[&"name"]),
+		_expect(_popup_label(battle, "LevelTitle").text == String(attacker[&"name"]),
 			"A 标题使用单位名")
 		var ts1 := _sfx_last_play(&"ui_levelup")
 		var counts1 := _meta_levelup_count(battle)
@@ -297,8 +299,7 @@ func _phase_c_skill_kill() -> void:
 	if shown:
 		_expect(battle.mode == battle.Mode.ANIMATING, "C 弹窗期 mode=ANIMATING（实际 %d）" % battle.mode)
 		_expect(not battle._battle_ended, "C 弹窗先于终局判定")
-		var gains_text := _popup_label(battle, "GainsText").text
-		_expect(gains_text == EXPECT_GAINS_C, "C gains 文本与 levels[].gains 一致（实际 %s）" % gains_text)
+		_check_growth(battle, 1)
 		var range_text := _popup_label(battle, "LevelRange").text
 		_expect(range_text == "Lv.1 → Lv.2", "C 单级跨度 Lv.1 → Lv.2（实际 %s）" % range_text)
 		var ts1 := _sfx_last_play(&"ui_levelup")
@@ -364,8 +365,7 @@ func _phase_c2_skill_survive() -> void:
 	if shown:
 		_expect(battle.mode == battle.Mode.ANIMATING, "C2 弹窗期 mode=ANIMATING（实际 %d）" % battle.mode)
 		_expect(not battle._battle_ended, "C2 守方存活无终局")
-		var gains_text := _popup_label(battle, "GainsText").text
-		_expect(gains_text == EXPECT_GAINS_C, "C2 gains 文本与 levels[].gains 一致（实际 %s）" % gains_text)
+		_check_growth(battle, 1)
 		var range_text := _popup_label(battle, "LevelRange").text
 		_expect(range_text == "Lv.1 → Lv.2", "C2 单级跨度 Lv.1 → Lv.2（实际 %s）" % range_text)
 		var ts1 := _sfx_last_play(&"ui_levelup")

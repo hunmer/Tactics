@@ -1,6 +1,7 @@
 ## 内置战场逐幕接入正式剧情调度和剧场播放器。只加速镜头和对白，不跳过走位指令。
 extends SceneTree
 
+const IsoProjection := preload("res://scripts/iso/iso_projection_3d.gd")
 const Workspace := preload("res://scripts/studio/workspace_scenes.gd")
 const Loader := preload("res://scripts/core/battlefield_loader.gd")
 const Player := preload("res://scripts/story/cutscene_player.gd")
@@ -59,8 +60,9 @@ func _run() -> void:
 				await _map(flow.id, node.refId)
 	_check(staged == 20 and choices == 1, "主线应有 20 幕走战场演出，1 幕选项保留对话框")
 	# 编辑器默认编队中，开场挚友与 12A 精灵已在最近可达圈，第七章主角被四邻围住。
-	# 其余三幕有可达路线，必须观察到棋子实际位移。第九章的目标四邻已满，需走到外圈。
-	for id in ["ch01_mid_old_friend", "ch03_mid_young_paladin", "ch09_pre_battle"]:
+	# 其余五幕有可达路线，必须观察到棋子实际位移。第九章的目标四邻已满，需走到外圈。
+	for id in ["ch01_mid_old_friend", "ch03_pre_pegasus_join", "ch03_mid_young_paladin",
+			"ch03_post_battle", "ch09_pre_battle"]:
 		_check(id in walked, id + " 应有演员完成走位")
 		_check(id in tracked, id + " 应在走位途中跟拍演员")
 	print("战场演出 %d，选项对话 %d，发生位移 %s" % [staged, choices, walked])
@@ -192,12 +194,17 @@ func _play(battle: Node, scene: Dictionary) -> void:
 			if not player.playing:
 				break
 			for sprite: UnitSprite3D in player._host._actors:
-				if sprite.global_position.distance_to(before[sprite][1].origin) > 0.1:
+				if sprite in before and sprite.global_position.distance_to(before[sprite][1].origin) > 0.1:
 					moved = true
 			if player._box_open:
 				lines.append(overlay._index)
 				var said := Player.CutsceneScript.expand_say(scene, scene.steps[player.steps_done], player._captions)
 				var speaker := player._handles.get(said.actor_key) as UnitSprite3D
+				if id.begins_with("ch03_") and said.actor_key == "pegasus":
+					_check(speaker != null and speaker.visible and not speaker._hp_bar.visible,
+						id + " 天马斥候说话时棋子可见且隐藏血条")
+					if id in ["ch03_pre_pegasus_join", "ch03_post_battle"]:
+						_check(id in tracked, id + " 天马斥候应先走入镜头再开口")
 				var dots := overlay.get_node_or_null("SpeakerMarker/Speaking") as Sprite2D
 				if speaker == null or said.speaker_key == "narrator":
 					_check(dots == null, id + " 无演员时不显示三点")
@@ -217,10 +224,16 @@ func _play(battle: Node, scene: Dictionary) -> void:
 				if id not in tracked and index < scene.steps.size() and scene.steps[index].op == "move":
 					var actor := player._handles[scene.steps[index].actor] as UnitSprite3D
 					var start := actor.global_position
+					if scene.steps[index].actor == "pegasus":
+						var origin := IsoProjection.grid_to_world(Vector2i(6, 21), 3.0)
+						var goal: Vector3 = player._host.cell_world(Vector2i(6, 17))
+						_check(start.distance_to(Geometry3D.get_closest_point_to_segment(start, origin, goal)) < 0.01,
+							id + " 天马应从地图外直飞队伍旁")
 					player._host._tweens.front().custom_step(0.04)
 					if player.steps_done == index and not start.is_equal_approx(actor.global_position):
 						_check(battle.board.camera.focus_position.is_equal_approx(actor.camera_follow_position()),
 							id + " 移动中镜头应跟随 " + scene.steps[index].actor)
+						moved = true
 						tracked.append(id)
 				else:
 					player._host.hurry()
@@ -233,6 +246,8 @@ func _play(battle: Node, scene: Dictionary) -> void:
 				_check(player._handles.get(step.actor) is UnitSprite3D, id + " 未找到走位演员")
 				if step.to is String:
 					_check(player._handles.get(step.to) is UnitSprite3D, id + " 未找到走位目标")
+		for guest: UnitSprite3D in player._host._guests.values():
+			_check(not guest.visible and guest.is_queued_for_deletion(), id + " 候补演员退场")
 		if moved:
 			walked.append(id)
 		staged += 1

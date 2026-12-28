@@ -1,9 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/components/modal_divider.tscn" id="line"]
+[ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="heading"]
+[ext_resource type="PackedScene" path="res://ui/components/modal_action.tscn" id="back"]
 [ext_resource type="PackedScene" path="res://ui/layouts/frame.tscn" id="panel"]
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="h_box"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_crystal.png" id="icon_crystal"]
-[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
 
 [node name="TradeDialog" type="ColorRect"]
 layout_mode = 3
@@ -28,32 +29,29 @@ offset_right = 420
 offset_bottom = 250
 
 [node name="Border" parent="TradeDialogPanel" index="1"]
-theme_type_variation = &"SrpgPickerPanel"
+theme_type_variation = &"SrpgDialogPanel"
 
 [node name="Header" type="HBoxContainer" parent="TradeDialogPanel/Margin/Content"]
 layout_mode = 2
 script = ExtResource("h_box")
 gap = 8
 
-[node name="Icon" type="TextureRect" parent="TradeDialogPanel/Margin/Content/Header"]
+[node name="Title" parent="TradeDialogPanel/Margin/Content/Header" instance=ExtResource("heading")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(288, 38)
 layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(20, 20)
-expand_mode = 1
-stretch_mode = 5
-self_modulate = Color(0.84, 0.84, 0.84, 1)
-texture = ExtResource("icon_crystal")
-
-[node name="Title" type="Label" parent="TradeDialogPanel/Margin/Content/Header"]
-layout_mode = 2
-theme_type_variation = &"SrpgGold"
-text = "背包交换"
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "◆   背包交换"
 
 [node name="Hint" type="Label" parent="TradeDialogPanel/Margin/Content/Header"]
 layout_mode = 2
 theme_type_variation = &"SrpgCaption"
 text = "点击物品转给对方 · 不消耗行动"
+
+[node name="Divider" parent="TradeDialogPanel/Margin/Content" instance=ExtResource("line")]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="Columns" type="HBoxContainer" parent="TradeDialogPanel/Margin/Content"]
 unique_name_in_owner = true
@@ -62,17 +60,11 @@ script = ExtResource("h_box")
 gap = 16
 size_flags_vertical = 3
 
-[node name="Back" type="Button" parent="TradeDialogPanel/Margin/Content"]
+[node name="Back" parent="TradeDialogPanel/Margin/Content" instance=ExtResource("back")]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 8
 text = "返回"
-theme_type_variation = &"SrpgPickerRow"
-theme_override_constants/icon_max_width = 18
-script = ExtResource("button")
-skin = &"SrpgPickerRow"
-size_flags_horizontal = 3
-autowrap_mode = 3
 hover_sfx_enabled = false
 click_sfx_enabled = false
 

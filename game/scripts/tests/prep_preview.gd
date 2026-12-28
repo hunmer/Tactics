@@ -52,6 +52,8 @@ func _ready() -> void:
 	if srpg_screen_id() != "prep":
 		return
 	match preview_layout:
+		"res://ui/layouts/prep_warehouse.tscn":
+			_on_srpg_action("prep.tab", {"tab": "warehouse"})
 		"res://ui/layouts/prep_deployment.tscn":
 			_on_srpg_action("prep.deploy", {})
 		"res://ui/layouts/prep_inventory.tscn", "res://ui/layouts/prep_equipment.tscn":

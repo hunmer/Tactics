@@ -1,9 +1,8 @@
 ## battle_settlement_flow.gd — campaign 结算收据 + 结果演出接线簇（battle.gd 功能拆分）。
 ##
 ## 职责：持有战役侧收据（receipt/result），调 CampaignBattleBridge 落盘并幂等缓存，
-## 组装结算演出的数据（loot/exp/gold/survivors/defeated），驱动 battle_ui.play_result
-## 与演出结束后的收尾（恢复姿态 → 幂等结算 → 清 SceneArgs → 章回 post_battle 幕 →
-## 切回 return_to_scene）。胜负判定（_check_battle_end 的状态机部分）仍留 battle.gd：
+## 返回战役时先播战后剧情，由战役页展示唯一一次结算。独立战斗在战场展示结果。
+## 胜负判定（_check_battle_end 的状态机部分）仍留 battle.gd：
 ## 先判胜负、置结束标志、终局快照落盘，再调本模块 present_result。
 ## 契约兼容：battle._settle_campaign/_units_by_life/_on_result_presentation_finished
 ## 为薄委托（tests/ 直戳）；receipt/result 状态本体移到本模块，battle.gd 经
@@ -88,12 +87,16 @@ func settle(result: StringName) -> bool:
 	return true
 
 
-## 结算演出（battle.gd 判定胜负后与恢复局共用）：先幂等结算拿收据，再组装数据
-## 并驱动 battle_ui.play_result；演出结束走 _on_result_finished（CONNECT_ONE_SHOT）。
+## 终局和恢复局共用。先保存收据，再决定由哪个场景展示。
 func present_result(result: StringName) -> void:
 	_campaign_result = result
 	if not _campaign_token.is_empty():
-		settle(result)
+		if not settle(result):
+			return
+		if _return_to_scene == CampaignBattleBridgeScript.HUB_SCENE:
+			# 无战后剧情时也要等当前行动回调结束，避免同步卸载战场。
+			_on_result_finished.call_deferred(result, false)
+			return
 	var loot: Array = _campaign_receipt.get("loot", []) if not _campaign_token.is_empty() else _chapter.get("loot", []).duplicate()
 	var gold := int(_chapter.get("gold", 0))
 	if result == &"win" and _campaign_token.is_empty():
@@ -128,7 +131,7 @@ func present_result(result: StringName) -> void:
 	_battle_ui.play_result(result, data, survivors, defeated)
 
 
-## 结算演出结束：恢复姿态 → campaign 幂等结算 → 清出征 SceneArgs → 胜利补播
+## 战场收尾：恢复姿态 → campaign 幂等结算 → 清出征 SceneArgs → 胜利补播
 ## 章回 post_battle 幕 → 切回 return_to_scene。skipped 只影响显示时间轴，不落盘。
 func _on_result_finished(result: StringName, skipped: bool) -> void:
 	_restore_visuals_fn.call()

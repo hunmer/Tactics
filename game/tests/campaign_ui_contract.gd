@@ -272,7 +272,7 @@ func _run() -> void:
 	check(stub.saved_count == 1, "07 save_current 已调用")
 	modal = campaign.find_child("CampaignModal", true, false)
 	check(
-		modal != null and String(modal.find_child("ModalPanel", true, false).get("title")) == "已保存",
+		modal != null and _modal_title(modal) == "已保存",
 		"07 保存成功弹层"
 	)
 	(modal.find_child("Action_close", true, false) as Button).pressed.emit()
@@ -285,7 +285,7 @@ func _run() -> void:
 	await process_frame
 	modal = campaign.find_child("CampaignModal", true, false)
 	check(
-		modal != null and String(modal.find_child("ModalPanel", true, false).get("title")) == "胜利！",
+		modal != null and _modal_title(modal) == "胜利！",
 		"08 胜利结算弹层"
 	)
 	var message: Label = modal.find_child("ModalMessage", true, false) as Label
@@ -309,7 +309,7 @@ func _run() -> void:
 	var equip_panel: Control = campaign.find_child("CampaignEquipment", true, false)
 	check(equip_panel != null, "09 角色行打开装备弹层")
 	check(
-		String(equip_panel.find_child("EquipPanel", true, false).get("title")).find("剑士队长") >= 0,
+		String(equip_panel.find_child("EquipTitle", true, false).text).find("剑士队长") >= 0,
 		"09 弹层标题含单位名"
 	)
 	check(
@@ -423,7 +423,7 @@ func _run() -> void:
 	modal = campaign.find_child("CampaignModal", true, false)
 	check(
 		modal != null
-			and String(modal.find_child("ModalPanel", true, false).get("title")) == "购买确认",
+			and _modal_title(modal) == "购买确认",
 		"20 购买确认弹层（单层）"
 	)
 	var buy_message: Label = modal.find_child("ModalMessage", true, false) as Label
@@ -579,7 +579,7 @@ func _run() -> void:
 		"16 提示内容含备份恢复文案"
 	)
 	check(
-		String(modal.find_child("ModalPanel", true, false).get("title")) == "存档提示",
+		_modal_title(modal) == "存档提示",
 		"16 弹层标题=存档提示"
 	)
 	check(not campaign.find_child("Hub", true, false).visible, "16 确认前不进基地")
@@ -595,7 +595,7 @@ func _run() -> void:
 	await process_frame
 	modal = campaign.find_child("CampaignModal", true, false)
 	check(
-		modal != null and String(modal.find_child("ModalPanel", true, false).get("title")) == "战斗存档提示",
+		modal != null and _modal_title(modal) == "战斗存档提示",
 		"16b 中断战斗弹层标题正确"
 	)
 	if modal != null:
@@ -794,12 +794,15 @@ func _card_button_by_title(campaign: Control, title_sub: String, button_pattern:
 	return null
 
 
+func _modal_title(modal: Node) -> String:
+	return (modal.find_child("ModalTitle", true, false) as Label).text.trim_prefix("◆   ")
+
+
 ## 按弹层面板标题精确定位 CampaignModal（链式弹层时同帧内可能同时存在
 ## 「旧弹层（已 queue_free 未删除）+ 新弹层」，按名字 find 会命中旧的）。
 func _modal_by_title(campaign: Control, title: String) -> Control:
 	for node: Node in campaign.find_children("CampaignModal", "", true, false):
-		var panel: Control = node.find_child("ModalPanel", true, false)
-		if panel != null and String(panel.get("title")) == title:
+		if _modal_title(node) == title:
 			return node as Control
 	return null
 

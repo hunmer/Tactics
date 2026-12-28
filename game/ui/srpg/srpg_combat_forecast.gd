@@ -135,9 +135,6 @@ func _update_center(attacker: Dictionary, defender: Dictionary, left_color: Colo
 	skill.texture = model.get("skill_icon")
 	skill.visible = skill.texture != null
 	skill.tooltip_text = model.get("skill_title", "")
-	_center.get_node("%LeftCrit").text = "必杀 %s%%" % attacker.get("crit", "—")
-	_center.get_node("%RightCrit").text = "必杀 %s%%" % defender.get("crit", "—")
-	_center.get_node("%Advantage").text = str(model.get("advantage_text", "战斗预测"))
 	_center.get_node("%LeftHit").text = "命中 %s%%" % attacker.get("hit", "—")
 	_center.get_node("%RightHit").text = "命中 %s%%" % defender.get("hit", "—")
 	_center.get_node("%Damage").text = "伤害 %s" % attacker.get("damage", "—")

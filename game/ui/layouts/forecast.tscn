@@ -7,6 +7,8 @@
 
 [ext_resource type="Script" path="res://ui/srpg/srpg_forecast_gauge.gd" id="8_gauge"]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/ornament_meter.tscn" id="9_meter"]
+
 [node name="ForecastLayout" type="Control"]
 layout_mode = 3
 anchors_preset = -1
@@ -108,7 +110,7 @@ gap = 12
 
 [node name="LeftWing" type="VBoxContainer" parent="ForecastContent/HBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(240, 0)
+custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = 4
@@ -171,34 +173,12 @@ theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 unique_name_in_owner = true
 layout_mode = 2
 columns = 3
+custom_minimum_size = Vector2(580, 0)
 size_flags_horizontal = 4
-
-[node name="LeftCrit" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastStats"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-text = "必杀 0%"
-horizontal_alignment = 1
-mouse_filter = 2
-
-[node name="Advantage" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastStats"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgGold"
-text = "伤害 ~9"
-horizontal_alignment = 1
-mouse_filter = 2
-
-[node name="RightCrit" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastStats"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgCaption"
-text = "必杀 0%"
-horizontal_alignment = 1
-mouse_filter = 2
 
 [node name="LeftHit" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastStats"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 theme_type_variation = &"SrpgText"
 text = "命中 100%"
@@ -207,6 +187,7 @@ mouse_filter = 2
 
 [node name="Damage" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastStats"]
 unique_name_in_owner = true
+size_flags_horizontal = 3
 layout_mode = 2
 theme_type_variation = &"SrpgRed"
 text = "伤害 9"
@@ -215,6 +196,7 @@ mouse_filter = 2
 
 [node name="RightHit" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastStats"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 theme_type_variation = &"SrpgText"
 text = "命中 87%"
@@ -224,12 +206,14 @@ mouse_filter = 2
 [node name="ForecastGauges" type="HBoxContainer" parent="ForecastContent/HBoxContainer/Center"]
 unique_name_in_owner = true
 layout_mode = 2
+alignment = 1
 theme_override_constants/separation = 10
 
-[node name="ForecastHpLeft" type="Control" parent="ForecastContent/HBoxContainer/Center/ForecastGauges"]
+[node name="ForecastHpLeft" parent="ForecastContent/HBoxContainer/Center/ForecastGauges" instance=ExtResource("9_meter")]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+custom_minimum_size = Vector2(220, 22)
+size_flags_vertical = 4
 script = ExtResource("8_gauge")
 
 [node name="Remaining" type="Label" parent="ForecastContent/HBoxContainer/Center/ForecastGauges"]
@@ -240,10 +224,11 @@ text = "21  ↔  13"
 horizontal_alignment = 1
 mouse_filter = 2
 
-[node name="ForecastHpRight" type="Control" parent="ForecastContent/HBoxContainer/Center/ForecastGauges"]
+[node name="ForecastHpRight" parent="ForecastContent/HBoxContainer/Center/ForecastGauges" instance=ExtResource("9_meter")]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+custom_minimum_size = Vector2(220, 22)
+size_flags_vertical = 4
 script = ExtResource("8_gauge")
 
 [node name="Counter" type="Label" parent="ForecastContent/HBoxContainer/Center"]
@@ -256,7 +241,7 @@ mouse_filter = 2
 
 [node name="RightWing" type="VBoxContainer" parent="ForecastContent/HBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(240, 0)
+custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = 4

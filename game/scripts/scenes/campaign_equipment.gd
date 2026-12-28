@@ -57,13 +57,14 @@ func build(roster_id: String, main_ref: Control, scope_focus: Control) -> void:
 	# 整层拦截鼠标，屏蔽下方屏幕的点击（子内容在其上正常接收）。
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
+	theme = ComponentThemeScript.create()
 	var layout := preload("res://ui/layouts/campaign_equipment.tscn").instantiate()
 	add_child(layout)
 	_summary = layout.get_node("%EquipSummary")
 	_content = layout.get_node("%EquipContent")
 	_error_label = layout.get_node("%EquipError")
 	_close_btn = layout.get_node("%EquipCloseBtn")
-	layout.get_node("EquipCenter/EquipPanel").title = "装备 · %s" % _unit_title(_find_unit())
+	layout.get_node("%EquipTitle").text = "◆   装备 · %s" % _unit_title(_find_unit())
 	_close_btn.pressed.connect(close)
 
 

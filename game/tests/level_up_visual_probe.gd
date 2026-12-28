@@ -12,7 +12,7 @@
 ## MCP 可读（runtime_get_property / runtime_await_condition）：
 ##   panel_visible(bool) 弹窗当前是否展示 / finished(bool) 是否完成过一次收尾
 ##   passed(bool) 自检（文本/边界）/ last_result(String) 最近自检详情
-##   fixture_levels(Array) fixture（可先 runtime_set_property 改长再 show 压纵滚）
+##   fixture_levels(Array) fixture（可先 runtime_set_property 修改后再调用 show_level_up）
 ## 行为：_ready 自动播放一次；场景保活 240s 后 quit(0)；点击/Space/Esc 亦可关弹窗。
 extends Control
 
@@ -61,7 +61,11 @@ func _default_levels() -> Array:
 
 
 func _unit() -> Dictionary:
-	return {&"name": "罗兰", &"level": 3}
+	var stats := {}
+	for entry in fixture_levels:
+		for key in entry.gains:
+			stats[key] = entry.gains[key].to
+	return {&"name": "罗兰", &"classId": &"archer", &"level": 3, &"stats": stats}
 
 
 # ---------- MCP 入口 ----------
@@ -104,8 +108,6 @@ func close() -> void:
 
 
 ## 布局诊断（MCP runtime_call_method 可调）：打印并返回各关键节点实测矩形。
-## 用于「节点有文本但像素不绘制」类布局问题定位（对照 1024x640 黑屏截图）：
-## 重点看 label/list/scroll 三层 rect 是否全零/错位/在 clip 外。
 func dump_rects() -> Dictionary:
 	var out := {}
 	out["window"] = {
@@ -118,10 +120,10 @@ func dump_rects() -> Dictionary:
 		["presentation", _presentation],
 		["dialogue", _presentation.find_child("LevelUpDialogue", true, false)],
 		["panel", _presentation.find_child("LevelUpPanel", true, false)],
-		["vbox", _presentation.find_child("LevelUpVBox", true, false)],
-		["scroll", _presentation.find_child("GainsScroll", true, false)],
-		["list", _presentation.find_child("GainsList", true, false)],
-		["label", _presentation.find_child("GainsText", true, false)],
+		["card", _presentation.find_child("GrowthCard", true, false)],
+		["left", _presentation.find_child("StatsLeft", true, false)],
+		["right", _presentation.find_child("StatsRight", true, false)],
+		["line", _presentation.find_child("GainsText", true, false)],
 	]
 	for entry in probe_nodes:
 		var key: String = entry[0]
@@ -135,9 +137,6 @@ func dump_rects() -> Dictionary:
 			}
 		else:
 			out[key] = "missing"
-	if out.get("scroll") is Dictionary:
-		var scroll := _presentation.find_child("GainsScroll", true, false) as ScrollContainer
-		out["scroll_v_bar"] = scroll.get_v_scroll_bar().is_visible_in_tree()
 	print("[visual-probe] dump_rects ", JSON.stringify(out))
 	return out
 
@@ -152,7 +151,7 @@ func _on_finished(_skipped: bool) -> void:
 	finished = true
 
 
-## 展示后两帧自检：三 Label 文本非空、跨度文本=静态预期、面板矩形在视口内。
+## 展示后两帧检查双栏成长卡与对白是否分开且完整可见。
 func _check_panel() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -173,15 +172,15 @@ func _check_panel() -> void:
 	var range_ok := range_label != null \
 		and range_label.text == LevelUpPresentationScript.level_range_text(fixture_levels)
 	var text_ok := gains != null and not gains.text.is_empty() and title != null \
-		and title.text == "%s 升级！" % String(_unit()[&"name"])
-	# 几何自检：成长文本 rect 非零高且与视口相交（防“有文本无像素”黑屏回归）。
-	var gains_geo: bool = gains != null \
-		and gains.is_visible_in_tree() \
-		and gains.get_global_rect().size.y > 0.0 \
-		and vp_rect.intersects(gains.get_global_rect())
-	last_result = "panel=%s vp=%s inside=%s range_ok=%s text_ok=%s gains_geo=%s" % [
-		panel_rect, vp_rect, inside, range_ok, text_ok, gains_geo]
-	if not (inside and range_ok and text_ok and gains_geo):
+		and title.text == String(_unit()[&"name"])
+	var card := _presentation.find_child("GrowthCard", true, false) as Control
+	var card_ok := card != null and card.is_visible_in_tree() and card.get_global_rect().has_area() \
+		and vp_rect.encloses(card.get_global_rect()) and not card.get_global_rect().intersects(panel_rect)
+	var line_ok := gains != null and gains.is_visible_in_tree() and gains.get_global_rect().has_area() \
+		and panel_rect.encloses(gains.get_global_rect())
+	last_result = "panel=%s vp=%s inside=%s range_ok=%s text_ok=%s card_ok=%s line_ok=%s" % [
+		panel_rect, vp_rect, inside, range_ok, text_ok, card_ok, line_ok]
+	if not (inside and range_ok and text_ok and card_ok and line_ok):
 		passed = false
 
 

@@ -89,10 +89,7 @@ func _run() -> void:
 	await _settle()
 	var menu: Node = ui.menu_container.find_child("SrpgBattleActionMenu", true, false)
 	_expect(menu != null and ui.menu_container.find_child("BattleMenuCard", true, false) == null, "行动菜单使用原型刀锋指令")
-	_expect(_text(ui.menu_container).contains(player.name), "行动菜单显示真实单位")
-	var menu_portrait := menu.find_child("ActiveUnitPortrait", true, false) as TextureRect
-	_expect(menu_portrait != null and menu_portrait.texture != null, "行动指令右侧显示角色头像")
-	_expect(menu_portrait.texture.resource_path == hero_bust, "行动指令应使用角色专属半身像")
+	_expect(menu.get_child_count() == 1 and menu.get_child(0) == menu.get_node("%BattleActionScroll"), "行动菜单直接从指令列表开始")
 	for button in _buttons(ui.menu_container):
 		var hint := button.get_child(-1) as Label
 		_expect(button.autowrap_mode == TextServer.AUTOWRAP_OFF
@@ -470,8 +467,7 @@ func _expect_hud_corners(ui: Node, viewport: Vector2i, hovered_name: String) -> 
 				"%s 应与其他按钮等宽并为图标和文字留出边距 %s" % [button.text, viewport])
 	var commands := hud.get_node("BattleCommands") as Control
 	_expect(commands.size.x >= ComponentThemeScript.SRPG_ROSTER_WIDTH, "左侧指令栏应保留四字按钮宽度")
-	var portrait := hud.get_node("BattleCommands").find_child("ActiveUnitPortrait", true, false) as TextureRect
-	_expect(portrait != null and portrait.texture != null, "选中单位应在左上指令旁显示头像")
+	_expect(commands.find_child("ActiveUnitPortrait", true, false) == null, "指令栏不重复显示角色头像")
 	_expect(card.visible and name_label.text == hovered_name and viewport_rect.encloses(card.get_global_rect())
 		and card.get_global_rect().end.y <= viewport.y - ComponentThemeScript.SRPG_SCREEN_MARGIN - ComponentThemeScript.SRPG_TURN_BAR_HEIGHT - ComponentThemeScript.SPACE_SM,
 		"鼠标悬停信息应显示在左下角行动序行上方 %s" % viewport)

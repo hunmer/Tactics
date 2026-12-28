@@ -1,6 +1,7 @@
 ## 出击名册与整备页签，装备替换走弹层。
 extends SrpgView
 
+const PrepTabs := preload("res://ui/srpg/prep_tabs.gd")
 const SILVER_HEADING := preload("res://ui/layouts/prep_heading_silver.tres")
 const GradientHeading := preload("res://ui/layouts/gradient_heading.tscn")
 const Ui = preload("res://ui/srpg/srpg_ui.gd")
@@ -29,21 +30,23 @@ const SKILL_TYPE_ICONS := {
 }
 const INVENTORY_CELL_SIZE := 72
 const INVENTORY_MAX_COLUMNS := 6
-const ITEM_TYPES := {"": "全部物品", "consumable": "消耗品", "throwable": "投掷物", "buff": "增益品", "equip": "装备品"}
+const ITEM_TYPES := {"": "全部物品", "consumable": "消耗品", "throwable": "投掷物", "buff": "增益品", "equip": "装备品", "camp": "营地道具"}
 
 var _chapter: Label
 var _deployment: Label
 var _roster: PixelVBox
-var _tabs: HFlowContainer
+var _tabs: PrepTabs
 var _tab_content: PixelVBox
 var _inspector: Control
 var _rows := preload("res://ui/srpg/views/prep_roster_row.gd").new()
 var _back: SrpgCommandTag
+var _town_button: SrpgCommandTag
 var _deploy: SrpgCommandTag
 var _launch: SrpgCommandTag
 var _item_detail: PanelContainer
 var _content_transition: Tween
 var _inventory: HBoxContainer
+var _warehouse: HBoxContainer
 var _inventory_filter: OptionButton
 var _inventory_search: LineEdit
 var _inventory_scroll: ScrollContainer
@@ -61,6 +64,8 @@ func _init(id := "prep") -> void:
 	_touch_size(layout.get_node("%FooterDescription"), 0, 0, ComponentThemeScript.FONT_DIALOGUE)
 	_chapter = layout.get_node("%Chapter")
 	_back = layout.get_node("%Back")
+	_town_button = layout.get_node("%PrepTownButton")
+	_town_button.pressed.connect(func(): emit_action("prep.town"))
 	_deploy = layout.get_node("%PrepDeployButton")
 	_deploy.pressed.connect(func(): emit_action("prep.deploy"))
 	_launch = layout.get_node("%PrepLaunchButton")
@@ -73,7 +78,12 @@ func _init(id := "prep") -> void:
 		button.pressed.connect(_select_tab.bind(str(button.name)))
 	_tab_content = layout.get_node("%TabContent")
 	_item_detail = layout.get_node("%ItemDetail")
+	layout.get_node("%UseReclassSeal").pressed.connect(func():
+		emit_action("prep.use_seal", {"unit_id": _selected_unit().id}))
 	_inventory = layout.get_node("%PrepInventory")
+	_warehouse = layout.get_node("%PrepWarehouse")
+	_warehouse.discard_requested.connect(func(item_id: StringName, count: int):
+		emit_action("prep.discard", {item_id = item_id, count = count}))
 	_inventory.get_node("%SwitchOutfit").pressed.connect(func(): emit_action("prep.open_wardrobe"))
 	_inventory_filter = _inventory.get_node("%InventoryFilter")
 	_inventory_search = _inventory.get_node("%InventorySearch")
@@ -88,7 +98,7 @@ func _init(id := "prep") -> void:
 	_inventory_scroll.get_v_scroll_bar().visibility_changed.connect(_update_inventory_columns)
 	var skilltree := layout.get_node("%SkillTreeButton") as SrpgCommandTag
 	var shop := layout.get_node("%ShopButton") as SrpgCommandTag
-	for tag: SrpgCommandTag in [skilltree, shop, _deploy, _launch, _back]:
+	for tag: SrpgCommandTag in [skilltree, shop, _deploy, _launch, _town_button, _back]:
 		tag.get_node("Art/Caption").remove_theme_font_override("font")
 		tag.get_node("Art/Key").remove_theme_font_override("font")
 	var roster_frame := layout.get_node("%PrepRoster") as Control
@@ -97,9 +107,11 @@ func _init(id := "prep") -> void:
 	var portrait_fit := profile.get_node("PortraitFit") as AspectRatioContainer
 	profile.resized.connect(func(): portrait_fit.custom_maximum_size.y = profile.size.x)
 	if screen_id == "evolution":
+		_tab_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_tab_content.alignment = BoxContainer.ALIGNMENT_CENTER
 		layout.get_node("%PrepTitle").text = "营地"
 		layout.get_node("%RosterTitle").text = "队伍名单"
-		layout.get_node("%FooterDescription").text = "选择职业分支，比较转职前后的能力"
+		layout.get_node("%FooterDescription").text = "选择进化路线，查看熟练度要求和能力变化"
 		_deployment.hide()
 		_tabs.hide()
 		_inspector.hide()
@@ -145,6 +157,8 @@ func refresh_content(value: Dictionary, reduced: bool) -> void:
 		return
 	_content_transition = create_tween().set_parallel()
 	var body: Control = _inventory if _inventory.visible else _tab_content
+	if _warehouse.visible:
+		body = _warehouse
 	body.modulate.a = 0.0
 	_content_transition.tween_property(body, "modulate:a", 1.0, ComponentThemeScript.SRPG_TRANSITION_SECONDS)
 
@@ -154,6 +168,7 @@ func _finish_content_transition() -> void:
 		_content_transition.kill()
 	_tab_content.modulate.a = 1.0
 	_inventory.modulate.a = 1.0
+	_warehouse.modulate.a = 1.0
 
 
 func _rebuild() -> void:
@@ -163,6 +178,7 @@ func _rebuild() -> void:
 		_chapter.text = "第 %s 章 · %s" % [str(chapter["number"]), _chapter.text]
 	_back.caption = "返回营地" if model.get("town", false) else "返回沙盘"
 	_launch.visible = screen_id == "prep" and not model.get("town", false)
+	_town_button.visible = _launch.visible and model.get("can_return_town", false)
 	_launch.disabled = not bool(model.get("can_launch", false))
 	_deploy.visible = _launch.visible
 	_deploy.disabled = _launch.disabled
@@ -271,11 +287,12 @@ func _rebuild_tabs() -> void:
 	var in_inventory := active == "inventory" and screen_id == "prep" and not unit.is_empty()
 	_inventory.visible = in_inventory
 	_item_detail.visible = in_inventory
-	_tab_content.get_parent().visible = not in_inventory
-	for button: SrpgButton in _tabs.get_children():
-		var selected := button.name == active
-		button.skin = ComponentThemeScript.SRPG_TAB_ACTIVE if selected else ComponentThemeScript.SRPG_TAB
-		button.get_node("Underline").visible = selected
+	_warehouse.visible = active == "warehouse" and screen_id == "prep"
+	_tab_content.get_parent().visible = not in_inventory and not _warehouse.visible
+	_tabs.set_active(active)
+	if _warehouse.visible:
+		_warehouse.set_items(model.get("inventory", []))
+		return
 	if unit.is_empty():
 		_tab_content.add_child(Ui.placeholder("从名册选择单位"))
 		return
@@ -356,10 +373,24 @@ func _rebuild_inventory(unit: Dictionary) -> void:
 			heading.text = "%s · %s" % [item_name, _inventory_caption(value)]
 			description.text = effect
 	var count := _inventory_grid.get_child_count()
+	if kind.is_empty() and query.is_empty():
+		var style := _inventory_grid.get_theme_stylebox("normal", ComponentThemeScript.SRPG_PICKER_ROW)
+		for index in range(count, ItemData.inventory_slot_count()):
+			var slot := Panel.new()
+			slot.name = "EmptySlot_%d" % index
+			slot.custom_minimum_size = Vector2.ONE * INVENTORY_CELL_SIZE
+			slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			slot.add_theme_stylebox_override("panel", style)
+			_inventory_grid.add_child(slot)
 	var empty := _inventory.get_node("%InventoryEmpty") as Label
 	empty.text = "背包为空" if items.is_empty() else "没有符合条件的物品"
-	empty.visible = count == 0
-	_inventory_scroll.visible = count > 0
+	empty.visible = _inventory_grid.get_child_count() == 0
+	_inventory_scroll.visible = not empty.visible
+	var use_seal := _item_detail.get_node("%UseReclassSeal") as Button
+	use_seal.visible = selected and model.get("selected_entry_id", "") == ItemData.RECLASS_SEAL
+	if use_seal.visible:
+		use_seal.disabled = not unit.get("can_transfer", false)
+		use_seal.text = "当前角色无法同阶转职" if use_seal.disabled else "对%s使用转职证" % unit.name
 	if not selected:
 		heading.text = "共享背包 · %d 种物品" % count
 		description.text = "选择物品查看效果" if count else ("调整筛选或搜索条件" if not items.is_empty() else "暂无物品")
@@ -503,12 +534,21 @@ func _bonus_tooltip(key: String, equipment: Dictionary) -> String:
 
 func _rebuild_outfit_preview(unit: Dictionary) -> void:
 	var host := _inventory.get_node("%OutfitPreview") as Control
-	var look := [unit.get("id"), unit.get("look"), unit.get("mount_id")]
+	var weapon_id := StringName(unit.get("equipped_weapon_id", ""))
+	var look := [unit.get("id"), unit.get("look"), unit.get("mount_id"), weapon_id]
 	if host.get_meta("look", []) == look:
 		return
 	host.set_meta("look", look)
 	Ui.clear_children(host)
-	host.add_child(Ui.full_rect(Ui.unit_preview(unit)))
+	var held := {}
+	if WeaponData.WEAPONS.has(weapon_id):
+		var weapon: Dictionary = WeaponData.WEAPONS[weapon_id]
+		if weapon_id == &"steelSword" and not weapon.has("assetId"):
+			weapon = weapon.merged({assetId = "weapon_greatsword"})
+		var actor := {classId = unit.class_id, characterId = unit.character_id,
+			jobOutfit = unit.job_outfit, mountId = unit.mount_id, weapon = weapon}
+		held = preload("res://scripts/iso/weapon_visual.gd").resolve(actor, model.get("chapter", {}))
+	host.add_child(Ui.full_rect(Ui.unit_preview(unit, Vector2.ZERO, held)))
 	_inventory.get_node("%SwitchOutfit").disabled = not unit.get("can_customize", true)
 
 
@@ -523,8 +563,7 @@ func show_outfit_picker(roster: Array, leader_id: String, require_flight: bool) 
 	var member: Dictionary = party[index]
 	var opener := _inventory.get_node("%SwitchOutfit") as Button
 	var layer := _picker_panel(preload("res://ui/layouts/prep_equipment.tscn"), opener)
-	layer.get_node("%Heading").text = "%s · 切换外观" % member.name
-	layer.get_node("%Icon").texture = opener.icon
+	layer.get_node("%Heading").text = "◆   %s · 切换外观" % member.name
 	layer.get_node("%Current").hide()
 	var close := layer.get_node("%PrepPickerClose") as Button
 	close.tooltip_text = "关闭换装"
@@ -729,15 +768,29 @@ func _skill_caption(skill: Dictionary) -> String:
 
 func _rebuild_promotions(unit: Dictionary) -> void:
 	if unit.get("promotions", []).is_empty():
-		_tab_content.add_child(Ui.placeholder("暂无进化方向"))
+		var highest := ProfessionData.ADVANCED_BASE.has(unit.get("class_id", ""))
+		_tab_content.add_child(Ui.placeholder("%s · 已达到最高阶" % unit.class_name if highest else "暂无进化方向"))
 		return
+	_build_job_tree(_tab_content, unit, unit.promotions)
+
+
+func show_transfer_picker(options: Array) -> void:
+	if _picker_layer != null or not _inventory.is_visible_in_tree() or options.is_empty():
+		return
+	var unit := _selected_unit()
+	var layer := _picker_panel(preload("res://ui/layouts/prep_transfer.tscn"), _item_detail.get_node("%UseReclassSeal"))
+	layer.get_node("%Heading").text = "◆   %s · 同阶转职" % unit.name
+	layer.get_node("%PrepPickerClose").pressed.connect(_close_picker)
+	_build_job_tree(layer.get_node("%Options"), unit, options)
+
+
+func _build_job_tree(host: Control, unit: Dictionary, options: Array) -> void:
 	var layer := preload("res://ui/layouts/prep_promotion.tscn").instantiate()
-	_tab_content.add_child(layer)
+	host.add_child(layer)
 	var source := layer.get_node("%Source") as VBoxContainer
 	var links := layer.get_node("%Links") as Control
 	var branches := layer.get_node("%PromotionBranches") as VBoxContainer
 	var detail := layer.get_node("%Detail") as VBoxContainer
-	var options: Array = unit.promotions
 	var first: Dictionary = options.front()
 	var preview := Ui.unit_preview(unit, Vector2(88, 88))
 	preview.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -745,12 +798,12 @@ func _rebuild_promotions(unit: Dictionary) -> void:
 	var current := Ui.label(unit.class_name, ComponentThemeScript.SRPG_GOLD)
 	current.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	source.add_child(current)
-	source.add_child(Ui.label("%s熟练度 %d/%d" % [WeaponData.TYPE_NAMES[first.kind], first.points, WeaponData.MAX_MASTERY], ComponentThemeScript.SRPG_CAPTION))
+	source.add_child(Ui.label("转职证 ×%d" % first.seals if first.transfer else "%s熟练度 %d/%d" % [WeaponData.TYPE_NAMES[first.kind], first.points, WeaponData.MAX_MASTERY], ComponentThemeScript.SRPG_CAPTION))
 	var group := ButtonGroup.new()
 	var selected := 0
 	for index in options.size():
 		var option: Dictionary = options[index]
-		var advanced := ProfessionData.ADVANCED_BASE.has(option.id)
+		var advanced: bool = not option.transfer and ProfessionData.ADVANCED_BASE.has(option.id)
 		var label := ("进阶 · " if advanced else "") + str(option.name)
 		var button := Ui.button(label, ProfessionVisual.profession_icon(option.id), ComponentThemeScript.SRPG_BLADE_BUTTON)
 		button.name = "Path_" + str(option.id)
@@ -759,16 +812,16 @@ func _rebuild_promotions(unit: Dictionary) -> void:
 		button.custom_minimum_size.y = 60
 		button.toggle_mode = true
 		button.button_group = group
-		button.tooltip_text = "%s熟练度 %d / %d" % [WeaponData.TYPE_NAMES[option.kind], option.points, option.required]
-		var cost := Ui.label("%s %d" % [WeaponData.TYPE_NAMES[option.kind], option.required], ComponentThemeScript.SRPG_GOLD if option.available else ComponentThemeScript.SRPG_CAPTION)
+		button.tooltip_text = "同阶转职消耗一张转职证，持有 %d 张" % option.seals if option.transfer else "%s熟练度 %d / %d" % [WeaponData.TYPE_NAMES[option.kind], option.points, option.required]
+		var cost := Ui.label("转职证" if option.transfer else "%s %d" % [WeaponData.TYPE_NAMES[option.kind], option.required], ComponentThemeScript.SRPG_GOLD if option.available else ComponentThemeScript.SRPG_CAPTION)
 		cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		cost.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		cost.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		cost.offset_right = -18
 		button.add_child(cost)
-		if option.available:
+		if option.available and not option.transfer:
 			selected = index
-		else:
+		elif not option.available:
 			button.self_modulate = Color(0.72, 0.75, 0.82)
 		branches.add_child(button)
 		button.pressed.connect(func() -> void:
@@ -779,15 +832,28 @@ func _rebuild_promotions(unit: Dictionary) -> void:
 		var joint := start + Vector2(links.size.x * 0.48, 0)
 		for active in [false, true]:
 			for branch: Button in branches.get_children():
-				if branch.button_pressed != active:
+				if not branch.visible or branch.button_pressed != active:
 					continue
 				var end := Vector2(links.size.x, branch.get_rect().get_center().y)
 				var color := UIThemeScript.SRPG_DARK_GOLD if active else Color("535460")
 				links.draw_polyline(PackedVector2Array([start, joint, Vector2(joint.x, end.y), end]), color, 3 if active else 1))
 	branches.sort_children.connect(links.queue_redraw)
-	var initial: Button = branches.get_child(selected)
-	initial.button_pressed = true
-	_show_promotion(detail, unit, options[selected])
+	var pager := layer.get_node("%BranchPage") as Button
+	var page_count := ceili(options.size() / 5.0)
+	pager.visible = page_count > 1
+	var select_branch := func(index: int) -> void:
+		var page := floori(index / 5.0)
+		pager.text = "翻页 %d/%d" % [page + 1, page_count]
+		for branch in branches.get_children():
+			branch.visible = floori(branch.get_index() / 5.0) == page
+		var active := branches.get_child(index) as Button
+		active.button_pressed = true
+		_show_promotion(detail, unit, options[index])
+		links.queue_redraw()
+	pager.pressed.connect(func() -> void:
+		var page := floori(group.get_pressed_button().get_index() / 5.0)
+		select_branch.call(((page + 1) % page_count) * 5))
+	select_branch.call(selected)
 
 
 func _show_promotion(detail: VBoxContainer, unit: Dictionary, option: Dictionary) -> void:
@@ -813,13 +879,19 @@ func _show_promotion(detail: VBoxContainer, unit: Dictionary, option: Dictionary
 			stat.add_theme_color_override("font_color", Color("87debb") if after > before else Color("ff9987"))
 		grid.add_child(stat)
 	detail.add_child(Ui.spacer())
-	var text := "转职为" + str(job.name) if option.available else "%s熟练度还差 %d 点" % [WeaponData.TYPE_NAMES[option.kind], option.required - option.points]
-	var confirm := Ui.button(text, "icon_check.png" if option.available else "icon_lock.png")
-	confirm.name = "ConfirmPromotion"
+	var text := "进化为" + str(job.name) if option.available else "%s熟练度还差 %d 点" % [WeaponData.TYPE_NAMES[option.kind], option.required - option.points]
+	if option.transfer:
+		text = "转职为%s · 消耗转职证 ×1" % job.name
+	var confirm := preload("res://ui/components/modal_action.tscn").instantiate() as Button
+	confirm.text = text
+	confirm.icon = Assets.ui_texture("icon_check.png" if option.available else "icon_lock.png")
+	confirm.name = "ConfirmTransfer" if option.transfer else "ConfirmPromotion"
 	confirm.disabled = not option.available
 	confirm.pressed.connect(func() -> void:
 		if option.available:
-			emit_action("prep.appearance", {"unit_id": unit.id, "job": option.id, "job_outfit": unit.job_outfit}))
+			if option.transfer:
+				_close_picker()
+			emit_action("prep.transfer" if option.transfer else "prep.appearance", {"unit_id": unit.id, "job": option.id, "job_outfit": unit.job_outfit}))
 	detail.add_child(confirm)
 
 
@@ -855,14 +927,14 @@ func _open_equipment_picker(slot: String, unit: Dictionary, opener: Control = nu
 	if current_name.is_empty() or current_name == "（未装备）":
 		current_name = "空槽"
 	var layer := _picker_panel(preload("res://ui/layouts/prep_equipment.tscn"), opener)
-	layer.get_node("%Icon").texture = Assets.ui_texture(str(SLOT_ICONS.get(slot, "icon_scroll.png")))
-	layer.get_node("%Heading").text = "%s · 替换装备" % slot_label
+	layer.get_node("%Heading").text = "◆   %s · 替换装备" % slot_label
 	layer.get_node("%Current").text = "%s · 当前：%s" % [str(unit.get("name", "未命名")), current_name]
 	var close := layer.get_node("%PrepPickerClose") as Button
 	close.pressed.connect(_close_picker)
 	var list := layer.get_node("%Options") as VBoxContainer
 	if not current_id.is_empty():
-		var unequip := Ui.button("卸下当前装备", "", ComponentThemeScript.SRPG_PLAQUE_DANGER)
+		var unequip := preload("res://ui/components/modal_action.tscn").instantiate() as Button
+		unequip.text = "卸下当前装备"
 		unequip.name = "PrepPickerUnequip"
 		unequip.tooltip_text = "%s · %s" % [slot_label, current_name]
 		unequip.disabled = not bool(current.get("can_unequip", true))

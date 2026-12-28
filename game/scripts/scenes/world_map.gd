@@ -58,8 +58,22 @@ func _layout_markers() -> void:
 func _show_brief(marker: Dictionary) -> void:
 	if not is_visible_in_tree() or is_instance_valid(_brief):
 		return
+	var layer := CanvasLayer.new()
+	layer.layer = 20
+	add_child(layer)
 	var chapter: Dictionary = marker.chapter
-	var title := str(marker.point.text)
+	_brief = build_brief(str(marker.point.text), chapter, get_tree().current_scene)
+	layer.add_child(_brief)
+	_brief.chosen.connect(func(action: String) -> void:
+		_brief = null
+		layer.queue_free()
+		if action == "enter":
+			chapter_entered.emit(chapter.id)
+	)
+	_brief.open()
+
+
+static func build_brief(title: String, chapter: Dictionary, scope: Node) -> Modal:
 	var lines := PackedStringArray()
 	var chapter_name := str(chapter.get("name", ""))
 	if chapter_name != title and not chapter_name.is_empty():
@@ -71,25 +85,14 @@ func _show_brief(marker: Dictionary) -> void:
 		lines.append("胜利条件　" + chapter.victory)
 	if chapter.get("defeat") is String and not chapter.defeat.is_empty():
 		lines.append("败北条件　" + chapter.defeat)
-	var layer := CanvasLayer.new()
-	layer.layer = 20
-	add_child(layer)
-	_brief = Modal.new()
-	_brief.srpg_style = true
+	var brief := Modal.new()
 	var actions := [
 		{"id": "cancel", "text": "返回地图"},
-		{"id": "enter", "text": "进入关卡" if chapter.has("path") else "战前整备", "semantic": 0, "focus": true},
+		{"id": "enter", "text": "进入关卡" if chapter.has("path") else "战前整备", "focus": true},
 	]
-	_brief.build(title, "\n\n".join(lines), actions, get_tree().current_scene, false, "", "", true, [], "",
-		{"ornate": true, "icon": "icon_flags.png", "close_button": true})
-	layer.add_child(_brief)
-	_brief.chosen.connect(func(action: String) -> void:
-		_brief = null
-		layer.queue_free()
-		if action == "enter":
-			chapter_entered.emit(chapter.id)
-	)
-	_brief.open()
+	brief.build(title, "\n\n".join(lines), actions, scope, false, "", "", true, [], "",
+		{"close_button": true})
+	return brief
 
 
 func _ready() -> void:

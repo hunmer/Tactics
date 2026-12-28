@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/layouts/prep_equipment.tscn" id="picker"]
+
+[node name="TransferPicker" instance=ExtResource("picker")]
+
+[node name="PrepEquipPickerPanel" parent="." index="0"]
+offset_left = -520.0
+offset_top = -290.0
+offset_right = 520.0
+offset_bottom = 290.0
+
+[node name="PrepPickerClose" parent="PrepEquipPickerPanel/Margin/Content/Header" index="1"]
+tooltip_text = "取消转职"
+
+[node name="Current" parent="PrepEquipPickerPanel/Margin/Content" index="2"]
+text = "选择同阶职业，确认后消耗一张转职证。等级、经验与成长保留。"
+
+[node name="PrepPickerScroll" parent="PrepEquipPickerPanel/Margin/Content" index="4"]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0

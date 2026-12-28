@@ -8,6 +8,7 @@ var _reading := false
 func present(title: String, speaker: String, text: String, trade_label: String, options := [], speaker_id := "") -> void:
 	_reading = not speaker_id.is_empty()
 	name = "TownDialogue"
+	z_index = 51  # 盖住城镇头顶标志（49）和气泡（50）。
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var choices := []
 	if not trade_label.is_empty():

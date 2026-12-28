@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="v_box"]
 
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="pager"]
+
 [sub_resource type="StyleBoxFlat" id="Current"]
 content_margin_left = 12.0
 content_margin_top = 12.0
@@ -29,6 +31,7 @@ border_color = Color(0.84, 0.84, 0.84, 1)
 [node name="PromotionTree" type="HFlowContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment = 1
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 14
 
@@ -37,11 +40,22 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("Current")
 size_flags_vertical = 4
 
-[node name="Source" type="VBoxContainer" parent="Current"]
+[node name="Column" type="VBoxContainer" parent="Current"]
+layout_mode = 2
+
+[node name="Source" type="VBoxContainer" parent="Current/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("v_box")
 gap = 8
+
+[node name="BranchPage" type="Button" parent="Current/Column"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+script = ExtResource("pager")
+skin = &"SrpgTabActive"
 
 [node name="Links" type="Control" parent="."]
 unique_name_in_owner = true

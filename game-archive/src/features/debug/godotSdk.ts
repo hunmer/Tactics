@@ -135,6 +135,7 @@ const sceneDescriptions: Record<string, string> = {
   "res://ui/layouts/prep_deployment.tscn": "编队配置 · 直接打开示例地图，选择队员、移动和换位。",
   "res://ui/layouts/prep.tscn": "战前整备 · 查看角色名册、职业和装备。",
   "res://ui/layouts/prep_inventory.tscn": "整备背包 · 查看物品与装备。",
+  "res://ui/layouts/prep_warehouse.tscn": "整备仓库 · 查看公共物品并试用丢弃操作。",
   "res://ui/layouts/prep_equipment.tscn": "装备与换装 · 打开整备外观选择面板。",
   "res://ui/layouts/shop.tscn": "整备商店 · 预览买卖物品。",
   "res://ui/layouts/skilltree.tscn": "技能树 · 查看队员星盘。",

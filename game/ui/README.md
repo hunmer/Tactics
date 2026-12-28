@@ -9,6 +9,7 @@
 | 通用按钮、输入、页签、媒体和容器 | [通用画廊](../scenes/test/UIComponentGallery.tscn) · [组件契约](../tests/ui_components_contract.gd) | [Pixel 组件](components/) · [UIFactory](../scripts/ui/ui_factory.gd) |
 | 技能槽、物品格、资源条、状态、目标、旋转法阵、纸张装饰 | [战棋画廊](../scenes/test/gameuicomponentgallery.tscn) · [参数与预设](../scripts/scenes/game_ui_component_gallery.gd) | [SrpgUi](srpg/srpg_ui.gd) · [SrpgFrame](srpg/srpg_frame.gd) |
 | 折带提示栏 | 战棋画廊 → 分隔与装饰 | [HintRibbon](layouts/hint_ribbon.tscn) 的 `text` 设置提示，`Accent.self_modulate` 设置折带颜色 |
+| 战棋地图升级悬浮层 | [场内升级](layouts/level_up.tscn) · 提示与结算 → 升级 | 左上 `GrowthCard` 复用翼徽、银叶底板、渐变标题和职业图标。两列显示基础属性最终值与本次累计增量。底部 `LevelUpPanel` 保留对白和立绘。 |
 | B1 银纹白翼升级 | [场内升级](layouts/level_up.tscn) · 战棋画廊 → 分隔与装饰 | [LevelUpBadge](layouts/level_up_badge.tscn) 的 `level` 使用最后一次升级的等级（1–999），`Accent/Title.text` 更换标题，`Accent.self_modulate` 单独调整翼饰色调。 |
 | 战斗胜利 B1 和战斗失败 | [结算横幅](layouts/result_banner.tscn) · 战棋画廊 → 分隔与装饰 | [金色 Victory! 和红色 Defeat!](../assets/ui/battle_results/) 为 2176 × 544 的透明艺术字，等比居中显示。撤离与自定义标题保留文字。 |
 | 按键提示 | 战棋画廊 → 图标 | [KeyPrompt](layouts/key_prompt.tscn) 的 `%Key` 和 `%Caption` 设置按键与说明，`Accent.self_modulate` 设置键帽颜色 |

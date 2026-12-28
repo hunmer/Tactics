@@ -200,7 +200,7 @@ static func frame(
 
 
 ## 64px 帧的原生脚点一致。将约 44px 高的有效区域放在预览中心。
-static func unit_preview(unit: Dictionary, preview_size := Vector2.ZERO) -> Control:
+static func unit_preview(unit: Dictionary, preview_size := Vector2.ZERO, held := {}) -> Control:
 	var character_id := StringName(unit.get("look", unit.get("character_id", "")))
 	var mount := String(unit.get("mount_id", ""))
 	var mounted := not mount.is_empty() and mount in Riding.MOUNTS
@@ -226,13 +226,39 @@ static func unit_preview(unit: Dictionary, preview_size := Vector2.ZERO) -> Cont
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sprite.offset.y = -8.0 if mounted else -10.0
 	preview.add_child(sprite)
+	var extent := Vector2.ONE * (float(Riding.SIZE) if mounted else 44.0)
+	if not held.is_empty():
+		extent = extent.max(_attach_preview_weapon(sprite, held, mount if mounted else ""))
 	var fit := func() -> void:
 		sprite.position = preview.size * 0.5
-		sprite.scale = Vector2.ONE * (minf(preview.size.x, preview.size.y) / (float(Riding.SIZE) if mounted else 44.0))
+		sprite.scale = Vector2.ONE * minf(preview.size.x / extent.x, preview.size.y / extent.y)
 	preview.resized.connect(fit)
 	fit.call()
 	sprite.play(&"idle")
 	return preview
+
+
+static func _attach_preview_weapon(sprite: AnimatedSprite2D, data: Dictionary, mount: String) -> Vector2:
+	const WeaponVisual = preload("res://scripts/iso/weapon_visual.gd")
+	var layers: Array[Texture2D] = []
+	var extent := Vector2.ZERO
+	var ratio := 1.0 if mount.is_empty() else 2.0
+	for frame in sprite.sprite_frames.get_frame_count(&"idle"):
+		var image := WeaponVisual.preview_layer(data, sprite.sprite_frames.get_frame_texture(&"idle", frame), frame, mount)
+		layers.append(ImageTexture.create_from_image(image))
+		# 武器层四周留有透明边，按实际刀尖和握柄范围缩放，整段待机共用同一比例。
+		var bounds := Rect2(image.get_used_rect())
+		if bounds.has_area():
+			var center := Vector2(image.get_size()) * 0.5 - sprite.offset / ratio
+			extent = extent.max((bounds.position - center).abs().max((bounds.end - center).abs()) * 2.0 * ratio)
+	var weapon := Sprite2D.new()
+	weapon.name = "HeldWeapon"
+	weapon.position = sprite.offset
+	weapon.scale = Vector2.ONE * ratio
+	weapon.texture = layers[0]
+	sprite.add_child(weapon)
+	sprite.frame_changed.connect(func(): weapon.texture = layers[sprite.frame])
+	return extent
 
 
 static func portrait(

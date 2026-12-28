@@ -455,6 +455,8 @@ func _test_campaign_to_battle(session: Node) -> void:
 		_expect(locked_promotion.disabled and locked_promotion.text.contains("30"), "锁定分支展示熟练度缺口")
 		_expect(evolution.find_child("PromotionStats", true, false).get_child_count() == 10, "允许提前比较十项能力")
 		var tree_panel := evolution.find_child("PromotionTree", true, false) as Control
+		var viewport_center := (tree_panel.get_parent().get_parent() as Control).get_global_rect().get_center()
+		_expect(absf(tree_panel.get_global_rect().get_center().y - viewport_center.y) <= 1.0, "进化树在内容区域垂直居中")
 		_expect(tree_panel.get_global_rect().encloses(locked_promotion.get_global_rect()) and tree_panel.get_global_rect().encloses(advanced.get_global_rect()), "进化树节点和确认按钮在面板内")
 		locked_promotion.pressed.emit()
 		_expect(session.get_profile().roster[0].classId == roster[0].classId, "锁定分支不可转职")
@@ -511,19 +513,37 @@ func _test_campaign_to_battle(session: Node) -> void:
 			await process_frame
 			await process_frame
 			_expect(session.get_profile().roster[0].classId == &"swordmaster", "从进化树晋升")
-			for target in [&"archer", &"swordsman", &"recruitKnight"]:
-				var branch := evolution.find_child("Path_" + str(target), true, false) as Button
-				branch.button_pressed = true
-				branch.pressed.emit()
-				var confirm := evolution.find_child("ConfirmPromotion", true, false) as Button
-				_expect(not confirm.disabled, "选中其他职业后应可转职")
-				confirm.pressed.emit()
-				await process_frame
-				await process_frame
-				changed = session.get_profile().roster[0]
-				_expect(changed.classId == target and changed.jobOutfit, "转职后职业皮应跟随新职业")
+			_expect(evolution.find_child("Path_swordsman", true, false) == null, "晋升后不显示退阶分支")
+			_expect(evolution.find_child("ConfirmPromotion", true, false) == null, "最高阶不显示进化按钮")
+			session.get("_state").inventory.append({id = ItemData.RECLASS_SEAL, uses = 1})
+			campaign.show_srpg("evolution")
+			await process_frame
+			_expect(evolution.find_child("PromotionBranches", true, false) == null, "持证时进化页仍不显示同阶分支")
 			campaign.show_srpg("prep")
 			prep_view._select_tab("inventory")
+			await process_frame
+			prep_view.find_child("SelectEntry_reclassSeal", true, false).pressed.emit()
+			await process_frame
+			var use_seal := prep_view.find_child("UseReclassSeal", true, false) as Button
+			_expect(use_seal.is_visible_in_tree() and not use_seal.disabled and prep_view.find_child("Path_sniper", true, false) == null, "选中转职证后须主动使用")
+			var inventory_before: Array = session.get_profile().inventory
+			use_seal.pressed.emit()
+			await process_frame
+			prep_view.find_child("PrepPickerClose", true, false).pressed.emit()
+			await process_frame
+			_expect(session.get_profile().inventory == inventory_before and not prep_view.blocks_footer_input(null), "取消转职不扣证")
+			use_seal.pressed.emit()
+			await process_frame
+			var sniper := prep_view.find_child("Path_sniper", true, false) as Button
+			sniper.button_pressed = true
+			sniper.pressed.emit()
+			var transfer := prep_view.find_child("ConfirmTransfer", true, false) as Button
+			_expect(not transfer.disabled and transfer.text.contains("神射手"), "可选择同阶职业神射手")
+			transfer.pressed.emit()
+			await process_frame
+			await process_frame
+			_expect(session.get_profile().roster[0].classId == &"sniper" and session.get_profile().roster[0].jobOutfit, "同阶转职保留职业皮")
+			_expect(not use_seal.visible and not prep_view.blocks_footer_input(null) and session.get_profile().inventory.size() == inventory_before.size() - 1, "转职完成关闭选择窗并消耗一张证")
 			switch.pressed.emit()
 			prep_view.find_child("PrepOutfit_default", true, false).pressed.emit()
 			await process_frame
@@ -570,8 +590,9 @@ func _test_campaign_to_battle(session: Node) -> void:
 	_expect(String(_srpg_state(campaign).get("active_tab", "")) == "inventory", "背包页签应经 prep.tab 进入 inventory")
 	var inventory_model: Array = prep.get("inventory", [])
 	var grid: GridContainer = prep_view.find_child("PrepInventoryGrid", true, false) as GridContainer
-	_expect(grid != null and grid.get_child_count() == inventory_model.size(),
-		"背包应以网格展示真实库存（%d 项，实际 %d）" % [inventory_model.size(), grid.get_child_count() if grid != null else -1])
+	_expect(grid != null and grid.get_child_count() == ItemData.inventory_slot_count()
+		and grid.find_children("SelectEntry_*", "Button", false, false).size() == inventory_model.size(),
+		"共享背包补齐空位，只有真实物品可以选择")
 	if not inventory_model.is_empty() and grid != null:
 		var first_entry: Dictionary = inventory_model[0]
 		var first_cell: Button = grid.get_child(0) as Button
@@ -584,7 +605,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 				"背包格点击应记录选中条目（实际 %s）" % str(prep_sel.get("selected_entry_id", "")))
 			var sel: Dictionary = prep_sel.get("selected_entry", {})
 			_expect(String(sel.get("name", "")) == String(first_entry.get("name", "")), "选中条目详情应来自真实库存")
-	var unit0: Dictionary = units[0]
+	var unit0: Dictionary = campaign.call("_build_srpg_model", "prep").units[0]
 	var unit_id := String(unit0.get("id", ""))
 	var equippable: Array = []
 	for e: Variant in unit0.get("catalog", []):
@@ -594,6 +615,10 @@ func _test_campaign_to_battle(session: Node) -> void:
 	if equippable.is_empty():
 		return
 	var entry: Dictionary = equippable[0]
+	for option: Dictionary in equippable:
+		if option.slot == "weapon":
+			entry = option
+			break
 	var entry_id := String(entry.get("id", ""))
 	var slot_id := String(entry.get("slot", ""))
 	var slot_btn: Button = prep_view.find_child("PrepSlot_%s" % slot_id, true, false) as Button
@@ -621,6 +646,11 @@ func _test_campaign_to_battle(session: Node) -> void:
 			roster_unit = u
 	_expect(String(roster_unit.get("equipment", {}).get(slot_id, "")) == entry_id,
 		"prep.equip payload(entry_id) 应真实装备并落盘到 %s.%s" % [unit_id, slot_id])
+	var outfit := prep_view.find_child("OutfitPreview", true, false)
+	if slot_id == "weapon":
+		var held := outfit.find_child("HeldWeapon", true, false) as Sprite2D
+		_expect(held != null and held.is_visible_in_tree() and not held.texture.get_image().is_invisible()
+			and outfit.get_meta("look")[3] == entry.weapon_id, "装备后预览立即显示所选武器")
 	_expect(campaign.find_child("CampaignModal", true, false) == null, "合法装备不应弹出错误")
 	_expect(prep_view.find_child("PrepEquipPickerPanel", true, false) == null, "装备确认后面板应关闭")
 	var prep3: Dictionary = campaign.call("_build_srpg_model", "prep")
@@ -650,8 +680,15 @@ func _test_campaign_to_battle(session: Node) -> void:
 				after_unit = u
 		_expect(String((after_unit.get("equipment", {}) as Dictionary).get(slot_id, "")) == "",
 			"prep.unequip 应真实卸下 %s.%s" % [unit_id, slot_id])
+		if slot_id == "weapon" and EquipmentData.equipped_weapon_id(after_unit) == &"":
+			_expect(outfit.find_child("HeldWeapon", true, false) == null, "卸下后预览恢复空手")
 		_expect(prep_view.find_child("PrepEquipPickerPanel", true, false) == null, "卸下后面板应关闭")
 
+	# 商店用例需要剑系职业。重选原同阶职业同样必须消耗一张新证。
+	if session.get_profile().roster[0].classId == &"sniper":
+		_expect(not session.change_appearance(unit_id, &"swordmaster", false).ok, "不可直接切回原职业")
+		session.get("_state").inventory.append({id = ItemData.RECLASS_SEAL, uses = 1})
+		_expect(session.change_appearance(unit_id, &"swordmaster", false).ok, "持新证可重新选择同阶剑圣")
 	# ③ 整备 → 新商店 → 确认购买 → ESC 回整备。
 	var shop_btn := prep_view.find_child("ShopButton", true, false) as SrpgCommandTag
 	_expect(shop_btn != null and shop_btn.caption == "商店", "整备应有商店入口")
@@ -669,7 +706,7 @@ func _test_campaign_to_battle(session: Node) -> void:
 		await process_frame
 		_expect(campaign.call("srpg_screen_id") == "prep" and campaign._srpg.visible and shop != null and not shop.visible,
 			"商店按 K 应回到整备屏（shop_return），实际 %s" % str(campaign.call("srpg_screen_id")))
-	# 主角是见习骑士，选取已开放星盘的队员。
+	# 选取已开放星盘的队员。
 	var member_id := _star_member(session.get_profile().roster)
 	var star_member := prep_view.find_child("PrepUnit_" + member_id, true, false) as Button
 	_expect(star_member != null, "名册应有星盘职业")
@@ -1195,13 +1232,10 @@ func _test_shop_purchase(campaign: Control, session: Node, shop: Control) -> voi
 	var bulk := campaign.find_child("CampaignModal", true, false)
 	await process_frame
 	await process_frame
-	var heading := bulk.find_child("TradeHeading", true, false) as Label
+	var heading := bulk.find_child("ModalTitle", true, false) as Label
 	_expect(heading.is_visible_in_tree() and heading.text.contains("购买确认") and heading.size == Vector2(288, 38)
-		and not bulk.find_child("Divider02", true, false).is_visible_in_tree(), "买卖框显示渐变标题栏且无横线")
-	var frame := bulk.find_child("LetterFrame", true, false) as SrpgFrame
-	var decor := frame.get_node("PaperDecor") as SrpgPaperDecor
-	_expect(decor.is_visible_in_tree() and is_equal_approx(decor.floral_opacity, 0.24)
-		and decor.gold_corner == 20 and is_equal_approx(decor.shadow_opacity, 0.35), "交易框使用手札轻饰")
+		and bulk.find_child("ModalDivider", true, false).is_visible_in_tree(), "买卖框显示统一渐变标题栏与分隔线")
+	_expect(bulk.find_child("OrnateBorder", true, false).is_visible_in_tree(), "交易框使用统一装饰边框")
 	var quantity := bulk.find_child("TradeQuantity", true, false) as HSlider
 	_expect(quantity.is_visible_in_tree() and quantity.value == 1 and quantity.max_value == 3, "按资金限制购买数量")
 	quantity.value = 2

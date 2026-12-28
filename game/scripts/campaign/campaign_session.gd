@@ -619,6 +619,26 @@ func edit_stars(roster_id: String, node_id: String, reset: bool) -> Dictionary:
 	return _commit_preparation(staged, result, "stars")
 
 
+func discard_item(item_id: StringName, count: int) -> Dictionary:
+	if _state.is_empty() or not _attempt.is_empty():
+		return {ok = false, error = "当前不可丢弃物品"}
+	if not ItemData.can_discard(item_id) or count < 1:
+		return {ok = false, error = "物品不可丢弃或数量无效"}
+	var kept: Array = []
+	var remaining := count
+	for item: Dictionary in _state.inventory:
+		if remaining > 0 and item.id == item_id:
+			remaining -= 1
+		else:
+			kept.append(item)
+	if remaining > 0:
+		return {ok = false, error = "持有数量不足"}
+	var staged := _state.duplicate()
+	staged.inventory = kept
+	staged.saved_at = Time.get_unix_time_from_system()
+	return _commit_preparation(staged, {ok = true, count = count}, "discarded")
+
+
 func configure_party(members: Array) -> Dictionary:
 	if _state.is_empty() or not _attempt.is_empty():
 		return {ok = false, error = "当前不可调整队伍"}
@@ -632,7 +652,7 @@ func _commit_preparation(staged: Dictionary, receipt: Dictionary, reason: String
 		return receipt
 	var persisted := _persist(staged)
 	if not persisted.ok:
-		if reason == "appearance":
+		if reason in ["appearance", "discarded"]:
 			return persisted
 		var action := "装备" if reason == "equipped" else "卸下"
 		return {ok = false, error = "%s落盘失败，未生效（可重试）：%s" % [action, persisted.error]}

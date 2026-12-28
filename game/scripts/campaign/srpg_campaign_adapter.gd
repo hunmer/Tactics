@@ -42,7 +42,7 @@ const TERRAIN_LABELS := {
 }
 
 ## 占位系统统一提示（UI 原样显示；不触发任何消费）。
-const NOTICE_SKILLTREE := "此处展示已学技能。转职请前往战前整备，查看武器熟练度要求。"
+const NOTICE_SKILLTREE := "此处展示已学技能。请在角色进化页晋升，或在背包使用转职证进行同阶转职。"
 const NOTICE_UIKIT := "素材与立绘来自 srpg-ui-prototype 原型目录；设置为游戏真实设置。"
 
 ## 可由设置屏修改的真实 Settings 键 → {label, kind, options?}。
@@ -504,6 +504,16 @@ static func evolution_model(session: Node, selected_unit_id: String) -> Dictiona
 		"chapter": {"name": "角色进化"}, "town": true}
 
 
+static func transfer_options(profile: Dictionary, unit_id: String) -> Array:
+	var source := Roster.find_unit(profile, unit_id)
+	if source.is_empty() or source.get("isDead", false):
+		return []
+	var options := ProfessionDataScript.transfer_options(source, profile.get("inventory", []))
+	for option in options:
+		option.stats = Roster.reclass_stats(source, option.id)
+	return options
+
+
 static func _prep_for_chapter(profile: Dictionary, chapter: Dictionary, selected_unit_id: String, active_tab: String, selected_entry_id: String) -> Dictionary:
 	var roster: Variant = profile.get("roster", [])
 	var permanent := CampaignDifficultyScript.permanent_losses(str(profile.get("difficulty_preset", "")), profile.get("difficulty_overrides", {}))
@@ -529,8 +539,8 @@ static func _prep_for_chapter(profile: Dictionary, chapter: Dictionary, selected
 		"selected_unit": selected,
 		"deployment_limit": chapter.get("deployment_limit", units.size()),
 		"deployed_count": chapter.get("player_count", units.size()),
-		"active_tab": "inventory" if active_tab == "inventory" else "units",
-		"tabs": ["units", "inventory"],
+		"active_tab": active_tab if active_tab in ["inventory", "warehouse"] else "units",
+		"tabs": ["units", "inventory", "warehouse"],
 		"inventory": inventory,
 		"selected_entry_id": String(selected_entry.get("id", "")),
 		"selected_entry": selected_entry,
@@ -688,6 +698,7 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 		"look": FreeCharacterSheet.look_for_unit(unit),
 		"mount_id": Riding.selected(unit),
 		"job_outfit": unit.get("jobOutfit", false),
+		"can_transfer": not unit.get("isDead", false) and (ProfessionDataScript.PROMOTIONS.has(class_id) or ProfessionDataScript.ADVANCED_BASE.has(class_id)),
 		"can_customize": not unit.get("isDead", false) and (FreeCharacterSheet.can_dress(unit) or Riding.supports(unit)),
 		"can_dress": FreeCharacterSheet.can_dress(unit) and FreeCharacterSheet.Outfits.JOBS.has(class_id),
 		"class_name": ProfessionDataScript.profession_name(class_id),
@@ -707,6 +718,7 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 		"can_change_deployment": false,
 		"portrait": ProfessionVisualScript.unit_portrait_path(unit),
 		"equipment": equipment,
+		"equipped_weapon_id": EquipmentDataScript.equipped_weapon_id(unit),
 		"catalog": catalog,
 		"weapon_ranks": _weapon_ranks(unit, primary),
 		"weapon": {

@@ -24,8 +24,6 @@ func _rebuild() -> void:
 	Ui.clear_children(reward_list)
 	Ui.clear_children(growth_list)
 	var outcome := str(model.get("outcome", "unknown"))
-	var defeat := outcome in ["defeat", "lose", "failure"]
-	_layout.get_node("%PanelBorder").theme_type_variation = ComponentThemeScript.SRPG_PANEL_RED if defeat else ComponentThemeScript.SRPG_PANEL
 	_layout.get_node("%ResultBanner").show_outcome(outcome)
 	_layout.get_node("%ResultsScroll").scroll_vertical = 0
 	var title := _layout.get_node("%ResultTitle") as Label

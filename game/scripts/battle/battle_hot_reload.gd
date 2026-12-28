@@ -389,7 +389,7 @@ func _open_prompt() -> void:
 	layer.resized.connect(fit)
 	fit.call()
 
-	layer.get_node("%Heading").text = TEXT_TITLE_REENTER if reenter else TEXT_TITLE_RELOAD
+	layer.get_node("%Heading").text = "◆   " + (TEXT_TITLE_REENTER if reenter else TEXT_TITLE_RELOAD)
 	layer.get_node("%BattleHotReloadClose").pressed.connect(_close_prompt.bind("defer"))
 	layer.get_node("%BattleHotReloadSummary").text = _prompt_summary_text()
 	layer.get_node("%BattleHotReloadBody").text = TEXT_BODY_REENTER if reenter else TEXT_BODY_RELOAD

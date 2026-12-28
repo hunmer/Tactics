@@ -2,7 +2,7 @@ extends SceneTree
 
 const Preview := preload("res://scenes/test/LayoutPreview.tscn")
 const SoundCleanup := preload("res://tests/fixtures/sfx_cleanup.gd")
-const PREP := ["prep", "prep_deployment", "prep_inventory", "prep_equipment", "shop", "skilltree", "settings"]
+const PREP := ["prep", "prep_deployment", "prep_inventory", "prep_warehouse", "prep_equipment", "shop", "skilltree", "settings"]
 var failures := 0
 
 

@@ -54,6 +54,9 @@ var input_blocked: Callable
 var _follow_actor := true
 var _follow_velocity := Vector3.ZERO
 var _homes := {}
+var _camp_guests := {}
+var _present_residents := []
+var _invited := ""
 var _portrait_origins := {}
 var _waits := {}
 var _target_npc := {}
@@ -115,6 +118,8 @@ func _sync_lantern() -> void:
 
 
 func _ready() -> void:
+	# 精灵更新动作帧后再校正立绘脚点。
+	process_priority = 1
 	set_process_unhandled_input(studio_preview)
 	visibility_changed.connect(_reset_pan)
 	hero = chapter.playerUnits[0]
@@ -155,21 +160,19 @@ func _ready() -> void:
 	if renderer.stream != null:
 		renderer.building_loaded.connect(_register_roof)
 	_spawn_leader()
-	for npc: Dictionary in chapter.get("npcUnits", []):
-		if bool(npc.get(&"isDead", false)):
+	# 地图保留访客模板，供日志、剧场和旧发布版本按原角色 ID 查找。
+	var residents: Array = chapter.get("npcUnits", [])
+	var camp: bool = chapter.get("id") == "pinebrook_camp_56" and residents.any(
+		func(n): return n.get("assetId") == "npc_quartermaster")
+	for npc: Dictionary in residents:
+		if npc.get("isDead", false):
 			continue
-		_homes[npc.id] = npc.position
-		_waits[npc.id] = _wander_rng.randf_range(1.5, 6.0)
-		grid.place_unit(npc, npc.position.x, npc.position.y)
-		_sprites.spawn(npc)
-		var npc_sprite := _unit_sprites.get(npc.get(&"id", &"")) as UnitSprite3D
-		if npc_sprite != null:
-			npc_sprite.strolling = true
-			npc_sprite.show_profession_icon = false
-			npc_sprite.update_state()
-			npc_sprite.set_persistent_bar_visible(false)
-	for sprite: UnitSprite3D in _unit_sprites.values():
-		_track_portrait(sprite)
+		var asset := str(npc.get("assetId", ""))
+		if camp and asset in Residents.GUESTS:
+			_camp_guests[asset] = {"unit": npc, "home": npc.position}
+		elif not camp or asset not in Residents.RELOCATED:
+			_spawn_resident(npc)
+	_track_portrait(actor)
 	_greeting.bus = &"Effects"
 	add_child(_greeting)
 	add_child(_ambience)
@@ -264,6 +267,8 @@ func _refresh_tracker(reason: String) -> void:
 	if reason not in ["sidequest", "loaded", "created", "left"]:
 		return
 	var context: Dictionary = get_node("/root/CampaignSession").town_quest_context()
+	if not _talking and not _camp_guests.is_empty() and reason in ["sidequest", "loaded"]:
+		_refresh_markers()
 	var id: String = context.get("tracked_quest", "")
 	_tracker.visible = not _cinematic and not id.is_empty()
 	if id.is_empty():
@@ -470,7 +475,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _setup_shortcuts() -> void:
-	var available := {"journal": "任务日志（J）", "evolution": "角色进化 · 查看职业分支与转职条件"}
+	var available := {"journal": "任务日志（J）", "evolution": "角色进化 · 查看进化路线与熟练度要求"}
 	for facility in _facilities:
 		available[facility.action] = facility.label
 	# 城镇是 Node2D，保留左右栏的直属路径并用视口尺寸适配锚点。
@@ -596,8 +601,82 @@ func _update_hint() -> void:
 		_hint.text += "  ·  %s " % Bindings.label("costume") + ("换回原皮" if hero.get("jobOutfit", false) else "换职业皮")
 
 
+func _spawn_resident(npc: Dictionary) -> void:
+	_present_residents.append(npc)
+	_homes[npc.id] = npc.position
+	_waits[npc.id] = _wander_rng.randf_range(1.5, 6.0)
+	grid.place_unit(npc, npc.position.x, npc.position.y)
+	_sprites.spawn(npc)
+	var npc_sprite := _unit_sprites.get(npc.get(&"id", &"")) as UnitSprite3D
+	if npc_sprite != null:
+		npc_sprite.strolling = true
+		npc_sprite.show_profession_icon = false
+		npc_sprite.update_state()
+		npc_sprite.set_persistent_bar_visible(false)
+		_track_portrait(npc_sprite)
+
+
+func _sync_guests(context: Dictionary, cast := {}) -> void:
+	if _camp_guests.is_empty():
+		return
+	var lamp: Dictionary = context.get("records", {}).get("13", {})
+	for asset: String in _camp_guests:
+		var guest: Dictionary = _camp_guests[asset]
+		var npc: Dictionary = guest.unit
+		var wanted: bool = asset == _invited or npc.name in cast.values()
+		if lamp.get("state") == "active":
+			if asset == "npc_lantern_elder":
+				wanted = true
+			elif asset in Sidequests.SUPPLIES and not lamp.has(Sidequests.SUPPLIES[asset][0]):
+				wanted = true
+		if wanted == _homes.has(npc.id):
+			continue
+		if wanted:
+			var home: Vector2i = guest.home
+			for offset: Vector2i in [Vector2i.ZERO] + ADJACENT:
+				var cell := home + offset
+				if _free_cell(cell) and not _followers.any(func(f): return f.unit.position == cell):
+					npc.position = cell
+					_spawn_resident(npc)
+					break
+		else:
+			var sprite: UnitSprite3D = _unit_sprites[npc.id]
+			if _markers.prompt_target == sprite:
+				_markers.prompt_target = null
+			_portrait_origins.erase(sprite)
+			_unit_sprites.erase(npc.id)
+			_present_residents.erase(npc)
+			_homes.erase(npc.id)
+			_waits.erase(npc.id)
+			grid.remove_unit(npc)
+			npc.isDead = false
+			npc.position = guest.home
+			sprite.queue_free()
+
+
+func _invite_guest(context: Dictionary) -> void:
+	var choices := Sidequests.visitor_choices(context, _camp_guests)
+	if not _invited.is_empty():
+		choices.append({"id": "dismiss", "label": "结束本次会面"})
+	var message := "请选择委托。新访客会替换上一次邀请的人。" if not choices.is_empty() else "目前没有可以邀请的委托人。"
+	var choice: String = await _conversation("军需书记官", message, "", choices).chosen
+	if choice == "dismiss":
+		_invited = ""
+	elif choice in Sidequests.QUESTS:
+		_invited = Sidequests.QUESTS[choice].npc
+	_refresh_markers()
+	if choice in Sidequests.QUESTS:
+		var npc: Dictionary = _camp_guests[_invited].unit
+		var line := "%s在%s等你。" % [npc.name, Residents.GUESTS[_invited]]
+		if not _homes.has(npc.id):
+			line = "会面地点被占用，请稍后再邀请。"
+		await _conversation("军需书记官", line).chosen
+
+
 func _wander(delta: float) -> void:
 	for id in _homes:
+		if grid.units[id].get("assetId") in _camp_guests:
+			continue
 		_waits[id] -= delta
 		if _waits[id] > 0:
 			continue
@@ -608,6 +687,8 @@ func _wander(delta: float) -> void:
 		var options: Array[Vector2i] = []
 		for direction: Vector2i in ADJACENT:
 			var cell: Vector2i = npc.position + direction
+			if _portals.any(func(p): return p.cell == cell):
+				continue
 			if GridSystem.distance(cell, _homes[id]) > 2 or cell in _route or _followers.any(func(member): return member.unit.position == cell):
 				continue
 			if GridSystem.distance(cell, hero.position) <= 1 or not _free_cell(cell) or not _can_cross(npc.position, cell):
@@ -700,6 +781,8 @@ func _talk(npc: Dictionary) -> void:
 	var options := []
 	if not context.is_empty():
 		options = Sidequests.options(asset_id, context.records, context.chapter)
+		if asset_id == "npc_quartermaster" and not _camp_guests.is_empty():
+			options.push_front({"id": "invite", "label": "查看委托 · 邀请访客"})
 	var supports: Array = [] if studio_preview else get_node("/root/CampaignSession").available_supports()
 	if not supports.is_empty():
 		options.append({"id": "supports", "label": "支援会话（%d）" % supports.size()})
@@ -710,10 +793,14 @@ func _talk(npc: Dictionary) -> void:
 		await _conversation("营地商店", Residents.preview_stock()).chosen
 	elif choice == "supports":
 		await _support_dialogue(supports)
+	elif choice == "invite":
+		await _invite_guest(context)
 	elif choice == "journal":
 		await _conversation("委托簿", Sidequests.journal(context.records)).chosen
 	elif choice in Sidequests.QUESTS or choice == "supply":
 		await _quest_dialogue(npc.name, asset_id, choice, context)
+		if choice in Sidequests.QUESTS and asset_id == _invited:
+			_invited = ""
 		_refresh_markers()
 	_talking = false
 	if choice == "shop" and not studio_preview:
@@ -743,7 +830,18 @@ func _support_dialogue(supports: Array) -> void:
 
 
 func _refresh_markers() -> void:
-	_markers.refresh(_unit_sprites, chapter.get("npcUnits", []), _quest_context())
+	var context := _quest_context()
+	if not _staging:
+		_sync_guests(context)
+	_markers.refresh(_unit_sprites, _present_residents, context)
+	if context.is_empty() or _camp_guests.is_empty():
+		return
+	for option in Sidequests.visitor_choices(context, _camp_guests):
+		if not context.records.has(option.id):
+			for npc: Dictionary in _present_residents:
+				if npc.get("assetId") == "npc_quartermaster":
+					_markers.icons[_unit_sprites[npc.id]] = _markers.QUEST
+					return
 
 
 func _quest_context() -> Dictionary:
@@ -1087,7 +1185,7 @@ func _follow_camera(delta: float) -> void:
 func _process(delta: float) -> void:
 	if is_visible_in_tree():
 		var night := SunlightSystemScript.night_amount_for_progress(_lighting_progress)
-		_ambience.advance(IsoProjection.world_to_grid_position(actor.global_position), chapter, _talking or _staging, delta, night)
+		_ambience.advance(IsoProjection.world_to_grid_position(actor.global_position), chapter, _talking or _staging, delta, night, _present_residents)
 	# 正式场景由冒险主界面轮询，独立测试自行处理长按和寻路。
 	if studio_preview:
 		poll_movement(delta)
@@ -1152,6 +1250,7 @@ func play_cutscene(id: String, start_step := 0) -> bool:
 		if studio_preview:
 			get_node("/root/SceneArgs").preview_failed("地图剧场预览失败，未找到指定剧场。")
 		return false
+	_sync_guests(_quest_context(), cutscene.get("cast", {}))
 	_cutscene_player = CutscenePlayer.new()
 	_cutscene_player.name = "CutscenePlayer"
 	_cutscene_player.auto_advance_seconds = cutscene_auto_advance
@@ -1160,6 +1259,7 @@ func play_cutscene(id: String, start_step := 0) -> bool:
 	if is_instance_valid(_cutscene_player):
 		_cutscene_player.queue_free()
 	_cutscene_player = null
+	_refresh_markers()
 	cutscene_finished.emit(id)
 	return true
 

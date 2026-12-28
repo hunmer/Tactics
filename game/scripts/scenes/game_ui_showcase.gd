@@ -17,19 +17,22 @@ const GROUPS := {
 	},
 	"战役": {
 		"标题": "title", "新冒险": "new_adventure", "冒险存档": "saves",
-		"世界地图": "worldmap", "剧情对白": "dialogue", "游戏设置": "settings",
+		"世界地图": "worldmap", "关卡简报": "map_brief", "剧情对白": "dialogue", "游戏设置": "settings",
 	},
 	"队伍与整备": {
-		"单位整备": "prep", "物品与装备": "inventory", "出征部署": "prep_deployment", "换装与队列": "wardrobe", "职业进化": "evolution",
+		"单位整备": "prep", "整备页签": "prep_tabs", "物品与装备": "inventory", "装备选择": "prep_equipment", "仓库": "prep_warehouse",
+		"出征部署": "prep_deployment", "换装与队列": "wardrobe", "职业进化": "evolution", "同阶转职": "transfer",
 		"星盘": "skilltree", "商店": "shop",
 	},
 	"城镇与教学": {
-		"城镇快捷栏": "town_shortcuts", "环境控制": "town_environment", "任务追踪": "town_tracker", "任务日志": "town_journal",
+		"城镇快捷栏": "town_shortcuts", "营地快捷按钮": "camp_shortcut", "环境控制": "town_environment",
+		"任务追踪": "town_tracker", "任务日志": "town_journal", "邀请访客": "town_visitors",
 		"交互提示": "town_hint", "教学提示": "tutorial_tip", "战术教学": "tutorial",
 	},
 	"提示与结算": {
 		"胜败条件": "battle_objectives", "首领登场": "boss_card", "战场通知": "battle_toast", "升级": "level_up",
 		"胜利横幅": "victory", "失败横幅": "defeat", "战斗结算": "results",
+		"胜利结算": "result_win", "失败结算": "result_lose",
 	},
 	"其他组件": {
 		"战场更新角标": "reload_corner", "更新确认": "reload_prompt",
@@ -119,7 +122,7 @@ func _tab_changed(index: int) -> void:
 	var group := groups.get_tab_title(groups.current_tab)
 	var id: String = GROUPS[group][tabs.get_tab_title(index)]
 	var battle_page := BATTLE_PAGES.has(id) or group == "战场情报"
-	var read_only := battle_page or id in ["prep_deployment", "wardrobe"]
+	var read_only := battle_page or id in ["prep_deployment", "wardrobe", "town_visitors"]
 	viewport.gui_disable_input = read_only
 	var source := LAYOUT % id
 	if battle_page:
@@ -130,25 +133,59 @@ func _tab_changed(index: int) -> void:
 		current = load(source).instantiate()
 		stage.add_child(current)
 		current.set_process_unhandled_input(false)
+	elif id == "map_brief":
+		source = LAYOUT % "modal"
+		var brief := preload("res://scripts/scenes/world_map.gd").build_brief("松风村", {
+			"name": "第三章 · 东境 · 松风村", "summary": "进入整备时自动检查并下载本关内容。"
+		}, null)
+		current = brief
+		stage.add_child(brief)
+		brief.open()
+	elif id in ["result_win", "result_lose"]:
+		var result := preload("res://scenes/BattleResult.tscn").instantiate()
+		current = result
+		source = result.scene_file_path
+		stage.add_child(result)
+		result.play_result(&"win" if id == "result_win" else &"lose", {
+			"exp": 90, "gold": 447, "loot": [{"name": "生命药剂", "count": 1}, {"name": "力量之戒", "count": 2}],
+		})
+		result.skip()
 	elif id == "boss_card":
 		current = preload("res://ui/layouts/boss_card.tscn").instantiate()
 		viewport.add_child(current)
 		current.get_node("%Title").text = "敌军统帅"
 		current.get_node("%Name").text = _turn.units.back().name
 		current.get_node("%Health").text = "HP  %d / %d" % [_turn.units.back().hp, EquipmentData.capacity_hp(_turn.units.back())]
+	elif id == "town_visitors":
+		var visitors := preload("res://scripts/scenes/town_dialogue.gd").new()
+		current = visitors
+		source = LAYOUT % "dialogue"
+		stage.add_child(visitors)
+		var choices := preload("res://scripts/campaign/town_sidequests.gd").visitor_choices(
+			{"chapter": 3, "records": {"04": {"state": "active"}}},
+			{"npc_aman": {"unit": {"name": "阿满"}}, "npc_lantern_elder": {"unit": {"name": "河灯老人"}}})
+		visitors.present("松溪行营", "军需书记官", "请选择委托。新访客会替换上一次邀请的人。", "", choices)
+		visitors.set_process_input(false)
 	elif id == "wardrobe":
 		var dialog := preload("res://ui/srpg/wardrobe_dialog.gd").new()
 		current = dialog
 		viewport.add_child(dialog)
 		dialog.open(_turn.units.filter(func(unit): return unit.faction == &"player"), "hero", "hero", func(_party): pass)
-	elif id in SrpgScreen.SCREEN_IDS or id == "inventory":
+	elif id in SrpgScreen.SCREEN_IDS or id in ["inventory", "transfer", "prep_equipment"]:
 		var screen := SrpgScreen.new()
 		current = screen
 		stage.add_child(screen)
 		screen.transition_enabled = false
-		var route := "prep" if id == "inventory" else id
-		screen.show_screen(route, _screen_model(id))
-		source = "res://scenes/BattleHud.tscn" if route == "battle" else LAYOUT % ("prep" if route == "evolution" else route)
+		var route := "prep" if id in ["inventory", "transfer", "prep_equipment"] else id
+		screen.show_screen(route, _screen_model("inventory" if id in ["transfer", "prep_equipment"] else id))
+		source = "res://scenes/BattleHud.tscn" if route == "battle" else LAYOUT % ("prep_promotion" if route == "evolution" else route)
+		if id == "prep_equipment":
+			source = LAYOUT % id
+			screen.get_view("prep").find_child("PrepSlot_weapon", true, false).pressed.emit()
+		if id == "transfer":
+			source = LAYOUT % "prep_transfer"
+			var profile := {roster = _turn.units, inventory = [{id = ItemData.RECLASS_SEAL, uses = 1}]}
+			screen.get_view("prep").show_transfer_picker(SrpgCampaignAdapter.transfer_options(profile, _turn.units[0].id))
 	else:
 		if id in ["victory", "defeat"]:
 			source = LAYOUT % "result_banner"
@@ -195,12 +232,32 @@ func _show_layout(id: String, scene: PackedScene) -> void:
 	var view: Control = scene.instantiate()
 	current = view
 	if id in ["battle_commands", "reload_corner", "battle_minimap", "turn_card", "battle_turn_controls", "battle_hover_unit",
-			"battle_objectives", "victory", "defeat", "town_hint", "town_tracker", "tutorial_tip"]:
+			"battle_objectives", "victory", "defeat", "camp_shortcut", "prep_tabs", "prep_warehouse", "town_hint", "town_tracker", "tutorial_tip"]:
 		center.add_child(view)
 	else:
 		stage.add_child(view)
 	view.show()
 	match id:
+		"prep_warehouse":
+			view.custom_minimum_size = Vector2(640, 408)
+			var sample := SrpgCampaignAdapter._inventory_model([{id = "hpPotion"}, {id = "hpPotion"},
+				{id = "bomb"}, {id = ItemData.RECLASS_SEAL}])
+			view.set_items(sample)
+			view.discard_requested.connect(func(item_id, count):
+				for item in sample:
+					if item.id == item_id:
+						item.count -= count
+						if item.count == 0:
+							sample.erase(item)
+						break
+				view.set_items(sample))
+		"prep_tabs":
+			view.custom_minimum_size.x = 3 * 288 + 16
+			for button: Button in view.get_children():
+				button.pressed.connect(view.set_active.bind(button.name))
+		"camp_shortcut":
+			# 在画廊里允许锁定按下态，便于对照两种纹理。
+			(view as Button).toggle_mode = true
 		"battle_commands": view.set_model(_model)
 		"reload_prompt":
 			view.get_node("%BattleHotReloadSummary").text = "河谷守卫战 · 初始部署已更新"
@@ -233,6 +290,8 @@ func _show_layout(id: String, scene: PackedScene) -> void:
 		"battle_objectives":
 			view.get_node("%VictoryCondition").text = "坚守 5 回合"
 			view.get_node("%DefeatCondition").text = "我方全灭"
+		"level_up":
+			preload("res://scripts/tests/layout_samples.gd").new().populate(id, view)
 		"battle_toast": view.text = "已保存本回合进度"
 		"town_hint": view.get_node("Hint").text = "河灯镇    WASD 移动    E 交谈"
 		"town_tracker": view.custom_minimum_size = Vector2(360, 156)
@@ -276,9 +335,18 @@ func _screen_model(id: String) -> Dictionary:
 			var units := []
 			for unit: Dictionary in _turn.units:
 				if unit.faction == &"player":
+					if id == "inventory" and units.is_empty():
+						unit = unit.duplicate()
+						unit.equipment = {weapon = &"ironSword"}
 					units.append(SrpgCampaignAdapter._unit_model(unit, profile.gold))
+			if id == "evolution":
+				var source: Dictionary = _turn.units[0].duplicate(true)
+				source.weaponMastery = {&"sword": 15}
+				units[0].promotions = ProfessionData.promotion_options(source)
+				for option in units[0].promotions:
+					option.stats = CampaignRoster.reclass_stats(source, option.id)
 			return {chapter = chapter, units = units, selected_unit_id = units[0].id, selected_unit = units[0],
-				active_tab = "inventory" if id == "inventory" else "units", can_launch = true, deployment_limit = 4,
+				active_tab = "inventory" if id == "inventory" else "units", can_launch = true, can_return_town = true, deployment_limit = 4,
 				inventory = SrpgCampaignAdapter._inventory_model(_turn.units[0].items)}
 		"shop":
 			return {gold = profile.gold, stock = [{id = "hpPotion", name = "回复药", price = 50,

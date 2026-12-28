@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/srpg_artwork.gd" id="art"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_07.png" id="line"]
+
+[node name="ModalDivider" type="TextureRect"]
+self_modulate = Color(0.83137255, 0.83137255, 0.83137255, 1)
+custom_minimum_size = Vector2(288, 32)
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("line")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("art")

@@ -1,15 +1,13 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/components/modal_divider.tscn" id="line"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_slsvj"]
 [ext_resource type="Script" path="res://ui/components/pixel_center.gd" id="2_o4npa"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_5t50p"]
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="4_b3fn2"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_scroll.png" id="5_pe70m"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="6_dkcje"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_02.png" id="7_6k7u7"]
 
 [ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="heading"]
-[ext_resource type="PackedScene" path="res://ui/layouts/frame.tscn" id="paper_frame"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pb5hu"]
 content_margin_left = 24.0
@@ -53,18 +51,6 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 
-[node name="LetterFrame" parent="ModalCenter/SrpgModalPanel/Trim" instance=ExtResource("paper_frame")]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -24.0
-offset_top = -24.0
-offset_right = 24.0
-offset_bottom = 24.0
-mouse_behavior_recursive = 1
-
 [node name="OrnateBorder" type="Panel" parent="ModalCenter/SrpgModalPanel/Trim"]
 layout_mode = 1
 anchor_right = 1.0
@@ -82,36 +68,19 @@ theme_override_constants/separation = 12
 script = ExtResource("3_5t50p")
 gap = 12
 
-[node name="TradeHeading" parent="ModalCenter/SrpgModalPanel/VBoxContainer" instance=ExtResource("heading")]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(288, 38)
-layout_mode = 2
-size_flags_horizontal = 0
-
 [node name="HBoxContainer" type="HBoxContainer" parent="ModalCenter/SrpgModalPanel/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 8
 script = ExtResource("4_b3fn2")
 gap = 8
 
-[node name="ModalIcon" type="TextureRect" parent="ModalCenter/SrpgModalPanel/VBoxContainer/HBoxContainer"]
+[node name="ModalTitle" parent="ModalCenter/SrpgModalPanel/VBoxContainer/HBoxContainer" instance=ExtResource("heading")]
 unique_name_in_owner = true
-self_modulate = Color(0.84, 0.84, 0.84, 1)
-custom_minimum_size = Vector2(20, 20)
+text = "◆   确认"
+custom_minimum_size = Vector2(288, 38)
 layout_mode = 2
-mouse_filter = 2
-texture = ExtResource("5_pe70m")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="ModalTitle" type="Label" parent="ModalCenter/SrpgModalPanel/VBoxContainer/HBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"SrpgTitle"
-text = "确认"
-autowrap_mode = 3
+size_flags_horizontal = 2
+size_flags_vertical = 4
 
 [node name="CloseButton" type="Button" parent="ModalCenter/SrpgModalPanel/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
@@ -125,16 +94,9 @@ text = "✕"
 script = ExtResource("6_dkcje")
 skin = &"SrpgTab"
 
-[node name="Divider02" type="TextureRect" parent="ModalCenter/SrpgModalPanel/VBoxContainer"]
+[node name="ModalDivider" parent="ModalCenter/SrpgModalPanel/VBoxContainer" instance=ExtResource("line")]
 unique_name_in_owner = true
-self_modulate = Color(0.84, 0.84, 0.84, 1)
-custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-texture = ExtResource("7_6k7u7")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="ModalBody" type="VBoxContainer" parent="ModalCenter/SrpgModalPanel/VBoxContainer"]
 unique_name_in_owner = true

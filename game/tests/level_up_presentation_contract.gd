@@ -165,16 +165,17 @@ func _test_natural(presentation: PresentationScript) -> void:
 		_expect(scroll.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED
 			and scroll.vertical_scroll_mode == ScrollContainer.SCROLL_MODE_AUTO,
 			"PixelScroll 横向禁用纵向自动（禁横向滚动规范）")
-	# 惯例：ScrollContainer 子级必须是容器承载（裸 Label 直挂实测渲染为空）。
-	var gains_list = presentation.find_child("GainsList", true, false)
-	_expect(gains_list is PixelVBoxScript, "GainsScroll 内容由 PixelVBox 容器承载")
-	_expect(gains_list is Control and (gains_list as Control).is_ancestor_of(
-		presentation.find_child("GainsText", true, false)),
-		"GainsText 位于 GainsList 内")
-	_expect(sounds == [&"ui_levelup"], "弹窗展示即发 ui_levelup 音效钩子（实际 %s）" % str(sounds))
-	_expect(_label(presentation, "LevelTitle").text == "艾琳 升级！", "标题使用单位名")
+	var card := presentation.find_child("GrowthCard", true, false) as Control
+	_expect(card.get_global_rect().end.y <= rect.position.y - 32 and card.get_global_rect().end.x < presentation.size.x * 0.45,
+		"左上成长卡不遮挡战场中心与底部姓名牌")
+	var left := card.get_node("%StatsLeft")
+	var right := card.get_node("%StatsRight")
+	_expect(left.get_child_count() == 5 and right.get_child_count() == 4, "九属性分两列")
+	_expect(left.get_node("str/Cells/Value").text == "5" and left.get_node("str/Cells/Delta").text == "+1 ↑"
+		and right.get_node("luk/Cells/Delta").text == "+1 ↑", "显示新数值和增量")
+	_expect(scroll.get_v_scroll_bar().max_value <= scroll.size.y, "九属性无需滚动")
+	_expect(_label(presentation, "LevelTitle").text == "艾琳", "标题使用单位名")
 	_expect(_label(presentation, "LevelRange").text == "Lv.1 → Lv.2", "跨度行 Lv.1 → Lv.2")
-	_expect(_label(presentation, "GainsText").text == "力 4 → 5　　运 3 → 4", "成长行与 levels[].gains 一致（实际 %s）" % _label(presentation, "GainsText").text)
 	await create_timer(PresentationScript.AUTO_CLOSE_DURATION + 0.5).timeout
 	_expect(finished == [false], "超时自然收尾恰好一次且 skipped=false（实际 %s）" % str(finished))
 	_expect(not presentation.is_playing(), "自然收尾后无活动演出")
@@ -254,8 +255,9 @@ func _test_multi_level(presentation: PresentationScript) -> void:
 	_expect(_label(presentation, "LevelRange").text == "Lv.1 → Lv.3", "两级连升跨度 Lv.1 → Lv.3")
 	_expect(presentation.find_child("LevelUpBadge", true, false).get_node("Accent/Level").text == "3",
 		"连升使用最后一次等级，覆盖上次徽章数字")
-	_expect(_label(presentation, "GainsText").text == "Lv.2　HP 18 → 19　　力 4 → 5\nLv.3　速 5 → 6",
-		"多级成长按段头分组（实际 %s）" % _label(presentation, "GainsText").text)
+	var card := presentation.find_child("GrowthCard", true, false)
+	_expect(card.get_node("%StatsLeft/hp/Cells/Value").text == "19"
+		and card.get_node("%StatsRight/spd/Cells/Value").text == "6", "连升包含各级成长")
 	presentation.skip()
 	_expect(not presentation.is_playing(), "多级弹窗可跳过收尾")
 	await _flush_frames()
@@ -301,7 +303,7 @@ func _test_reentrancy(presentation: PresentationScript) -> void:
 		[{&"level": 6, &"gains": {&"mag": {&"from": 7, &"to": 8}}}])
 	_expect(finished == [true], "重入先收尾上一场恰好一次")
 	_expect(presentation.is_playing(), "重入后新一场处于活动态")
-	_expect(_label(presentation, "LevelTitle").text == "罗兰 升级！", "重入展示新一场内容（实际 %s）" % _label(presentation, "LevelTitle").text)
+	_expect(_label(presentation, "LevelTitle").text == "罗兰", "重入展示新一场内容（实际 %s）" % _label(presentation, "LevelTitle").text)
 	presentation.skip()
 	_expect(finished.size() == 2 and finished[1] == true, "新一场跳过收尾（实际 %s）" % str(finished))
 	_expect(not presentation.is_playing(), "重入串场后无残留活动态")

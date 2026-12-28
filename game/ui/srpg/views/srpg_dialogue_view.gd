@@ -37,7 +37,6 @@ var _text_scroll: PixelScroll
 var _text: Label
 var _choices: PixelScroll
 var _choice_list: VBoxContainer
-var _hint: Label
 var _advance: SrpgButton
 var _skip: SrpgButton
 var history_lines: Array[Dictionary] = []
@@ -72,7 +71,6 @@ func _init() -> void:
 	set_process(false)
 	_choices = layout.get_node("%ChoicePopup")
 	_choice_list = layout.get_node("%Choices")
-	_hint = layout.get_node("%DialogueHint")
 	_advance = layout.get_node("%DialogueAdvance")
 	_auto_button = layout.get_node("%DialogueAuto")
 	_auto_button.pressed.connect(_toggle_auto)
@@ -211,7 +209,6 @@ func _rebuild() -> void:
 	_typing = _text_speed > 0 and bool(model.get("typewriter", false)) and _text.text.length() > 1 and not model.has("visible_characters")
 	_text.visible_characters = 1 if _typing else int(model.get("visible_characters", -1))
 	_text_scroll.scroll_vertical = 0
-	set_hint(str(model.get("hint", "")))
 	_skip.text = "退出对话" if battle_mode else "跳过"
 	_skip.visible = bool(model.get("show_skip", true))
 	_skip.disabled = not bool(model.get("can_skip", false))
@@ -356,7 +353,6 @@ func pause_advance() -> void:
 	model["can_advance"] = false
 	set_text_reveal(-1)
 	_choices.hide()
-	set_hint("演出中")
 
 
 func focus_first() -> void:
@@ -366,10 +362,6 @@ func focus_first() -> void:
 		_focus_if_visible.call_deferred(_advance)
 	else:
 		super.focus_first()
-
-
-func set_hint(text: String) -> void:
-	_hint.text = text if not text.is_empty() else ("选择回应" if not model.get("choices", []).is_empty() else "推进对话")
 
 
 func _request(action: String) -> void:

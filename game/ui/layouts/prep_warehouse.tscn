@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/prep_warehouse.gd" id="warehouse"]
+[ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="heading"]
+[ext_resource type="StyleBoxTexture" path="res://ui/layouts/prep_heading_silver.tres" id="silver"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+
+[node name="PrepWarehouse" type="HBoxContainer"]
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+script = ExtResource("warehouse")
+
+[node name="Stock" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" parent="Stock" instance=ExtResource("heading")]
+layout_mode = 2
+theme_override_styles/normal = ExtResource("silver")
+theme_override_font_sizes/font_size = 18
+text = "公共物品"
+
+[node name="StockList" type="ItemList" parent="Stock"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+fixed_icon_size = Vector2i(36, 36)
+theme_override_constants/v_separation = 10
+theme_override_constants/icon_margin = 8
+theme_override_font_sizes/font_size = 16
+
+[node name="Details" type="ScrollContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Body" type="VBoxContainer" parent="Details"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="ItemName" parent="Details/Body" instance=ExtResource("heading")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "物品信息"
+clip_text = true
+
+[node name="Icon" type="TextureRect" parent="Details/Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="Label" parent="Details/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+theme_type_variation = &"SrpgText"
+
+[node name="Discard" type="Button" parent="Details/Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "丢弃"
+script = ExtResource("button")
+
+[node name="Confirmation" type="VBoxContainer" parent="Details/Body"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Warning" type="Label" parent="Details/Body/Confirmation"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.59, 1)
+autowrap_mode = 3
+
+[node name="Quantity" type="HSlider" parent="Details/Body/Confirmation"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+min_value = 1.0
+value = 1.0
+step = 1.0
+
+[node name="Actions" type="HBoxContainer" parent="Details/Body/Confirmation"]
+layout_mode = 2
+
+[node name="Cancel" type="Button" parent="Details/Body/Confirmation/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+text = "取消"
+script = ExtResource("button")
+skin = &"SrpgTab"
+
+[node name="Confirm" type="Button" parent="Details/Body/Confirmation/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+text = "确认丢弃"
+script = ExtResource("button")
+skin = &"SrpgTabActive"

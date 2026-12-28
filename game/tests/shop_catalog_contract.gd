@@ -36,7 +36,7 @@ func _test_real_catalog() -> void:
 	if not loaded.ok:
 		return
 	var stock: Array = loaded.catalog.stock
-	_expect(stock.size() == 4, "catalog: 应有 4 条货架，实际 %d" % stock.size())
+	_expect(stock.size() == 5, "catalog: 应有 5 条货架，实际 %d" % stock.size())
 	var by_id := {}
 	for entry: Dictionary in stock:
 		by_id[String(entry.id)] = entry

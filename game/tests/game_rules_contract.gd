@@ -144,15 +144,15 @@ func _check_stars() -> void:
 		_expect(Stars.edit(u, id, false).ok, "点亮 " + id)
 	_expect(not Stars.edit(u, "star_draw_3", false).ok, "五点上限")
 	u.weaponMastery = {sword=30, bow=30}
-	_expect(CampaignRoster.reclass_unit(u, &"archer") == "" and Stars.points(u) == 5 and not u.skills.has(&"star_flurry"), "转职切换")
+	_expect(CampaignRoster.reclass_unit(u, &"archer", [{id = ItemData.RECLASS_SEAL, uses = 1}]) == "" and Stars.points(u) == 5 and not u.skills.has(&"star_flurry"), "转职切换")
 	_expect(Stars.edit(u, "star_trap_1", false).ok, "新职业独立点亮")
-	_expect(CampaignRoster.reclass_unit(u, &"swordsman") == "" and Stars.depths(u) == [3,0,2] and u.skills.has(&"star_flurry"), "回转恢复")
+	_expect(CampaignRoster.reclass_unit(u, &"swordsman") != "" and u.classId == &"archer" and u.starBuilds.swordsman == [3,0,2], "禁止回退并保留旧职业星盘")
 	var saved := CampaignProfileCodec.capture({id="stars", name="测试", gold=0, roster=[u], inventory=[], carry_templates=[[]], completed_levels=[]})
 	_expect(saved.ok, "保存星盘 " + str(saved.get("error", "")))
 	if saved.ok:
 		var restored := CampaignProfileCodec.restore(JSON.parse_string(JSON.stringify(saved.record)))
-		_expect(restored.ok and restored.state.roster[0].starBuilds == u.starBuilds, "星盘磁盘往返")
-	_expect(Stars.edit(u, "", true).ok and Stars.points(u) == 5 and u.starBuilds.archer == [0,1,0], "重置仅影响当前职业")
+		_expect(restored.ok and restored.state.roster[0].starBuilds == u.starBuilds and not ProfessionData.promotion_error(restored.state.roster[0], &"swordsman").is_empty(), "星盘磁盘往返")
+	_expect(Stars.edit(u, "", true).ok and Stars.points(u) == 5 and u.starBuilds.swordsman == [3,0,2], "重置仅影响当前职业")
 	_expect(not Stars.valid({starBuilds={mage=[3,3,0]}, level=20}), "拒绝超额加点")
 	var icons := {}
 	for job in Stars.BOARDS:

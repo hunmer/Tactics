@@ -29,6 +29,10 @@ func setup(board: Node, renderer: Node, grid: GridSystem, chapter: Dictionary, s
 
 
 func spawn(u: Dictionary, auto_mount := true) -> void:
+	_unit_sprites[u.id] = create_sprite(u, auto_mount)
+
+
+func create_sprite(u: Dictionary, auto_mount := true) -> UnitSprite3D:
 	if auto_mount and Riding.uses_default_horse(u) and u.get("mountId", "") == "":
 		u.mountId = "pegasus" if u.get("classId") == &"pegasusKnight" else "horse"
 	var us := UnitSprite3D.new()
@@ -48,7 +52,7 @@ func spawn(u: Dictionary, auto_mount := true) -> void:
 	us.show_idle_weapon = show_idle_weapons
 	us.setup(u, _board, Callable(_renderer, "unit_level"))
 	us.stair_profiles = _renderer.stair_profiles
-	_unit_sprites[u.id] = us
+	return us
 
 
 ## 解析单位的自定义角色立绘帧（P3）：unit.assetId → 版本快照/本地素材库 →

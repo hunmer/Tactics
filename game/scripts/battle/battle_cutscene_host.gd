@@ -16,6 +16,8 @@ var _moving: Array[UnitSprite3D] = []
 var _actors := {}
 var _occupied := {}
 var _before := {}
+var _entrances := {}
+var _guests := {}
 var _tweens: Array[Tween] = []
 var _weather_changed := false
 var _bubble: Bubble
@@ -26,7 +28,10 @@ func _init(battle: Node2D, overlay: Dialogue) -> void:
 	_dialogue = overlay
 
 
-func begin(_scene: Dictionary) -> void:
+func begin(scene: Dictionary) -> void:
+	for step: Dictionary in scene.steps:
+		if step.op == "place" and step.to != null:
+			_entrances[ScriptData.unit_ref(scene, step.actor)] = step.to
 	_camera = _battle.board.camera
 	_focus = _camera.focus_position
 	for sprite: UnitSprite3D in _battle._unit_sprites.values():
@@ -36,6 +41,9 @@ func begin(_scene: Dictionary) -> void:
 
 
 func finish() -> void:
+	for guest: UnitSprite3D in _guests.values():
+		guest.hide()
+		guest.queue_free()
 	for sprite: UnitSprite3D in _before:
 		var state: Dictionary = _before[sprite]
 		sprite.global_transform = state.transform
@@ -50,6 +58,8 @@ func finish() -> void:
 
 
 func resolve_actor(ref: String) -> Variant:
+	if _guests.has(ref):
+		return _guests[ref]
 	var units := _actors.keys().map(func(sprite): return sprite.unit)
 	var unit := ScriptData.match_unit(units, ref if ref != ScriptData.LEADER_REF else "主角")
 	if unit.is_empty() and ref == ScriptData.LEADER_REF:
@@ -58,12 +68,31 @@ func resolve_actor(ref: String) -> Variant:
 				unit = candidate
 				break
 	if unit.is_empty():
-		return null
+		return _reserve_actor(ref)
 	var sprite: UnitSprite3D = _battle._unit_sprites[unit.id]
 	if not _before.has(sprite):
 		_before[sprite] = {transform = sprite.global_transform, visible = sprite.visible,
 			pose = sprite._pose, facing = sprite.get_facing_world()}
 	return sprite
+
+
+## 仅显式安排落位的候补参与演出，不登记为战斗单位。
+func _reserve_actor(ref: String) -> Variant:
+	if not _entrances.has(ref):
+		return null
+	var initial := BattlefieldLoader.initial_units(_battle.chapter)
+	if not initial.ok:
+		return null
+	var unit := ScriptData.match_unit(initial.units, ref)
+	if unit.is_empty() or unit in _battle.chapter.playerUnits:
+		return null
+	unit.position = _entrances[ref]
+	var guest: UnitSprite3D = _battle._sprites.create_sprite(unit)
+	guest.hide()
+	guest.hide_bar_for_dialogue = true
+	_guests[ref] = guest
+	_actors[guest] = Vector2i(-1, -1)
+	return guest
 
 
 func actor_world(sprite: UnitSprite3D) -> Vector3:
@@ -147,6 +176,9 @@ func _approach(start: Vector2i, target: Vector2i) -> Array:
 					return [start]
 				if not _open(cell):
 					continue
+				if not grid.in_bounds(start.x, start.y):
+					# 飞行演员从图外直达落点，不让寻路器访问图外格。
+					return [start, cell]
 				var path := grid.find_path(start, cell, &"foot", grid.width * grid.height, true, _cross)
 				if not path.is_empty() and (best.is_empty() or best.size() > path.size()):
 					best = path
@@ -158,6 +190,9 @@ func _approach(start: Vector2i, target: Vector2i) -> Array:
 func move_actor(sprite: UnitSprite3D, to: Variant, run: bool, instant: bool) -> bool:
 	var start: Vector2i = _actors[sprite]
 	var target: Vector2i = _actors[to] if to is UnitSprite3D else to
+	if start == Vector2i(-1, -1):
+		return false
+	var entering: bool = not _battle.grid.in_bounds(start.x, start.y)
 	var path := _approach(start, target)
 	if path.is_empty():
 		push_warning("[cutscene] %s 无法靠近 %s，原地演出" % [sprite.unit.name, target])
@@ -178,8 +213,11 @@ func move_actor(sprite: UnitSprite3D, to: Variant, run: bool, instant: bool) -> 
 					if _following == sprite:
 						_camera.focus_position = start_focus.lerp(sprite.global_position, t)
 				, 0.0, 1.0, 0.32).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		var duration := 0.14 if run else 0.24
+		if entering:
+			duration = minf(1.2, duration * start.distance_to(path.back()))
 		sprite.append_path(tween, path.slice(1), Callable(), false,
-			null, minf(0.14 if run else 0.24, 2.8 / path.size()), _track_actor.bind(sprite))
+			null, minf(duration, 2.8 / path.size()), _track_actor.bind(sprite))
 		await _play(tween)
 		_moving.erase(sprite)
 		if _auto_follow and _following == sprite:
@@ -197,6 +235,11 @@ func place_actor(sprite: UnitSprite3D, to: Variant) -> void:
 		_occupied.erase(_actors[sprite])
 		_actors[sprite] = Vector2i(-1, -1)
 		sprite.hide()
+	elif sprite.unit.get("moveType") == &"flying" and not _battle.grid.in_bounds(to.x, to.y):
+		_occupied.erase(_actors[sprite])
+		_actors[sprite] = to
+		sprite.global_position = IsoProjection.grid_to_world(to, 3.0)
+		sprite.show()
 	elif _open(to):
 		_reserve(sprite, to)
 		sprite.global_position = cell_world(to)

@@ -88,10 +88,9 @@ func play_opening(victory: String, defeat: String, background: Node = null) -> v
 	conditions.get_node("%DefeatCondition").text = defeat
 
 	_opening_modal = CampaignModal.new()
-	_opening_modal.srpg_style = true
 	_opening_modal.build("战斗目标", "", [
 		{ "id": "start", "text": "开始战斗", "semantic": 0, "focus": true },
-	], background, false, "", "", false, [], "", { "body": conditions, "ornate": true })
+	], background, false, "", "", false, [], "", { "body": conditions })
 	_stage.add_child(_opening_modal)
 	_opening_modal.chosen.connect(func(action: String) -> void: _finish(run_id, action != "start"))
 	_opening_modal.open()

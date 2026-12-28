@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/camp_shortcut/normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/camp_shortcut/active.png" id="active"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_heart.png" id="heart"]
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("normal")
+content_margin_left = 14.0
+content_margin_top = 16.0
+content_margin_right = 14.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="active"]
+texture = ExtResource("active")
+content_margin_left = 14.0
+content_margin_top = 16.0
+content_margin_right = 14.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="disabled"]
+texture = ExtResource("normal")
+modulate_color = Color(0.6, 0.6, 0.6, 0.82)
+content_margin_left = 14.0
+content_margin_top = 16.0
+content_margin_right = 14.0
+content_margin_bottom = 16.0
+
+[node name="CampShortcut" type="Button"]
+custom_minimum_size = Vector2(84, 84)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 0
+texture_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_constants/icon_max_width = 31
+theme_override_constants/h_separation = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("active")
+theme_override_styles/pressed = SubResource("active")
+theme_override_styles/hover_pressed = SubResource("active")
+theme_override_styles/disabled = SubResource("disabled")
+text = "队员"
+icon = ExtResource("heart")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+clip_text = true

@@ -173,34 +173,27 @@ func _check_ui_roundtrip() -> void:
 		enemy["hp"] = 0
 		enemy["isDead"] = true
 		battle.get("grid").remove_unit(enemy)
+	# 用一帧模拟对话等待，再继续原有的战后幕调度（无幕或已看时立即返回）。
+	var flow: Node = battle.get("_settlement")
+	var post_story: Callable = flow.get("_play_post_battle_story_fn")
+	var battle_ui: Node = battle.get("battle_ui")
+	var story := {"calls": 0, "done": false}
+	flow.set("_play_post_battle_story_fn", func() -> void:
+		story.calls += 1
+		await get_tree().process_frame
+		_check(get_tree().current_scene == battle, "战后对话完成前不返回营地")
+		_check(not battle_ui.is_presentation_active() and not battle_ui.is_waiting_for_confirmation(), "战后对话期间不显示结算")
+		await post_story.call()
+		story.done = true
+	)
 	battle.call("_check_battle_end")
 	_check(bool(battle.get("_battle_ended")), "roundtrip 真实胜负判定进入终局")
-	# 跳过只快进奖励。经视口点击，确保战场的 ANIMATING 输入不会吞掉确认。
-	var battle_ui: Node = battle.get("battle_ui")
-	for frame in range(120):
-		if not is_instance_valid(battle) or battle_ui == null or bool(battle_ui.call("is_presentation_active")):
-			break
-		await get_tree().process_frame
-	if is_instance_valid(battle) and battle_ui != null:
-		battle_ui.call("skip_presentation")
-		await get_tree().process_frame
-		await get_tree().process_frame
-		var confirm := battle_ui.find_child("VictoryConfirm", true, false) as Button
-		_check(confirm != null and confirm.is_visible_in_tree() and not confirm.disabled, "胜利停留在结算页等待确定")
-		if confirm == null:
-			return
-		for position in [Vector2(4, 4), confirm.get_global_rect().get_center()]:
-			_check(get_tree().current_scene == battle and confirm.is_visible_in_tree(), "点击确定前保持结算界面")
-			for down in [true, false]:
-				var click := InputEventMouseButton.new()
-				click.button_index = MOUSE_BUTTON_LEFT
-				click.position = position
-				click.pressed = down
-				get_viewport().push_input(click, true)
+	_check(not battle_ui.is_presentation_active() and not battle_ui.is_waiting_for_confirmation(), "战后对话前无需确认战场结算")
 	campaign = await _await_scene("res://scenes/Campaign.tscn")
 	if campaign == null:
 		return
-	_check((campaign.find_child("Hub", true, false) as Control).visible, "确认结算后返回营地")
+	_check(story.calls == 1 and story.done, "战后对话完成一次后才进入营地结算")
+	_check((campaign.find_child("Hub", true, false) as Control).visible, "战后返回营地")
 	_check(int((_session.get_profile() as Dictionary)["gold"]) == 250, "真实重复挑战仅奖励50金币")
 	_check((campaign.find_child("GoldValue", true, false) as Label).text.contains("250"), "营地显示最新金币")
 	var modal: Node = campaign.find_child("CampaignModal", true, false)

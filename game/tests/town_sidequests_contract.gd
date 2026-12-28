@@ -38,6 +38,7 @@ func _run() -> void:
 	session.town_quest_action(elder, "13", "accept")
 	_check(session.get_profile().sidequests.is_empty(), "未到章节不可绕过按钮接取")
 	session._state.completed_levels = ["plains_skirmish"]
+	await _check_camp(session)
 	var town = load("res://scripts/scenes/campaign_town.gd").new()
 	var loaded := BattlefieldLoader.load_battlefield_inline({
 		"id": "pinebrook_camp_56", "mapType": "scene", "rows": ["....", "....", "...."],
@@ -69,12 +70,12 @@ func _run() -> void:
 	town.interact()
 	var modal = layer.get_child(0)
 	_check(modal.model.choices[0].id == "13", "河灯选项")
-	modal._choices.get_child(0).pressed.emit()
+	modal._choice_list.get_child(0).pressed.emit()
 	layer.get_child(0).close("cancel")
 	_check(not town._talking and session.get_profile().sidequests.is_empty(), "取消不接取")
 	town.interact()
-	layer.get_child(0)._choices.get_child(0).pressed.emit()
-	layer.get_child(0)._choices.get_child(0).pressed.emit()
+	layer.get_child(0)._choice_list.get_child(0).pressed.emit()
+	layer.get_child(0)._choice_list.get_child(0).pressed.emit()
 	layer.get_child(0).close("cancel")
 	_check(session.get_profile().sidequests["13"].state == "active", "对话接取")
 	journal.present(session.town_quest_context().records, town.chapter.npcUnits)
@@ -114,7 +115,7 @@ func _run() -> void:
 	town._talk(town.chapter.npcUnits[1])
 	modal = layer.get_child(0)
 	_check(modal.model.choices[0].id == "shop" and modal.model.choices[1].id == "supply", "商店与取灯油并存")
-	modal._choices.get_child(1).pressed.emit()
+	modal._choice_list.get_child(1).pressed.emit()
 	layer.get_child(0).close("cancel")
 	_check(markers.icons.get(vendor) == markers.SHOP and markers.icons.get(giver) == markers.QUEST, "取油后仅保留商店，老人仍有任务")
 	journal.present(session.town_quest_context().records, town.chapter.npcUnits)
@@ -124,9 +125,9 @@ func _run() -> void:
 	session.town_quest_action(elder, "13", "wind")
 	_check(not session.get_profile().sidequests["13"].has("sheltered"), "迎风不消耗灯纸")
 	town._talk(town.chapter.npcUnits[0])
-	layer.get_child(0)._choices.get_child(0).pressed.emit()
-	layer.get_child(0)._choices.get_child(1).pressed.emit()
-	layer.get_child(0)._choices.get_child(1).pressed.emit()
+	layer.get_child(0)._choice_list.get_child(0).pressed.emit()
+	layer.get_child(0)._choice_list.get_child(1).pressed.emit()
+	layer.get_child(0)._choice_list.get_child(1).pressed.emit()
 	_check("祷词" in layer.get_child(0).model.text, "灯纸来源影响结局旁白")
 	layer.get_child(0).close("cancel")
 	_check(not tracker.visible and not session.track_town_quest("13"), "已完成任务自动停止且无法追踪")
@@ -142,8 +143,8 @@ func _run() -> void:
 	town.studio_preview = true
 	_check(town._quest_context().records.is_empty(), "预览不读正式进度")
 	town._talk(town.chapter.npcUnits[0])
-	layer.get_child(0)._choices.get_child(0).pressed.emit()
-	layer.get_child(0)._choices.get_child(0).pressed.emit()
+	layer.get_child(0)._choice_list.get_child(0).pressed.emit()
+	layer.get_child(0)._choice_list.get_child(0).pressed.emit()
 	layer.get_child(0).close("cancel")
 	_check(town._preview_quests["13"].state == "active" and session.get_profile().sidequests["13"].state == "B", "预览接取不覆盖存档")
 	town.queue_free()
@@ -151,3 +152,71 @@ func _run() -> void:
 	session.delete_profile(profile_id)
 	await process_frame
 	quit(1 if failed else 0)
+
+
+func _check_camp(session: Node) -> void:
+	var path := ProjectSettings.globalize_path("res://").path_join("../game-archive/game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a/maps/39bc1e21-5e2b-48a1-b1db-ee66c86b96a7/").simplify_path()
+	var doc := preload("res://scripts/studio/workspace_scenes.gd").read_document(path)
+	var loaded := BattlefieldLoader.load_battlefield_inline(doc)
+	_check(loaded.ok, loaded.get("error", "行营实图加载"))
+	if not loaded.ok:
+		return
+	var town = load("res://scripts/scenes/campaign_town.gd").new()
+	var layer := CanvasLayer.new()
+	root.add_child(layer)
+	town.chapter = loaded.chapter
+	town.dialogue_mount = layer.add_child
+	root.add_child(town)
+	await process_frame
+	_check(town._homes.size() == 7 and town._camp_guests.size() == 13, "行营七人常驻，十三人候场")
+	var clerk: Dictionary
+	for npc: Dictionary in town._present_residents:
+		_check(town.grid.units.has(npc.id), npc.name + " 常驻落点")
+		if npc.assetId == "npc_quartermaster":
+			clerk = npc
+	for q: Dictionary in Quests.QUESTS.values():
+		_check(town._camp_guests.has(q.npc), "支线可邀请 " + q.title)
+	_check(town._markers.icons.get(town._unit_sprites[clerk.id]) == town._markers.QUEST, "书记官提示可接委托")
+	var host := preload("res://scripts/scenes/town_cutscene_host.gd").new(town)
+	for guest: Dictionary in town._camp_guests.values():
+		_check(town._free_cell(guest.home), guest.unit.name + " 会面地点可站立")
+		_check(not host._route(town.hero, town.hero.position, guest.home, true).is_empty(), guest.unit.name + " 从出生点可接近")
+	town._sync_guests(town._quest_context(), {"messenger": "前线信使"})
+	_check(town._homes.has(town._camp_guests.npc_messenger.unit.id), "点卯信使到场")
+	town._refresh_markers()
+	town.grid.place_unit(town.hero, 15, 21)
+	for id in ["04", "13"]:
+		town._talk(clerk)
+		layer.get_child(0)._choice_list.get_child(0).pressed.emit()
+		var dialog = layer.get_child(0)
+		var expected := ["04", "13", "dismiss"] if id == "13" else ["04", "13"]
+		_check(dialog.model.choices.map(func(c): return c.id) == expected, "第二章只开放家书和河灯，可更换访客")
+		dialog.close(id)
+		layer.get_child(0).close("cancel")
+		_check(town._homes.size() == 8 and town._homes.has(town._camp_guests[Quests.QUESTS[id].npc].unit.id), "邀请 " + id)
+	var elder: Dictionary = town._camp_guests.npc_lantern_elder.unit
+	town.grid.place_unit(town.hero, elder.position.x + 1, elder.position.y)
+	town._talk(elder)
+	layer.get_child(0).close("13")
+	layer.get_child(0).close("accept")
+	layer.get_child(0).close("cancel")
+	_check(town._homes.size() == 11, "河灯老人、画师和两名供纸人同时到场")
+	for asset in ["npc_nun", "npc_merchant", "npc_quartermaster"]:
+		var records := {"13": {"state": "active"}}
+		Quests.apply(records, 2, asset, "supply", "collect")
+		town._sync_guests({"records": records})
+		_check(records["13"].paper == asset and town._homes.size() == 9, "任选纸张后只留老人和画师")
+		town._refresh_markers()
+	for supplier in ["npc_merchant", "npc_painter", "npc_traveling_peddler"]:
+		session.town_quest_action(supplier, "supply", "collect")
+	session.town_quest_action("npc_lantern_elder", "13", "shelter")
+	session.town_quest_action("npc_lantern_elder", "13", "A")
+	_check(town._homes.size() == 7, "完成河灯恢复七人")
+	session._state.gold = 500
+	session._state.sidequests = {}
+	var before: int = session.get_profile().inventory.size()
+	_check(session.buy_item("mpPotion", 1).ok and session.get_profile().inventory.size() == before + 1 and session.get_profile().gold == 380, "商店买入")
+	_check(session.sell_item("mpPotion", 1).ok and session.get_profile().inventory.size() == before and session.get_profile().gold > 380, "商店卖出")
+	town.queue_free()
+	layer.queue_free()
+	await process_frame

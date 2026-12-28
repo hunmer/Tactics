@@ -19,8 +19,6 @@ func populate(id: String, layout: Node) -> void:
 		"action_slot":
 			layout.set_skill(SkillIcons.get_texture(&"11"), 6, 2)
 		"battle_actions":
-			layout.get_node("%ActiveUnitPortrait").texture = Assets.portrait("elwin")
-			layout.get_node("%Description").text = "洛伊德　HP 24 / 30"
 			_rows(layout.get_node("%BattleMenuList"), ["攻击", "战技", "物品", "待机"], true)
 		"battle_menu":
 			_rows(layout.get_node("%BattleMenuList"), ["结束回合", "查看战况", "战斗设置", "返回战场"], true)
@@ -110,8 +108,11 @@ func populate(id: String, layout: Node) -> void:
 			layout.get_node("%SkillName").text = "火球术"
 			layout._slide_card(1.0)
 		"level_up":
+			BattleLevelUpPresentation.bind_layout(layout, {
+				name = "莉娅", classId = &"priest", stats = {hp = 20, mp = 12, str = 4, mag = 10,
+					skl = 6, spd = 8, luk = 5, def = 4, res = 9}},
+				[{level = 4, gains = {hp = {from = 19, to = 20}, mag = {from = 9, to = 10}, luk = {from = 4, to = 5}}}])
 			layout.get_node("%LevelPortrait").texture = Assets.portrait("liya", true)
-			layout.get_node("%GainsText").text = "生命 18 → 20　　魔力 9 → 10\n速度 7 → 8　　　幸运 4 → 5"
 		"lily_meter":
 			layout.value = 72
 		"ornament_meter":
@@ -119,7 +120,15 @@ func populate(id: String, layout: Node) -> void:
 		"lily_meter_sample", "ornament_meter_sample":
 			layout.get_node("HP/Bar").value = 72
 			layout.get_node("MP/Bar").value = 40
-		"modal", "pixel_modal":
+		"modal":
+			layout.get_node("%ModalTitle").text = "◆   购买确认"
+			layout.get_node("%ModalMessage").text = "是否消耗 50 金币购买生命药剂？"
+			layout.get_node("%ModalInput").hide()
+			for caption in ["确认", "取消"]:
+				var action := preload("res://ui/components/modal_action.tscn").instantiate() as Button
+				action.text = caption
+				layout.get_node("%ModalActions").add_child(action)
+		"pixel_modal":
 			layout.get_node("%ModalMessage").text = "是否消耗 50 金币购买生命药剂？"
 			layout.get_node("%ModalInput").hide()
 			_rows(layout.get_node("%ModalActions"), ["确认", "取消"], true)

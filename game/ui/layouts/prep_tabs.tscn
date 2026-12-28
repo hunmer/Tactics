@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="gradient"]
+[ext_resource type="StyleBoxTexture" path="res://ui/layouts/prep_heading_silver.tres" id="silver"]
+[ext_resource type="Script" path="res://ui/srpg/prep_tabs.gd" id="tabs"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_shield.png" id="shield"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_potion.png" id="potion"]
+
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_scroll.png" id="scroll"]
+
+[sub_resource type="StyleBoxEmpty" id="clear"]
+content_margin_left = 10.0
+content_margin_right = 10.0
+
+[node name="Tabs" type="HBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("tabs")
+
+[node name="units" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("clear")
+theme_override_styles/hover = SubResource("clear")
+theme_override_styles/pressed = SubResource("clear")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "单位"
+icon = ExtResource("shield")
+script = ExtResource("button")
+icon_size = 18
+skin = &"SrpgTab"
+
+[node name="Heading" parent="units" instance=ExtResource("gradient")]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = ""
+
+[node name="inventory" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("clear")
+theme_override_styles/hover = SubResource("clear")
+theme_override_styles/pressed = SubResource("clear")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "背包"
+icon = ExtResource("potion")
+script = ExtResource("button")
+icon_size = 18
+skin = &"SrpgTab"
+
+[node name="Heading" parent="inventory" instance=ExtResource("gradient")]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = ""
+theme_override_styles/normal = ExtResource("silver")
+
+[node name="warehouse" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("clear")
+theme_override_styles/hover = SubResource("clear")
+theme_override_styles/pressed = SubResource("clear")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "仓库"
+icon = ExtResource("scroll")
+script = ExtResource("button")
+icon_size = 18
+skin = &"SrpgTab"
+
+[node name="Heading" parent="warehouse" instance=ExtResource("gradient")]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = ""
+theme_override_styles/normal = ExtResource("silver")

@@ -249,6 +249,14 @@ const HORSE_GALLOP_Y := [
 ]
 
 
+static func preview_layer(data: Dictionary, texture: Texture2D, frame: int, mount: String) -> Image:
+	var body := CharacterSheet.frame_mask(texture)
+	if mount.is_empty():
+		return render_layer(data, body, frame, false, Vector2.ZERO, "idle_front")
+	body.resize(64, 64, Image.INTERPOLATE_NEAREST)
+	return render_layer(data, body, frame, false, _rider_grip(mount, 1, frame, false, false), "ride")
+
+
 static func _rider_grip(mount: String, direction: int, frame: int, gallop: bool, moving: bool) -> Vector2:
 	var side := mini(direction, 8 - direction)
 	if mount == "pegasus":

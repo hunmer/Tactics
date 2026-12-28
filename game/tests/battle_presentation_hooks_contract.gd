@@ -235,6 +235,8 @@ func _exercise_result_skip(battle: Node) -> void:
 	_expect(root.get_node("Bgm").track_id == "bgm_result_victory", "战场结算切换胜利曲")
 	battle.battle_ui.skip_presentation()
 	_expect(cheers[0] > 0, "跳过胜利结果未补发 cheer 钩子")
+	_expect(battle.battle_ui.is_waiting_for_confirmation(), "独立战斗保留一次胜利结算")
+	battle.battle_ui.result_presentation.get_node("%VictoryConfirm").pressed.emit()
 	_expect(battle._result_visual_states.is_empty(), "结果完成未恢复/清空视觉状态")
 	await process_frame
 	await process_frame

@@ -686,6 +686,7 @@ func _build_srpg_model(screen_id: String) -> Dictionary:
 				String(_srpg_state.selected_unit_id), String(_srpg_state.active_tab),
 				String(_srpg_state.selected_entry_id)
 			)
+			prep["can_return_town"] = _town != null or (sess != null and sess.has_method("has_home_map") and sess.has_home_map())
 			if _town_prep:
 				prep["town"] = true
 				prep["chapter"] = {"name": _town.chapter.name}
@@ -776,10 +777,16 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 			_refresh_srpg()
 		"prep.tab", "prep.select_tab":
 			var tab := String(payload.get("tab", payload.get("tab_id", "units")))
-			if tab not in ["units", "inventory"]:
+			if tab not in ["units", "inventory", "warehouse"]:
 				return
 			_srpg_state.active_tab = tab
 			_refresh_srpg()
+		"prep.discard":
+			if _srpg_screen_id != "prep" or _srpg_state.active_tab != "warehouse" or modal_open():
+				return
+			var result := CampaignFormatScript.call_dict(sess, "discard_item", [payload.item_id, payload.count])
+			if not result.get("ok", false):
+				open_error("丢弃失败", result.get("error", "无法保存库存"))
 		"prep.deploy":
 			if not _town_prep and not modal_open():
 				_open_deployment(sess)
@@ -795,7 +802,19 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 				_srpg.get_view("prep").show_outfit_picker(sess.get_profile().roster, head, _town != null and _town.requires_flight())
 		"prep.apply_wardrobe":
 			_apply_wardrobe(payload.members)
-		"prep.appearance":
+		"prep.use_seal":
+			if _srpg_screen_id == "prep" and _srpg_state.active_tab == "inventory" and _srpg_state.selected_entry_id == ItemData.RECLASS_SEAL:
+				var options := SrpgAdapter.transfer_options(sess.get_profile(), payload.unit_id)
+				_srpg.get_view("prep").show_transfer_picker(options)
+		"prep.appearance", "prep.transfer":
+			var member := CampaignRoster.find_unit(sess.get_profile(), payload.unit_id)
+			if member.is_empty():
+				return
+			var transfer: bool = member.classId != payload.job and ProfessionData.same_tier(member.classId, payload.job)
+			if transfer != (action == "prep.transfer"):
+				return
+			if transfer and (_srpg_screen_id != "prep" or _srpg_state.active_tab != "inventory" or _srpg_state.selected_entry_id != ItemData.RECLASS_SEAL):
+				return
 			if OS.has_feature("web_sample") and not await _prepare_wardrobe():
 				return
 			var result := CampaignFormatScript.call_dict(sess, "change_appearance", [
@@ -824,6 +843,9 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 		"prep.settings":
 			_srpg_state.settings_return = "prep"
 			show_srpg("settings")
+		"prep.town":
+			if _srpg_screen_id == "prep" and not modal_open():
+				await _enter_home()
 		"prep.back", "prep.retreat":
 			_srpg_back()
 		"skilltree.select":
@@ -882,11 +904,10 @@ func _confirm_shop_trade(sess: Node, item_id: String, selling: bool) -> void:
 		var trade := category not in ["repairs", "forge"]
 		var subject := str(entry["name"]) + (" ×1" if trade else "")
 		var message := "%s\n%s  %+d G\n余额  %d G → %d G" % [subject, verb, change, gold, gold + change]
-		var icon := "icon_swords.png" if category in ["weapons", "repairs", "forge"] else "icon_crystal.png"
 		var modal := open_modal(verb + "确认", message, [
 			{"text": verb, "semantic": 0, "id": "confirm", "focus": true},
 			{"text": "取消", "semantic": 1, "id": "cancel"},
-		], false, "", "", true, [], "", {"ornate": not trade, "letter_frame": trade, "icon": icon})
+		])
 		var slider := modal.find_child("TradeQuantity", true, false) as HSlider
 		if trade:
 			var maximum := int(entry["owned"]) if selling else int(entry.get("max_buyable", gold / maxi(1, price)))
@@ -1549,7 +1570,6 @@ func open_modal(
 	presentation: Dictionary = {}
 ) -> Control:
 	var modal: Control = ModalScript.new()
-	modal.set("srpg_style", srpg_ui and _srpg.visible and _srpg_screen_id in ["shop", "saves", "new_adventure"])
 	modal.call(
 		"build", title, message, actions, _screens, want_input, input_placeholder,
 		input_default, cancelable, difficulty_options, difficulty_default, presentation

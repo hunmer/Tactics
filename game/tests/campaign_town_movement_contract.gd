@@ -493,7 +493,14 @@ func _check_shortcuts(town: Node, main: Node, bgm: AudioStreamPlayer) -> bool:
 	town._route.append(Vector2i.ZERO)
 	for button: Button in left.get_children() + right.get_children():
 		var rect := button.get_global_rect()
-		if button.icon == null or not root.get_visible_rect().encloses(rect):
+		if button.scene_file_path != "res://ui/layouts/camp_shortcut.tscn" \
+				or button.icon == null or button.text.is_empty() \
+				or rect.size != Vector2(84, 84) or not root.get_visible_rect().encloses(rect):
+			return false
+		var font := button.get_theme_font("font")
+		var text_width := font.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+			button.get_theme_font_size("font_size")).x
+		if text_width > rect.size.x - button.get_theme_stylebox("normal").get_minimum_size().x:
 			return false
 		if (rect.get_center().x < root.get_visible_rect().size.x / 2) != (button.get_parent() == left):
 			return false
@@ -501,7 +508,8 @@ func _check_shortcuts(town: Node, main: Node, bgm: AudioStreamPlayer) -> bool:
 	var music := right.get_node("music") as Button
 	var first := bgm.stream
 	_click_at(music.get_global_rect().get_center())
-	var switched: bool = first != bgm.stream and bgm.playing and bgm.stream.loop
+	var switched: bool = first != bgm.stream and bgm.playing and bgm.stream.loop \
+		and music.text in town.TRACKS.values() and music.size == Vector2(84, 84)
 	print("快捷入口=%s 点击穿透=%s 切歌=%s" % [actions, map_clicks, switched])
 	return actions == ["units", "units", "deploy", "skilltree", "evolution", "journal", "shop", "inventory", "exit"] \
 			and map_clicks.is_empty() and town._route.is_empty() and switched

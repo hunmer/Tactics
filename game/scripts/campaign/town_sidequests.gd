@@ -79,6 +79,20 @@ static func available(id: String, records: Dictionary, chapter: int) -> bool:
 	return prior in ["A", "B"] and prior == q.get("branch", prior)
 
 
+static func visitor_choices(context: Dictionary, guests: Dictionary) -> Array:
+	var choices := []
+	for id: String in QUESTS:
+		var quest: Dictionary = QUESTS[id]
+		if not guests.has(quest.npc):
+			continue
+		if not context.records.has(id) and not available(id, context.records, context.chapter):
+			continue
+		var state := str(context.records.get(id, {}).get("state", ""))
+		var label := "可接" if state.is_empty() else ("进行中" if state == "active" else "回顾")
+		choices.append({"id": id, "label": "%s · %s · %s" % [label, quest.title, guests[quest.npc].unit.name]})
+	return choices
+
+
 static func options(npc: String, records: Dictionary, chapter: int) -> Array:
 	var out := []
 	if npc == "npc_quartermaster" and not records.is_empty():

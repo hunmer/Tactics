@@ -65,12 +65,12 @@ func stop() -> void:
 		player.volume_linear = 0.0
 
 
-func advance(pos: Vector2, chapter: Dictionary, quiet: bool, delta: float, night := 0.0) -> void:
+func advance(pos: Vector2, chapter: Dictionary, quiet: bool, delta: float, night := 0.0, residents: Variant = null) -> void:
 	if pos != _last_pos:
 		_sample_ground(pos, chapter.map)
 		_last_pos = pos
 	var nearest := float(CHATTER_RADIUS)
-	for npc: Dictionary in chapter.get("npcUnits", []):
+	for npc: Dictionary in (chapter.get("npcUnits", []) if residents == null else residents):
 		if not npc.get("isDead", false):
 			nearest = minf(nearest, pos.distance_to(Vector2(npc.position)))
 	var gain := 0.2 if quiet else 1.0

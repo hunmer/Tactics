@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_5l3ul"]
 [ext_resource type="Script" path="res://ui/components/pixel_center.gd" id="2_jprsm"]
-[ext_resource type="PackedScene" path="res://ui/components/pixel_panel.tscn" id="3_4grs7"]
-[ext_resource type="Script" path="res://ui/components/pixel_panel.gd" id="4_h4j5l"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="5_b4p4q"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="6_7n8yx"]
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="7_ddrax"]
-[ext_resource type="Script" path="res://ui/components/pixel_button.gd" id="8_86wvl"]
+
+[ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="heading"]
+[ext_resource type="PackedScene" path="res://ui/components/modal_divider.tscn" id="line"]
+[ext_resource type="PackedScene" path="res://ui/components/modal_action.tscn" id="close"]
 
 [node name="CampaignEquipmentLayout" type="Control"]
 layout_mode = 3
@@ -24,7 +25,7 @@ layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.05, 0.07, 0.1, 0.97)
+color = Color(0.10196, 0.10196, 0.14118, 0.74)
 
 [node name="EquipCenter" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -32,58 +33,39 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("2_jprsm")
 
-[node name="EquipPanel" parent="EquipCenter" instance=ExtResource("3_4grs7")]
-custom_minimum_size = Vector2(360, 0)
+[node name="EquipPanel" type="PanelContainer" parent="EquipCenter"]
+custom_minimum_size = Vector2(460, 0)
 layout_mode = 2
-theme_type_variation = &"PixelPanel"
-script = ExtResource("4_h4j5l")
-title = "装备 · 单位名称"
+theme_type_variation = &"SrpgPanelBg"
 
-[node name="VBox" parent="EquipCenter/EquipPanel" index="0"]
+[node name="Border" type="Panel" parent="EquipCenter/EquipPanel"]
 layout_mode = 2
-theme_override_constants/separation = 8
+mouse_filter = 2
+theme_type_variation = &"SrpgDialogPanel"
 
-[node name="Header" parent="EquipCenter/EquipPanel/VBox" index="0"]
+[node name="Padding" type="MarginContainer" parent="EquipCenter/EquipPanel"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
 
-[node name="Icon" parent="EquipCenter/EquipPanel/VBox/Header" index="0"]
-visible = false
-custom_minimum_size = Vector2(24, 24)
+[node name="EquipBody" type="VBoxContainer" parent="EquipCenter/EquipPanel/Padding"]
 layout_mode = 2
-size_flags_vertical = 4
-expand_mode = 1
-stretch_mode = 5
-
-[node name="TitleBox" parent="EquipCenter/EquipPanel/VBox/Header" index="1"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 2
-
-[node name="Title" parent="EquipCenter/EquipPanel/VBox/Header/TitleBox" index="0"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
-theme_override_font_sizes/font_size = 28
-text = "装备 · 单位名称"
-
-[node name="Description" parent="EquipCenter/EquipPanel/VBox/Header/TitleBox" index="1"]
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
-theme_override_font_sizes/font_size = 12
-autowrap_mode = 3
-
-[node name="ContentSlot" parent="EquipCenter/EquipPanel/VBox" index="1"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 6
-
-[node name="EquipBody" type="VBoxContainer" parent="EquipCenter/EquipPanel/VBox/ContentSlot" index="0"]
-layout_mode = 2
-theme_override_constants/separation = 16
 script = ExtResource("5_b4p4q")
+gap = 8
 
-[node name="EquipSummary" type="Label" parent="EquipCenter/EquipPanel/VBox/ContentSlot/EquipBody"]
+[node name="EquipTitle" parent="EquipCenter/EquipPanel/Padding/EquipBody" instance=ExtResource("heading")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(288, 38)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "◆   装备"
+
+[node name="Divider" parent="EquipCenter/EquipPanel/Padding/EquipBody" instance=ExtResource("line")]
+layout_mode = 2
+
+[node name="EquipSummary" type="Label" parent="EquipCenter/EquipPanel/Padding/EquipBody"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.56, 0.68, 0.71, 1)
@@ -91,7 +73,7 @@ theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 text = "当前装备"
 
-[node name="EquipScroll" type="ScrollContainer" parent="EquipCenter/EquipPanel/VBox/ContentSlot/EquipBody"]
+[node name="EquipScroll" type="ScrollContainer" parent="EquipCenter/EquipPanel/Padding/EquipBody"]
 custom_minimum_size = Vector2(312, 288)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -100,13 +82,13 @@ follow_focus = true
 horizontal_scroll_mode = 0
 script = ExtResource("6_7n8yx")
 
-[node name="EquipContent" type="VBoxContainer" parent="EquipCenter/EquipPanel/VBox/ContentSlot/EquipBody/EquipScroll"]
+[node name="EquipContent" type="VBoxContainer" parent="EquipCenter/EquipPanel/Padding/EquipBody/EquipScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 16
 script = ExtResource("5_b4p4q")
 
-[node name="EquipError" type="Label" parent="EquipCenter/EquipPanel/VBox/ContentSlot/EquipBody"]
+[node name="EquipError" type="Label" parent="EquipCenter/EquipPanel/Padding/EquipBody"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -114,20 +96,15 @@ theme_override_colors/font_color = Color(1, 0.45, 0.42, 1)
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
-[node name="EquipActions" type="HBoxContainer" parent="EquipCenter/EquipPanel/VBox/ContentSlot/EquipBody"]
+[node name="EquipActions" type="HBoxContainer" parent="EquipCenter/EquipPanel/Padding/EquipBody"]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 2
 script = ExtResource("7_ddrax")
 
-[node name="EquipCloseBtn" type="Button" parent="EquipCenter/EquipPanel/VBox/ContentSlot/EquipBody/EquipActions"]
+[node name="EquipCloseBtn" parent="EquipCenter/EquipPanel/Padding/EquipBody/EquipActions" instance=ExtResource("close")]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"PixelButtonPrimary"
-theme_override_constants/icon_max_width = 18
 text = "关闭"
-script = ExtResource("8_86wvl")
 hover_sfx_enabled = false
 click_sfx_enabled = false
-
-[editable path="EquipCenter/EquipPanel"]

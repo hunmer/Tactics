@@ -36,6 +36,23 @@ const GREETINGS := {
 	"npc_refugee": "哪怕只有今晚也好，能让孩子们睡在屋檐下吗？",
 }
 
+const GUESTS := {
+	"npc_messenger": "营门内", "npc_refugee": "营门内",
+	"npc_lantern_elder": "西侧溪岸，锻炉西边", "npc_merchant": "南侧商铺旁",
+	"npc_nun": "东侧医帐旁", "npc_painter": "营火东侧",
+	"npc_creditor": "西侧营门外", "npc_aman": "西侧营门内",
+	"npc_mystic_shopkeeper": "南侧商铺旁", "npc_orphan": "东侧物资车旁",
+	"npc_inn_hostess": "主帐东侧", "npc_basket_weaver": "南侧商铺外",
+	"npc_dike_keeper": "主帐外",
+}
+
+# 旧版行营仍含已迁往城镇的角色。
+const RELOCATED := [
+	"npc_appraiser", "npc_coachman", "npc_fletcher", "npc_leatherworker",
+	"npc_alchemist", "npc_herbalist", "npc_astromancer", "npc_scholar",
+	"npc_innkeeper", "npc_elder", "npc_noble", "npc_villager",
+]
+
 const VENDORS := [
 	"npc_traveling_peddler", "npc_appraiser", "npc_merchant", "npc_mystic_shopkeeper",
 	"npc_blacksmith", "npc_fletcher", "npc_leatherworker", "npc_alchemist", "npc_innkeeper",

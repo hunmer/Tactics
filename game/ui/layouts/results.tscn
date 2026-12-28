@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/result_frame.tscn" id="frame"]
+
 [ext_resource type="Script" path="res://ui/srpg/responsive_actions.gd" id="actions_layout"]
 [ext_resource type="PackedScene" path="res://ui/layouts/footer_button.tscn" id="footer"]
 [ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_nsb3m"]
@@ -48,20 +50,13 @@ custom_minimum_size = Vector2(780, 488)
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="Background" type="Panel" parent="MarginContainer/HBoxContainer/ResultsPanel"]
+[node name="ResultFrame" parent="MarginContainer/HBoxContainer/ResultsPanel" instance=ExtResource("frame")]
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_filter = 2
-theme_type_variation = &"SrpgPanelBg"
-
-[node name="PanelBorder" type="Panel" parent="MarginContainer/HBoxContainer/ResultsPanel"]
-unique_name_in_owner = true
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-theme_type_variation = &"SrpgPanel"
+offset_right = 0.0
+offset_bottom = 0.0
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/HBoxContainer/ResultsPanel"]
 layout_mode = 1
@@ -190,12 +185,18 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="ContinueButton" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsControls" instance=ExtResource("footer")]
+custom_minimum_size = Vector2(240, 44)
+theme_type_variation = &"SrpgPlaqueButton"
+skin = &"SrpgPlaqueButton"
 unique_name_in_owner = true
 layout_mode = 2
 text = "继续征程"
 hotkey = "A"
 
 [node name="RetryButton" parent="MarginContainer/HBoxContainer/ResultsPanel/MarginContainer2/VBoxContainer/ResultsControls" instance=ExtResource("footer")]
+custom_minimum_size = Vector2(240, 44)
+theme_type_variation = &"SrpgPlaqueButton"
+skin = &"SrpgPlaqueButton"
 unique_name_in_owner = true
 layout_mode = 2
 text = "重新挑战"

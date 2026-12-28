@@ -134,14 +134,19 @@ const DIRS := [[1,0],[-1,0],[0,1],[0,-1]]
 
 
 ## 友军只占落点，经过时按地形计费。未指定阵营时所有单位均阻路。
-func _move_cost(x: int, y: int, move_type: StringName, faction: StringName) -> int:
+func _move_cost(origin: Vector2i, x: int, y: int, move_type: StringName, faction: StringName) -> int:
 	if move_type == &"town_flight":
 		return 1 if in_bounds(x, y) and cell_to_unit[y][x] == null else 99
 	if not can_stand(x, y):
 		return 99
 	if cell_to_unit[y][x] != null and (faction == &"" or unit_at(x, y).get(&"faction") != faction):
 		return 99
-	return tile_at(x, y)[&"move_cost"].get(move_type, 99)
+	var tile := tile_at(x, y)
+	if move_type != &"flying" and tile.has("z"):
+		var from_z: int = tile_at(origin.x, origin.y).get("z", 0)
+		if absi(int(tile.z) - from_z) > 1:
+			return 99
+	return tile[&"move_cost"].get(move_type, 99)
 
 
 ## Dijkstra：从 (sx,sy) 出发，移动类型 move_type、移动力 mov 的所有可达格子。
@@ -166,7 +171,7 @@ func compute_move_range(
 		for d in DIRS:
 			var nx: int = cur[&"x"] + d[0]
 			var ny: int = cur[&"y"] + d[1]
-			var cost: int = _move_cost(nx, ny, move_type, ally_faction)
+			var cost: int = _move_cost(Vector2i(cur.x, cur.y), nx, ny, move_type, ally_faction)
 			if cost >= 99:
 				continue
 			var new_cost: int = cur[&"cost"] + cost
@@ -214,7 +219,7 @@ func move_toward_cells(unit: Dictionary, goals: Dictionary) -> Vector2i:
 				# 入格消耗只取决于目的格，首次从最低成本的邻格发现时已是最短路。
 				if stops.has(next):
 					continue
-				var step := _move_cost(next.x, next.y, unit.moveType, unit.faction)
+				var step := _move_cost(cell, next.x, next.y, unit.moveType, unit.faction)
 				if step >= 99 or step > budget:
 					continue
 				var total := cost + step
@@ -291,7 +296,7 @@ func find_path(start: Vector2i, goal: Vector2i, move_type: StringName, max_cost:
 		for delta in DIRS:
 			var nx: int = cp.x + delta[0]
 			var ny: int = cp.y + delta[1]
-			var cost: int = _move_cost(nx, ny, move_type, faction)
+			var cost: int = _move_cost(cp, nx, ny, move_type, faction)
 			if cost >= 99:
 				continue
 			if can_cross.is_valid() and not can_cross.call(cp, Vector2i(nx, ny)):

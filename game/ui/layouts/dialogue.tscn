@@ -243,14 +243,10 @@ offset_right = -8.0
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="DialogueHint" type="Label" parent="MarginContainer/DialoguePanel/DialogueControls"]
-unique_name_in_owner = true
+[node name="DialogueSpacer" type="Control" parent="MarginContainer/DialoguePanel/DialogueControls"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"SrpgMuted"
-text = "按空格继续"
-vertical_alignment = 1
-autowrap_mode = 3
+mouse_filter = 2
 
 [node name="DialogueAdvance" parent="MarginContainer/DialoguePanel/DialogueControls" instance=ExtResource("footer")]
 unique_name_in_owner = true

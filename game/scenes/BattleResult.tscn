@@ -11,9 +11,12 @@
 [ext_resource type="Script" path="res://scripts/ui/menu_button.gd" id="button"]
 
 [ext_resource type="PackedScene" path="res://ui/layouts/result_banner.tscn" id="banner"]
-[ext_resource type="StyleBoxTexture" path="res://ui/theme/result_paper.tres" id="paper"]
+[ext_resource type="PackedScene" path="res://ui/layouts/result_frame.tscn" id="frame"]
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="primary"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_crystal.png" id="exp"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_crown.png" id="gold"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
 
 [sub_resource type="ShaderMaterial" id="Fade"]
 resource_local_to_scene = true
@@ -87,23 +90,34 @@ layout_mode = 2
 mouse_filter = 2
 script = ExtResource("center")
 
-[node name="ResultPanel" parent="Result/Margin/Center" instance=ExtResource("panel")]
+[node name="ResultPanel" type="PanelContainer" parent="Result/Margin/Center"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(576, 0)
-theme_override_styles/panel = ExtResource("paper")
+theme_override_styles/panel = SubResource("empty")
 mouse_filter = 2
 
-[node name="Content" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot"]
+[node name="ResultFrame" parent="Result/Margin/Center/ResultPanel" instance=ExtResource("frame")]
+layout_mode = 2
+
+[node name="Insets" type="MarginContainer" parent="Result/Margin/Center/ResultPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 18
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/Insets"]
 layout_mode = 2
 script = ExtResource("v_box")
 gap = 8
 
-[node name="ResultBanner" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content" instance=ExtResource("banner")]
+[node name="ResultBanner" parent="Result/Margin/Center/ResultPanel/Insets/Content" instance=ExtResource("banner")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ReturnHint" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content"]
+[node name="ReturnHint" type="Label" parent="Result/Margin/Center/ResultPanel/Insets/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
@@ -113,19 +127,19 @@ horizontal_alignment = 1
 autowrap_mode = 3
 visible = false
 
-[node name="Stats" type="HBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content"]
+[node name="Stats" type="HBoxContainer" parent="Result/Margin/Center/ResultPanel/Insets/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("h_box")
 gap = 24
 alignment = 1
 
-[node name="Exp" type="HBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/Stats"]
+[node name="Exp" type="HBoxContainer" parent="Result/Margin/Center/ResultPanel/Insets/Content/Stats"]
 layout_mode = 2
 script = ExtResource("h_box")
 gap = 8
 
-[node name="Icon" type="TextureRect" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/Stats/Exp"]
+[node name="Icon" type="TextureRect" parent="Result/Margin/Center/ResultPanel/Insets/Content/Stats/Exp"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
@@ -135,13 +149,13 @@ expand_mode = 1
 stretch_mode = 5
 self_modulate = Color(0.5, 0.86, 1, 1)
 
-[node name="Caption" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/Stats/Exp"]
+[node name="Caption" type="Label" parent="Result/Margin/Center/ResultPanel/Insets/Content/Stats/Exp"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
 theme_override_font_sizes/font_size = 16
 text = "经验"
 
-[node name="ExpValue" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/Stats/Exp"]
+[node name="ExpValue" type="Label" parent="Result/Margin/Center/ResultPanel/Insets/Content/Stats/Exp"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5, 0.86, 1, 1)
@@ -149,12 +163,12 @@ theme_override_font_sizes/font_size = 28
 text = "0"
 custom_minimum_size = Vector2(72, 0)
 
-[node name="Gold" type="HBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/Stats"]
+[node name="Gold" type="HBoxContainer" parent="Result/Margin/Center/ResultPanel/Insets/Content/Stats"]
 layout_mode = 2
 script = ExtResource("h_box")
 gap = 8
 
-[node name="Icon" type="TextureRect" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/Stats/Gold"]
+[node name="Icon" type="TextureRect" parent="Result/Margin/Center/ResultPanel/Insets/Content/Stats/Gold"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
@@ -163,13 +177,13 @@ texture = ExtResource("gold")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Caption" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/Stats/Gold"]
+[node name="Caption" type="Label" parent="Result/Margin/Center/ResultPanel/Insets/Content/Stats/Gold"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
 theme_override_font_sizes/font_size = 16
 text = "金币"
 
-[node name="GoldValue" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/Stats/Gold"]
+[node name="GoldValue" type="Label" parent="Result/Margin/Center/ResultPanel/Insets/Content/Stats/Gold"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -177,62 +191,62 @@ theme_override_font_sizes/font_size = 28
 text = "0"
 custom_minimum_size = Vector2(72, 0)
 
-[node name="ResultScroll" type="ScrollContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content"]
+[node name="ResultScroll" type="ScrollContainer" parent="Result/Margin/Center/ResultPanel/Insets/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("scroll")
 custom_minimum_size = Vector2(480, 260)
 
-[node name="ResultRewards" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll"]
+[node name="ResultRewards" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/Insets/Content/ResultScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("v_box")
 gap = 8
 size_flags_horizontal = 3
 
-[node name="LootTitle" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards"]
+[node name="LootTitle" type="Label" parent="Result/Margin/Center/ResultPanel/Insets/Content/ResultScroll/ResultRewards"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "战利品"
 
-[node name="LootList" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards"]
+[node name="LootList" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/Insets/Content/ResultScroll/ResultRewards"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("v_box")
 gap = 4
 
-[node name="GrowthTitle" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards"]
+[node name="GrowthTitle" type="Label" parent="Result/Margin/Center/ResultPanel/Insets/Content/ResultScroll/ResultRewards"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "角色升级"
 
-[node name="GrowthList" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards"]
+[node name="GrowthList" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/Insets/Content/ResultScroll/ResultRewards"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("v_box")
 gap = 4
 
-[node name="ChapterCard" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards" instance=ExtResource("panel")]
+[node name="ChapterCard" parent="Result/Margin/Center/ResultPanel/Insets/Content/ResultScroll/ResultRewards" instance=ExtResource("panel")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Chapter" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/ChapterCard/VBox/ContentSlot"]
+[node name="Chapter" type="VBoxContainer" parent="Result/Margin/Center/ResultPanel/Insets/Content/ResultScroll/ResultRewards/ChapterCard/VBox/ContentSlot"]
 layout_mode = 2
 script = ExtResource("v_box")
 gap = 4
 
-[node name="ChapterTitle" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/ChapterCard/VBox/ContentSlot/Chapter"]
+[node name="ChapterTitle" type="Label" parent="Result/Margin/Center/ResultPanel/Insets/Content/ResultScroll/ResultRewards/ChapterCard/VBox/ContentSlot/Chapter"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 28
 text = "章节完成"
 horizontal_alignment = 1
 
-[node name="ChapterName" type="Label" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/ChapterCard/VBox/ContentSlot/Chapter"]
+[node name="ChapterName" type="Label" parent="Result/Margin/Center/ResultPanel/Insets/Content/ResultScroll/ResultRewards/ChapterCard/VBox/ContentSlot/Chapter"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
@@ -241,14 +255,14 @@ text = "章节名称"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="VictoryConfirm" type="Button" parent="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content"]
+[node name="VictoryConfirm" type="Button" parent="Result/Margin/Center/ResultPanel/Insets/Content"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(168, 44)
+custom_minimum_size = Vector2(240, 44)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 18
+theme_type_variation = &"SrpgPlaqueButton"
 text = "确定"
-script = ExtResource("button")
+script = ExtResource("primary")
 
 [node name="SkipButton" type="Button" parent="."]
 layout_mode = 1
@@ -263,7 +277,6 @@ offset_bottom = -18.0
 text = "跳过演出 (Space)"
 script = ExtResource("button")
 
-[connection signal="pressed" from="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/VictoryConfirm" to="." method="_confirm_victory"]
+[connection signal="pressed" from="Result/Margin/Center/ResultPanel/Insets/Content/VictoryConfirm" to="." method="_confirm_victory"]
 [connection signal="pressed" from="SkipButton" to="." method="skip"]
-[editable path="Result/Margin/Center/ResultPanel"]
-[editable path="Result/Margin/Center/ResultPanel/VBox/ContentSlot/Content/ResultScroll/ResultRewards/ChapterCard"]
+[editable path="Result/Margin/Center/ResultPanel/Insets/Content/ResultScroll/ResultRewards/ChapterCard"]

@@ -56,14 +56,14 @@ func _check_layouts() -> void:
 	battle_hud.free()
 	var result_page := preload("res://scenes/BattleResult.tscn").instantiate()
 	_expect(result_page.get_node("SkipButton") is PixelButtonScript, "跳过演出使用场景预置像素按钮")
-	_expect(result_page.get_node_or_null("%VictoryConfirm") is PixelButtonScript, "胜利结算预置确定按钮")
+	_expect(result_page.get_node_or_null("%VictoryConfirm") is SrpgButton, "胜利结算预置主要操作按钮")
 	result_page.free()
 	var battle_settings := preload("res://scenes/BattleSettings.tscn").instantiate()
 	_expect(battle_settings.get_node_or_null("%BattleShakeFlashToggle") is CheckButton, "战场应预置画面震动与闪光开关")
 	battle_settings.free()
 	var required := {
 		"title": "%StartButton", "prep": "%PrepLaunchButton", "prep_deployment": "Sidebar/Column/Confirm", "dialogue": "%DialogueAdvance",
-		"prep_equipment": "%PrepPickerClose", "prep_promotion": "%PromotionBranches",
+		"prep_equipment": "%PrepPickerClose", "prep_transfer": "%Options", "prep_promotion": "%PromotionBranches",
 		"immersive_hud": "%SkillName", "critical_portrait": "Card/Fit/Bust", "studio": "%InstallProgress",
 		"level_up": "%LevelPortrait", "battle_objectives": "%VictoryCondition", "battle_trade": "%Columns",
 		"unit_summary": "Accent/UnitName", "unit_detail": "%UnitDetailStats", "tutorial": "%TutorialPanel", "tutorial_tip": "%TipText",
@@ -75,6 +75,7 @@ func _check_layouts() -> void:
 		"skilltree_attribute": "Direction",
 		"prep_weapon_rank": "Row/Values/Level",
 		"prep_inventory": "%InventorySearch",
+		"prep_warehouse": "%Discard",
 		"town_letterbox": "Bottom", "town_tracker": "%Progress", "town_journal": "%Track", "town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
 	}
 	var pixel_font := preload("res://assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf")
@@ -96,6 +97,9 @@ func _check_layouts() -> void:
 			var layer := layout.get_node_or_null(path) as CanvasItem
 			_expect(layer != null and layer.oversampling_with_scale == CanvasItem.OVERSAMPLING_WITH_SCALE_ENABLED,
 				"%s/%s 字体采样跟随图层缩放" % [file, path])
+		if file == "level_up.tscn":
+			for field in ["%GrowthCard", "%ClassIcon", "%UnitName", "%ClassName", "%StatsLeft", "%StatsRight", "%ContinueButton"]:
+				_expect(layout.has_node(field), "升级卡缺少 " + field)
 		if file == "turn_card.tscn":
 			_expect(layout.get_node_or_null("Frame/Profession") is TextureRect
 				and layout.get_node_or_null("Window/Emblem") is TextureRect, "手牌应预置职业和国徽图层")
@@ -107,6 +111,7 @@ func _check_layouts() -> void:
 			_expect(layout is Control, file + " 根节点为 Control")
 		var key := file.get_basename()
 		if key == "prep":
+			_expect(layout.get_node_or_null("%UseReclassSeal") is Button, "背包详情预置使用转职证按钮")
 			var inventory := layout.get_node("%PrepInventory")
 			_expect(inventory.get_node("%InventoryFilter") is OptionButton
 				and inventory.get_node("%InventorySearch") is LineEdit
@@ -987,9 +992,132 @@ func _check_showcase() -> void:
 			if page is Control:
 				_expect(page.is_visible_in_tree() and page.size.x > 0 and page.size.y > 0, title + " 应可见且有尺寸")
 			match title:
+				"更新确认":
+					_expect(page.get_node("%Heading").scene_file_path.ends_with("/gradient_heading.tscn")
+						and page.get_node("%Divider").size == Vector2(288, 32)
+						and page.get_node("%BattleHotReloadApply").get_theme_stylebox("focus") is StyleBoxEmpty,
+						"更新确认沿用弹窗标题、分隔线与无描边按钮")
+				"关卡简报":
+					var heading := page.find_child("ModalTitle", true, false) as Label
+					var line := page.find_child("ModalDivider", true, false) as SrpgArtwork
+					_expect(heading.is_visible_in_tree() and heading.text.contains("松风村")
+						and heading.scene_file_path.ends_with("/gradient_heading.tscn") and heading.size == Vector2(288, 38), "简报使用渐变标题栏")
+					_expect(line.is_visible_in_tree() and line.texture.resource_path.ends_with("/divider_07.png")
+						and line.size == Vector2(288, 32) and line.self_modulate.is_equal_approx(Color("d4d4d4"))
+						and not line.flip_h and not line.flip_v, "简报分隔线尺寸与颜色")
+					for action in ["Action_cancel", "Action_enter"]:
+						var option := page.find_child(action, true, false) as Button
+						_expect(option.theme_type_variation == &"SrpgPlaqueSecondary"
+							and option.get_theme_stylebox("focus") is StyleBoxEmpty, "简报选项使用相同按钮，无焦点描边")
+				"升级":
+					var ribbon := page.get_node("%UnitName") as Label
+					_expect(ribbon.scene_file_path == "res://ui/layouts/hint_ribbon.tscn"
+						and ribbon.size == Vector2(608, 52) and ribbon.scale == Vector2.ONE
+						and ribbon.modulate == Color.WHITE and ribbon.get_global_rect().position.x >= 0,
+						"升级姓名使用原色折带提示栏，左端不裁切")
+					_expect(page.get_node("%LevelUpBadge").level == 4 and page.get_node("%UnitName").text == "莉娅"
+						and not page.get_node("%ClassName").text.is_empty(), "升级预览使用正式徽章、姓名和职业")
+					_expect(page.get_node("%StatsLeft/hp/Cells/Delta").text == "+1 ↑"
+						and page.get_node("%StatsRight/spd/Cells/Delta").text.is_empty()
+						and page.get_node("%LevelPortrait").texture != null, "升级卡区分变化与未变化属性并展示立绘")
+				"单位整备":
+					var camp := page.find_child("PrepTownButton", true, false) as SrpgCommandTag
+					_expect(camp.is_visible_in_tree() and camp.caption == "返回营地" and camp.hotkey == "R",
+						"战前整备底栏提供返回营地入口")
+				"物品与装备":
+					var grid := page.find_child("PrepInventoryGrid", true, false) as GridContainer
+					var slot := grid.get_child(-1) as Panel
+					_expect(grid.get_child_count() == ItemData.inventory_slot_count() and slot != null
+						and slot.size == grid.get_child(0).size and slot.mouse_filter == Control.MOUSE_FILTER_IGNORE
+						and slot.get_theme_stylebox("panel") is StyleBoxFlat, "背包空格与物品等大，不能点击")
+					var preview := page.find_child("OutfitPreview", true, false)
+					var idle := preview.find_child("IdleSprite", true, false) as AnimatedSprite2D
+					var held := idle.get_node_or_null("HeldWeapon") as Sprite2D
+					_expect(held != null and held.is_visible_in_tree() and not held.texture.get_image().is_invisible(),
+						"背包预览显示手持铁剑")
+					if held != null:
+						idle.frame = 0
+						var first := held.texture
+						idle.frame = 1
+						_expect(held.texture != first, "武器图层跟随待机帧")
+						var prep := page.get_view("prep") as Control
+						var member: Dictionary = prep.model.selected_unit.duplicate()
+						member.equipped_weapon_id = &"steelSword"
+						prep._rebuild_outfit_preview(member)
+						var steel := preview.find_child("HeldWeapon", true, false) as Sprite2D
+						_expect(steel != null and steel.texture.get_image().get_data() != first.get_image().get_data(),
+							"同一角色由铁剑换成钢剑时更新武器外观")
+						member.equipped_weapon_id = &""
+						prep._rebuild_outfit_preview(member)
+						_expect(preview.find_child("HeldWeapon", true, false) == null, "清空装备后不残留旧武器")
+				"仓库":
+					var stock := page.get_node("%StockList") as ItemList
+					_expect(stock.item_count == 3 and page.get_node("%Info").text.contains("×2"), "仓库合并同类物品")
+					page.get_node("%Discard").pressed.emit()
+					page.get_node("%Confirm").pressed.emit()
+					_expect(page.get_node("%Info").text.contains("×1"), "画廊丢弃只修改样例")
+					stock.select(2)
+					stock.item_selected.emit(2)
+					_expect(page.get_node("%Discard").disabled and page.get_node("%Info").text.contains("重要道具"),
+						"转职证禁止丢弃")
+					page.set_items([])
+					_expect(stock.item_count == 0 and not page.get_node("%Discard").visible
+						and page.get_node("%Info").text == "仓库为空", "空仓库清除详情和丢弃入口")
+				"整备页签":
+					var units := page.get_node("units/Heading") as Label
+					var bag := page.get_node("inventory/Heading") as Label
+					var purple := units.get_theme_stylebox("normal")
+					var silver := preload("res://ui/layouts/prep_heading_silver.tres")
+					_expect(units.scene_file_path == "res://ui/layouts/gradient_heading.tscn"
+						and bag.scene_file_path == units.scene_file_path and units.size == Vector2(288, 38)
+						and bag.size == units.size and purple != silver and bag.get_theme_stylebox("normal") == silver,
+						"整备页签默认单位为紫色")
+					page.get_node("inventory").pressed.emit()
+					_expect(units.get_theme_stylebox("normal") == silver and bag.get_theme_stylebox("normal") == purple,
+						"点击背包后切换渐变颜色")
+					page.get_node("warehouse").pressed.emit()
+					_expect(page.get_node("warehouse/Heading").get_theme_stylebox("normal") == purple
+						and bag.get_theme_stylebox("normal") == silver, "仓库复用渐变页签")
+				"营地快捷按钮":
+					var shortcut := page as Button
+					_expect(shortcut.scene_file_path == "res://ui/layouts/camp_shortcut.tscn"
+						and shortcut.icon != null and not shortcut.text.is_empty(), "画廊使用带图文的正式营地按钮")
+					shortcut.button_pressed = true
+					_expect(shortcut.get_draw_mode() == BaseButton.DRAW_PRESSED
+						and shortcut.get_theme_stylebox("pressed") != shortcut.get_theme_stylebox("normal"),
+						"营地按钮预览可切换到高亮状态")
+				"城镇快捷栏":
+					var shortcuts := page.get_node("LeftShortcuts").get_children() + page.get_node("RightShortcuts").get_children()
+					_expect(shortcuts.size() == 9, "营地左右栏共九个入口")
+				"职业进化":
+					var branches := page.find_child("PromotionBranches", true, false)
+					_expect(branches != null and branches.get_child_count() == 1 and branches.has_node("Path_swordmaster"), "剑士进化只展示剑圣")
+				"同阶转职":
+					var branches := page.find_child("PromotionBranches", true, false)
+					_expect(branches != null and branches.get_child_count() == 10 and not branches.has_node("Path_swordmaster"), "剑士转职只展示十个同阶职业")
+					var pager := page.find_child("BranchPage", true, false) as Button
+					if branches != null and pager != null:
+						pager.pressed.emit()
+						await process_frame
+						_expect(not branches.get_child(0).visible and branches.get_child(5).visible and branches.get_child(5).button_pressed, "翻页展示下一组并选中首项")
+						_expect(page.find_child("ConfirmTransfer", true, false).text.contains("转职证"), "确认按钮说明转职消耗")
+				"邀请访客":
+					_expect(page.z_index > 50, "城镇对话框位于头顶标志和气泡上方")
+					_expect(page.get("_choice_list").get_child_count() == 2, "访客列表展示可接与进行中的委托")
+				"胜利结算", "失败结算", "战斗结算":
+					var frame := page.find_child("ResultFrame", true, false) as SrpgFrame
+					var decor := frame.get_node("PaperDecor") as SrpgPaperDecor
+					_expect(decor.is_visible_in_tree() and is_equal_approx(decor.floral_opacity, 0.68) and decor.gold_corner == 48 and is_equal_approx(decor.shadow_opacity, 0.9), title + " 使用王室重金边框")
+					var buttons := ["ContinueButton", "RetryButton"] if title == "战斗结算" else ["VictoryConfirm"]
+					for key in buttons:
+						var action := page.find_child(key, true, false) as SrpgButton
+						var phone_footer := title == "战斗结算" and preload("res://scripts/ui/mobile_layout.gd").is_phone(action.get_window().size)
+						_expect(action.theme_type_variation == &"SrpgPlaqueButton" and action.custom_minimum_size == Vector2(240, 84 if phone_footer else 44), title + " 使用主要操作按钮")
+						_expect(action.is_visible_in_tree() == (title != "失败结算"), title + " 保留按钮显示规则")
 				"行动指令菜单":
 					var menu := page.find_child("SrpgBattleActionMenu", true, false)
 					_expect(menu != null and menu.get_node("%BattleMenuList").get_child_count() > 0, "行动指令应有可用列表")
+					_expect(menu != null and menu.get_child(0) == menu.get_node("%BattleActionScroll"), "行动指令预览顶部直接显示列表")
 				"战场小地图":
 					_expect(page.get_node("Map").cells.size() >= 6, "小地图显示战场单位")
 				"行动顺序候选":
@@ -1003,9 +1131,28 @@ func _check_showcase() -> void:
 					var second: Button = row.get_child(1)
 					second.pressed.emit()
 					_expect(page.model.selected_unit_id != "hero", "切换候选同步行动栏")
-				"战技选择", "物品选择":
-					_expect(page.find_child("SrpgBattlePicker", true, false) != null, title + " 应展开选择器")
+				"战技选择", "物品选择", "装备选择":
+					var equipment := title == "装备选择"
+					var picker := page.find_child("PrepEquipPickerPanel" if equipment else "SrpgBattlePicker", true, false)
+					_expect(picker != null, title + " 应展开选择器")
+					if picker != null:
+						var heading := picker.find_child("Heading", true, false) as Label
+						var line := picker.find_child("Divider", true, false) as Control
+						_expect(heading.scene_file_path.ends_with("/gradient_heading.tscn") and heading.size == Vector2(288, 38)
+							and line.scene_file_path.ends_with("/modal_divider.tscn") and line.size == Vector2(288, 32), title + " 共用标题与分隔线")
+						if equipment:
+							_expect(picker.find_child("PrepPick_*", true, false) != null, "装备预览列出候选装备")
+						if title == "战技选择":
+							_expect(page.find_child("SkillDetails", true, false).get_node("%Divider").size == Vector2(288, 32), "战技说明使用统一分隔线")
 				"交战预测", "预测详情":
 					_expect(page.srpg_hud.forecast.visible, title + " 显示交战数据")
+					var forecast: Control = page.srpg_hud.forecast
+					var stats := forecast.find_child("ForecastStats", true, false)
+					_expect(stats.get_child_count() == 3 and stats.has_node("LeftHit") and stats.has_node("Damage") and stats.has_node("RightHit"), "预测只保留命中和伤害行")
+					for side in ["Left", "Right"]:
+						var meter := forecast.find_child("ForecastHp" + side, true, false) as SrpgForecastGauge
+						_expect(meter.texture.resource_path == "res://assets/ui/star_meter.svg" and meter.size == Vector2(220, 22), "预测使用星月血条 " + side)
+						var bar := meter.get_node("Bar") as ProgressBar
+						_expect(bar.value == meter.remaining_hp and bar.max_value == meter.maximum_hp, "星月血条显示预计剩余 HP " + side)
 	gallery.queue_free()
 	await process_frame

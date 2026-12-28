@@ -12,6 +12,9 @@
 class_name ItemData
 extends RefCounted
 
+# 营地专用物品与战斗物品表分开，旧项目快照也可识别。
+const RECLASS_SEAL := &"reclassSeal"
+
 static var _config: Dictionary = {}
 static var _items: Dictionary = {}        # { id -> item dict }
 static var _list: Array = []              # [item dict, ...]（保持 json 顺序）
@@ -51,6 +54,9 @@ static func _apply_config(config: Dictionary) -> void:
 		var d := _normalize(it)
 		_items[d[&"id"]] = d
 	_list = _list.map(_normalize)
+	_items[RECLASS_SEAL] = _normalize({id = RECLASS_SEAL, name = "转职证", type = "camp",
+		target = "self", effect = "reclass", uses = 1,
+		desc = "在背包中使用，选择同阶职业。确认后消耗一张，保留等级、经验和成长。"})
 
 
 static func _normalize(s: Dictionary) -> Dictionary:
@@ -58,6 +64,7 @@ static func _normalize(s: Dictionary) -> Dictionary:
 	var r: Array = g.call("range") if g.call("range") != null else [0, 0]
 	var d := {
 		id = StringName(g.call("id")),
+		important = s.get("important", false) or g.call("id") == RECLASS_SEAL,
 		name = String(g.call("name")),
 		desc = String(g.call("desc")),
 		type = StringName(g.call("type")),
@@ -100,6 +107,17 @@ static var ITEM_LIST: Array:
 		return _list
 
 
+## 共享背包按物品 ID 堆叠，包含不在战斗物品列表中的转职证。
+static func inventory_slot_count() -> int:
+	_ensure_loaded()
+	return _items.size()
+
+
+static func can_discard(item_id: StringName) -> bool:
+	_ensure_loaded()
+	return _items.has(item_id) and not _items[item_id].important
+
+
 static func item_name(item_id: StringName) -> String:
 	_ensure_loaded()
 	if _items.has(item_id):
@@ -112,6 +130,8 @@ static func item_name(item_id: StringName) -> String:
 ## null；ItemIcons 默认图加载失败时仍给非 null 应急纹理）。
 static func item_icon(item_id: StringName) -> Texture2D:
 	_ensure_loaded()
+	if item_id == RECLASS_SEAL:
+		return preload("res://srpg-ui-prototype/assets/ui/icon_scroll.png")
 	if not _items.has(item_id):
 		return ItemIcons.get_texture(ItemIcons.DEFAULT_ICON_ID)
 	var icon_id: StringName = _items[item_id].get(&"iconId", &"")
@@ -132,7 +152,7 @@ static func usable_items(unit: Dictionary) -> Array:
 			continue
 		var idef: Dictionary = _items[eid]
 		# 装备类不在战斗中「使用」，单独走 equip 流程
-		if idef[&"type"] == &"equip":
+		if idef[&"type"] in [&"equip", &"camp"]:
 			continue
 		out.append({ &"entry": entry, &"def": idef })
 	return out
@@ -213,7 +233,7 @@ static func context_status() -> Dictionary:
 		active = _context_active,
 		context_id = _context_id,
 		default_id = _default_id,
-		count = _items.size(),
+		count = _list.size(),
 	}
 
 

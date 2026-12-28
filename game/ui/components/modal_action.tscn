@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+
+[sub_resource type="StyleBoxEmpty" id="no_focus"]
+
+[node name="ModalAction" type="Button"]
+custom_minimum_size = Vector2(116, 44)
+theme_type_variation = &"SrpgPlaqueSecondary"
+theme_override_styles/focus = SubResource("no_focus")
+script = ExtResource("button")
+skin = &"SrpgPlaqueSecondary"

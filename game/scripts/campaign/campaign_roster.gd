@@ -120,8 +120,8 @@ static func reclass_stats(unit: Dictionary, job: StringName) -> Dictionary:
 	return result
 
 
-static func reclass_unit(unit: Dictionary, job: StringName) -> String:
-	var error := ProfessionDataScript.promotion_error(unit, job)
+static func reclass_unit(unit: Dictionary, job: StringName, inventory: Array = []) -> String:
+	var error := ProfessionDataScript.promotion_error(unit, job, inventory)
 	if not error.is_empty():
 		return error
 	var previous := ProfessionDataScript.get_profession(unit.classId)
@@ -129,6 +129,8 @@ static func reclass_unit(unit: Dictionary, job: StringName) -> String:
 	# 固定旧档中仅靠职业推导的角色身份。按职业基值差换算，保留升级所得。
 	unit.characterId = FreeCharacterSheet.character_for_unit(unit)
 	var stats := reclass_stats(unit, job)
+	if ProfessionDataScript.same_tier(unit.classId, job):
+		_take_inventory_instance(inventory, ItemDataScript.RECLASS_SEAL)
 	ProfessionDataScript.apply_profession(unit, target)
 	unit.stats.merge(stats, true)
 	var old_skills := SkillData.default_skills_for(previous)

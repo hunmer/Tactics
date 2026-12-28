@@ -60,7 +60,7 @@ func _run() -> void:
 	_expect(cavalry.portrait.texture == initial and cavalry._hover_outline.texture == first_edge, "战马待机循环回首帧")
 	cavalry.set_pointer_hovered(false)
 	var mounted_width := cavalry.portrait.pixel_size * 128
-	_expect(is_equal_approx(mounted_width, FreeCharacterSheet.pixel_size() * 64), "骑乘世界尺寸不变")
+	_expect(is_equal_approx(mounted_width, FreeCharacterSheet.pixel_size() * 64 * 1.2), "地图骑兵放大两成")
 	battle._select_unit(ally)
 	battle._movement.open_in_place()
 	_expect(_button(battle) == null, "普通步兵不显示坐骑操作")
@@ -84,6 +84,7 @@ func _run() -> void:
 	_expect(rider.moveType == &"foot" and sprite._mount == "" and battle.current_move_range.has("1,0"), "下马重算范围")
 	battle._on_tile_click(1, 0)
 	await create_timer(0.4).timeout
+	_expect(is_equal_approx(sprite.portrait.pixel_size, FreeCharacterSheet.pixel_size()), "下马恢复步兵尺寸")
 	_expect(_button(battle).disabled and _button(battle).text == "骑上去", "山地禁止上马")
 	battle._movement.cancel()
 	battle._on_tile_click(1, 1)
@@ -132,6 +133,9 @@ func _run() -> void:
 	for mount in ["horse09", "wyvern03", "pegasus"]:
 		rider.mountId = mount
 		sprite.refresh_outfit()
+		var expected := FreeCharacterSheet.pixel_size() * (1.0 if mount == "pegasus" else 1.2)
+		_expect(is_equal_approx(sprite.portrait.pixel_size * 2, expected)
+			and is_equal_approx(sprite.portrait.position.y, FreeCharacterSheet.foot_offset().y * expected), mount + " 地图骑乘比例与脚点")
 		var seen := false
 		var weapon_seen := false
 		var stable := true
@@ -175,6 +179,7 @@ func _check_stage_fall(stage, enemy: Dictionary) -> void:
 	target.set_pose(CharacterSheet.POSE_HURT)
 	var hit_frame := target.portrait.texture
 	var size := target.portrait.pixel_size
+	_expect(is_equal_approx(size * 2, FreeCharacterSheet.pixel_size()), "沉浸舞台保持原比例")
 	target._process(0.18)
 	_expect(target.portrait.texture == hit_frame, "舞台骑兵受击期间不踏步")
 	target.unit.isDead = true

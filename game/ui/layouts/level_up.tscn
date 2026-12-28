@@ -1,11 +1,23 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/ui/backgrounds/kraft_paper.png" id="paper"]
-[ext_resource type="Script" path="res://ui/srpg/screen_layout.gd" id="1_7j1g8"]
+[ext_resource type="Script" path="res://ui/srpg/level_up.gd" id="1_7j1g8"]
 [ext_resource type="Script" path="res://ui/components/pixel_v_box.gd" id="3_5sxb6"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="5_lygbu"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="6_8fje5"]
 [ext_resource type="PackedScene" path="res://ui/layouts/level_up_badge.tscn" id="badge"]
+[ext_resource type="PackedScene" path="res://ui/layouts/hint_ribbon.tscn" id="ribbon"]
+[ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="heading"]
+[ext_resource type="PackedScene" path="res://ui/layouts/item_panel.tscn" id="silver"]
+
+[sub_resource type="SystemFont" id="font"]
+font_names = PackedStringArray("Georgia", "Songti SC", "Noto Serif CJK SC", "serif")
+font_weight = 600
+
+[sub_resource type="StyleBoxFlat" id="line"]
+bg_color = Color(1, 1, 1, 0)
+border_width_bottom = 1
+border_color = Color(0.28, 0.23, 0.36, 0.28)
 
 [sub_resource type="Gradient" id="wash"]
 offsets = PackedFloat32Array(0, 0.25, 0.72, 1)
@@ -26,27 +38,166 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_7j1g8")
 
-[node name="LevelUpBadge" parent="." instance=ExtResource("badge")]
+[node name="GrowthCard" type="Control" parent="."]
+unique_name_in_owner = true
+oversampling_with_scale = 2
+layout_mode = 1
+anchor_left = 0.03
+anchor_top = 0.025
+anchor_right = 0.03
+anchor_bottom = 0.025
+offset_right = 400.0
+offset_bottom = 456.0
+mouse_filter = 2
+
+[node name="LevelUpBadge" parent="GrowthCard" instance=ExtResource("badge")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 0)
-layout_mode = 1
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -216.0
-offset_top = 16.0
-offset_right = 216.0
-offset_bottom = -264.0
-grow_horizontal = 2
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 136.0
+
+[node name="UnitName" parent="GrowthCard" instance=ExtResource("ribbon")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(608, 52)
+layout_mode = 0
+offset_left = -104.0
+offset_top = 140.0
+offset_right = 504.0
+offset_bottom = 192.0
+text = "角色"
+
+[node name="Paper" parent="GrowthCard" instance=ExtResource("silver")]
+layout_mode = 0
+offset_top = 194.0
+offset_right = 400.0
+offset_bottom = 456.0
+
+[node name="ClassIcon" type="TextureRect" parent="GrowthCard"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 206.0
+offset_right = 52.0
+offset_bottom = 234.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClassName" type="Label" parent="GrowthCard"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 64.0
+offset_top = 202.0
+offset_right = 372.0
+offset_bottom = 238.0
+theme_override_fonts/font = SubResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.18, 0.14, 0.25, 1)
+text = "职业"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Heading" parent="GrowthCard" instance=ExtResource("heading")]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 240.0
+offset_right = 390.0
+offset_bottom = 278.0
+theme_override_fonts/font = SubResource("font")
+theme_override_font_sizes/font_size = 18
+text = "◆  属性成长"
+
+[node name="LevelRange" type="Label" parent="GrowthCard"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 240.0
+offset_right = 378.0
+offset_bottom = 278.0
+theme_override_colors/font_color = Color(0.19, 0.13, 0.26, 1)
+theme_override_fonts/font = SubResource("font")
+theme_override_font_sizes/font_size = 19
+text = "Lv.1 → Lv.2"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="GainsScroll" type="ScrollContainer" parent="GrowthCard"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 22.0
+offset_top = 281.0
+offset_right = 378.0
+offset_bottom = 441.0
+focus_mode = 2
+script = ExtResource("6_8fje5")
+
+[node name="GainsList" type="HBoxContainer" parent="GrowthCard/GainsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="StatsLeft" type="VBoxContainer" parent="GrowthCard/GainsScroll/GainsList"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_5sxb6")
+gap = 0
+
+[node name="StatsRight" type="VBoxContainer" parent="GrowthCard/GainsScroll/GainsList"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("3_5sxb6")
+gap = 0
+
+[node name="StatTemplate" type="PanelContainer" parent="GrowthCard"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 0
+theme_override_styles/panel = SubResource("line")
+
+[node name="Cells" type="HBoxContainer" parent="GrowthCard/StatTemplate"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Caption" type="Label" parent="GrowthCard/StatTemplate/Cells"]
+layout_mode = 2
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+theme_override_fonts/font = SubResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.22, 0.18, 0.24, 1)
+vertical_alignment = 1
+
+[node name="Value" type="Label" parent="GrowthCard/StatTemplate/Cells"]
+layout_mode = 2
+custom_minimum_size = Vector2(40, 0)
+horizontal_alignment = 2
+theme_override_fonts/font = SubResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.13, 0.11, 0.16, 1)
+vertical_alignment = 1
+
+[node name="Delta" type="Label" parent="GrowthCard/StatTemplate/Cells"]
+layout_mode = 2
+custom_minimum_size = Vector2(58, 0)
+horizontal_alignment = 1
+theme_override_fonts/font = SubResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.0, 0.47, 0.35, 1)
+vertical_alignment = 1
 
 [node name="LevelUpPanel" type="Control" parent="."]
+oversampling_with_scale = 2
 layout_mode = 1
 anchor_left = 0.05
+anchor_right = 0.05
 anchor_top = 1.0
-anchor_right = 0.95
 anchor_bottom = 1.0
-offset_top = -214.0
-offset_bottom = -22.0
+offset_top = -210.0
+offset_right = 1152.0
+offset_bottom = -18.0
 mouse_filter = 2
 
 [node name="Background" type="TextureRect" parent="LevelUpPanel"]
@@ -91,56 +242,27 @@ offset_bottom = -24.0
 script = ExtResource("3_5sxb6")
 gap = 4
 
-[node name="Header" type="HBoxContainer" parent="LevelUpPanel/LevelUpVBox"]
-layout_mode = 2
-
-[node name="LevelRange" type="Label" parent="LevelUpPanel/LevelUpVBox/Header"]
+[node name="GainsText" type="Label" parent="LevelUpPanel/LevelUpVBox"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.35, 0.2, 0.48, 1)
-theme_override_font_sizes/font_size = 26
-text = "Lv.1 → Lv.2"
+size_flags_vertical = 3
+theme_override_fonts/font = SubResource("font")
+theme_override_colors/font_color = Color(0.22, 0.18, 0.24, 1)
+theme_override_font_sizes/font_size = 25
+text = "我又变强了！"
+autowrap_mode = 3
+vertical_alignment = 1
 
-[node name="ContinueButton" type="Button" parent="LevelUpPanel/LevelUpVBox/Header"]
+[node name="ContinueButton" type="Button" parent="LevelUpPanel/LevelUpVBox"]
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(96, 40)
+size_flags_horizontal = 8
 flat = true
 theme_override_colors/font_color = Color(0.42, 0.27, 0.59, 1)
 theme_override_colors/font_hover_color = Color(0.28, 0.13, 0.39, 1)
 theme_override_font_sizes/font_size = 20
 text = "继续  »»"
-
-[node name="GainsScroll" type="ScrollContainer" parent="LevelUpPanel/LevelUpVBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-focus_mode = 2
-follow_focus = true
-horizontal_scroll_mode = 0
-script = ExtResource("6_8fje5")
-
-[node name="GainsList" type="VBoxContainer" parent="LevelUpPanel/LevelUpVBox/GainsScroll"]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-theme_override_constants/separation = 8
-script = ExtResource("3_5sxb6")
-gap = 8
-
-[node name="GainsText" type="Label" parent="LevelUpPanel/LevelUpVBox/GainsScroll/GainsList"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"SrpgDialogueText"
-theme_override_constants/line_spacing = 5
-autowrap_mode = 3
-theme_override_colors/font_color = Color(0.22, 0.18, 0.18, 1)
-theme_override_constants/outline_size = 0
-theme_override_font_sizes/font_size = 20
-text = "HP 18 → 19　　力 4 → 5"
 
 [node name="Stage" type="Control" parent="LevelUpPanel"]
 unique_name_in_owner = true
@@ -214,7 +336,8 @@ mouse_filter = 2
 theme_type_variation = &"SrpgDialogueText"
 theme_override_colors/font_outline_color = Color(0.063, 0.047, 0.039, 1)
 theme_override_constants/outline_size = 5
-text = "角色升级！"
+theme_override_fonts/font = SubResource("font")
+text = "角色"
 text_overrun_behavior = 3
 max_lines_visible = 1
 horizontal_alignment = 1

@@ -22,7 +22,7 @@ export function resolveGodotProject(directory = "..") {
 }
 
 const prepLayouts = [
-  "prep", "prep_deployment", "prep_inventory", "prep_equipment", "shop", "skilltree", "settings",
+  "prep", "prep_deployment", "prep_inventory", "prep_warehouse", "prep_equipment", "shop", "skilltree", "settings",
 ].map(name => "res://ui/layouts/" + name + ".tscn")
 
 export function listGodotScenes(gameRoot) {

@@ -677,32 +677,40 @@ func _test_wardrobe() -> void:
 		var options := ProfessionData.promotion_options(sample)
 		var seen := {}
 		for option in options:
-			_expect(option.id != source.id and not seen.has(option.id) and option.required > 0, "进化目标必须有效且不重复")
+			_expect(option.id != source.id and option.id != &"recruitKnight" and not seen.has(option.id), "进化目标必须有效且不重复")
 			seen[option.id] = true
+			_expect(not option.transfer, "进化不混入同阶职业")
 			sample.weaponMastery[source.weaponType] = option.required - 1
 			_expect(not RosterScript.reclass_unit(sample, option.id).is_empty() and sample.classId == source.id, "未达门槛禁止转职")
 			sample.weaponMastery[source.weaponType] += 1
 			_expect(ProfessionData.promotion_error(sample, option.id).is_empty(), "达到武器门槛即可转职")
-		_expect(seen.size() == 5, source.name + " 应有五种进化方向")
-		if not ProfessionData.ADVANCED_BASE.has(source.id):
-			var advanced: Dictionary = options.back()
-			var candidate := UnitFactory.create_random_unit(&"preview", "转职", &"player", 1, Vector2i.ZERO, source)
-			candidate.weaponMastery = {source.weaponType: 30}
-			var preview := RosterScript.reclass_stats(candidate, advanced.id)
-			_expect(ProfessionData.ADVANCED_BASE.has(advanced.id) and RosterScript.reclass_unit(candidate, advanced.id).is_empty(), "满熟练度可晋升")
-			_expect(candidate.stats == preview and candidate.weapon.type == source.weaponType and EquipmentData.can_equip(candidate, candidate.weapon.id).ok, "进阶能力与装备匹配")
+		_expect(ProfessionData.transfer_options(sample, []).is_empty(), "无证不展示转职选择")
+		var peers := ProfessionData.transfer_options(sample, [{id = ItemData.RECLASS_SEAL, uses = 1}])
+		for peer in peers:
+			_expect(peer.id != source.id and ProfessionData.same_tier(source.id, peer.id), "使用转职证只显示同阶职业")
+		if ProfessionData.ADVANCED_BASE.has(source.id):
+			_expect(options.is_empty() and peers.size() == 5, source.name + " 无进化路线，可持证同阶转职")
+			continue
+		var advanced: Dictionary = options.back() if source.id == &"recruitKnight" else options.front()
+		var candidate := UnitFactory.create_random_unit(&"preview", "转职", &"player", 1, Vector2i.ZERO, source)
+		candidate.weaponMastery = {source.weaponType: 30}
+		var preview := RosterScript.reclass_stats(candidate, advanced.id)
+		_expect(ProfessionData.ADVANCED_BASE.has(advanced.id) and RosterScript.reclass_unit(candidate, advanced.id).is_empty(), "满熟练度可晋升")
+		_expect(candidate.stats == preview and candidate.weapon.type == source.weaponType and EquipmentData.can_equip(candidate, candidate.weapon.id).ok, "进阶能力与装备匹配")
 	var grown: Dictionary = initial.duplicate(true)
 	grown.stats.str += 3
 	var stats: Dictionary = grown.stats.duplicate()
-	var cycle := ["swordsman", "recruitKnight", "lancer", "knight", "berserker", "soldier",
-		"archer", "assassin", "mage", "priest", "pegasusKnight", "bishop", "mage"]
+	var path := ["swordsman", "assassin", "berserker", "knight", "soldier", "lancer",
+		"archer", "mage", "priest", "pegasusKnight", "bishop"]
 	grown.weaponMastery = {}
 	for kind in WeaponData.TYPE_NAMES:
 		grown.weaponMastery[kind] = 30
-	var start := cycle.find(String(initial.classId))
-	for step in range(1, cycle.size() + 1):
-		var job := ProfessionData.get_profession(cycle[(start + step) % cycle.size()])
-		_expect(RosterScript.reclass_unit(grown, job.id).is_empty(), "合法进化路线应可转职")
+	var seals := []
+	for i in path.size() - 1:
+		seals.append({id = ItemData.RECLASS_SEAL, uses = 1})
+	for target in path:
+		var job := ProfessionData.get_profession(target)
+		_expect(RosterScript.reclass_unit(grown, job.id, seals).is_empty(), "合法进化路线应可转职")
 		grown.jobOutfit = true
 		var look := FreeCharacterSheet.look_for_unit(grown)
 		_expect(look != original and FreeCharacterSheet.character_for_unit(grown) == original, "职业皮保留角色身份")
@@ -712,7 +720,8 @@ func _test_wardrobe() -> void:
 		var skin := FreeCharacterSheet.frame_texture(StringName("%s@%s" % [rig, job.id]), 10, 0)
 		var plain := FreeCharacterSheet.frame_texture(rig, 10, 0)
 		_expect(skin.get_image().get_data() != plain.get_image().get_data(), "职业皮必须区别于原皮 " + str(job.id))
-	_expect(grown.stats == stats, "循环转职不应改变累计成长")
+	_expect(not RosterScript.reclass_unit(grown, &"mage").is_empty() and grown.classId == &"bishop", "转职证用尽后不能直接转回旧职业")
+	_expect(RosterScript.reclass_stats(grown, initial.classId) == stats, "连续转职不应改变累计成长")
 	session._state.roster[0].weaponMastery = {&"sword": 30}
 	_expect(session.change_appearance("r_0", &"swordmaster", true).ok, "晋升剑圣")
 	var promoted := _mk_session()
@@ -726,7 +735,24 @@ func _test_wardrobe() -> void:
 		_expect(deployed.classId == &"swordmaster" and SkillSystem.can_use(deployed, &"powerSurge")
 			and WeaponData.unit_weapon(deployed).type == &"sword", "进阶技能与武器带入战场")
 		_expect(promoted.settle_battle(sortie.token, "abandon").ok, "进阶出战返回整备")
-	_expect(session.change_appearance("r_0", initial.classId, false).ok, "剑圣可以切回见习骑士")
+	_expect(not session.change_appearance("r_0", initial.classId, false).ok, "剑圣不能切回见习骑士")
+	_expect(not promoted.change_appearance("r_0", &"archer", true).ok, "读档后高级兵种不能降阶")
+	promoted._state.gold = 100
+	promoted._state.roster[0].level = 9
+	promoted._state.roster[0].exp = 43
+	_expect(not promoted.change_appearance("r_0", &"sniper", true).ok, "无证不能同阶转职")
+	_expect(promoted.buy_item("reclassSeal").ok, "商店购买转职证")
+	var before := promoted.get_profile()
+	_expect(not promoted.change_appearance("r_0", &"archer", true).ok and promoted.get_profile().inventory == before.inventory, "持证不能降阶且不扣证")
+	_expect(promoted.change_appearance("r_0", &"sniper", true).ok, "剑圣可持证转为神射手")
+	var after := _mk_session()
+	_expect(after.load_profile(before.id).ok, "同阶转职读档")
+	var sniper: Dictionary = after.get_profile().roster[0]
+	_expect(sniper.classId == &"sniper" and sniper.level == 9 and sniper.exp == 43 and WeaponData.mastery(sniper, &"sword") == 30, "同阶转职保留等级、经验与熟练度")
+	_expect(after.get_profile().inventory.size() == before.inventory.size() - 1 and not after.change_appearance("r_0", &"swordmaster", false).ok, "一次转职只消耗一张证")
+	session = _mk_session()
+	_expect(session.create_profile("分支换装").ok, "分支建档")
+	session._state.roster[0].weaponMastery = {&"sword": 30}
 	_expect(not session.change_appearance("r_0", &"bishop", false).ok, "满熟练度不能越过路线限制")
 	_expect(session.change_appearance("r_0", &"archer", true).ok, "转职猎手失败")
 	var fresh := _mk_session()
@@ -1784,7 +1810,7 @@ func _test_shop_buy() -> void:
 	_expect(listed.ok, "shop: list_shop 应成功")
 	_expect(int(listed.gold) == 0 and int(listed.clear_index) == 0, "shop: 新档 gold=0 周期=0")
 	var stock: Array = listed.stock
-	_expect(stock.size() == 4, "shop: 货架应 4 条，实际 %d" % stock.size())
+	_expect(stock.size() == 5, "shop: 货架应 5 条，实际 %d" % stock.size())
 	var by_id := {}
 	for e in stock:
 		by_id[String(e.id)] = e

@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://ui/layouts/prep_warehouse.tscn" id="warehouse"]
+
+[ext_resource type="PackedScene" path="res://ui/layouts/prep_tabs.tscn" id="tabs"]
+
 [ext_resource type="PackedScene" path="res://ui/layouts/gradient_heading.tscn" id="gradient"]
 [ext_resource type="StyleBoxTexture" path="res://ui/layouts/prep_heading_silver.tres" id="silver"]
 [ext_resource type="Script" path="res://ui/srpg/responsive_actions.gd" id="actions_layout"]
@@ -10,7 +14,6 @@
 [ext_resource type="Script" path="res://ui/components/pixel_h_box.gd" id="4_vtntb"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/banner_04.png" id="5_xxudf"]
 [ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="6_rwtgy"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_potion.png" id="8_0dfu1"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_helmet.png" id="10_hdrk5"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/divider_01.png" id="11_h1mvd"]
 [ext_resource type="Script" path="res://ui/components/pixel_scroll.gd" id="12_65k46"]
@@ -20,7 +23,6 @@
 [ext_resource type="PackedScene" path="res://ui/layouts/prep_weapon_rank.tscn" id="weapon_rank"]
 [ext_resource type="PackedScene" path="res://ui/layouts/prep_inventory.tscn" id="inventory"]
 
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_shield.png" id="shield"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="flags"]
 
 
@@ -292,59 +294,9 @@ theme_override_constants/separation = 8
 script = ExtResource("3_0a2gy")
 gap = 8
 
-[node name="Tabs" type="HFlowContainer" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5"]
+[node name="Tabs" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5" instance=ExtResource("tabs")]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
-
-[node name="units" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/Tabs"]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"SrpgTabActive"
-theme_override_constants/icon_max_width = 18
-text = "单位"
-icon = ExtResource("shield")
-script = ExtResource("6_rwtgy")
-skin = &"SrpgTabActive"
-
-[node name="Underline" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/Tabs/units"]
-visible = true
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.22
-anchor_right = 0.78
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -5.0
-offset_bottom = -3.0
-mouse_filter = 2
-color = Color(0.84, 0.84, 0.84, 1)
-
-[node name="inventory" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/Tabs"]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"SrpgTab"
-theme_override_constants/icon_max_width = 18
-text = "背包"
-icon = ExtResource("8_0dfu1")
-script = ExtResource("6_rwtgy")
-skin = &"SrpgTab"
-
-[node name="Underline" type="ColorRect" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/Tabs/inventory"]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.22
-anchor_right = 0.78
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -5.0
-offset_bottom = -3.0
-mouse_filter = 2
-color = Color(0.84, 0.84, 0.84, 1)
 
 [node name="PrepTabBorder" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5" instance=ExtResource("paper_border")]
 custom_minimum_size = Vector2(0, 20)
@@ -369,6 +321,11 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 8
 script = ExtResource("3_0a2gy")
 gap = 8
+
+[node name="PrepWarehouse" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5" instance=ExtResource("warehouse")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
 
 [node name="PrepInventory" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5" instance=ExtResource("inventory")]
 unique_name_in_owner = true
@@ -398,6 +355,16 @@ autowrap_mode = 3
 max_lines_visible = 2
 text_overrun_behavior = 3
 mouse_filter = 1
+
+[node name="UseReclassSeal" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2/PrepDetail/MarginContainer4/VBoxContainer5/ItemDetail/Body"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "使用转职证"
+script = ExtResource("6_rwtgy")
+skin = &"SrpgTabActive"
+
 [node name="PrepInspector" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(232, 0)
@@ -568,6 +535,15 @@ size_flags_vertical = 4
 preset = 0
 caption = "开始出征"
 hotkey = "A"
+
+[node name="PrepTownButton" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("tag")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 35)
+layout_mode = 2
+size_flags_vertical = 4
+preset = 1
+caption = "返回营地"
+hotkey = "R"
 
 [node name="Back" parent="MarginContainer/VBoxContainer/ActionFooter" instance=ExtResource("tag")]
 unique_name_in_owner = true

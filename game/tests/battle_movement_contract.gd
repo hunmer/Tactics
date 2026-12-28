@@ -32,6 +32,7 @@ func _expect_unit_facing_matches_last_step(sprite: UnitSprite3D, label: String) 
 
 
 func _run() -> void:
+	_test_step_height()
 	_test_ally_passage()
 	_test_path_around_obstacles()
 	_test_move_overlay()
@@ -42,6 +43,26 @@ func _run() -> void:
 	else:
 		printerr("BATTLE_MOVEMENT_CONTRACT_FAILED: %d 处失败" % failures)
 	quit(0 if failures == 0 else 1)
+
+
+func _test_step_height() -> void:
+	var layout := BlockLayout.create(2, 2)
+	layout.cells[1].z = 2
+	layout.cells[3].z = 1
+	var row := [&"plain", &"plain"]
+	var grid := GridSystem.new(2, 2, [row, row], layout)
+	var start := Vector2i.ZERO
+	var goal := Vector2i.RIGHT
+	var mover := {id = &"walker", position = start, faction = &"player", moveType = &"foot", stats = {mov = 1}}
+	grid.place_unit(mover, 0, 0)
+	_expect(grid.find_path(start, goal, &"foot", 3) == [start, Vector2i.DOWN, Vector2i.ONE, goal],
+		"地面单位应绕行单层台阶")
+	_expect(grid.compute_move_range(0, 0, &"foot", 3, &"player").get("1,0") == 3,
+		"移动范围应按绕行台阶的实际步数计费")
+	_expect(grid.move_toward_cells(mover, {goal: true}) == Vector2i.DOWN, "AI 应先走向台阶")
+	_expect(grid.find_path(start, goal, &"flying", 1) == [start, goal], "飞行单位可跨越高差")
+	grid.place_unit(mover, 1, 0)
+	_expect(grid.find_path(goal, start, &"foot", 1).is_empty(), "不能直接跳下两层")
 
 
 func _test_ally_passage() -> void:

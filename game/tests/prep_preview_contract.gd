@@ -35,6 +35,31 @@ func _run() -> void:
 			_check(screen.get_screen_model("prep").selected_unit_id == second, "切换队员")
 		view.find_child("inventory", true, false).pressed.emit()
 		_check(screen.get_screen_model("prep").active_tab == "inventory" and not model.inventory.is_empty(), "查看示例背包")
+		var session = preview.session()
+		session._state.inventory = [{id = &"hpPotion", uses = 1}, {id = &"hpPotion", uses = 1},
+			{id = ItemData.RECLASS_SEAL, uses = 1}]
+		var gold: int = session._state.gold
+		view.find_child("warehouse", true, false).pressed.emit()
+		await process_frame
+		var storage := view.find_child("PrepWarehouse", true, false)
+		var stock := storage.get_node("%StockList") as ItemList
+		var discard := storage.get_node("%Discard") as Button
+		_check(storage.is_visible_in_tree() and stock.item_count == 2 and not discard.disabled, "仓库展示真实公共物品")
+		_check(not session.discard_item(ItemData.RECLASS_SEAL, 1).ok and not session.discard_item(&"hpPotion", 3).ok,
+			"不可绕过界面丢弃重要道具或超量丢弃")
+		discard.pressed.emit()
+		storage.get_node("%Cancel").pressed.emit()
+		_check(session.get_profile().inventory.size() == 3, "取消丢弃保留库存")
+		discard.pressed.emit()
+		storage.get_node("%Quantity").value = 2
+		storage.get_node("%Confirm").pressed.emit()
+		await process_frame
+		await process_frame
+		_check(session.get_profile().inventory.size() == 1 and session.get_profile().gold == gold
+			and stock.item_count == 1 and discard.disabled, "批量丢弃后自动选中剩余转职证，金币不变")
+		view.find_child("inventory", true, false).pressed.emit()
+		_check(view.find_child("SelectEntry_hpPotion", true, false) == null
+			and view.find_child("SelectEntry_reclassSeal", true, false) != null, "背包同步仓库库存")
 		view.find_child("ShopButton", true, false).pressed.emit()
 		_check(preview.srpg_screen_id() == "shop", "打开整备商店")
 		preview._srpg_back()
@@ -55,7 +80,7 @@ func _run() -> void:
 	current_scene = null
 	preview.free()
 	_check(not CampaignConfig.has_context(), "退出后释放示例战役")
-	for layout in ["prep_deployment", "prep_inventory", "prep_equipment", "shop", "skilltree", "settings"]:
+	for layout in ["prep_deployment", "prep_inventory", "prep_warehouse", "prep_equipment", "shop", "skilltree", "settings"]:
 		var direct := Preview.instantiate()
 		direct.preview_layout = "res://ui/layouts/%s.tscn" % layout
 		root.add_child(direct)
@@ -77,6 +102,8 @@ func _run() -> void:
 					replacement.pressed.emit()
 					_check(dialog.deployed.has_node(incoming) and dialog.reserve.has_node("PrepUnit_" + outgoing),
 						"换人后两名队员同步切换分组")
+			"prep_warehouse":
+				_check(direct._srpg.get_view("prep")._warehouse.is_visible_in_tree(), "工作台打开仓库")
 			"prep_inventory", "prep_equipment":
 				var prep: Control = direct._srpg.get_view("prep")
 				_check(prep._inventory.is_visible_in_tree(), "工作台打开背包")

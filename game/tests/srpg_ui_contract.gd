@@ -123,7 +123,7 @@ func _run() -> void:
 	_silence_buttons(routing_screen.get_view("prep"))
 	await process_frame
 	key.ctrl_pressed = false
-	var shortcuts := {KEY_X: "prep.skilltree", KEY_S: "prep.shop", KEY_D: "prep.deploy", KEY_A: "prep.launch", KEY_B: "prep.back"}
+	var shortcuts := {KEY_X: "prep.skilltree", KEY_S: "prep.shop", KEY_D: "prep.deploy", KEY_A: "prep.launch", KEY_R: "prep.town", KEY_B: "prep.back"}
 	for code in shortcuts:
 		_actions.clear()
 		key.keycode = code
@@ -167,8 +167,11 @@ func _assert_footer(view: Control, id: String, bounds: Rect2) -> void:
 	if id == "results":
 		bounds = view.find_child("ResultsPanel", true, false).get_global_rect()
 	_check(bounds.grow(1).encloses(rect) and rect.position.y > bounds.position.y + bounds.size.y * 0.7, id + " 底栏位置 " + str(rect))
-	var description := row.get_child(0) as Label
-	_check(description != null and not description.text.is_empty() and description.size.x > 60, id + " 左侧说明")
+	var description := row.get_child(0) as Control
+	if id == "dialogue":
+		_check(description.name == &"DialogueSpacer" and description.size.x > 60, "对白底栏左侧留空")
+	else:
+		_check(description is Label and not description.text.is_empty() and description.size.x > 60, id + " 左侧说明")
 	var keys := []
 	for child in row.get_children():
 		if child is BaseButton and child.visible:
@@ -392,7 +395,7 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 					and symbol.scale == Vector2.ONE and tag.size.x == (108 if compact else 144)
 					and not tag.get_node("Art/Key").visible, "顶部使用图标指令牌 " + label)
 			var footer := _assert_inside(view, "ActionFooter", bounds, label)
-			for button_name in ["Back", "PrepDeployButton", "PrepLaunchButton"]:
+			for button_name in ["Back", "PrepTownButton", "PrepDeployButton", "PrepLaunchButton"]:
 				var tag := _assert_inside(view, button_name, footer.get_global_rect(), label)
 				_check(tag is SrpgCommandTag and tag.get_node("Art/Key").is_visible_in_tree()
 					and tag.size.x == (126 if compact else 144)
@@ -468,8 +471,9 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 			var last_row := _assert_inside(roster, "PrepUnit_u11", _scroll_rect(roster), label)
 			_assert_inside(last_row, "PrepProfession_u11", last_row.get_global_rect(), label)
 			_first_scroll(roster).scroll_vertical = 0
-			_check(view.find_child("Tabs", true, false).get_child_count() == 2
-				and view.find_child("wardrobe", true, false) == null, "整备仅保留单位和背包")
+			_check(view.find_child("Tabs", true, false).get_child_count() == 3
+				and detail.has_node("%Tabs/warehouse") and view.find_child("wardrobe", true, false) == null,
+				"整备展示单位、背包和仓库")
 			_check(view.find_child("promotions", true, false) == null, "整备不再提供进化页签")
 			_check(view.find_child("DeployCheck_u0", true, false) == null, "Prep roster must not offer a per-unit deploy toggle (all-out sortie): " + label)
 			var grid := view.find_child("PrepInventoryGrid", true, false) as GridContainer
@@ -583,9 +587,26 @@ func _assert_regions(view: Control, id: String, viewport: Vector2i, bounds: Rect
 							_check(not _actions[0]["payload"].has("item_id"), "prep.equip still has legacy item_id")
 						await process_frame
 						_check(view.find_child("PrepEquipPickerPanel", true, false) == null, "Picker must close after the equip request: " + label)
-			view._select_tab("units")
+			var tabs := detail.get_node("%Tabs")
+			var silver := preload("res://ui/layouts/prep_heading_silver.tres")
+			var purple: StyleBox = tabs.get_node("inventory/Heading").get_theme_stylebox("normal")
+			_check(purple != silver and tabs.get_node("units/Heading").get_theme_stylebox("normal") == silver,
+				"进入背包时单位页签为浅灰色 " + label)
+			tabs.get_node("warehouse").pressed.emit()
 			await process_frame
 			await process_frame
+			var warehouse := _assert_inside(detail, "PrepWarehouse", detail.get_global_rect(), label)
+			var stock := _assert_inside(warehouse, "StockList", warehouse.get_global_rect(), label) as ItemList
+			var details := _assert_inside(warehouse, "Details", warehouse.get_global_rect(), label)
+			_check(stock.item_count == 10 and stock.get_global_rect().end.x < details.global_position.x
+				and not bag.visible and tabs.get_node("warehouse/Heading").get_theme_stylebox("normal") == purple,
+				"仓库左列物品，右列详情，独立于背包筛选 " + label)
+			tabs.get_node("units").pressed.emit()
+			await process_frame
+			await process_frame
+			_check(tabs.get_node("units/Heading").get_theme_stylebox("normal") == purple
+				and tabs.get_node("inventory/Heading").get_theme_stylebox("normal") == silver,
+				"点击单位后紫色渐变跟随内容切换 " + label)
 			for heading_name in ["StatsHeading", "SkillsHeading"]:
 				_check_prep_heading(view, heading_name, label)
 				var heading := view.find_child(heading_name, true, false) as Label
@@ -947,7 +968,7 @@ func _model(id: String) -> Dictionary:
 			selected["equipment"]["shield"]["stats"] = {"hp": 1, "str": 1}
 			selected["equipment"]["relic"]["stats"] = {"hp": 1}
 			selected["catalog"] = catalog
-			return {"chapter": {"id": "b1", "name": "契约关"}, "units": units, "selected_unit_id": "u0", "selected_unit": selected, "active_tab": "inventory", "selected_entry_id": "item_0", "can_launch": true, "deployment_limit": 4, "inventory": inventory}
+			return {"chapter": {"id": "b1", "name": "契约关"}, "units": units, "selected_unit_id": "u0", "selected_unit": selected, "active_tab": "inventory", "selected_entry_id": "item_0", "can_launch": true, "can_return_town": true, "deployment_limit": 4, "inventory": inventory}
 		"skilltree":
 			return {"unit_id": "u0", "unit_name": "契约兵", "nodes": [{"id": "n0", "name": "中心", "state": "unlocked", "r": 0.1, "deg": 90.0}, {"id": "n1", "name": "左支", "state": "available", "r": 0.6, "deg": 150.0}, {"id": "n2", "name": "右支", "state": "locked", "r": 0.6, "deg": 30.0}], "links": [{"from": "n0", "to": "n1", "kind": "line"}, {"from": "n1", "to": "n2", "kind": "arc"}], "selected_node_id": "n1", "can_unlock": true}
 		"battle":
