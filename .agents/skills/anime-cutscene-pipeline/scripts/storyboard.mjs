@@ -21,7 +21,22 @@ const suffix = doc.match(/^\[PARAMS_LOCK\]\n(.+)$/m)?.[1];
 if (!prefix || !suffix) throw Error('提示词总档缺少 STYLE_PREFIX 或 PARAMS_LOCK');
 const resolution = '854x480';
 
-function durationOf(base, id, block, prompt) {
+function videoAsset(base, id) {
+  const key = id + '_kling45_480p';
+  const file = join(root, base + '_videos', key + '.mp4');
+  if (!existsSync(file)) return null;
+  const { streams: [stream] } = JSON.parse(execFileSync('ffprobe', ['-v', 'error',
+    '-select_streams', 'v:0', '-show_entries', 'stream=width,height,duration', '-of', 'json', file]));
+  const duration = Number(stream?.duration);
+  // 原样片会多出约一帧。素材保留实际时长，时间线使用对应的生成秒数。
+  if (!stream?.width || !stream.height || !Number.isFinite(duration) || Math.abs(duration - Math.round(duration)) > 0.1)
+    throw Error(file + ' 需核对视频流和原始时长');
+  return { id: key, name: key + '.mp4', type: 'video', generated: true,
+    resolution: stream.width + 'x' + stream.height, duration,
+    url: file };
+}
+
+function durationOf(base, id, block, prompt, video) {
   const specified = block.match(/^- 时长[：:]\s*([\d.]+)\s*秒/m)?.[1];
   const ranges = [...prompt.matchAll(/（([\d.]+)[-–]([\d.]+)秒）/g)];
   let last = 0;
@@ -29,16 +44,8 @@ function durationOf(base, id, block, prompt) {
     if (+start !== last || +end <= last) throw Error(base + '/' + id + ' 镜头时间不连续');
     last = +end;
   }
-  const video = join(root, base + '_videos', id + '_kling45_480p.mp4');
   const durations = [Number(specified), last].filter(Boolean);
-  if (existsSync(video)) {
-    const actual = Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0',
-      '-show_entries', 'stream=duration', '-of', 'csv=p=0', video], { encoding: 'utf8' }).trim());
-    // 原样片会多出约一帧。只校正小幅编码误差，避免把剪辑过的片段静默取整。
-    if (!Number.isFinite(actual) || Math.abs(actual - Math.round(actual)) > 0.1)
-      throw Error(video + ' 需核对原始时长');
-    durations.push(Math.round(actual));
-  }
+  if (video) durations.push(Math.round(video.duration));
   if (new Set(durations).size !== 1 || !videoDurations.includes(String(durations[0])))
     throw Error(base + '/' + id + ' 时长缺失、冲突或超出模型选项：' + durations.join('/'));
   return durations[0];
@@ -63,12 +70,13 @@ function shot(base, block) {
     throw Error(base + '/' + id + ' 需按顺序填写首帧、尾帧和视频提示词');
   const [first, last, prompt] = fields.map(m => m[2].trim());
   if (!first || !last || !prompt) throw Error(base + '/' + id + ' 提示词为空');
-  const duration = durationOf(base, id, block, prompt);
+  const video = videoAsset(base, id);
+  const duration = durationOf(base, id, block, prompt, video);
   const assets = [frame(base, id, false, first), frame(base, id, true, last)];
   const subtitle = [...prompt.matchAll(/「([^」]+)」/g)].map(m => m[1]).join('\n');
   const videoPrompt = { prompt, assetIds: assets.map(a => a.id), mode: 'frames2video',
     model: 'kling-v4-5', quality: '480', enableSound: 'on', aspect: '16:9', duration: String(duration) };
-  return { assets, clip: { id, duration, resolution, sourceId: assets[0].id,
+  return { assets, video, clip: { id, duration, resolution, sourceId: video?.id ?? assets[0].id,
     imagePrompt: assets[0].imagePrompt, videoPrompt, subtitle } };
 }
 
@@ -79,15 +87,19 @@ function build(title, shots, note) {
     start += clip.duration;
     return row;
   });
-  const assets = shots.flatMap(s => s.assets);
-  const notes = [note, clips.length + ' 段，' + assets.length + ' 张首尾帧，共 ' + start + ' 秒。',
-    '16:9 · Kling 4.5 Preview · 480p · 原声开启。批量生成请选择「仅生成视频」。',
+  const frames = shots.flatMap(s => s.assets);
+  const videos = shots.map(s => s.video).filter(Boolean);
+  const assets = [...frames, ...videos];
+  const notes = [note, clips.length + ' 段，' + frames.length + ' 张首尾帧，' + videos.length + ' 个视频，共 ' + start + ' 秒。',
+    '16:9 · Kling 4.5 Preview · 480p · 原声开启。已有视频可直接预览，重新生成请选择「仅生成视频」。',
     ...clips.map(c => c.id + ' · ' + c.start + '–' + (c.start + c.duration) + ' 秒')].filter(Boolean).join('\n');
   const project = { title, resolution, notes, tracks: { video: true, subtitles: true, music: false },
     assets, clips, music: null };
   const p = normalize(project);
   batchPlan(p, clips.map(c => c.id), { action: 'video' });
-  for (const c of p.clips) {
+  for (const [i, c] of p.clips.entries()) {
+    if (c.sourceId !== (shots[i].video?.id ?? shots[i].assets[0].id))
+      throw Error(title + '/' + c.id + ' 画面素材不匹配');
     const { refs, input } = generation(c, p.assets);
     if (refs[0].id !== c.id + '_01_start' || refs[1].id !== c.id + '_02_end' ||
         input.mode !== 'frames2video' || input.model !== 'kling-v4-5' || input.duration !== String(c.duration))
@@ -131,5 +143,6 @@ for (const name of files.keys()) {
 }
 for (const [name, project] of files) {
   writeFileSync(join(out, name), JSON.stringify(project, null, 2) + '\n', { flag: 'wx' });
-  console.log(name, project.title, project.clips.length, project.clips.reduce((t, c) => t + c.duration, 0) + 's');
+  console.log(name, project.title, project.clips.length + ' 段', project.assets.filter(a => a.type === 'video').length + ' 个视频',
+    project.clips.reduce((t, c) => t + c.duration, 0) + 's');
 }
