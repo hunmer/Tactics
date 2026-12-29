@@ -1,5 +1,6 @@
+import { execFileSync } from "node:child_process"
 import { createHash, randomUUID } from "node:crypto"
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs"
+import { chmodSync, constants, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 
 // content_publish_core.mjs — 通用签名发布核心（P5，plans/godot_content_sdk.md §七）。
@@ -95,12 +96,25 @@ export function blobPath(releasesRoot, sha256) {
 }
 
 // 内容寻址写入：同哈希即同内容，命中即跳过，天然跨项目去重（战役与通用内容共享）。
-export function saveBlob(releasesRoot, sha256, bytes) {
+export function saveBlob(releasesRoot, sha256, bytes, videoSource) {
   const path = blobPath(releasesRoot, sha256)
   if (existsSync(path)) return
   mkdirSync(dirname(path), { recursive: true })
   const temporary = `${path}.tmp`
-  writeFileSync(temporary, bytes, { mode: 0o600 })
+  // 视频优先使用写时复制，共享源文件的数据块，同时隔离旧版本。源文件可能在打包期间被替换。
+  let cloned = false
+  if (videoSource) {
+    try {
+      // Node 22 的 libuv 在 macOS 对 FICLONE_FORCE 返回 ENOSYS。
+      if (process.platform === "darwin") execFileSync("/bin/cp", ["-c", videoSource, temporary])
+      else copyFileSync(videoSource, temporary, constants.COPYFILE_FICLONE_FORCE)
+      chmodSync(temporary, 0o600)
+      cloned = readFileSync(temporary).equals(bytes)
+    } catch {
+      // 跨卷或文件系统不支持克隆时使用已读取的快照。
+    }
+  }
+  if (!cloned) writeFileSync(temporary, bytes, { mode: 0o600 })
   renameSync(temporary, path)
 }
 

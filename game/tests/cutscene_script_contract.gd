@@ -155,6 +155,19 @@ func _check_story_maps() -> void:
 		var units: Array = loaded.chapter.playerUnits + loaded.chapter.npcUnits
 		for cutscene: Dictionary in loaded.chapter.cutscenes:
 			played.append(cutscene.captions.scene)
+			if cutscene.captions.scene == "ch00_prologue_ritual":
+				var oath: Array = cutscene.steps.filter(func(step): return step.op == "say" and step.line == 2)
+				if not oath.is_empty():
+					var line := Cutscene.expand_say(cutscene, oath[0], {"scenes": scenes.values()})
+					_check(line.actor_key == "former_hierarch" and line.get("gesture") == "raise_staff", "前代圣座宣誓时举杖")
+			if cutscene.captions.scene == "ch00_prologue_fracture":
+				var disguised := Cutscene.match_unit(units, cutscene.cast.elf_chieftain)
+				var cleric := Cutscene.match_unit(units, cutscene.cast.cleric1)
+				_check(not disguised.is_empty() and disguised.get("assetId") == cleric.get("assetId"), "族长与内圈司祭穿着相同")
+				var procession: Array = cutscene.steps.filter(func(step): return step.op == "move")
+				_check(procession.map(func(step): return step.actor) == ["cleric1", "elf_chieftain", "cleric2"]
+					and procession.all(func(step): return step.async and not step.run), "族长随队前行，守卫不迎战")
+				_check(scenes.ch00_prologue_fracture.lines.all(func(line): return line.speaker == "narrator"), "夺卷前没有暴露身份的对峙台词")
 			for step in cutscene.steps:
 				if step.has("emote") and cutscene.captions.scene.begins_with("ch00"):
 					var said := Cutscene.expand_say(cutscene, step, {"scenes": scenes.values()})
@@ -164,7 +177,7 @@ func _check_story_maps() -> void:
 			for key: String in cutscene.cast:
 				var ref: String = cutscene.cast[key]
 				_check(ref == Cutscene.LEADER_REF or not Cutscene.match_unit(units, ref).is_empty(), "%s 的 %s 在地图上" % [cutscene.id, key])
-	_check(emotes == [["young_priest", "alert"], ["elf_chieftain", "anger"], ["former_hierarch", "alert"],
+	_check(emotes == [["young_priest", "alert"],
 		["young_priest", "silence"], ["young_hierarch", "question"]], "序章表情绑定说话人")
 	_check(played == ["ch00_prologue_ritual", "ch00_prologue_fracture", "ch00_prologue_parting", "ch01_pre_battle",
 		"ch02_pre_hire_allies", "ch03_ranch_whistle", "ch06_mid_thief_defects", "ch06_mid_vault_breach"], "开场和入队各幕已绑定舞台")

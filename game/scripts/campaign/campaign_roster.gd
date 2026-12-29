@@ -518,6 +518,36 @@ static func _take_inventory_instance(inventory: Array, iid: StringName) -> Dicti
 	return {}
 
 
+## 结局和秘宝归属共用同一条存档记录，重复回顾不会新增装备。
+static func gear_unlocked(entry_id: String, records: Dictionary) -> bool:
+	var source: String = EquipmentDataScript.get_entry(entry_id).get("acquisition", "")
+	if not source.begins_with("sidequest:"):
+		return true
+	return records.get(source.trim_prefix("sidequest:"), {}).get("state") in ["A", "B"]
+
+
+static func gear_catalog(class_id: StringName, unit: Dictionary, records: Dictionary) -> Array:
+	return EquipmentDataScript.catalog_for(class_id, unit).filter(func(item): return gear_unlocked(item.id, records))
+
+
+# 盾牌和秘宝各有一件。武器与法杖按各自 weaponBag 中的实例计数。
+static func gear_owners(roster: Array, repair_duplicates := false) -> Dictionary:
+	var owners := {}
+	for unit in roster:
+		if unit is not Dictionary:
+			continue
+		var equipped := EquipmentDataScript.equipment_of(unit)
+		for slot in [&"shield", &"relic"]:
+			if not equipped.has(slot):
+				continue
+			var entry_id := String(equipped[slot])
+			if not owners.has(entry_id):
+				owners[entry_id] = unit
+			elif repair_duplicates:
+				EquipmentDataScript.unequip(unit, slot)
+	return owners
+
+
 ## 在 state 副本里按稳定 id 找档内单位（找不到返回空字典；不修改 state）。
 static func find_unit(state: Dictionary, roster_id: String) -> Dictionary:
 	var roster: Variant = state.get("roster", [])

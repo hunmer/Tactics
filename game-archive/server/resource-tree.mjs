@@ -134,7 +134,7 @@ function isSafeRelativePath(path) {
 /** Resolve a Godot-compatible video in the current project's own resource tree. */
 export function resolveProjectVideo(resourcesRoot, projectId, path) {
 	if (!resourcesRoot || !isUUID(projectId) || !isSafeRelativePath(path) || path.split("/").some((segment) => FORBIDDEN_NAME_CHARS.test(segment))) return null
-	if (path.startsWith(`${OFFICIAL_PREFIX}/`) || extname(path).toLowerCase() !== ".ogv") return null
+	if (path.startsWith(`${OFFICIAL_PREFIX}/`) || ![".ogv", ".mp4"].includes(extname(path).toLowerCase())) return null
 	try {
 		const root = realpathSync(resourcesRoot)
 		const project = join(root, projectId)
@@ -142,7 +142,7 @@ export function resolveProjectVideo(resourcesRoot, projectId, path) {
 		const file = realpathSync(join(project, path))
 		const within = relative(project, file)
 		if (within === ".." || within.startsWith(`..${sep}`) || isAbsolute(within)) return null
-		return extname(file).toLowerCase() === ".ogv" && statSync(file).isFile() ? file : null
+		return extname(file).toLowerCase() === extname(path).toLowerCase() && statSync(file).isFile() ? file : null
 	} catch (error) {
 		if (["ENOENT", "ENOTDIR", "ELOOP"].includes(error.code)) return null
 		throw error

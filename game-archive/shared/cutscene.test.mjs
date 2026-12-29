@@ -45,7 +45,7 @@ test("合法剧场：全部 op", () => {
       { op: "follow", actor: null },
       { op: "move", actor: "hero", to: "npc_noble", async: true, run: false },
       { op: "face", actor: "hero", to: [3, 3] },
-      { op: "say", line: 0, emote: "alert" },
+      { op: "say", line: 0, gesture: "raise_staff", emote: "alert" },
       { op: "say", actor: "hero", text: "你好", style: "box" },
       { op: "wait", seconds: 1 },
       { op: "join" },

@@ -1,6 +1,7 @@
 ## 章回流程播放器，支持工作台独立预览与战役开场。
 extends Control
 
+const Modal := preload("res://scripts/scenes/campaign_modal.gd")
 const FlowData := preload("res://scripts/story/story_flow_preview_data.gd")
 const Overlay := preload("res://scripts/battle/story_captions_overlay.gd")
 const DialogueView := preload("res://ui/srpg/views/srpg_dialogue_view.gd")
@@ -8,6 +9,7 @@ const BattlefieldLoaderScript := preload("res://scripts/core/battlefield_loader.
 const CutsceneScript := preload("res://scripts/story/cutscene_script.gd")
 ## 舞台与上一步之间的黑场渐变。
 const STAGE_FADE_SECONDS := 0.45
+const VIDEO_FADE_SECONDS := 2.0
 signal completed(success: bool)
 signal first_group_finished
 signal scene_finished(chapter_id: String, scene_id: String)
@@ -32,7 +34,10 @@ var _visited := {}
 var _flow: FlowData
 var _panel: DialogueView
 var _dialogue: Overlay
+@onready var _subtitles := $VideoFrame/PreviewVideo/VideoSubtitles
 var _video: VideoStreamPlayer
+var _video_length := 0.0
+var _video_volume := 1.0
 var _video_frame: AspectRatioContainer
 var _video_toolbar: Control
 var _allowed_choices: Dictionary = {}
@@ -46,6 +51,8 @@ var _curtain: Tween
 func _ready() -> void:
 	_video_frame = $VideoFrame
 	_video = $VideoFrame/PreviewVideo
+	_video_volume = _video.volume
+	set_process(false)
 	_video.finished.connect(_complete_step)
 	_video_frame.hide()
 	_video_toolbar = $VideoToolbar
@@ -148,6 +155,18 @@ func _play(id: String) -> void:
 			_fail(failure)
 			return
 	if step["kind"] == "video":
+		# 在连续影片开始前建好下一幕，避免在播放中或片尾同步创建整张地图。
+		var upcoming := _next_video_stage(id)
+		if upcoming.is_empty():
+			_close_stage()
+		else:
+			state = "loading"
+			await _open_stage(upcoming)
+			if state != "loading" or not is_inside_tree():
+				return
+			if _stage != null:
+				_stage.hide()
+				_stage.process_mode = Node.PROCESS_MODE_DISABLED
 		_play_video(ref_id)
 		return
 	# 序章没有战场，按原连线播完。战斗章节只播战前幕，其余交给战斗事件。
@@ -183,6 +202,9 @@ func _play(id: String) -> void:
 			stage = null
 	if not stage is Dictionary:
 		_close_stage()
+	else:
+		_stage.process_mode = Node.PROCESS_MODE_INHERIT
+		_stage.show()
 	state = "dialogue"
 	_dialogue_choice = ""
 	_dialogue = Overlay.new()
@@ -200,8 +222,10 @@ func _play(id: String) -> void:
 		"choices": options if options.size() > 1 else [],
 		"start_line": 0 if embedded else int(_payload.get("startLine", 0)),
 	})
+	var start_step := int(stage.get("startStep", 0)) if not embedded and _stage != null and _payload.has("startLine") else 0
+	_payload.erase("startLine")
 	if _stage != null:
-		_perform(_dialogue, str(stage.cutscene), 0 if embedded else int(stage.get("startStep", 0)))
+		_perform(_dialogue, str(stage.cutscene), start_step)
 
 
 ## 找不到地图或剧场时返回 false，这一幕退回全屏对话，不阻断流程。
@@ -271,32 +295,75 @@ func _close_stage() -> void:
 		_stage = null
 
 
+func _next_video_stage(id: String) -> Dictionary:
+	var seen := {}
+	while not seen.has(id):
+		seen[id] = true
+		var options := _flow.next_for(id)
+		if options.size() != 1:
+			break
+		id = options[0].id
+		var step: Dictionary = _flow.steps[id]
+		if step.kind == "scene":
+			return _payload.get("stages", {}).get(step.refId, {})
+	return {}
+
+
 func _play_video(ref_id: String) -> void:
-	_close_stage()
 	var path: Variant = _flow.videos.get(ref_id)
 	# Web 样章的剧情媒体由已校验的资源包挂载，其余来源仅允许本地绝对路径。
 	var packed := embedded and OS.has_feature("web_sample") and path is String \
 		and str(path).get_base_dir() == "res://web_data/campaign/videos" and str(path).ends_with(".ogv")
 	if not path is String or not path.is_absolute_path() or (path.contains("://") and not packed) \
-			or (not embedded and path.get_extension().to_lower() != "ogv") or not FileAccess.file_exists(path):
-		_fail("找不到可播放的 Ogg Theora 视频：%s" % ref_id)
+			or (not embedded and path.get_extension().to_lower() not in ["mp4", "ogv"]) or not FileAccess.file_exists(path):
+		_fail("找不到可播放的剧情视频：%s" % ref_id)
 		return
-	var stream := VideoStreamTheora.new()
+	# 已发布的本地版本使用无后缀的 SHA 文件，格式取自剧情资源引用。
+	var extension := str(path).get_extension()
+	if embedded and extension.is_empty():
+		extension = ref_id.get_extension()
+	var stream: VideoStream
+	if extension.to_lower() == "mp4":
+		if not ClassDB.can_instantiate("FFmpegVideoStream"):
+			_fail("未加载 MP4 解码扩展，请重新启动 Godot：%s" % ref_id)
+			return
+		stream = ClassDB.instantiate("FFmpegVideoStream") as VideoStream
+	else:
+		stream = VideoStreamTheora.new()
 	stream.file = path
 	_video.stream = stream
-	# Theora reads the stream headers on assignment. `is_playing()` alone can still
+	# The decoder reads the stream headers on assignment. `is_playing()` alone can still
 	# be true for a corrupt container with no decoded video stream.
 	var texture := _video.get_video_texture()
 	if texture == null or texture.get_height() <= 0 or texture.get_width() <= 0:
-		_fail("无法解码 Ogg Theora 视频：%s" % ref_id)
+		_fail("无法解码剧情视频：%s" % ref_id)
 		return
 	_video_frame.ratio = float(texture.get_width()) / float(texture.get_height())
 	state = "video"
+	_video_length = _video.get_stream_length()
+	set_process(_video_length > 0.0)
+	_subtitles.load_srt(_payload.get("subtitles", {}).get(ref_id, ""))
 	_video_frame.show()
 	_video_toolbar.show()
 	_video.play()
 	if not _video.is_playing():
-		_fail("无法播放 Ogg Theora 视频：%s" % ref_id)
+		_fail("无法播放剧情视频：%s" % ref_id)
+
+
+func _process(_delta: float) -> void:
+	if state == "video":
+		_fade_video(_video.stream_position)
+
+
+func _fade_video(position_seconds: float) -> void:
+	var duration := minf(VIDEO_FADE_SECONDS, _video_length * 0.5)
+	var remaining := _video_length - position_seconds
+	if remaining > duration or duration <= 0.0:
+		return
+	# 只压暗影片本身，字幕和跳过按钮保持清晰。
+	var gain := smoothstep(0.0, duration, remaining)
+	_video.self_modulate = Color(gain, gain, gain)
+	_video.volume = _video_volume * gain
 
 
 func _complete_step() -> void:
@@ -326,11 +393,46 @@ func _follow_route() -> void:
 		if embedded:
 			_finish_group()
 			return
-		_show_panel("预览结束", "已到达预览路线的末尾。" if not _flow.insertion_order else "没有步骤连线，已按添加顺序播放完毕。")
+		_show_preview_end()
 	elif options.size() == 1:
 		_play(options[0]["id"])
 	else:
 		_show_picker("选择下一步", "请选择要继续的路线。", options)
+
+
+static func build_preview_end(scope: Node, has_next: bool) -> Modal:
+	var modal := Modal.new()
+	var actions := []
+	if has_next:
+		actions.append({"id": "next", "text": "下一场景", "focus": true})
+	actions.append({"id": "cancel", "text": "关闭预览"})
+	modal.build("预览结束", "当前场景已播放完毕。" if has_next else "已到达预览路线的末尾。", actions, scope)
+	return modal
+
+
+func _show_preview_end() -> void:
+	var options: Array[Dictionary] = []
+	if _payload.has("nodeId"):
+		# 单幕模式不自动沿连线播放，结束后才查询完整路线。
+		var full := _payload.duplicate()
+		full.erase("nodeId")
+		var graph := FlowData.new(full)
+		for option in graph.next_for(current_step):
+			var step: Dictionary = graph.steps[option.id]
+			var available := graph.videos.has(step.refId) if step.kind == "video" else not graph.scene_info(step.refId).is_empty()
+			if available:
+				options.append(option)
+	var modal := build_preview_end(self, not options.is_empty())
+	modal.chosen.connect(func(action: String) -> void:
+		if action != "next":
+			_exit_preview()
+		elif options.size() == 1:
+			_play(options[0].id)
+		else:
+			_show_picker("选择下一场景", "请选择要继续的路线。", options)
+	)
+	add_child(modal)
+	modal.open()
 
 
 func _finish_group() -> void:
@@ -424,11 +526,15 @@ func _fail(message: String) -> void:
 
 
 func _clear_video() -> void:
+	set_process(false)
+	_subtitles.load_srt("")
 	_video_frame.hide()
 	_video_toolbar.hide()
 	if _video.stream != null:
 		_video.stop()
 		_video.stream = null
+	_video.self_modulate = Color.WHITE
+	_video.volume = _video_volume
 
 
 func _exit_preview() -> void:

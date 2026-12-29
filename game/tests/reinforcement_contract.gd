@@ -25,6 +25,9 @@ func _run() -> void:
 	_test_loader_compat()
 	_test_map_markers()
 	_test_player_wave()
+	_test_enemy_percent()
+	_test_player_conditions()
+	_test_combined_conditions()
 	_test_spawner_timing()
 	_test_spawner_displaced()
 	_test_runner_e2e()
@@ -193,6 +196,112 @@ func _test_player_wave() -> void:
 		"我方援军沿用队伍身份并加入我方")
 
 
+func _test_enemy_percent() -> void:
+	var d := _base()
+	var ally := {"faction": "player", "units": [{"class": "archer"}], "positions": [{"x": 2, "y": 2}]}
+	d.reinforcements = [ally]
+	for invalid in [{"lte": -1}, {"gte": 101}, {"lte": 50, "gte": 20}, {"lt": 50}, {}]:
+		ally.enemy_remaining_percent = invalid
+		_expect(not Loader.load_battlefield_inline(d).ok, "拒绝无效剩余比例 %s" % invalid)
+	ally.enemy_remaining_percent = {"lte": 50}
+	ally.turn = 1
+	_expect(not Loader.load_battlefield_inline(d).ok, "轮次和比例不能同时指定")
+	ally.erase("turn")
+	var early := ally.duplicate(true)
+	early.enemy_remaining_percent = {"gte": 100}
+	early.positions = [{"x": 3, "y": 2}]
+	d.reinforcements = [
+		{"turn": 8, "units": [{"class": "archer"}], "positions": [{"x": 0, "y": 2}]},
+		early, ally,
+	]
+	var ch: Dictionary = Loader.load_battlefield_inline(d).chapter
+	var grid := GridSystem.new(ch.width, ch.height, ch.map)
+	var tm := TurnManager.new(ch.playerUnits + ch.enemyUnits)
+	_expect(Spawner.spawn_due(ch, grid, tm, 1).size() == 1, "剩余 100% 命中含等号的下限")
+	_expect(Spawner.spawn_due(ch, grid, tm, 7).is_empty(), "仅推移轮次不触发，已到场者不重复")
+	ch.enemyUnits[0].isDead = true
+	var arrivals := Spawner.spawn_due(ch, grid, tm, 8)
+	_expect(arrivals.size() == 2 and arrivals[1].faction == &"player", "同轮敌援只计一次，剩余 50% 命中上限")
+	_expect(ch.reinforcements.is_empty(), "条件波次已消费")
+	tm.free()
+
+
+func _test_player_conditions() -> void:
+	var d := _base()
+	d.playerUnits.append({"class": "archer", "x": 2, "y": 1})
+	var ally := {"faction": "player", "units": [{"class": "archer"}], "positions": [{"x": 0, "y": 3}]}
+	for invalid in [{"player_hp_percent": {"lte": 101}}, {"player_deaths": {"gte": -1}},
+			{"player_deaths": {"gte": 1.5}}, {"player_occupies": [7, 0]}, {"player_occupies": [1]},
+			{"player_occupies": [1, 1], "player_deaths": {"gte": 1}}]:
+		d.reinforcements = [ally.merged(invalid)]
+		_expect(not Loader.load_battlefield_inline(d).ok, "拒绝无效我方条件 %s" % invalid)
+	d.reinforcements = []
+	for trigger in [{"player_deaths": {"gte": 1}}, {"player_hp_percent": {"lte": 50}},
+			{"player_occupies": [0, 3]}, {"player_occupies": [2, 1]}]:
+		var wave := ally.merged(trigger)
+		wave.positions = [{"x": d.reinforcements.size(), "y": 3}]
+		d.reinforcements.append(wave)
+	var ch: Dictionary = Loader.load_battlefield_inline(d).chapter
+	var grid := GridSystem.new(ch.width, ch.height, ch.map)
+	var tm := TurnManager.new(ch.playerUnits + ch.enemyUnits)
+	var first: Dictionary = ch.playerUnits[0]
+	var second: Dictionary = ch.playerUnits[1]
+	first.stats.hp = 30
+	first.hp = 21
+	second.stats.hp = 10
+	second.hp = 1
+	second.position = Vector2i(3, 1)
+	_expect(Spawner.spawn_due(ch, grid, tm, 1).is_empty(), "全队 22/40，未阵亡也未占点")
+	second.isDead = true
+	second.position = Vector2i(2, 1)
+	first.hp = 20
+	var arrived := Spawner.spawn_due(ch, grid, tm, 2)
+	_expect(arrived.size() == 2 and ch.reinforcements.size() == 2, "一人阵亡且血量恰为 50%，阵亡者和同批援军不占点")
+	first.position = Vector2i(2, 1)
+	_expect(Spawner.spawn_due(ch, grid, tm, 3).size() == 2, "原队员与已到场援军分别占点")
+	_expect(Spawner.spawn_due(ch, grid, tm, 4).is_empty(), "驻守不重复触发")
+	tm.free()
+
+
+func _test_combined_conditions() -> void:
+	var d := _base()
+	var ally := {"faction": "player", "units": [{"class": "archer"}], "positions": [{"x": 0, "y": 3}]}
+	for invalid in [{"and": []}, {"or": {}}, {"and": [null]}, {"or": [{"unknown": 1}]},
+			{"turn": 2, "or": [{"turn": 1}]}, {"or": [{"turn": 1, "player_occupies": [1, 1]}]},
+			{"and": [{"or": [{"player_hp_percent": {"lte": 101}}]}]}]:
+		d.reinforcements = [ally.merged(invalid)]
+		_expect(not Loader.load_battlefield_inline(d).ok, "拒绝无效组合 %s" % invalid)
+	var rescue := ally.merged({"and": [{"turn": 2}, {"or": [
+		{"player_hp_percent": {"lte": 50}}, {"player_deaths": {"gte": 1}}]}]})
+	var backup := ally.merged({"OR": [{"turn": 5}, {"AND": [
+		{"enemy_remaining_percent": {"gte": 100}}, {"player_occupies": [2, 1]}]}]})
+	backup.positions = [{"x": 1, "y": 3}]
+	var fallback := ally.merged({"or": [{"player_deaths": {"gte": 1}}, {"turn": 5}]})
+	fallback.positions = [{"x": 2, "y": 3}]
+	d.reinforcements = [rescue, backup, fallback]
+	var loaded := Loader.load_battlefield_inline(d)
+	_expect(loaded.ok, "两种嵌套组合均可加载")
+	if not loaded.ok:
+		return
+	var ch: Dictionary = loaded.chapter
+	var grid := GridSystem.new(ch.width, ch.height, ch.map)
+	var tm := TurnManager.new(ch.playerUnits + ch.enemyUnits)
+	var leader: Dictionary = ch.playerUnits[0]
+	leader.hp = 1
+	_expect(Spawner.spawn_due(ch, grid, tm, 1).is_empty(), "低血量但未达到最低轮次")
+	leader.hp = EquipmentData.capacity_hp(leader)
+	_expect(Spawner.spawn_due(ch, grid, tm, 2).is_empty(), "恢复后不沿用上一轮的低血量")
+	leader.hp = 1
+	var spawned := Spawner.spawn_due(ch, grid, tm, 3)
+	_expect(spawned.size() == 1 and spawned[0].id == "u_r0_0", "轮次和低血量同时满足")
+	leader.position = Vector2i(2, 1)
+	spawned = Spawner.spawn_due(ch, grid, tm, 4)
+	_expect(spawned.size() == 1 and spawned[0].id == "u_r1_0", "占点与敌军比例同时满足，提前到场")
+	spawned = Spawner.spawn_due(ch, grid, tm, 5)
+	_expect(spawned.size() == 1 and spawned[0].id == "u_r2_0", "无人阵亡时走轮次兜底，已到场波次不重复")
+	tm.free()
+
+
 func _test_spawner_timing() -> void:
 	print("[spawner timing]")
 	var d := _base()
@@ -307,17 +416,21 @@ func _test_runner_e2e() -> void:
 	var events: Array = run["events"]
 	# 事件流：T1 清场后立即有 reinforce 事件；初始快照不含未入场增援
 	var reinforce_turn := 0
+	var action_turns := []
 	var in_initial_snapshot := false
 	var in_final_units := false
 	for e in events:
 		var ev: Dictionary = e
 		if String(ev.get("type", "")) == "reinforce":
 			reinforce_turn = int(ev["turn"])
+		if ev.type == &"wait" and ev.actor == &"u_r0_0":
+			action_turns.append(int(ev.turn))
 		if String(ev.get("type", "")) == "battle_start":
 			for u in (ev.get("units", []) as Array):
 				if String((u as Dictionary).get("id", "")) == "u_r0_0":
 					in_initial_snapshot = true
 	_expect(reinforce_turn == 1, "首轮提前清场，立即发出 reinforce 事件")
+	_expect(action_turns == [2, 3], "清场援军首轮跳过，从第二轮开始正常行动")
 	_expect(not in_initial_snapshot, "battle_start 快照不含未入场增援")
 	var out: Dictionary = run["result"]["outcome"]
 	_expect(String(out["winner"]) == "player" and String(out["stop_reason"]) == "victory",

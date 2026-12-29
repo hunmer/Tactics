@@ -228,7 +228,7 @@ export function ChapterSidebar({
           {videosLoading && <p className="p-2 text-xs text-muted-foreground" role="status">正在读取视频…</p>}
           {videosError && <p className="p-2 text-xs text-destructive" role="alert">{videosError}</p>}
           {!videosLoading && !videosError && videos?.length === 0 && (
-            <p className="p-2 text-xs text-muted-foreground">还没有可用视频。请先在资源管理器中导入 Ogg Theora（.ogv）视频，再刷新。</p>
+            <p className="p-2 text-xs text-muted-foreground">还没有可用视频。请先在资源管理器中导入 MP4（H.264 + AAC）或 OGV视频，再刷新。</p>
           )}
           {draggableItems && !!videos?.length && <p className="p-2 text-xs text-muted-foreground">拖入流程，或点击选择流程。</p>}
           <ul className="space-y-1">

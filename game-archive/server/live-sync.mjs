@@ -46,6 +46,7 @@ import {
   publishedDocument,
   readCatalog,
   recommendedCampaignVersion,
+  saveBlob,
 } from "./releases.mjs"
 
 const LIVE_VERSION = "live"
@@ -79,11 +80,6 @@ function liveManifestPath(releasesRoot, projectId) {
   return join(liveDirectory(releasesRoot, projectId), "manifest.json")
 }
 
-// live 私有内容寻址库：releases/<projectId>/live/blobs/<sha>（自包含，与共享库隔离）。
-function liveBlobPath(releasesRoot, projectId, sha256) {
-  return join(liveDirectory(releasesRoot, projectId), "blobs", sha256)
-}
-
 function liveHistoryDirectory(releasesRoot, projectId) {
   return join(liveDirectory(releasesRoot, projectId), "history")
 }
@@ -102,16 +98,6 @@ function liveIndexDirectory(releasesRoot, projectId) {
 export function createLiveSync({ releasesRoot, mapsRoot, resourcesRoot, assetsRoot, log = console }) {
   function warn(message) {
     log.warn?.(`[live] ${message}`)
-  }
-
-  // live 私有库写入：同哈希即同内容，命中即跳过（自包含目录内跨代复用）。
-  function saveLiveBlob(projectId, sha256, bytes) {
-    const path = liveBlobPath(releasesRoot, projectId, sha256)
-    if (existsSync(path)) return
-    mkdirSync(dirname(path), { recursive: true })
-    const temporary = `${path}.tmp`
-    writeFileSync(temporary, bytes, { mode: 0o600 })
-    renameSync(temporary, path)
   }
 
   function removeLive(projectId, reason) {
@@ -330,7 +316,7 @@ export function createLiveSync({ releasesRoot, mapsRoot, resourcesRoot, assetsRo
     }
     // 内容快照是发布时固化的不可变字节：直接复用推荐发布的清单条目与共享 blob。
     files.push({ ...contentFile })
-    // 同时把该字节从共享库复制进 live 私有库（saveLiveBlob 命中即跳过），保持
+    // 同时把该字节从共享库复制进 live 私有库（saveBlob 命中即跳过），保持
     // live 自包含、读端单根解析；共享库不被改动，公开路由行为不变。
     blobs.push({ sha256: contentFile.sha256, bytes: readFileSync(join(releasesRoot, "blobs", contentFile.sha256)) })
 
@@ -339,8 +325,9 @@ export function createLiveSync({ releasesRoot, mapsRoot, resourcesRoot, assetsRo
 
     // 自包含：live 引用的全部字节（含与发布同哈希的共享内容）都进 live/blobs，
     // 读端单根解析；共享库不被写，草稿独占哈希因此不可能出现在公开 blob 路由。
-    for (const blob of [...plan.blobs, ...story.blobs]) saveLiveBlob(projectId, blob.sha256, blob.bytes)
-    for (const blob of blobs) saveLiveBlob(projectId, blob.sha256, blob.bytes)
+    for (const blob of [...plan.blobs, ...story.blobs, ...blobs]) {
+      saveBlob(liveDirectory(releasesRoot, projectId), blob.sha256, blob.bytes, blob.videoSource)
+    }
 
     return {
       manifest: buildCampaignManifest({

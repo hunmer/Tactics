@@ -1,6 +1,6 @@
 # 《余烬与四卷》全章剧本与游戏对话数据索引（story/captions/）
 
-> 本目录存放《余烬与四卷》从序章到双终局与四结局的全部 **21 组章节剧本**（共 **84 幕 / 655 条可落地台词**）。
+> 本目录存放《余烬与四卷》从序章到双终局与四结局的全部 **21 组章节剧本**（共 **84 幕 / 653 条可落地台词**）。
 > 每章均配套两份文件：
 > - **`.md`**：小说正文与演出分镜脚本（供策划/编剧审阅节奏与文学质感）。
 > - **`.json`**：游戏可落地对话数据包（由 `story_captions.gd` 解析，已映射角色半身像与整张表情图，并包含 `trigger` / `bgm` / `sfx` / `emotion` / `choices` 字段）。
@@ -11,7 +11,7 @@
 
 | 卷次 | 章节 ID | 章节名 | 小说剧本（.md） | 游戏对话数据（.json） | 幕数 / 台词 | 关键节点 |
 |---|---|---|---|---|---|---|
-| 序章 | `ch00` | 序章 · 二十年前的灰雪 | [ch00_prologue_ash_snow.md](ch00_prologue_ash_snow.md) | [ch00_prologue_ash_snow.json](ch00_prologue_ash_snow.json) | 3 / 20 | 强行许愿反噬、灰潮开端、圣座与司祭分道扬镳 |
+| 序章 | `ch00` | 序章 · 二十年前的灰雪 | [ch00_prologue_ash_snow.md](ch00_prologue_ash_snow.md) | [ch00_prologue_ash_snow.json](ch00_prologue_ash_snow.json) | 3 / 18 | 强行许愿反噬、灰潮开端、圣座与司祭分道扬镳 |
 | 第一卷 | `ch01` | 第一章 · 银泪河的烽火 | [ch01_silver_tear_beacon.md](ch01_silver_tear_beacon.md) | [ch01_silver_tear_beacon.json](ch01_silver_tear_beacon.json) | 4 / 36 | 父亲遗剑与灰潮执念、封地焚毁、挚友用旧暗号救人、副官护送担架、旧友初逢 |
 | 第一卷 | `ch02` | 第二章 · 商会的算盘与雇佣兵的枪 | [ch02_merchant_and_mercenary.md](ch02_merchant_and_mercenary.md) | [ch02_merchant_and_mercenary.json](ch02_merchant_and_mercenary.json) | 4 / 42 | 兄长投向神权国决裂、弓手破暗号、司祭救回名册上的小兵、老将用盾垫桥 |
 | 第一卷 | `ch03` | 第三章 · 东境来的白色援军 | [ch03_white_reinforcements.md](ch03_white_reinforcements.md) | [ch03_white_reinforcements.json](ch03_white_reinforcements.json) | 5 / 40 | 焚场回忆、天马斥候引路与回哨、神权国渗透搜捕精灵、圣裁骑士初登场 |

@@ -40,6 +40,12 @@ func _run() -> void:
 	main._show_town()
 	await process_frame
 	await process_frame
+	main.srpg_ui = true
+	if not _check_system_menu(main, town):
+		push_error("城镇 Esc 系统菜单存档、读取、设置或退出确认异常")
+		quit(1)
+		return
+	main.srpg_ui = false
 	if not await _check_cinematic(town, main):
 		push_error("演绎模式应隐藏界面，铺满等高黑边，并由 Esc 无菜单退出")
 		quit(1)
@@ -440,8 +446,50 @@ func _check_outfit(town: Node, session: Node) -> bool:
 	return town.actor.portrait.texture == original and "C 换职业皮" in town._hint.text and not session.get_profile().roster[0].jobOutfit
 
 
+func _check_system_menu(main: Node, town: Node) -> bool:
+	var escape := InputEventKey.new()
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	for action in ["cancel", "save", "load", "settings", "quit"]:
+		root.push_input(escape, true)
+		if not main.modal_open():
+			return false
+		var menu: Node = main._modal_layer.get_child(0)
+		var button := menu.find_child("Action_" + action, true, false) as Button
+		if button == null or not menu.has_node("ModalLayout"):
+			return false
+		if action != "cancel":
+			button.pressed.emit()
+		match action:
+			"save":
+				if not main.modal_open() or "存档完成" not in main._modal_layer.get_child(0).find_child("ModalTitle", true, false).text:
+					return false
+			"load":
+				if main.srpg_screen_id() != "saves" or main._srpg.get_view("saves")._delete.visible:
+					return false
+			"settings":
+				if main.srpg_screen_id() != "settings":
+					return false
+			"quit":
+				if not main.modal_open() or not main._modal_layer.get_child(0).find_child("Action_quit", true, false):
+					return false
+		root.push_input(escape, true)
+		if main.modal_open() or main._town != town or not town.visible:
+			return false
+	return true
+
+
 func _check_cinematic(town: Node, main: Node) -> bool:
-	var hud := [town.get_node("TownHint"), town.get_node("EnvironmentControls"),
+	var help := town.get_node("TownHint")
+	var controls := town.get_node("EnvironmentControls")
+	var toggle := town.get_node("RightShortcuts/environment") as Button
+	if help.visible or controls.visible:
+		return false
+	for expected in [true, false, true]:
+		_click_at(toggle.get_global_rect().get_center())
+		if controls.visible != expected:
+			return false
+	var hud := [controls,
 		town.get_node("LeftShortcuts"), town.get_node("RightShortcuts"), town._markers, town._bubbles]
 	town.get_node("EnvironmentControls/Rows/Row/Cinematic").pressed.emit()
 	if not town._cinematic or hud.any(func(item): return item.is_visible_in_tree()):
@@ -469,7 +517,14 @@ func _check_cinematic(town: Node, main: Node) -> bool:
 	key.pressed = true
 	key.keycode = KEY_ESCAPE
 	root.push_input(key, true)
-	if town._cinematic or main.modal_open() or not hud.all(func(item): return item.is_visible_in_tree()):
+	if help.visible or town._cinematic or main.modal_open() or not hud.all(func(item): return item.is_visible_in_tree()):
+		return false
+	_click_at(town.get_node("RightShortcuts/help").get_global_rect().get_center())
+	await process_frame
+	if not help.visible or not town._town_input_blocked() or "移动" not in town._hint.text:
+		return false
+	root.push_input(key, true)
+	if help.visible or main.modal_open():
 		return false
 	key.keycode = KEY_H
 	root.push_input(key, true)
@@ -505,13 +560,19 @@ func _check_shortcuts(town: Node, main: Node, bgm: AudioStreamPlayer) -> bool:
 		if (rect.get_center().x < root.get_visible_rect().size.x / 2) != (button.get_parent() == left):
 			return false
 		_click_at(rect.get_center())
+		if button.name == "help":
+			_click_at(town.get_node("TownHint").get_node("%Close").get_global_rect().get_center())
+			if town.get_node("TownHint").visible:
+				return false
+		elif button.name == "environment":
+			_click_at(rect.get_center())
 	var music := right.get_node("music") as Button
 	var first := bgm.stream
 	_click_at(music.get_global_rect().get_center())
 	var switched: bool = first != bgm.stream and bgm.playing and bgm.stream.loop \
 		and music.text in town.TRACKS.values() and music.size == Vector2(84, 84)
 	print("快捷入口=%s 点击穿透=%s 切歌=%s" % [actions, map_clicks, switched])
-	return actions == ["units", "units", "deploy", "skilltree", "evolution", "journal", "shop", "inventory", "exit"] \
+	return actions == ["units", "deploy", "skilltree", "evolution", "journal", "shop", "exit"] \
 			and map_clicks.is_empty() and town._route.is_empty() and switched
 
 
@@ -541,7 +602,7 @@ func _check_clicks(town: Node) -> bool:
 	var wall := Vector2i(4, 1)
 	town.grid.building_cells["4,1"] = "tent"
 	_click(town, wall)
-	var blocked: bool = town._route.is_empty() and "无法到达" in town._hint.text
+	var blocked: bool = town._route.is_empty() and town.get_node("BattleToast").visible and "无法到达" in town.get_node("BattleToast").text
 	_click(town, Vector2i(2, 1))
 	var detour: bool = town._route.size() == 6 and not town._route.has(wall)
 	var deadline := Time.get_ticks_msec() + 4000

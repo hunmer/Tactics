@@ -22,6 +22,7 @@ var _cinematic_before := false
 var _focus: Tween
 var _moved := {}
 var _walks: Array[Tween] = []
+var _staff_actor: UnitSprite3D
 
 
 func _init(p_town: Node) -> void:
@@ -185,6 +186,16 @@ func hide_bubble() -> void:
 ## 旁白 / 无演员台词：单行 captions 幕交给 SRPG 对话视图（battle_mode 不盖背景）。
 ## 章回舞台另有常驻对话框，逐句交给它显示。
 func say_box(said: Dictionary) -> void:
+	var actor: Variant = said.get("handle")
+	if said.get("gesture") == "raise_staff" and actor is UnitSprite3D and actor.raise_staff():
+		_staff_actor = actor
+	await _show_box(said)
+	if is_instance_valid(_staff_actor):
+		_staff_actor.lower_staff(false)
+	_staff_actor = null
+
+
+func _show_box(said: Dictionary) -> void:
 	if town.story_dialogue != null:
 		await town.story_dialogue.say(said)
 		return
@@ -209,6 +220,9 @@ func say_box(said: Dictionary) -> void:
 
 
 func cancel_box() -> void:
+	if is_instance_valid(_staff_actor):
+		_staff_actor.lower_staff(true)
+	_staff_actor = null
 	if town.story_dialogue != null:
 		town.story_dialogue.cancel_line()
 	if is_instance_valid(_box):

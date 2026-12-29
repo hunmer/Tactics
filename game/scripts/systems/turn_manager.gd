@@ -54,7 +54,8 @@ func _start_phase(side: StringName) -> void:
 			stars.origin = u.position
 			stars.countered = false
 		u.hasMoved = false
-		u.hasActed = false
+		# 玩家阶段清场时已登场的敌援，本轮敌方阶段仍须跳过。
+		u.hasActed = u.get("reinforcementArrivalTurn", 0) == turn_number
 		_tick_cooldowns(u)
 		var delta := BuffSystem.start_conditions(u)
 		if delta != 0:

@@ -1237,6 +1237,11 @@
       "bytes": 918428
     },
     {
+      "path": "characters/busts/former_hierarch.webp",
+      "sha256": "e03e57393124659638d12d1fea1657bc1330537318785ef3697d171136f30cf2",
+      "bytes": 552066
+    },
+    {
       "path": "characters/busts/hero.webp",
       "sha256": "fea16e9791bb46009044b004ca8de48a6b8680f28d560d0605110760986b0e25",
       "bytes": 1038718

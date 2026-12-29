@@ -34,7 +34,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME_ROOT = os.path.join(REPO, "game")
 SEED_CONTENT_DIR = os.path.join(REPO, "game-archive", "game_data/projects/2d6d852c-42f8-4276-a3b7-5bcd6cf66f4a", "content")
 MEDIA_MANIFEST = "media_manifest.json"
-MEDIA_EXTENSIONS = {".ogv", ".glb", ".png", ".webp", ".jpg", ".jpeg", ".mp3", ".wav", ".ogg"}
+MEDIA_EXTENSIONS = {".mp4", ".ogv", ".glb", ".png", ".webp", ".jpg", ".jpeg", ".mp3", ".wav", ".ogg"}
 
 PROJECT_GODOT = """config_version=5
 

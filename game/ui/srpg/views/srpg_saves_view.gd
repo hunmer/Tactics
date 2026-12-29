@@ -58,7 +58,9 @@ func _rebuild() -> void:
 		var id := str(profile.get("id", ""))
 		_profiles[id] = profile
 		_slots[id] = _add_slot(profile)
-	_new.disabled = not bool(model.get("can_create", false))
+	for button in [_new, _copy, _rename, _delete]:
+		button.visible = not model.get("load_only", false)
+	_new.disabled = not _new.visible or not bool(model.get("can_create", false))
 	if profiles.is_empty():
 		_list.add_child(Ui.placeholder("暂无存档"))
 	if not _slots.has(_selected_id):

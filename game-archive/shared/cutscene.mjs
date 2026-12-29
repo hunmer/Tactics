@@ -40,7 +40,7 @@ const STEP_KEYS = Object.freeze({
   follow: ["actor"],
   move: ["actor", "to", "async", "run"],
   face: ["actor", "to"],
-  say: ["line", "text", "actor", "style", "emote"],
+  say: ["line", "text", "actor", "style", "emote", "gesture"],
   wait: ["seconds"],
   join: [],
   place: ["actor", "to"],
@@ -157,6 +157,7 @@ export function stepProblem(step, hasCaptions = false) {
         if (step.actor === undefined) return problem("say.text 需要 actor（说话人）", "actor")
       }
       if (step.actor !== undefined && !isRef(step.actor)) return problem("say.actor 必须是演员引用", "actor")
+      if (step.gesture !== undefined && step.gesture !== "raise_staff") return problem("say.gesture 只支持 raise_staff", "gesture")
       if (step.emote !== undefined && !["alert", "question", "silence", "anger"].includes(step.emote)) return problem("say.emote 只支持 alert/question/silence/anger", "emote")
       if (step.style !== undefined && !CUTSCENE_STYLES.includes(step.style)) return problem("say.style 只支持 bubble/box", "style")
       return null

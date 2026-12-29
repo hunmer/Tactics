@@ -1,6 +1,6 @@
 {
-	"revision": 5,
-	"updatedAt": "2026-12-27T09:59:42.807Z",
+	"revision": 8,
+	"updatedAt": "2026-12-29T18:26:52.395Z",
 	"document": {
 		"positions": {},
 		"edges": [],
@@ -21,7 +21,7 @@
 					{
 						"id": "video:cv00",
 						"kind": "video",
-						"refId": "videos/cv00_world_conflict_opening_hw_3danime_480p.ogv",
+						"refId": "videos/cv00_world_conflict_opening_hw_3danime_480p.mp4",
 						"position": {
 							"x": 32,
 							"y": 108
@@ -30,7 +30,7 @@
 					{
 						"id": "video:cv01",
 						"kind": "video",
-						"refId": "videos/cv01_prologue_ash_snow_hw_3danime_480p.ogv",
+						"refId": "videos/cv1-part1.mp4",
 						"position": {
 							"x": 317,
 							"y": 108
@@ -55,11 +55,20 @@
 						}
 					},
 					{
+						"id": "video:cv01-part2",
+						"kind": "video",
+						"refId": "videos/cv1-part2.mp4",
+						"position": {
+							"x": 32,
+							"y": 352
+						}
+					},
+					{
 						"id": "ch00_prologue_parting",
 						"kind": "scene",
 						"refId": "ch00_prologue_parting",
 						"position": {
-							"x": 32,
+							"x": 317,
 							"y": 352
 						}
 					}
@@ -83,6 +92,11 @@
 					{
 						"id": "scene-1",
 						"from": "ch00_prologue_fracture",
+						"to": "video:cv01-part2"
+					},
+					{
+						"id": "video:cv01-part2:next",
+						"from": "video:cv01-part2",
 						"to": "ch00_prologue_parting"
 					}
 				],
@@ -102,14 +116,14 @@
 						"kind": "chapter",
 						"refId": "ch01",
 						"position": {
-							"x": 32,
+							"x": 317,
 							"y": 474
 						}
 					},
 					{
 						"id": "video:cv02",
 						"kind": "video",
-						"refId": "videos/cv02_ch01_silver_tear_fire_hw_3danime_480p.ogv",
+						"refId": "videos/cv02_ch01_silver_tear_fire_hw_3danime_480p.mp4",
 						"position": {
 							"x": 32,
 							"y": 108
@@ -147,8 +161,8 @@
 						"kind": "scene",
 						"refId": "ch01_post_battle",
 						"position": {
-							"x": 317,
-							"y": 352
+							"x": 32,
+							"y": 474
 						}
 					},
 					{
@@ -157,7 +171,7 @@
 						"refId": "c52a779c-c28a-446f-88bb-568d2b04f0d5",
 						"position": {
 							"x": 317,
-							"y": 474
+							"y": 352
 						}
 					}
 				],
@@ -180,6 +194,11 @@
 					{
 						"id": "scene-2",
 						"from": "ch01_mid_old_friend",
+						"to": "map:c52a779c-c28a-446f-88bb-568d2b04f0d5"
+					},
+					{
+						"id": "battle:next",
+						"from": "map:c52a779c-c28a-446f-88bb-568d2b04f0d5",
 						"to": "ch01_post_battle"
 					}
 				],

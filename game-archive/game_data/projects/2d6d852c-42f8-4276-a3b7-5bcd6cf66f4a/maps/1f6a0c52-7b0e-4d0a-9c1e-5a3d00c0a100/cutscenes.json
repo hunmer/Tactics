@@ -13,7 +13,7 @@
 				"former_hierarch": "前代圣座",
 				"young_hierarch": "年轻圣座",
 				"young_priest": "年轻祭司",
-				"elf_chieftain": "精灵族长",
+				"elf_chieftain": "白袍信徒",
 				"guard1": "圣裁守卫",
 				"guard2": "圣裁守卫#1",
 				"cleric1": "圣裁司祭",
@@ -33,7 +33,10 @@
 				{
 					"op": "place",
 					"actor": "elf_chieftain",
-					"to": null
+					"to": [
+						10,
+						10
+					]
 				},
 				{
 					"op": "place",
@@ -171,6 +174,14 @@
 				{
 					"op": "face",
 					"actor": "cleric1",
+					"to": [
+						9,
+						4
+					]
+				},
+				{
+					"op": "face",
+					"actor": "elf_chieftain",
 					"to": [
 						9,
 						4
@@ -290,7 +301,8 @@
 				},
 				{
 					"op": "say",
-					"line": 2
+					"line": 2,
+					"gesture": "raise_staff"
 				},
 				{
 					"op": "move",
@@ -392,7 +404,7 @@
 				"former_hierarch": "前代圣座",
 				"young_hierarch": "年轻圣座",
 				"young_priest": "年轻祭司",
-				"elf_chieftain": "精灵族长",
+				"elf_chieftain": "白袍信徒",
 				"guard1": "圣裁守卫",
 				"guard2": "圣裁守卫#1",
 				"cleric1": "圣裁司祭",
@@ -650,163 +662,22 @@
 					"op": "place",
 					"actor": "elf_chieftain",
 					"to": [
-						9,
-						18
+						10,
+						10
 					]
 				},
 				{
-					"op": "camera",
-					"focus": [
-						9,
-						12
-					],
-					"seconds": 0.8
-				},
-				{
-					"op": "move",
-					"actor": "elf_chieftain",
-					"to": [
-						9,
-						14
-					],
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "guard1",
-					"to": [
-						7,
-						12
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "guard2",
-					"to": [
-						12,
-						12
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "elf_chieftain",
-					"to": [
-						9,
-						10
-					],
-					"run": true
-				},
-				{
-					"op": "join"
-				},
-				{
-					"op": "face",
-					"actor": "guard1",
-					"to": "elf_chieftain"
-				},
-				{
-					"op": "face",
-					"actor": "guard2",
-					"to": "elf_chieftain"
-				},
-				{
-					"op": "say",
-					"line": 0
-				},
-				{
-					"op": "camera",
-					"focus": [
-						9,
-						8
-					],
-					"seconds": 0.8
-				},
-				{
-					"op": "move",
-					"actor": "young_hierarch",
-					"to": [
-						7,
-						7
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "elf_chieftain",
-					"to": [
-						9,
-						8
-					],
-					"run": true
-				},
-				{
-					"op": "join"
-				},
-				{
-					"op": "face",
-					"actor": "elf_chieftain",
-					"to": "former_hierarch"
-				},
-				{
 					"op": "face",
 					"actor": "young_hierarch",
-					"to": "elf_chieftain"
+					"to": "young_priest"
 				},
 				{
 					"op": "face",
 					"actor": "young_priest",
-					"to": "elf_chieftain"
-				},
-				{
-					"op": "say",
-					"line": 1,
-					"emote": "anger"
-				},
-				{
-					"op": "face",
-					"actor": "former_hierarch",
-					"to": "elf_chieftain"
-				},
-				{
-					"op": "say",
-					"line": 2
-				},
-				{
-					"op": "move",
-					"actor": "guard1",
-					"to": [
-						8,
-						9
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "guard2",
 					"to": [
 						10,
-						9
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "elf_chieftain",
-					"to": [
-						9,
-						6
-					],
-					"run": true
-				},
-				{
-					"op": "join"
+						4
+					]
 				},
 				{
 					"op": "face",
@@ -817,235 +688,134 @@
 					]
 				},
 				{
-					"op": "face",
-					"actor": "guard1",
-					"to": "elf_chieftain"
-				},
-				{
-					"op": "face",
-					"actor": "guard2",
-					"to": "elf_chieftain"
+					"op": "camera",
+					"focus": [
+						10,
+						11
+					],
+					"seconds": 0
 				},
 				{
 					"op": "say",
-					"line": 3
-				},
-				{
-					"op": "move",
-					"actor": "elf_chieftain",
-					"to": [
-						15,
-						7
-					],
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "elf_chieftain",
-					"to": [
-						19,
-						7
-					],
-					"run": true
-				},
-				{
-					"op": "place",
-					"actor": "elf_chieftain",
-					"to": null
-				},
-				{
-					"op": "move",
-					"actor": "former_hierarch",
-					"to": [
-						13,
-						7
-					],
-					"run": true
+					"line": 0
 				},
 				{
 					"op": "face",
 					"actor": "former_hierarch",
 					"to": [
-						19,
-						7
+						9,
+						4
 					]
 				},
 				{
-					"op": "say",
-					"line": 4,
-					"emote": "alert"
-				},
-				{
-					"op": "weather",
-					"mode": "snow"
-				},
-				{
-					"op": "move",
-					"actor": "cleric1",
-					"to": [
-						1,
-						13
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "cleric2",
-					"to": [
-						18,
-						13
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "nun1",
-					"to": [
-						3,
-						16
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "villager1",
-					"to": [
-						6,
-						17
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "nun2",
-					"to": [
-						14,
-						17
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "villager2",
-					"to": [
-						17,
-						16
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "captive",
-					"to": [
-						1,
-						16
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "move",
-					"actor": "scholar",
-					"to": [
-						19,
-						15
-					],
-					"async": true,
-					"run": true
-				},
-				{
-					"op": "wait",
-					"seconds": 0.9
-				},
-				{
-					"op": "join"
-				},
-				{
-					"op": "place",
-					"actor": "former_hierarch",
-					"to": null
-				},
-				{
-					"op": "place",
-					"actor": "guard1",
-					"to": null
-				},
-				{
-					"op": "place",
-					"actor": "guard2",
-					"to": null
-				},
-				{
-					"op": "place",
-					"actor": "cleric1",
-					"to": null
-				},
-				{
-					"op": "place",
-					"actor": "cleric2",
-					"to": null
-				},
-				{
-					"op": "place",
-					"actor": "nun1",
-					"to": null
-				},
-				{
-					"op": "place",
-					"actor": "villager1",
-					"to": null
-				},
-				{
-					"op": "place",
-					"actor": "nun2",
-					"to": null
-				},
-				{
-					"op": "place",
-					"actor": "villager2",
-					"to": null
-				},
-				{
-					"op": "place",
-					"actor": "captive",
-					"to": null
-				},
-				{
-					"op": "place",
-					"actor": "scholar",
-					"to": null
-				},
-				{
-					"op": "place",
+					"op": "face",
 					"actor": "young_hierarch",
-					"to": null
+					"to": [
+						9,
+						4
+					]
 				},
 				{
-					"op": "place",
-					"actor": "young_priest",
-					"to": null
+					"op": "move",
+					"actor": "cleric1",
+					"to": [
+						7,
+						8
+					],
+					"async": true
+				},
+				{
+					"op": "move",
+					"actor": "elf_chieftain",
+					"to": [
+						10,
+						8
+					],
+					"async": true
+				},
+				{
+					"op": "move",
+					"actor": "cleric2",
+					"to": [
+						12,
+						8
+					],
+					"async": true
 				},
 				{
 					"op": "camera",
 					"focus": [
 						10,
-						36
+						8
 					],
-					"seconds": 2.6
+					"seconds": 0.85
+				},
+				{
+					"op": "join"
+				},
+				{
+					"op": "face",
+					"actor": "cleric1",
+					"to": [
+						9,
+						4
+					]
+				},
+				{
+					"op": "face",
+					"actor": "cleric2",
+					"to": [
+						9,
+						4
+					]
+				},
+				{
+					"op": "face",
+					"actor": "elf_chieftain",
+					"to": [
+						9,
+						4
+					]
 				},
 				{
 					"op": "say",
-					"line": 5
+					"line": 1
+				},
+				{
+					"op": "camera",
+					"focus": [
+						10,
+						6
+					],
+					"seconds": 0.7
+				},
+				{
+					"op": "say",
+					"line": 2
+				},
+				{
+					"op": "face",
+					"actor": "elf_chieftain",
+					"to": [
+						11,
+						4
+					]
 				},
 				{
 					"op": "wait",
-					"seconds": 0.5
+					"seconds": 0.35
+				},
+				{
+					"op": "camera",
+					"focus": [
+						10,
+						5
+					],
+					"seconds": 0.55
+				},
+				{
+					"op": "say",
+					"line": 3
 				}
 			]
 		},
@@ -1062,7 +832,7 @@
 				"former_hierarch": "前代圣座",
 				"young_hierarch": "年轻圣座",
 				"young_priest": "年轻祭司",
-				"elf_chieftain": "精灵族长",
+				"elf_chieftain": "白袍信徒",
 				"guard1": "圣裁守卫",
 				"guard2": "圣裁守卫#1",
 				"cleric1": "圣裁司祭",

@@ -40,7 +40,9 @@
 			]
 		},
 		{
-			"turn": 4,
+			"enemy_remaining_percent": {
+				"lte": 70
+			},
 			"faction": "player",
 			"units": [
 				{
@@ -57,7 +59,9 @@
 			]
 		},
 		{
-			"turn": 5,
+			"enemy_remaining_percent": {
+				"lte": 35
+			},
 			"faction": "player",
 			"units": [
 				{

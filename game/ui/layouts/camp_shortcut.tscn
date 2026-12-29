@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/ui/camp_shortcut/normal.png" id="normal"]
 [ext_resource type="Texture2D" path="res://assets/ui/camp_shortcut/active.png" id="active"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_heart.png" id="heart"]
+[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_helmet.png" id="helmet"]
 
 [sub_resource type="StyleBoxTexture" id="normal"]
 texture = ExtResource("normal")
@@ -43,8 +43,8 @@ theme_override_styles/hover = SubResource("active")
 theme_override_styles/pressed = SubResource("active")
 theme_override_styles/hover_pressed = SubResource("active")
 theme_override_styles/disabled = SubResource("disabled")
-text = "队员"
-icon = ExtResource("heart")
+text = "整备"
+icon = ExtResource("helmet")
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true

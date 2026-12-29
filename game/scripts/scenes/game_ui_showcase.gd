@@ -17,17 +17,17 @@ const GROUPS := {
 	},
 	"战役": {
 		"标题": "title", "新冒险": "new_adventure", "冒险存档": "saves",
-		"世界地图": "worldmap", "关卡简报": "map_brief", "剧情对白": "dialogue", "游戏设置": "settings",
+		"世界地图": "worldmap", "关卡简报": "map_brief", "剧情对白": "dialogue", "预览结束": "preview_end", "影片字幕": "video_subtitles", "游戏设置": "settings",
 	},
 	"队伍与整备": {
-		"单位整备": "prep", "整备页签": "prep_tabs", "物品与装备": "inventory", "装备选择": "prep_equipment", "仓库": "prep_warehouse",
+		"单位整备": "prep", "整备页签": "prep_tabs", "物品与装备": "inventory", "智能穿戴": "prep_smart_equip", "装备选择": "prep_equipment", "仓库": "prep_warehouse",
 		"出征部署": "prep_deployment", "换装与队列": "wardrobe", "职业进化": "evolution", "同阶转职": "transfer",
 		"星盘": "skilltree", "商店": "shop",
 	},
 	"城镇与教学": {
-		"城镇快捷栏": "town_shortcuts", "营地快捷按钮": "camp_shortcut", "环境控制": "town_environment",
-		"任务追踪": "town_tracker", "任务日志": "town_journal", "邀请访客": "town_visitors",
-		"交互提示": "town_hint", "教学提示": "tutorial_tip", "战术教学": "tutorial",
+		"系统菜单": "system_menu", "城镇快捷栏": "town_shortcuts", "营地快捷按钮": "camp_shortcut", "环境控制": "town_environment",
+		"任务追踪": "town_tracker", "任务日志": "town_journal", "委托接取": "town_quest_dialog", "邀请访客": "town_visitors",
+		"城镇快捷键": "town_hint", "教学提示": "tutorial_tip", "战术教学": "tutorial",
 	},
 	"提示与结算": {
 		"胜败条件": "battle_objectives", "首领登场": "boss_card", "战场通知": "battle_toast", "升级": "level_up",
@@ -133,6 +133,18 @@ func _tab_changed(index: int) -> void:
 		current = load(source).instantiate()
 		stage.add_child(current)
 		current.set_process_unhandled_input(false)
+	elif id == "system_menu":
+		var menu := preload("res://scripts/scenes/campaign_modal.gd").new()
+		menu.build_system_menu(null)
+		current = menu
+		stage.add_child(menu)
+		menu.open()
+	elif id == "preview_end":
+		source = LAYOUT % "modal"
+		var modal := preload("res://scripts/scenes/story_flow_preview.gd").build_preview_end(null, true)
+		current = modal
+		stage.add_child(modal)
+		modal.open()
 	elif id == "map_brief":
 		source = LAYOUT % "modal"
 		var brief := preload("res://scripts/scenes/world_map.gd").build_brief("松风村", {
@@ -156,6 +168,12 @@ func _tab_changed(index: int) -> void:
 		current.get_node("%Title").text = "敌军统帅"
 		current.get_node("%Name").text = _turn.units.back().name
 		current.get_node("%Health").text = "HP  %d / %d" % [_turn.units.back().hp, EquipmentData.capacity_hp(_turn.units.back())]
+	elif id == "town_quest_dialog":
+		source = LAYOUT % id
+		current = load(source).instantiate()
+		stage.add_child(current)
+		var quests := preload("res://scripts/campaign/town_sidequests.gd")
+		current.present("已接下《补一盏河灯》", quests.detail("13", {"13": {"state": "active"}}).text, false, "13")
 	elif id == "town_visitors":
 		var visitors := preload("res://scripts/scenes/town_dialogue.gd").new()
 		current = visitors
@@ -232,12 +250,14 @@ func _show_layout(id: String, scene: PackedScene) -> void:
 	var view: Control = scene.instantiate()
 	current = view
 	if id in ["battle_commands", "reload_corner", "battle_minimap", "turn_card", "battle_turn_controls", "battle_hover_unit",
-			"battle_objectives", "victory", "defeat", "camp_shortcut", "prep_tabs", "prep_warehouse", "town_hint", "town_tracker", "tutorial_tip"]:
+			"battle_objectives", "victory", "defeat", "camp_shortcut", "prep_tabs", "prep_smart_equip", "prep_warehouse", "town_tracker", "tutorial_tip"]:
 		center.add_child(view)
 	else:
 		stage.add_child(view)
 	view.show()
 	match id:
+		"video_subtitles":
+			view.load_srt("1\n00:00:00,000 --> 00:00:02,000\n是带着石粉味的灰雪。")
 		"prep_warehouse":
 			view.custom_minimum_size = Vector2(640, 408)
 			var sample := SrpgCampaignAdapter._inventory_model([{id = "hpPotion"}, {id = "hpPotion"},
@@ -253,6 +273,16 @@ func _show_layout(id: String, scene: PackedScene) -> void:
 				view.set_items(sample, "示例队员")
 			view.discard_requested.connect(remove_item)
 			view.withdraw_requested.connect(func(item_id): remove_item.call(item_id, 1))
+		"prep_smart_equip":
+			var party := _turn.units.filter(func(u): return u.faction == &"player").duplicate(true)
+			for button: Button in view.get_children():
+				button.pressed.connect(func():
+					var count := 0
+					for unit in party:
+						count += preload("res://scripts/campaign/campaign_equipment.gd").smart_equip(unit, CampaignRoster.gear_owners(party))
+						if button.name == &"SmartEquip":
+							break
+					%Source.text = "示例队伍已更换 %d 件    ·    " % count + LAYOUT % id)
 		"prep_tabs":
 			view.custom_minimum_size.x = 3 * 288 + 16
 			for button: Button in view.get_children():
@@ -295,7 +325,7 @@ func _show_layout(id: String, scene: PackedScene) -> void:
 		"level_up":
 			preload("res://scripts/tests/layout_samples.gd").new().populate(id, view)
 		"battle_toast": view.text = "已保存本回合进度"
-		"town_hint": view.get_node("Hint").text = "河灯镇    WASD 移动    E 交谈"
+		"town_hint": view.get_node("%Hint").text = "河灯镇\n点击 / WASD 移动  ·  Shift 奔跑  ·  K 菜单\nE 交谈\nZ/X 旋转  ·  V 切换视角（当前正交）\nSpace + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放\nP 换装与队列  ·  F 队伍跟随（关）"
 		"town_tracker": view.custom_minimum_size = Vector2(360, 156)
 		"tutorial_tip": view.custom_minimum_size = Vector2(368, 88)
 		"tutorial": view.find_child("TutorialBody", true, false).text = "选择我方单位，点击蓝色地格移动。再次点击单位可原地行动。"

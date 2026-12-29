@@ -36,6 +36,8 @@ const SLOT_LABELS := {
 var _main: Control
 var _scope: Control
 var _roster_id := ""
+var _owners := {}
+var _sidequests := {}
 var _previous_focus: Control
 var _focus_disabled: Array = []
 var _closing := false
@@ -140,6 +142,8 @@ func _find_unit() -> Dictionary:
 	var roster: Variant = profile.get("roster", [])
 	if roster is not Array:
 		return {}
+	_sidequests = profile.get("sidequests", {})
+	_owners = CampaignRoster.gear_owners(roster)
 	for entry: Variant in roster:
 		if entry is Dictionary and String((entry as Dictionary).get("id", "")) == _roster_id:
 			return entry
@@ -218,7 +222,7 @@ func _make_bonus_label(unit: Dictionary) -> Label:
 ## 可装备清单：catalog_for（通用 + 显式授权）按固定槽序分组展示；
 ## 已装备条目按钮置灰「已装备」，其余可点击安装（同槽即替换）。
 func _append_catalog(unit: Dictionary, equipped: Dictionary) -> void:
-	var catalog: Array = EquipmentDataScript.catalog_for(_class_id_of(unit), unit)
+	var catalog: Array = CampaignRoster.gear_catalog(_class_id_of(unit), unit, _sidequests)
 	var appended := false
 	for slot: StringName in EquipmentDataScript.SLOTS:
 		var group: Array = []
@@ -264,6 +268,10 @@ func _make_catalog_row(item: Dictionary, equipped: Dictionary) -> Control:
 	if equipped.values().has(StringName(entry_id)):
 		button.disabled = true
 		button.text = "已装备"
+	elif _owners.has(entry_id):
+		button.disabled = true
+		button.text = "已占用"
+		button.tooltip_text = "已由%s穿戴，请先卸下" % _unit_title(_owners[entry_id])
 	else:
 		button.pressed.connect(_on_equip_pressed.bind(entry_id))
 	row.add_child(button)

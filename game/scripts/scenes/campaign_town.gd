@@ -88,6 +88,7 @@ var arrival_cell := Vector2i(-1, -1)
 var _portals: Array[Dictionary] = []
 var _target_portal := {}
 var _hint: Label
+var _notice_timer: Tween
 var _tracker: SrpgFrame
 var _cinematic := false
 var _letterbox: Control
@@ -201,8 +202,11 @@ func _ready() -> void:
 				break
 	var panel := preload("res://ui/layouts/town_hint.tscn").instantiate()
 	add_child(panel)
-	_hint = panel.get_node("Hint")
+	_hint = panel.get_node("%Hint")
 	Bindings.watch(_hint, _update_hint)
+	var notice := preload("res://ui/layouts/battle_toast.tscn").instantiate() as Label
+	add_child(notice)
+	notice.hide()
 	_setup_environment_controls()
 	_letterbox = preload("res://ui/layouts/town_letterbox.tscn").instantiate()
 	add_child(_letterbox)
@@ -215,8 +219,9 @@ func _ready() -> void:
 	if story_stage:
 		for item in [panel, $EnvironmentControls, _bubbles, _markers]:
 			item.hide()
-	elif not studio_preview:
+	else:
 		_setup_shortcuts()
+	if not story_stage and not studio_preview:
 		_tracker = preload("res://ui/layouts/town_tracker.tscn").instantiate()
 		add_child(_tracker)
 		var margin := _tracker.get_node("Margin") as MarginContainer
@@ -239,7 +244,8 @@ func _set_cinematic(enabled: bool) -> void:
 		return
 	_cinematic = enabled
 	if enabled:
-		for item in [_hint.get_parent(), $EnvironmentControls, _bubbles, _markers,
+		$BattleToast.hide()
+		for item in [$TownHint, $EnvironmentControls, _bubbles, _markers,
 				get_node_or_null("LeftShortcuts"), get_node_or_null("RightShortcuts")]:
 			if item != null and item.visible:
 				_hidden_hud.append(item)
@@ -376,6 +382,13 @@ func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or _talking or _staging or (input_blocked.is_valid() and input_blocked.call()):
 		_reset_pan()
 		return
+	if $TownHint.visible:
+		if Bindings.pressed(event, "cancel"):
+			$TownHint.hide()
+			get_viewport().set_input_as_handled()
+		elif event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion:
+			get_viewport().set_input_as_handled()
+		return
 	if event is not InputEventMouseMotion:
 		get_node("/root/Settings").track_device(event)
 	if not has_node("Wardrobe"):
@@ -477,7 +490,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _setup_shortcuts() -> void:
 	var available := {"journal": "任务日志（J）", "evolution": "角色进化 · 查看进化路线与熟练度要求"}
 	for facility in _facilities:
-		available[facility.action] = facility.label
+		if facility.action in ["units", "deploy", "inventory"]:
+			available.deploy = "整备 · 查看队员与背包"
+		else:
+			available[facility.action] = facility.label
 	# 城镇是 Node2D，保留左右栏的直属路径并用视口尺寸适配锚点。
 	var layout := preload("res://ui/layouts/town_shortcuts.tscn").instantiate()
 	for column: VBoxContainer in layout.get_children():
@@ -493,7 +509,17 @@ func _setup_shortcuts() -> void:
 		get_viewport().size_changed.connect(fit)
 		for button: Button in column.get_children():
 			var action := str(button.name)
-			if action == "music":
+			if action == "help":
+				button.pressed.connect(func():
+					cancel_route()
+					_reset_pan()
+					$TownHint.move_to_front()
+					$TownHint.show())
+			elif action == "environment":
+				button.toggled.connect($EnvironmentControls.set_visible)
+			elif studio_preview:
+				button.free()
+			elif action == "music":
 				button.pressed.connect(_cycle_music.bind(button))
 			elif available.has(action):
 				button.tooltip_text = available[action]
@@ -534,11 +560,11 @@ func _toggle_town_mount() -> void:
 	cancel_route()
 	_update_hint()
 	if requires_flight():
-		_hint.text += "  ·  请先飞到空地再下坐骑"
+		_show_notice("请先飞到空地再下坐骑")
 		return
 	var mount := Wardrobe.Riding.selected(hero)
 	if mount.is_empty() and _paused_mount.is_empty():
-		_hint.text += "  ·  请先按 %s 选择坐骑" % Bindings.label("outfit")
+		_show_notice("请先按 %s 选择坐骑" % Bindings.label("outfit"))
 		return
 	# 仅切换当前漫步形象，保留队伍里装备的坐骑和自定义角色素材。
 	var member := hero.duplicate()
@@ -555,6 +581,18 @@ func _toggle_town_mount() -> void:
 
 func _can_toggle_outfit() -> bool:
 	return FreeCharacterSheet.can_dress(hero) and FreeCharacterSheet.Outfits.JOBS.has(hero.classId)
+
+
+func _show_notice(message: String) -> void:
+	if story_stage or _cinematic:
+		return
+	if _notice_timer:
+		_notice_timer.kill()
+	$BattleToast.text = message
+	$BattleToast.show()
+	_notice_timer = create_tween()
+	_notice_timer.tween_interval(2.0)
+	_notice_timer.tween_callback($BattleToast.hide)
 
 
 func _update_hint() -> void:
@@ -589,14 +627,14 @@ func _update_hint() -> void:
 	var prompt := key + "  " + ("靠近居民交谈" if nearby.is_empty() else str(nearby.label))
 	var view := "透视" if board.camera.map_perspective else "正交"
 	var movement := "左杆 / 十字键" if Bindings.using_pad else "点击 / " + "".join(["up", "left", "down", "right"].map(func(id): return Bindings.label(id)))
-	_hint.text = "  %s  ·  %s 移动  ·  %s 奔跑  ·  %s %s  ·  %s  \n  %s/%s 旋转  ·  %s 切换视角（当前%s）" % [
+	_hint.text = "%s\n%s 移动  ·  %s 奔跑  ·  %s %s\n%s\n%s/%s 旋转  ·  %s 切换视角（当前%s）" % [
 		chapter.name, movement, Bindings.label("speed"), Bindings.label("cancel"), "退出" if studio_preview else "菜单",
 		prompt, Bindings.label("rotate_left"), Bindings.label("rotate_right"), Bindings.label("projection"), view]
 	if not Bindings.using_pad:
-		_hint.text += "  ·  %s + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放" % Bindings.label("pan")
-	_hint.text += "  ·  %s 换装与队列  ·  %s 队伍跟随（%s）" % [Bindings.label("outfit"), Bindings.label("party"), "无队员" if party_roster.is_empty() else ("开" if _party_enabled else "关")]
+		_hint.text += "\n%s + 左键拖拽  ·  捏合 / Ctrl + 滚轮缩放" % Bindings.label("pan")
+	_hint.text += "\n%s 换装与队列  ·  %s 队伍跟随（%s）" % [Bindings.label("outfit"), Bindings.label("party"), "无队员" if party_roster.is_empty() else ("开" if _party_enabled else "关")]
 	if actor.is_riding() or not _paused_mount.is_empty():
-		_hint.text += "  ·  %s " % Bindings.label("mount") + ("下坐骑" if actor.is_riding() else "上坐骑")
+		_hint.text += "\n%s " % Bindings.label("mount") + ("下坐骑" if actor.is_riding() else "上坐骑")
 	if _can_toggle_outfit():
 		_hint.text += "  ·  %s " % Bindings.label("costume") + ("换回原皮" if hero.get("jobOutfit", false) else "换职业皮")
 
@@ -754,7 +792,7 @@ func _approach(npc: Dictionary) -> void:
 		if not path.is_empty() and (_route.is_empty() or path.size() < _route.size()):
 			_route = path
 	if _route.is_empty():
-		_hint.text += "  ·  无法靠近"
+		_show_notice("无法靠近")
 		return
 	_target_npc = npc
 	_draw_route()
@@ -857,7 +895,10 @@ func _quest_dialogue(speaker: String, asset_id: String, id: String, context: Dic
 	if id != "supply":
 		var detail := Sidequests.detail(id, context.records)
 		var title := "《%s》" % Sidequests.QUESTS[id].title
-		action = await _conversation(title, detail.text, "", detail.choices).chosen
+		if not context.records.has(id):
+			action = await _quest_popup(id, title, detail.text, true).chosen
+		else:
+			action = await _conversation(title, detail.text, "", detail.choices).chosen
 		if action == "cancel":
 			return
 	var text: String
@@ -866,7 +907,10 @@ func _quest_dialogue(speaker: String, asset_id: String, id: String, context: Dic
 		text += "\n（地图预览，不写入冒险档案）"
 	else:
 		text = get_node("/root/CampaignSession").town_quest_action(asset_id, id, action)
-	if action == "shelter" and _quest_context().records[id].get("sheltered", false):
+	if action == "accept" and text.begins_with("已接下《") and text.contains("\n"):
+		var lines := text.split("\n", true, 1)
+		await _quest_popup(id, lines[0].trim_suffix("。"), lines[1], false).chosen
+	elif action == "shelter" and _quest_context().records[id].get("sheltered", false):
 		await _quest_dialogue(speaker, asset_id, id, _quest_context())
 	else:
 		await _conversation(speaker, text).chosen
@@ -874,6 +918,20 @@ func _quest_dialogue(speaker: String, asset_id: String, id: String, context: Dic
 
 func _conversation(speaker: String, text: String, trade_label := "", options := [], speaker_id := "", history: Array[Dictionary] = []):
 	var dialog := preload("res://scripts/scenes/town_dialogue.gd").new()
+	_mount_dialog(dialog)
+	dialog.history_lines = history
+	dialog.present(chapter.name, speaker, text, trade_label, options, speaker_id)
+	return dialog
+
+
+func _quest_popup(id: String, title: String, text: String, offer: bool):
+	var dialog := preload("res://ui/layouts/town_quest_dialog.tscn").instantiate()
+	_mount_dialog(dialog)
+	dialog.present(title, text, offer, id)
+	return dialog
+
+
+func _mount_dialog(dialog: Control) -> void:
 	if dialogue_mount.is_valid():
 		dialogue_mount.call(dialog)
 	else:
@@ -881,9 +939,6 @@ func _conversation(speaker: String, text: String, trade_label := "", options := 
 		add_child(layer)
 		layer.add_child(dialog)
 		dialog.chosen.connect(func(_choice): layer.queue_free())
-	dialog.history_lines = history
-	dialog.present(chapter.name, speaker, text, trade_label, options, speaker_id)
-	return dialog
 
 
 func _draw_route() -> void:
@@ -928,7 +983,7 @@ func walk_to_screen(screen_pos: Vector2) -> void:
 	if actor.rides_wyvern() or _free_cell(goal):
 		_route = _walking_path(goal)
 	if _route.is_empty():
-		_hint.text += "  ·  这里无法到达"
+		_show_notice("这里无法到达")
 		return
 	_target_portal = portal
 	_draw_route()
@@ -1204,7 +1259,7 @@ func _process(delta: float) -> void:
 
 
 func _town_input_blocked() -> bool:
-	return _talking or _staging or has_node("Wardrobe") or (input_blocked.is_valid() and input_blocked.call())
+	return _talking or _staging or $TownHint.visible or has_node("Wardrobe") or (input_blocked.is_valid() and input_blocked.call())
 
 
 func poll_movement(delta := 0.0) -> void:

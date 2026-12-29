@@ -178,7 +178,7 @@ def package(directory, site):
 
 def stage_project(stage, packs, template, probe):
     shutil.copytree(ROOT / "game", stage, ignore=shutil.ignore_patterns(
-        ".godot", ".tmp", "build", "exports", "tests", "tools", "startup.cfg", "breakpoint_mcp"))
+        ".godot", ".tmp", "build", "exports", "tests", "tools", "startup.cfg", "breakpoint_mcp", "ffmpeg"))
     project = stage / "project.godot"
     settings = project.read_text(encoding="utf-8")
     settings = re.sub(r"^(BreakpointRuntimeBridge|Panku|enabled)=.*$", "", settings, flags=re.M)

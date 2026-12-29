@@ -29,6 +29,14 @@ var _closing := false
 
 
 ## 构建弹层视觉树（加入场景树前调用）。
+func build_system_menu(scope: Node) -> void:
+	var menu := preload("res://ui/layouts/system_menu.tscn").instantiate()
+	build("系统菜单", "", [], scope, false, "", "", true, [], "", {"body": menu})
+	for button: Button in menu.get_children():
+		button.pressed.connect(close.bind(button.name.trim_prefix("Action_")))
+	_default_focus = menu.get_node("Action_cancel")
+
+
 ## actions: [{text:String, id:String, focus:bool}]；
 ## want_input 时提供输入框并默认聚焦输入框；scope_focus 为要屏蔽焦点的背景层。
 ## difficulty_options（可选）：[{id, label}] 选项组，非空时渲染互斥 toggle 按钮

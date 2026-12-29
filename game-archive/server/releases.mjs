@@ -688,7 +688,7 @@ export function registerReleaseRoutes(app, { releasesRoot, mapsRoot, resourcesRo
     }
 
     // 写序：先写内容，再写不可变清单，最后更新公共目录。
-    for (const blob of [...plan.blobs, ...story.blobs]) saveBlob(releasesRoot, blob.sha256, blob.bytes)
+    for (const blob of [...plan.blobs, ...story.blobs]) saveBlob(releasesRoot, blob.sha256, blob.bytes, blob.videoSource)
     for (const blob of contentBlobs) saveBlob(releasesRoot, blob.sha256, blob.bytes)
     const record = {
       kind: "campaign",

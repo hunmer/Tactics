@@ -41,7 +41,7 @@ godot --headless --path game --script res://tools/battle_cli.gd -- --scenario-js
 	"version": 1,                        // 必填，当前只支持 1
 	"id": "my_scenario",                 // 可选，缺省取文件名
 	"battlefield": "res://tests/fixtures/battlefields/building_demo.json",  // 引用预制战场（与 inline 二选一）
-	"inline": { /* 内联战场，字段同 data/battlefields/*.json：rows/map、legend、playerUnits、enemyUnits、victory、reinforcements（按回合增援波次，事件流输出 reinforce 条目） */ },
+	"inline": { /* 内联战场，字段同 data/battlefields/*.json：rows/map、legend、playerUnits、enemyUnits、victory、reinforcements（按回合或战场条件增援，事件流输出 reinforce 条目） */ },
 	"seed": 7,                           // 整数；命中/必杀/技能/升级成长共用这一条 randf 流
 	"limits": { "max_turns": 50, "max_steps": 1000 },   // 可选，僵持保护
 	"stop_after_steps": 12,              // 可选，短复现：执行到第 N 步正常停（exit 0）
@@ -86,6 +86,36 @@ godot --headless --path game --script res://tools/battle_cli.gd -- --scenario-js
 - `require_defeated` 指定进区或击破首领前需打倒的敌人。`defeat_boss` 也可按 `rout_fraction` 达到歼敌比例获胜。防守战启用 `full_duration` 后，提前全灭敌军仍要守满回合。
 - `route_objectives` 按剧情出口覆盖本场胜负条件。第十一章的 B 线取 `ch12b` 条目，A 线沿用地图默认值。
 - `{"type":"boss_hp","fraction":0.5}` 可作胜利条件或事件触发条件。要求唯一敌方首领，剩余生命不超过最大值的一半时达成。比例大于 0 且小于 1。
+- 我方增援波次（`faction: "player"`）可将 `turn` 替换为下表中的一个条件或一组组合条件。每个敌方阶段开始时，先按当前战场状态统一判定，再刷入满足条件的波次。每波只消费一次。数值条件支持 `lte`（小于等于）或 `gte`（大于等于），阈值用非负整数，百分比范围为 0～100。
+
+  | 波次字段示例 | 判定方式 |
+  | --- | --- |
+  | `"enemy_remaining_percent": {"lte": 70}` | 剩余敌军不超过 70%。存活数和总数均计入待入场的预定敌援，无敌军时不触发。 |
+  | `"player_hp_percent": {"lte": 50}` | 已登场我方当前生命总和不超过生命上限总和的 50%。上限包含装备加成，阵亡者当前生命按 0 计，保留其上限。 |
+  | `"player_deaths": {"gte": 2}` | 已登场我方至少 2 人阵亡。 |
+  | `"player_occupies": [9, 4]` | 检查时有存活我方单位驻守指定格。坐标从 0 开始，顺序为 x、y。经过后离开不算占领。 |
+
+- 我方波次可用 `and`（全部满足）和 `or`（任一满足），也接受大写 `AND`、`OR`。值必须是非空数组，每项只写一个条件，最多嵌套 16 层。所有条件按同一次检查的战场状态判断，不累计此前满足过的条件。`turn` 表示从指定轮次起一直成立。敌方波次仍使用单独的 `turn`。
+- 下例从第 2 轮起，若我方生命比例不超过 50% 或已有至少 1 人阵亡，弓手就会到场。若一直未触发，则第 5 轮到场。
+
+  ```json
+  {
+    "faction": "player",
+    "or": [
+      {"turn": 5},
+      {"and": [
+        {"turn": 2},
+        {"or": [
+          {"player_hp_percent": {"lte": 50}},
+          {"player_deaths": {"gte": 1}}
+        ]}
+      ]}
+    ],
+    "units": [{"class": "archer", "level": 1}],
+    "positions": [{"x": 2, "y": 3}]
+  }
+  ```
+
 - 事件按数组顺序触发，编号唯一。存档保留已触发编号，悔棋还原天气和待刷增援。剧情引用本章幕编号，无头战报用 `battle_event` 记录动作。事件援军在下一个敌方阶段开始时入场，指定回合的援军会阻止提前歼灭判胜。
 
 ### 脚本（script 阵营）

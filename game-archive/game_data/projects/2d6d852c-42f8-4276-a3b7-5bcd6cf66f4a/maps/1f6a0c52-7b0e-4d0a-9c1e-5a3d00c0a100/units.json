@@ -12,7 +12,7 @@
 	"npcUnits": [
 		{
 			"class": "soldier",
-			"asset_id": "npc_elder",
+			"asset_id": "npc_former_hierarch",
 			"name": "前代圣座",
 			"x": 9,
 			"y": 6
@@ -33,10 +33,10 @@
 		},
 		{
 			"class": "soldier",
-			"asset_id": "char_elf_companion",
-			"name": "精灵族长",
-			"x": 9,
-			"y": 17
+			"asset_id": "unit_theocracy_cleric",
+			"name": "白袍信徒",
+			"x": 10,
+			"y": 10
 		},
 		{
 			"class": "soldier",

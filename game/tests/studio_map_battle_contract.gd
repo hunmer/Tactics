@@ -7,7 +7,7 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 
-func _click_weather(button: Button) -> void:
+func _click_button(button: Button) -> void:
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.position = button.get_global_rect().get_center()
@@ -61,19 +61,25 @@ func _run() -> void:
 		quit(1)
 		return
 	CmdArgs._args.erase("cutscene")
+	if town.get_node("EnvironmentControls").visible:
+		push_error("漫步调节栏应默认隐藏")
+		quit(1)
+		return
+	_click_button(town.get_node("RightShortcuts/environment"))
+	await process_frame
 	var controls = town.get_node("EnvironmentControls/Rows/Row")
 	var lights := town.get_node("EnvironmentControls/Rows/Lantern") as HBoxContainer
 	var level := lights.get_node("WeatherLevel") as HBoxContainer
 	var fog_rect: Rect2 = controls.get_node("fog").get_global_rect()
 	var environment_ok: bool = controls.get_node("fog").button_pressed and _shows_level(town, 2)
 	environment_ok = environment_ok and controls.get_node("Clock").text.ends_with("10:00") and root.get_visible_rect().encloses(controls.get_global_rect())
-	_click_weather(controls.get_node("clear"))
+	_click_button(controls.get_node("clear"))
 	await process_frame
 	environment_ok = environment_ok and controls.get_node("clear").button_pressed and not level.visible \
 		and controls.get_node("fog").get_global_rect() == fog_rect
 	var adjusted := {"rain": 2, "snow": 4, "fog": 1, "sandstorm": 5}
 	for mode in ["rain", "snow"]:
-		_click_weather(controls.get_node(mode))
+		_click_button(controls.get_node(mode))
 		environment_ok = environment_ok and controls.get_node(mode).button_pressed and _shows_level(town, 3)
 		level.get_node("Slider").value = adjusted[mode]
 		environment_ok = environment_ok and town._route.is_empty() and _shows_level(town, adjusted[mode])
@@ -99,7 +105,7 @@ func _run() -> void:
 			quit(1)
 			return
 	for mode in ["sandstorm", "rain", "clear", "snow", "fog"]:
-		_click_weather(controls.get_node(mode))
+		_click_button(controls.get_node(mode))
 		var level_ok := not level.visible if mode == "clear" else _shows_level(town, adjusted[mode])
 		if not level_ok or town.renderer.atmosphere.weather != mode or not controls.get_node(mode).button_pressed or not town._route.is_empty():
 			push_error("天气按钮应分别记住等级且不触发寻路 " + mode)

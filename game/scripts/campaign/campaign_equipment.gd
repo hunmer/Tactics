@@ -6,6 +6,33 @@ const EquipmentDataScript := preload("res://scripts/core/equipment.gd")
 const Riding := preload("res://scripts/characters/riding_frames.gd")
 
 
+static func smart_equip(unit: Dictionary, owners: Dictionary, records := {}) -> int:
+	var current := EquipmentDataScript.equipment_of(unit)
+	var best := {}
+	for item in Roster.gear_catalog(unit.classId, unit, records):
+		if owners.has(item.id) and owners[item.id].id != unit.id:
+			continue
+		if not EquipmentDataScript.can_equip(unit, item.id).ok:
+			continue
+		var wid := StringName(EquipmentDataScript.get_entry(item.id).get("weapon_id", ""))
+		if wid != &"":
+			var stock := WeaponData.stock(unit, wid)
+			if stock.copies.is_empty() or stock.depleted:
+				continue
+		var score := 0
+		for value in item.stats.values():
+			score += int(value)
+		var previous: int = best.get(item.slot, {}).get("score", -1)
+		if score > previous or (score == previous and current.get(item.slot) == item.id):
+			best[item.slot] = {id = item.id, score = score}
+	var changed := 0
+	for slot in best:
+		var entry_id: String = best[slot].id
+		if current.get(slot) != entry_id and EquipmentDataScript.equip(unit, entry_id).changed:
+			changed += 1
+	return changed
+
+
 static func equip(unit: Dictionary, gold: int, entry_id: String, replace_broken: bool) -> Dictionary:
 	var outcome: Dictionary
 	if replace_broken:

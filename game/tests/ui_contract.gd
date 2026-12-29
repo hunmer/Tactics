@@ -68,16 +68,16 @@ func _check_layouts() -> void:
 		"immersive_hud": "%SkillName", "critical_portrait": "Card/Fit/Bust", "studio": "%InstallProgress",
 		"level_up": "%LevelPortrait", "battle_objectives": "%VictoryCondition", "battle_trade": "%Columns",
 		"unit_summary": "Accent/UnitName", "unit_detail": "%UnitDetailStats", "tutorial": "%TutorialPanel", "tutorial_tip": "%TipText",
-		"town_environment": "Rows/Row/fog", "hint_ribbon": "Face", "key_prompt": "%Key", "command_tag": "Art/Plate",
+		"system_menu": "Action_save", "town_hint": "%Hint", "town_environment": "Rows/Row/fog", "hint_ribbon": "Face", "key_prompt": "%Key", "command_tag": "Art/Plate",
 		"item_panel": "Accent", "paper_border": "Accent",
 		"star_moon_portrait": "Portrait", "ornament_meter": "Bar", "ornament_meter_sample": "MP/Bar",
 		"ornament_title": "Accent",
 		"lily_meter": "Accent", "lily_meter_sample": "MP/Bar",
 		"skilltree_attribute": "Direction",
 		"prep_weapon_rank": "Row/Values/Level",
-		"prep_inventory": "%InventorySearch",
+		"prep_inventory": "%InventorySearch", "prep_smart_equip": "SmartEquipAll",
 		"prep_warehouse": "%StockList",
-		"town_letterbox": "Bottom", "town_tracker": "%Progress", "town_journal": "%Track", "town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
+		"town_letterbox": "Bottom", "town_tracker": "%Progress", "town_quest_dialog": "%Confirm", "town_journal": "%Track", "town_shortcuts": "RightShortcuts/music", "reload_prompt": "%BattleHotReloadApply",
 	}
 	var pixel_font := preload("res://assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf")
 	_expect(is_zero_approx(pixel_font.oversampling), "像素字体应允许按视口和节点比例采样")
@@ -113,6 +113,7 @@ func _check_layouts() -> void:
 		var key := file.get_basename()
 		if key == "prep":
 			_expect(layout.get_node_or_null("%UseReclassSeal") is Button, "背包详情预置使用转职证按钮")
+			_expect(layout.get_node("%SmartEquipActions/SmartEquip") is Button, "整备预置智能穿戴")
 			var inventory := layout.get_node("%PrepInventory")
 			_expect(inventory.get_node("%InventoryFilter") is OptionButton
 				and inventory.get_node("%InventorySearch") is LineEdit
@@ -125,7 +126,10 @@ func _check_layouts() -> void:
 				and layout.find_child("PrepTabBorder", true, false) is ColorRect
 				and layout.get_node_or_null("%PrepHpBar") is ProgressBar
 				and layout.get_node_or_null("%PrepMpBar") is ProgressBar, "整备预置角色头像与个人生命法力条")
+		if key == "town_hint":
+			_expect(not layout.visible and layout.get_node("%Close") is Button, "快捷键弹窗默认隐藏")
 		if key == "town_shortcuts":
+			_expect(layout.has_node("RightShortcuts/help") and layout.has_node("RightShortcuts/environment"), "城镇帮助和环境入口")
 			_expect(layout.get_node_or_null("LeftShortcuts/evolution") is Button, "营地预置角色进化入口")
 		if key == "dialogue":
 			var popup := layout.get_node_or_null("%ChoicePopup") as ScrollContainer
@@ -997,6 +1001,11 @@ func _check_showcase() -> void:
 			if page is Control:
 				_expect(page.is_visible_in_tree() and page.size.x > 0 and page.size.y > 0, title + " 应可见且有尺寸")
 			match title:
+				"预览结束":
+					_expect(page.find_child("Action_next", true, false).text == "下一场景"
+						and page.find_child("Action_cancel", true, false).text == "关闭预览", "预览结束弹窗提供续播和关闭")
+				"影片字幕":
+					_expect(page.text == "是带着石粉味的灰雪。" and page.get_theme_color("font_color").to_html(false) == "e0ccff", "影片字幕以浅紫色展示真实 SRT 示例")
 				"更新确认":
 					_expect(page.get_node("%Heading").scene_file_path.ends_with("/gradient_heading.tscn")
 						and _fills_divider_width(page.get_node("%Divider"))
@@ -1028,7 +1037,12 @@ func _check_showcase() -> void:
 					var camp := page.find_child("PrepTownButton", true, false) as SrpgCommandTag
 					_expect(camp.is_visible_in_tree() and camp.caption == "返回营地" and camp.hotkey == "R",
 						"战前整备底栏提供返回营地入口")
+				"智能穿戴":
+					_expect(page.get_node("SmartEquip").text == "智能穿戴"
+						and page.get_node("SmartEquipAll").text == "智能穿戴所有", "智能穿戴区分当前角色和所有角色")
 				"物品与装备":
+					var smart := page.find_child("SmartEquipActions", true, false) as Control
+					_expect(smart.is_visible_in_tree() and smart.get_parent().get_global_rect().encloses(smart.get_global_rect()), "智能穿戴位于背包详情行内")
 					var grid := page.find_child("PrepInventoryGrid", true, false) as GridContainer
 					var slot := grid.get_child(-1) as Panel
 					_expect(grid.get_child_count() == ItemData.inventory_slot_count() and slot != null
@@ -1104,14 +1118,25 @@ func _check_showcase() -> void:
 				"营地快捷按钮":
 					var shortcut := page as Button
 					_expect(shortcut.scene_file_path == "res://ui/layouts/camp_shortcut.tscn"
-						and shortcut.icon != null and not shortcut.text.is_empty(), "画廊使用带图文的正式营地按钮")
+						and shortcut.icon != null and shortcut.text == "整备", "画廊使用带图文的正式营地按钮")
 					shortcut.button_pressed = true
 					_expect(shortcut.get_draw_mode() == BaseButton.DRAW_PRESSED
 						and shortcut.get_theme_stylebox("pressed") != shortcut.get_theme_stylebox("normal"),
 						"营地按钮预览可切换到高亮状态")
+				"系统菜单":
+					var menu := page.find_child("SystemMenu", true, false)
+					_expect(menu is VBoxContainer and menu.get_child_count() == 6, "系统菜单纵向展示六项操作")
+					for action in ["cancel", "load", "save", "settings", "title", "quit"]:
+						_expect(menu.get_node("Action_" + action) is Button, "系统菜单入口 " + action)
 				"城镇快捷栏":
 					var shortcuts := page.get_node("LeftShortcuts").get_children() + page.get_node("RightShortcuts").get_children()
-					_expect(shortcuts.size() == 9, "营地左右栏共九个入口")
+					_expect(shortcuts.size() == 9 and page.get_node("LeftShortcuts/deploy").text == "整备"
+						and not page.has_node("LeftShortcuts/units") and not page.has_node("RightShortcuts/inventory"),
+						"营地队员和背包合并到整备入口")
+				"城镇快捷键":
+					_expect(page.visible and "WASD" in page.get_node("%Hint").text, "展示城镇快捷键")
+					page.get_node("%Close").pressed.emit()
+					_expect(not page.visible, "关闭快捷键弹窗")
 				"职业进化":
 					var branches := page.find_child("PromotionBranches", true, false)
 					_expect(branches != null and branches.get_child_count() == 1 and branches.has_node("Path_swordmaster"), "剑士进化只展示剑圣")
@@ -1124,6 +1149,22 @@ func _check_showcase() -> void:
 						await process_frame
 						_expect(not branches.get_child(0).visible and branches.get_child(5).visible and branches.get_child(5).button_pressed, "翻页展示下一组并选中首项")
 						_expect(page.find_child("ConfirmTransfer", true, false).text.contains("转职证"), "确认按钮说明转职消耗")
+				"委托接取":
+					var paper := page.get_node("Paper") as Control
+					_expect(paper.get_global_rect().size.is_equal_approx(Vector2(600, 270)) and paper.get_node("Accent").theme_type_variation == &"SilverleafPanel", "委托银叶纸放大到 150%")
+					var items := page.get_node("%LampItems") as Control
+					var reward := page.get_node("%LampReward") as Control
+					_expect(items.get_global_rect().end.y <= reward.global_position.y and items.global_position.x == reward.global_position.x,
+						"所需与报酬分行左对齐")
+					for icon in ["PaperIcon", "OilIcon", "BrushIcon", "PendantIcon"]:
+						var item := page.find_child(icon, true, false) as TextureRect
+						_expect(item.is_visible_in_tree() and item.texture != null and paper.get_global_rect().encloses(item.get_global_rect()), "委托物品 " + icon)
+					_expect("补一盏河灯" in page.get_node("%Title").text and "画笔" in page.get_node("%Body").text
+						and not page.get_node("%Cancel").visible and page.get_node("%Confirm").text == "确定", "接取结果显示清单和确认按钮")
+					page.present("《补一盏河灯》", "帮我找灯纸、灯油和画笔。", true, "13")
+					await process_frame
+					_expect(not reward.get_global_rect().intersects(page.get_node("%Cancel").get_global_rect())
+						and paper.get_global_rect().encloses(page.get_node("%Confirm").get_global_rect()), "报酬与接取按钮互不遮挡")
 				"邀请访客":
 					_expect(page.z_index > 50, "城镇对话框位于头顶标志和气泡上方")
 					_expect(page.get("_choice_list").get_child_count() == 2, "访客列表展示可接与进行中的委托")
@@ -1137,6 +1178,12 @@ func _check_showcase() -> void:
 						var phone_footer := title == "战斗结算" and preload("res://scripts/ui/mobile_layout.gd").is_phone(action.get_window().size)
 						_expect(action.theme_type_variation == &"SrpgPlaqueButton" and action.custom_minimum_size == Vector2(240, 84 if phone_footer else 44), title + " 使用主要操作按钮")
 						_expect(action.is_visible_in_tree() == (title != "失败结算"), title + " 保留按钮显示规则")
+						if title == "战斗结算":
+							var cap := action.get_node("Keycap") as Control
+							_expect(cap.visible == (not phone_footer), key + " 手机布局隐藏键帽")
+							if not phone_footer:
+								_expect(cap.position.x >= 40 and cap.get_rect().end.x < action.get_theme_stylebox("normal").content_margin_left, key + " 键帽避开边框和文字")
+								_expect(is_equal_approx(cap.get_rect().get_center().y, action.size.y * 0.5), key + " 键帽垂直居中")
 				"行动指令菜单":
 					var menu := page.find_child("SrpgBattleActionMenu", true, false)
 					_expect(menu != null and menu.get_node("%BattleMenuList").get_child_count() > 0, "行动指令应有可用列表")

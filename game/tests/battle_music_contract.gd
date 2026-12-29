@@ -87,13 +87,17 @@ func _check_selection() -> void:
 
 
 func _check_player(bgm: Player) -> void:
+	var expected_db := -16.0 if CmdArgs.has_flag("story-flow-preview") else Player.VOLUME_DB
+	_expect(is_equal_approx(bgm.volume_db, expected_db), "启动音量符合试玩或正式游戏设置")
 	var original := bgm.capture()
 	var tail := bgm.get_node("FadingOut") as AudioStreamPlayer
-	_expect(bgm.switch_track("bgm_battle_player_adv"), "战斗曲可播放")
+	_expect(bgm.switch_track("bgm_battle_player_adv", true, true), "战斗曲可播放")
+	await create_timer(Player.FADE_SECONDS + 0.1).timeout
+	_expect(is_equal_approx(bgm.volume_db, -16.0), "战棋地图音乐音量")
 	bgm.seek(5.0)
 	await process_frame
 	var battle := bgm.capture()
-	bgm.switch_track("bgm_battle_player_adv")
+	bgm.switch_track("bgm_battle_player_adv", true, true)
 	_expect(bgm.stream == battle.stream and bgm.get_playback_position() >= 4.9, "同曲不重播")
 	bgm.switch_track("bgm_story_choice")
 	await create_timer(0.08).timeout
@@ -106,8 +110,10 @@ func _check_player(bgm: Player) -> void:
 	_expect(bgm.track_id == "bgm_end_severed_ley" and not bgm.stream.loop, "结局不循环")
 	_expect(tail.playing and tail.stream == battle.stream and tail.bus == bgm.bus, "进入幕时原曲淡出")
 	await create_timer(Player.FADE_SECONDS + 0.1).timeout
-	_expect(not tail.playing and tail.stream == null and is_equal_approx(bgm.volume_db, Player.VOLUME_DB), "淡出释放")
+	_expect(not tail.playing and tail.stream == null and is_equal_approx(bgm.volume_db, expected_db), "淡出释放并保持目标音量")
 	act.stop()
+	await create_timer(Player.FADE_SECONDS + 0.1).timeout
+	_expect(is_equal_approx(bgm.volume_db, -16.0), "幕毕恢复地图音乐音量")
 	_expect(bgm.stream == battle.stream and bgm.get_playback_position() >= 4.9, "幕毕恢复原曲进度")
 	bgm.switch_track("bgm_battle_boss")
 	bgm.switch_track("bgm_result_defeat")
@@ -134,15 +140,18 @@ func _check_test_music(bgm: Player) -> void:
 	for path in ["res://scenes/test/PrepPreview.tscn", "tests/live_visual_probe.tscn", "res://ui/layouts/frame.tscn",
 			ProjectSettings.globalize_path("res://scenes/test/LayoutPreview.tscn")]:
 		_expect(Player._test_launch([path]), "测试场景默认静音 " + path)
-	_expect(not Player._test_launch(["res://scenes/Campaign.tscn"]), "正常启动保留音乐")
+	if CmdArgs.has_flag("story-flow-preview"):
+		_expect(not bgm._test_muted, "网页试玩允许播放音乐")
+	else:
+		_expect(not Player._test_launch(["res://scenes/Campaign.tscn"]), "正常启动保留音乐")
 	var original := bgm.capture()
 	bgm._test_muted = true
-	bgm.switch_track("bgm_battle_player_adv")
+	bgm.switch_track("bgm_battle_player_adv", true, true)
 	var battle := bgm.capture()
 	bgm.switch_track("bgm_story_choice")
 	bgm.restore(battle)
 	_expect(bgm.track_id == battle.id and not bgm.has_stream_playback() and not bgm._tail.playing, "测试切曲及恢复均不播放")
 	bgm._test_muted = false
-	bgm.switch_track("bgm_battle_player_adv")
+	bgm.switch_track("bgm_battle_player_adv", true, true)
 	_expect(bgm.playing, "允许测试音乐时能播放")
 	bgm.restore(original)

@@ -20,6 +20,10 @@
 					"seconds": 1
 				},
 				{
+					"op": "follow",
+					"actor": "quartermaster"
+				},
+				{
 					"op": "move",
 					"actor": "quartermaster",
 					"to": "hero"
@@ -55,6 +59,10 @@
 					"seconds": 1
 				},
 				{
+					"op": "follow",
+					"actor": "messenger"
+				},
+				{
 					"op": "move",
 					"actor": "messenger",
 					"to": "hero",
@@ -62,11 +70,11 @@
 					"async": true
 				},
 				{
-					"op": "follow",
-					"actor": "hero"
+					"op": "join"
 				},
 				{
-					"op": "join"
+					"op": "follow",
+					"actor": "hero"
 				},
 				{
 					"op": "face",

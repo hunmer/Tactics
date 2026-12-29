@@ -1449,18 +1449,19 @@ func _apply_battle_bgm(bgm_id: String) -> bool:
 		_sync_map_audio()
 	if bgm_id.is_empty():
 		return false
+	var is_map_music := not bgm_id.begins_with("bgm_result_")
 	var player := get_tree().root.get_node_or_null("Bgm") as GameBgm
 	if player == null:
 		return false
 	# 主城与战场连续换曲时只记录首次进入前的播放状态。
 	if not is_instance_valid(_battle_bgm_player):
 		var previous := player.capture()
-		if not player.switch_track(bgm_id):
+		if not player.switch_track(bgm_id, true, is_map_music):
 			return false
 		_battle_bgm_player = player
 		_battle_bgm_previous = previous
 		return true
-	return player.switch_track(bgm_id)
+	return player.switch_track(bgm_id, true, is_map_music)
 
 
 func _restore_battle_bgm() -> void:

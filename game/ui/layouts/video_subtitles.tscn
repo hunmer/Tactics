@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/components/video_subtitles.gd" id="1"]
+
+[node name="VideoSubtitles" type="Label"]
+anchor_left = 0.12
+anchor_top = 0.88
+anchor_right = 0.88
+anchor_bottom = 0.88
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.878431, 0.8, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+autowrap_mode = 3
+script = ExtResource("1")

@@ -1,3 +1,4 @@
+import { saveBlob, blobPath } from "./content_publish_core.mjs"
 import { storeSource } from "./asset-files.mjs"
 import { upsertAsset } from "./assets.mjs"
 import assert from "node:assert/strict"
@@ -140,7 +141,7 @@ test("故事试玩保存视频引用，按修订启动整组或单个节点", as
   await seedStorySource(mapsRoot, projectId)
   const projectResources = join(resourcesRoot, projectId)
   await mkdir(join(projectResources, "videos"), { recursive: true })
-  const refId = "videos/开场.ogv"
+  const refId = "videos/开场.mp4"
   const videoFile = join(projectResources, refId)
   await writeFile(videoFile, "fixture")
   const otherProject = await createProject(base)
@@ -156,7 +157,7 @@ test("故事试玩保存视频引用，按修订启动整组或单个节点", as
   const flow = {
     id: "flow1", name: "开场", nodes: [video, dialogue], edges: [{ id: "next", from: "intro", to: "talk" }],
   }
-  for (const invalid of ["escape.ogv", `../${otherProject}/outside.ogv`, "videos/missing.ogv", "videos/开场.mp4"]) {
+  for (const invalid of ["escape.ogv", `../${otherProject}/outside.ogv`, "videos/missing.mp4", "videos/开场.mov"]) {
     const response = await request(base, "PUT", api, { revision: 0, document: { flows: [{ ...flow, nodes: [{ ...video, refId: invalid }, dialogue] }] } })
     assert.equal(response.status, 400)
     assert.equal((await response.json()).path, "document.flows[0].nodes[0].refId")
@@ -181,10 +182,30 @@ test("故事试玩保存视频引用，按修订启动整组或单个节点", as
   assert.deepEqual(packaged.opening.flow, flow)
   assert.deepEqual(packaged.opening.chapters, launches[0].chapters)
   assert.equal(packaged.opening.videos[refId], packaged.files[0].path)
-  assert.match(packaged.files[0].path, /^campaign\/videos\/[a-f0-9]{64}\.ogv$/)
+  assert.match(packaged.files[0].path, /^campaign\/videos\/[a-f0-9]{64}\.mp4$/)
+  assert.equal(packaged.files[0].mediaType, "video/mp4")
   assert.equal(packaged.blobs[0].bytes.toString(), "fixture")
+  const srt = "1\n00:00:00,000 --> 00:00:01,000\n开场"
+  await writeFile(videoFile.slice(0, -4) + ".srt", srt)
+  const subtitled = campaignOpening(mapsRoot, resourcesRoot, projectId)
+  assert.equal(subtitled.opening.subtitles[refId], srt)
+  assert.equal(prepareStoryRecording(recording).subtitles[refId], srt)
+  assert.notEqual(subtitled.fingerprint, packaged.fingerprint)
+  const blob = packaged.blobs[0]
+  assert.equal(blob.videoSource, await realpath(videoFile))
+  const snapshots = join(mapsRoot, "snapshots")
+  saveBlob(snapshots, blob.sha256, blob.bytes, blob.videoSource)
   await writeFile(videoFile, "updated")
+  assert.equal(await readFile(blobPath(snapshots, blob.sha256), "utf8"), "fixture")
+  const delayed = join(mapsRoot, "delayed")
+  saveBlob(delayed, blob.sha256, blob.bytes, blob.videoSource)
+  assert.equal(await readFile(blobPath(delayed, blob.sha256), "utf8"), "fixture")
   assert.notEqual(campaignOpening(mapsRoot, resourcesRoot, projectId).fingerprint, packaged.fingerprint)
+  assert.equal((await play(1, "intro")).status, 204)
+  const continuation = launches.pop()
+  assert.equal(continuation.nodeId, "intro")
+  assert.deepEqual(continuation.chapters, launches[0].chapters, "单幕预览携带后续场景")
+  assert.deepEqual(prepareStoryRecording({ ...recording, nodeId: "intro" }).chapters, [])
   await rm(videoFile)
   assert.equal((await play(1)).status, 400)
   assert.throws(() => prepareStoryRecording(recording), { status: 400 })

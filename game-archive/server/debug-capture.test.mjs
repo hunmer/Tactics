@@ -195,6 +195,7 @@ test("五类并发启动各用自己的快照目录，退出前保存首个错�
   for (const { child, flags, dir } of launches) {
     assert.ok(flags.includes("--studio-debug-capture=" + dir))
     const error = flags[0].split("=")[0]
+    assert.equal(flags.includes("--test-bgm"), error === "--story-flow-preview", "仅故事试玩开启测试场景音乐")
     writeFileSync(join(dir, "failure.png"), png)
     writeFileSync(join(dir, "failure.json"), JSON.stringify({ error }))
     child.emit("exit", 1)

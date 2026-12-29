@@ -175,6 +175,10 @@ static func parse_step(raw: Variant, has_captions := false) -> Dictionary:
 			if not style.is_empty() and not STYLES.has(style):
 				return {"error": "say.style 只支持 bubble/box"}
 			step.style = style
+			if source.has("gesture"):
+				if source.gesture != "raise_staff":
+					return {"error": "say.gesture 只支持 raise_staff"}
+				step.gesture = source.gesture
 			if source.has("emote"):
 				if not source.emote in ["alert", "question", "silence", "anger"]:
 					return {"error": "say.emote 只支持 alert/question/silence/anger"}
@@ -229,6 +233,8 @@ static func unit_ref(cutscene: Dictionary, actor_key: String) -> String:
 static func expand_say(cutscene: Dictionary, step: Dictionary, captions: Dictionary) -> Dictionary:
 	var said := {"actor_key": String(step.get("actor", "")), "speaker_key": "", "speaker": {}, "speaker_name": "",
 		"text": String(step.get("text", "")), "emotion": "neutral", "style": String(step.get("style", "")), "line": int(step.get("line", -1))}
+	if step.has("gesture"):
+		said.gesture = step.gesture
 	if step.has("emote"):
 		said.emote = step.emote
 	if said.actor_key == NARRATOR:

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/srpg/srpg_button.gd" id="button"]
+
+[node name="SmartEquipActions" type="HBoxContainer"]
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="SmartEquip" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "智能穿戴"
+tooltip_text = "为当前角色选择各槽位属性加成总和最高的可用装备"
+script = ExtResource("button")
+skin = &"SrpgTabActive"
+
+[node name="SmartEquipAll" type="Button" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "智能穿戴所有"
+tooltip_text = "按名册顺序为所有存活角色穿戴，不取用队友身上的装备"
+script = ExtResource("button")
+skin = &"SrpgTabActive"

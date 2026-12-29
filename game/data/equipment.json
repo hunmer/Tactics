@@ -105,7 +105,7 @@
 			"stats": { "luk": 2 },
 			"allowed_professions": [],
 			"iconId": "11",
-			"acquisition": "starter_catalog"
+			"acquisition": "sidequest:13"
 		}
 	]
 }

@@ -7,7 +7,7 @@ export type CutsceneStep =
   | { op: "follow"; actor: string | null }
   | { op: "move"; actor: string; to: CutsceneTarget; async?: boolean; run?: boolean }
   | { op: "face"; actor: string; to: CutsceneTarget }
-  | { op: "say"; line?: number; text?: string; actor?: string; style?: "bubble" | "box"; emote?: "alert" | "question" | "silence" | "anger" }
+  | { op: "say"; line?: number; text?: string; actor?: string; style?: "bubble" | "box"; gesture?: "raise_staff"; emote?: "alert" | "question" | "silence" | "anger" }
   | { op: "wait"; seconds: number }
   | { op: "join" }
   | { op: "place"; actor: string; to: CutsceneCell | null }

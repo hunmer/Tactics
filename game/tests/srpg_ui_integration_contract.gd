@@ -689,6 +689,19 @@ func _test_campaign_to_battle(session: Node) -> void:
 			_expect(outfit.find_child("HeldWeapon", true, false) == null, "卸下后预览恢复空手")
 		_expect(prep_view.find_child("PrepEquipPickerPanel", true, false) == null, "卸下后面板应关闭")
 
+	var before_smart: Array = session.get_profile().roster
+	prep_view.find_child("SmartEquip", true, false).pressed.emit()
+	await process_frame
+	var single: Array = session.get_profile().roster
+	_expect(single[0].get("equipment", {}).get("shield") == &"kiteShield"
+		and single.slice(1) == before_smart.slice(1), "智能穿戴只给当前角色装备最优可用盾牌")
+	var smart_model: Dictionary = campaign.call("_build_srpg_model", "prep")
+	var taken: Array = smart_model.units[1].catalog.filter(func(e): return e.id == "kiteShield")
+	_expect(taken.size() == 1 and not taken[0].can_equip and taken[0].reason.contains("穿戴"), "其他队员不可选择已占用装备")
+	prep_view.find_child("SmartEquipAll", true, false).pressed.emit()
+	await process_frame
+	_expect(session.get_profile().roster[1].get("equipment", {}).get("shield") == &"leatherShield", "智能穿戴所有分配剩余盾牌")
+
 	# 商店用例需要剑系职业。重选原同阶职业同样必须消耗一张新证。
 	if session.get_profile().roster[0].classId == &"sniper":
 		_expect(not session.change_appearance(unit_id, &"swordmaster", false).ok, "不可直接切回原职业")

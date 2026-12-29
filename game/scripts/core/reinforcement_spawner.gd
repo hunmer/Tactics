@@ -1,7 +1,7 @@
 ## core/reinforcement_spawner.gd — 按回合增援的共享刷入逻辑（FE 式波次援军）
 ##
 ## 职责：消费 chapter["reinforcements"] 波次（由 battlefield_loader 解析产出），
-## 在敌方回合开始时把到点波次（wave.turn <= 当前回合号）的单位刷入
+## 在敌方回合开始时把满足轮次或战场条件的单位刷入
 ## grid / turn / 对应阵营列表。battle.gd（带演出）与 battle_runner.gd
 ## （无头自动化）共用同一实现，保证两条链路行为一致。
 ##
@@ -37,9 +37,47 @@ static func spawn_on_clear(chapter: Dictionary, grid: GridSystem, turn: TurnMana
 			break
 		var spawned := spawn_due(chapter, grid, turn, next_turn, true)
 		if not spawned.is_empty():
+			for unit: Dictionary in spawned:
+				unit.reinforcementArrivalTurn = turn.turn_number
+				unit.hasActed = true
 			return spawned
 		# 概率未命中或落点全部失效，继续找下一波。
 	return []
+
+
+## 百分比交叉相乘，避免取整提前触发。人数直接比较。
+static func _matches(condition: Dictionary, value: int, scale := 1) -> bool:
+	if condition.has("lte"):
+		return value <= scale * condition.lte
+	return value >= scale * condition.gte
+
+
+static func _due(wave: Dictionary, chapter: Dictionary, number: int) -> bool:
+	if wave.has("and"):
+		return wave["and"].all(func(child): return _due(child, chapter, number))
+	if wave.has("or"):
+		return wave["or"].any(func(child): return _due(child, chapter, number))
+	if wave.has("turn"):
+		return wave.turn <= number
+	if wave.has("enemy_remaining_percent"):
+		var enemies: Array = chapter.enemyUnits
+		var total := enemies.size() + pending_units(chapter).size()
+		var alive := total - enemies.filter(func(u): return u.isDead).size()
+		return total > 0 and _matches(wave.enemy_remaining_percent, alive * 100, total)
+	var allies: Array = chapter.playerUnits
+	if wave.has("player_occupies"):
+		return allies.any(func(u): return not u.isDead and u.position == wave.player_occupies)
+	if wave.has("player_deaths"):
+		return _matches(wave.player_deaths, allies.filter(func(u): return u.isDead).size())
+	if wave.has("player_hp_percent"):
+		var hp := 0
+		var capacity := 0
+		for ally: Dictionary in allies:
+			capacity += EquipmentData.capacity_hp(ally)
+			if not ally.isDead:
+				hp += int(ally.hp)
+		return capacity > 0 and _matches(wave.player_hp_percent, hp * 100, capacity)
+	return false
 
 
 ## 到点波次刷入。返回本回合实际刷入的单位列表（battle.gd 用它补 sprite）。
@@ -51,11 +89,14 @@ static func spawn_due(chapter: Dictionary, grid: GridSystem, turn: TurnManager, 
 		return []
 	var remaining: Array = []
 	var spawned: Array = []
+	# 先判定全部波次，避免新登场的单位改变同批次的血量、人数或占领状态。
+	var due := []
 	for w in waves:
-		var wave_turn := int((w as Dictionary).get(&"turn", 0))
-		if wave_turn > turn_number or (enemies_only and w.get("faction") == &"player"):
+		if (enemies_only and w.get("faction") == &"player") or not _due(w, chapter, turn_number):
 			remaining.append(w)
-			continue
+		else:
+			due.append(w)
+	for w in due:
 		var chance := float(w.get(&"chance", 1.0))
 		if chance <= 0.0 or (chance < 1.0 and randf() >= chance):
 			continue

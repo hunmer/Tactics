@@ -29,6 +29,7 @@ corner_radius_bottom_right = 5
 resource_local_to_scene = true
 
 [node name="EnvironmentControls" type="PanelContainer"]
+visible = false
 layout_mode = 3
 anchor_left = 0.5
 anchor_right = 0.5

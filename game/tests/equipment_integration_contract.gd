@@ -51,6 +51,7 @@ func _run() -> void:
 		return
 	_test_battle_save_roundtrip()
 	_test_session_equip_api()
+	_test_shared_equipment()
 	_test_forge()
 	_test_session_attempt_rejection()
 	_test_victory_preserves_camp_slots()
@@ -122,6 +123,37 @@ func _test_battle_save_roundtrip() -> void:
 # ============================================================
 # CampaignSession.equip_item / unequip_item
 # ============================================================
+func _test_shared_equipment() -> void:
+	_cur_dir = "%s/shared" % ROOT
+	var session := _mk_session()
+	session.create_profile("共享装备")
+	var roster: Array = session.get_profile().roster
+	var first: String = roster[0].id
+	var second: String = roster[1].id
+	_expect(session.equip_item(first, "kiteShield").ok, "首次穿戴成功")
+	_expect(not session.equip_item(second, "kiteShield").ok, "同一盾牌不可被重复穿戴")
+	_expect(session.unequip_item(first, "shield").ok and session.equip_item(second, "kiteShield").ok, "卸下后允许转给队友")
+	_expect(session.smart_equip(first, false).ok, "当前角色智能穿戴")
+	roster = session.get_profile().roster
+	_expect(roster[0].equipment.shield == &"leatherShield" and roster[1].equipment.shield == &"kiteShield", "智能穿戴不得抢队友的盾")
+	_expect(session.smart_equip(first, true).ok, "全队智能穿戴")
+	var seen := {}
+	for unit in session.get_profile().roster:
+		for slot in [&"shield", &"relic"]:
+			var entry = unit.get("equipment", {}).get(slot)
+			if entry != null:
+				_expect(not seen.has(entry), "全队穿戴不重复")
+				seen[entry] = true
+	_expect(seen.size() == 3 and not seen.has(&"luckyPendant"), "智能穿戴不可提前领取河灯秘宝")
+	_expect(not session.equip_item(first, "luckyPendant").ok, "未完成河灯时不能手动装备坠饰")
+	session._state.sidequests = {"13": {"state": "A", "paper": "npc_nun", "oil": "npc_traveling_peddler", "pen": "npc_painter", "sheltered": true}}
+	_expect(session.smart_equip(first, true).ok and CampaignRoster.gear_owners(session.get_profile().roster).has("luckyPendant"), "完成后智能穿戴可分配坠饰")
+	var old := session.get_profile()
+	old.roster[1].equipment.relic = old.roster[0].equipment.relic
+	session._activate_profile(old, {})
+	_expect(not session.get_profile().roster[1].equipment.has("relic"), "旧档只保留第一件重复秘宝")
+
+
 func _test_session_equip_api() -> void:
 	_cur_dir = "%s/api" % ROOT
 	var session := _mk_session()

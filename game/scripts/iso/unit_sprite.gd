@@ -89,6 +89,7 @@ var _studio_dodge_frames := PackedInt32Array()
 var _attack_has_aim := false
 var _native_pixel_size := 0.0
 var _studio_loop_elapsed := 0.0
+var _lower_staff := false
 var _studio_eight_way := false
 var _studio_run_directional := false
 var _studio_hurt_faces_left := false
@@ -544,6 +545,13 @@ func _process(delta: float) -> void:
 		if _switch_time >= SWITCH_SECONDS:
 			_switch_mount = ""
 		_refresh_pose_texture()
+	elif _pose == &"raise_staff":
+		var action: Dictionary = _studio_frame.actions.raise_staff
+		_pose_elapsed = clampf(_pose_elapsed + (-delta * 2.0 if _lower_staff else delta), 0.0, (action.frames.size() - 1) / action.fps)
+		if _lower_staff and _pose_elapsed <= 0.0:
+			set_pose(&"idle")
+		else:
+			_apply_studio_frame_index(action.frames[roundi(_pose_elapsed * action.fps)])
 	elif _ride_gait >= 0:
 		_pose_elapsed += pose_delta
 		_apply_ride_frame()
@@ -1006,6 +1014,9 @@ func set_facing_world(facing_dir: Vector3) -> void:
 		return
 	_facing_world = flat.normalized()
 	_refresh_pose_texture()
+	# 路径 Tween 在 _process 后转向，渲染前同步新朝向的月光轮廓。
+	if _moon_highlight != null:
+		_sync_moonlight()
 	if _held != null and _pose in [CharacterSheet.POSE_IDLE, CharacterSheet.POSE_RUN]:
 		_sync_held_weapon()
 
@@ -1057,8 +1068,27 @@ func set_pose(pose: StringName, facing_dir := Vector3.INF) -> void:
 		_studio_loop_elapsed = 0.0
 	_pose = pose
 	_refresh_pose_texture()
+	if _moon_highlight != null:
+		_sync_moonlight()
 	if _held != null and pose != CharacterSheet.POSE_ATTACK:
 		_sync_held_weapon()
+
+func raise_staff() -> bool:
+	if not _studio_frame.get("actions", {}).has("raise_staff"):
+		return false
+	_lower_staff = false
+	set_pose(&"raise_staff")
+	return true
+
+
+func lower_staff(immediate: bool) -> void:
+	if _pose != &"raise_staff":
+		return
+	if immediate:
+		set_pose(&"idle")
+	else:
+		_lower_staff = true
+
 
 func get_pose() -> StringName:
 	return _pose

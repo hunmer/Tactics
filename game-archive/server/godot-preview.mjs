@@ -138,6 +138,7 @@ function createPreviewLauncher({ gameRoot, godotBin, scene, snapshotName, argume
     let capture
     try {
       const extraArgs = []
+      if (scene === STORY_SCENE) extraArgs.push("--test-bgm")
       if (typeof cutscene === "string" && cutscene) extraArgs.push("--cutscene=" + cutscene)
       if (mapsRoot && projectId) extraArgs.push("--studio-balance=" + resolve(mapsRoot, projectId, "balance.json"))
       if (mapsRoot && projectId && scene === BATTLE_SCENE) extraArgs.push("--studio-maps=" + resolve(mapsRoot, projectId, "maps"))

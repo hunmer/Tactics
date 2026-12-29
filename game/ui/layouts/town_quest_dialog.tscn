@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/scenes/town_quest_dialog.gd" id="dialog"]
+[ext_resource type="PackedScene" path="res://ui/layouts/item_panel.tscn" id="paper"]
+[ext_resource type="PackedScene" path="res://ui/components/modal_action.tscn" id="action"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/quest/lamp_paper.svg" id="lamp_paper"]
+[ext_resource type="Texture2D" path="res://assets/ui/quest/lamp_oil.svg" id="lamp_oil"]
+[ext_resource type="Texture2D" path="res://assets/ui/quest/paintbrush.svg" id="paintbrush"]
+[node name="TownQuestDialog" type="Control"]
+z_index = 51
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("dialog")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.055, 0.046, 0.09, 0.52)
+
+[node name="Paper" parent="." instance=ExtResource("paper")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -90.0
+offset_right = 200.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+pivot_offset = Vector2(200, 90)
+mouse_filter = 0
+
+[node name="Title" type="Label" parent="Paper"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 42.0
+offset_top = 8.0
+offset_right = 358.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.26, 0.19, 0.16, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Paper"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 37.0
+offset_right = 376.0
+offset_bottom = 122.0
+horizontal_scroll_mode = 0
+
+[node name="Body" type="Label" parent="Paper/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.21, 0.18, 0.2, 1)
+theme_override_constants/line_spacing = 1
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="LampItems" type="HBoxContainer" parent="Paper"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 25.0
+offset_top = 90.0
+offset_right = 382.0
+offset_bottom = 116.0
+theme_override_constants/separation = 4
+
+[node name="Need" type="Label" parent="Paper/LampItems"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49, 0.25, 0.11, 1)
+theme_override_font_sizes/font_size = 13
+text = "所需"
+
+[node name="PaperIcon" type="TextureRect" parent="Paper/LampItems"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lamp_paper")
+
+[node name="PaperText" type="Label" parent="Paper/LampItems"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21, 0.18, 0.2, 1)
+theme_override_font_sizes/font_size = 13
+text = "灯纸"
+
+[node name="OilIcon" type="TextureRect" parent="Paper/LampItems"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("lamp_oil")
+
+[node name="OilText" type="Label" parent="Paper/LampItems"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21, 0.18, 0.2, 1)
+theme_override_font_sizes/font_size = 13
+text = "灯油"
+
+[node name="BrushIcon" type="TextureRect" parent="Paper/LampItems"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("paintbrush")
+
+[node name="BrushText" type="Label" parent="Paper/LampItems"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21, 0.18, 0.2, 1)
+theme_override_font_sizes/font_size = 13
+text = "画笔"
+
+[node name="LampReward" type="HBoxContainer" parent="Paper"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 25.0
+offset_top = 119.0
+offset_right = 170.0
+offset_bottom = 145.0
+theme_override_constants/separation = 4
+
+[node name="Reward" type="Label" parent="Paper/LampReward"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49, 0.25, 0.11, 1)
+theme_override_font_sizes/font_size = 13
+text = "报酬"
+
+[node name="PendantIcon" type="TextureRect" parent="Paper/LampReward"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PendantText" type="Label" parent="Paper/LampReward"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21, 0.18, 0.2, 1)
+theme_override_font_sizes/font_size = 13
+text = "幸运坠饰×1"
+
+[node name="Actions" type="HBoxContainer" parent="Paper"]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 124.0
+offset_right = 362.0
+offset_bottom = 168.0
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="Cancel" parent="Paper/Actions" instance=ExtResource("action")]
+custom_minimum_size = Vector2(90, 44)
+unique_name_in_owner = true
+layout_mode = 2
+text = "取消"
+
+[node name="Confirm" parent="Paper/Actions" instance=ExtResource("action")]
+custom_minimum_size = Vector2(90, 44)
+unique_name_in_owner = true
+layout_mode = 2
+text = "接下委托"

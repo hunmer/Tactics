@@ -128,6 +128,18 @@ func _run() -> void:
 		and highlight.get_shader_parameter("to_moon").is_equal_approx(moon.global_basis.z)
 		and highlight.get_shader_parameter("moonlight").is_equal_approx(Color(moon.light_color, moon.light_energy))
 		and first_sprite._hp_bar.material_overlay == null, "月光只照亮立绘，保留血条原色")
+	var original_facing := first_sprite.get_facing_world()
+	first_sprite.set_pose(CharacterSheet.POSE_RUN, Vector3.RIGHT)
+	first_sprite._process(0.1)
+	# 路径 Tween 在 _process 后转向，渲染前不会再等一次 _process。
+	for direction in [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT]:
+		first_sprite.face_movement(first_sprite.global_position + direction)
+		var tex := first_sprite.portrait.texture
+		var rect: Rect2 = tex.region if tex is AtlasTexture else Rect2(Vector2.ZERO, tex.get_size())
+		_expect(highlight.get_shader_parameter("sheet") == (tex.atlas if tex is AtlasTexture else tex)
+			and highlight.get_shader_parameter("frame_rect") == Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y),
+			"移动转向当帧月光应与角色使用同一图集和帧区")
+	first_sprite.set_pose(CharacterSheet.POSE_IDLE, original_facing)
 	var flash := StandardMaterial3D.new()
 	first_sprite.portrait.material_overlay = flash
 	await process_frame

@@ -2,6 +2,12 @@
 
 先确定要看的版本。远程玩家只能看数字版，同机预览优先读 live，玩家进度跨版本共享。用[工作台配置](../game-archive/claude/dependencies-and-config.md)核对实际目录，再查[来源与安装契约](content_sdk_acceptance.md)。
 
+## 剧情视频
+
+将 H.264 视频、AAC 音频的 MP4 放入项目资源目录，字幕放在同目录的同名 `.srt` 文件。网页预览和 Godot 桌面试玩都引用该 MP4。旧项目仍可选 OGV。桌面版需要[解码扩展](../game/addons/ffmpeg/README.md)。
+
+live 和数字版本按内容哈希保存独立快照。支持写时复制的同卷文件系统可共享视频数据块，其他情况会复制文件以保护旧版本。独立 Web 样章构建需要带 libtheora 和 libvorbis 的 FFmpeg，只在构建目录生成 OGV。
+
 ## 遇到不同步
 
 | 现象 | 先查 |

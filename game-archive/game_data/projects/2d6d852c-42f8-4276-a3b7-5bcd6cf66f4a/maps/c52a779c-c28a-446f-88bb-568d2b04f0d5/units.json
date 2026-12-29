@@ -74,7 +74,9 @@
 					]
 				},
 				{
-					"turn": 4,
+					"enemy_remaining_percent": {
+						"lte": 70
+					},
 					"faction": "player",
 					"units": [
 						{
@@ -91,7 +93,9 @@
 					]
 				},
 				{
-					"turn": 5,
+					"enemy_remaining_percent": {
+						"lte": 35
+					},
 					"faction": "player",
 					"units": [
 						{
@@ -160,6 +164,14 @@
 					"x": 4,
 					"y": 5,
 					"asset_id": "unit_imperial_cavalry"
+				},
+				{
+					"class": "lancer",
+					"name": "帝国旧友",
+					"level": 3,
+					"is_boss": true,
+					"x": 0,
+					"y": 3
 				}
 			],
 			"deploymentLimit": 2,
@@ -182,7 +194,9 @@
 					]
 				},
 				{
-					"turn": 4,
+					"enemy_remaining_percent": {
+						"lte": 70
+					},
 					"faction": "player",
 					"units": [
 						{
@@ -199,7 +213,9 @@
 					]
 				},
 				{
-					"turn": 5,
+					"enemy_remaining_percent": {
+						"lte": 35
+					},
 					"faction": "player",
 					"units": [
 						{
@@ -220,23 +236,6 @@
 						},
 						{
 							"x": 15,
-							"y": 3
-						}
-					]
-				},
-				{
-					"turn": 6,
-					"units": [
-						{
-							"class": "lancer",
-							"name": "帝国旧友",
-							"level": 3,
-							"is_boss": true
-						}
-					],
-					"positions": [
-						{
-							"x": 0,
 							"y": 3
 						}
 					]

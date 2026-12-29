@@ -75,6 +75,8 @@ func _map(id: String, map_id: String) -> void:
 	var path := "maps/" + map_id + "/"
 	var doc := Workspace.read_document(_project_path(path))
 	var loaded := Loader.load_battlefield_inline(doc)
+	if loaded.ok and id == "ch01":
+		loaded = Loader.select_formation(loaded.chapter, "regular")
 	if loaded.ok:
 		var chapter: Dictionary = loaded.chapter
 		var party := CampaignRoster.build_initial_from_chapter(chapter)
@@ -152,9 +154,26 @@ func _play(battle: Node, scene: Dictionary) -> void:
 		# 此次未招降窃贼，核对副官替代与生擒镜头。
 		battle.chapter.playerUnits = battle.chapter.playerUnits.filter(func(u): return flow.talk.role(u) != "thief")
 	if id == "ch01_mid_old_friend":
-		# 银泪河的副官和旧友从敌方阶段入场，按实际波次补齐演员。
-		for unit in ReinforcementSpawner.spawn_due(battle.chapter, battle.grid, battle.turn, 6):
-			battle._sprites.spawn(unit)
+		var friend := func(u): return flow.talk.role(u) == "imperial_friend"
+		_check(battle.chapter.enemyUnits.filter(friend).size() == 1, "正常难度开局帝国旧友在场")
+		_check(not ReinforcementSpawner.pending_units(battle.chapter).any(friend), "旧友不再重复增援")
+	if id == "ch01_post_battle":
+		_check(ReinforcementSpawner.spawn_due(battle.chapter, battle.grid, battle.turn, 1).is_empty(), "无击杀时我方援军等待")
+		_check(flow._scheduler.act_for_boss_or_turn(5).is_empty(), "未到场不按原轮次集结")
+		for turn in [1, 2]:
+			battle.chapter.enemyUnits[turn - 1].isDead = true
+			var arrivals := ReinforcementSpawner.spawn_due(battle.chapter, battle.grid, battle.turn, turn)
+			var expected := ["骑士团副官"] if turn == 1 else ["守桥长枪兵", "渡口弓手"]
+			_check(arrivals.map(func(u): return u.name) == expected, "银泪河击败 %d 人后我方援军" % turn)
+			for unit in arrivals:
+				battle._sprites.spawn(unit)
+			if turn == 1:
+				flow.turn_act(2)
+				var rally: Node = flow._active_act
+				_check(rally != null and rally._scene.id == "ch01_mid_rally", "副官实际到场后集结")
+				if rally != null:
+					rally.stop()
+					await process_frame
 	var occupied: Array = battle.grid.cell_to_unit.duplicate(true)
 	var before := {}
 	for sprite: UnitSprite3D in battle._unit_sprites.values():
@@ -163,7 +182,7 @@ func _play(battle: Node, scene: Dictionary) -> void:
 	var visible: bool = battle.battle_ui.visible
 	var focus: Vector3 = battle.board.camera.focus_position
 	if id == "ch01_mid_old_friend":
-		flow.turn_act(7)
+		flow.turn_act(1)
 	elif not surrender.is_empty():
 		flow.surrender_act(surrender.target)
 	else:
@@ -174,6 +193,8 @@ func _play(battle: Node, scene: Dictionary) -> void:
 	for sprite: UnitSprite3D in before:
 		_check(not sprite._hp_bar.visible, id + " 剧情中隐藏地图血条")
 	var overlay: Node = flow._active_act
+	if id == "ch01_mid_old_friend":
+		_check(overlay._scene.id == id and overlay._scene.lines[1].text == "……怎么会是你？", "首轮旧友重逢对白")
 	if id == "ch07_mid_capture":
 		_check(overlay._scene.lines[0].text.contains("放下武器") and overlay._scene.lines[3].speaker == "adjutant", "交剑与缺席台词")
 	if id == "ch10_pre_choice":

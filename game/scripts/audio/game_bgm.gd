@@ -5,10 +5,14 @@ const Resolver := preload("res://scripts/studio/seed_content_resolver.gd")
 const PreviewCapture := preload("res://scripts/studio/preview_capture.gd")
 const TRACK_PATH := "res://assets/audio/bgm/%s.mp3"
 const VOLUME_DB := -24.0
+const BATTLE_VOLUME_DB := -16.0
+const STORY_PREVIEW_VOLUME_DB := -16.0
 const FADE_SECONDS := 0.65
 static var _story_tracks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/story_tracks.json"))
 
 var _test_muted := false
+var _default_volume_db := VOLUME_DB
+var _target_volume_db := VOLUME_DB
 var _active_worlds := 0
 var _tail := AudioStreamPlayer.new()
 var _tail_id := ""
@@ -19,7 +23,10 @@ var track_id := ""
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	bus = &"Music"
-	volume_db = VOLUME_DB
+	if CmdArgs.has_flag("story-flow-preview"):
+		_default_volume_db = STORY_PREVIEW_VOLUME_DB
+	_target_volume_db = _default_volume_db
+	volume_db = _target_volume_db
 	_tail.name = "FadingOut"
 	_tail.bus = bus
 	add_child(_tail)
@@ -58,15 +65,17 @@ static func story_track(id: String) -> String:
 
 func capture() -> Dictionary:
 	# Godot 暂停后 playing 为 false，播放实例仍然存在，须保留暂停点。
-	return {"id": track_id, "stream": stream, "playing": playing, "paused": stream_paused,
+	return {"id": track_id, "target_db": _target_volume_db, "stream": stream, "playing": playing, "paused": stream_paused,
 		"position": get_playback_position() if has_stream_playback() else 0.0}
 
 
-func switch_track(id: String, start := true) -> bool:
+func switch_track(id: String, start := true, battle := false) -> bool:
+	var target_db := BATTLE_VOLUME_DB if battle else _default_volume_db
 	if id == track_id and playing and not stream_paused:
+		_set_same_track_volume(target_db)
 		return true
 	if _tail.playing and id == _tail_id:
-		_replace(id, _tail.stream, start, false, 0.0)
+		_replace(id, _tail.stream, start, false, 0.0, target_db)
 		return true
 	var source := Resolver.load_audio(TRACK_PATH % id) as AudioStreamMP3
 	if source == null:
@@ -74,17 +83,30 @@ func switch_track(id: String, start := true) -> bool:
 		return false
 	var next := source.duplicate() as AudioStreamMP3
 	next.loop = not (id.begins_with("bgm_result_") or id.begins_with("bgm_end_") or id == "bgm_story_bloodrite")
-	_replace(id, next, start, false, 0.0)
+	_replace(id, next, start, false, 0.0, target_db)
 	return true
 
 
-func restore(previous: Dictionary) -> void:
-	if previous.is_empty() or stream == previous.stream:
+func _set_same_track_volume(target_db: float) -> void:
+	if _target_volume_db == target_db:
 		return
-	_replace(previous.id, previous.stream, previous.playing or previous.paused, previous.paused, previous.position)
+	if _fade != null:
+		_fade.kill()
+		_stop_tail()
+	_target_volume_db = target_db
+	volume_db = target_db
 
 
-func _replace(id: String, next: AudioStream, start: bool, paused: bool, position: float) -> void:
+func restore(previous: Dictionary) -> void:
+	if previous.is_empty():
+		return
+	if stream == previous.stream:
+		_set_same_track_volume(previous.target_db)
+		return
+	_replace(previous.id, previous.stream, previous.playing or previous.paused, previous.paused, previous.position, previous.target_db)
+
+
+func _replace(id: String, next: AudioStream, start: bool, paused: bool, position: float, target_db: float) -> void:
 	# 保留曲目状态供剧情和战斗还原，不创建播放实例。
 	if _test_muted:
 		start = false
@@ -107,7 +129,8 @@ func _replace(id: String, next: AudioStream, start: bool, paused: bool, position
 		_tail.play(get_playback_position())
 	track_id = id
 	stream = next
-	volume_db = VOLUME_DB
+	_target_volume_db = target_db
+	volume_db = _target_volume_db
 	if start and next != null:
 		play(position)
 	stream_paused = paused or _active_worlds > 0
@@ -116,7 +139,7 @@ func _replace(id: String, next: AudioStream, start: bool, paused: bool, position
 		_fade.tween_property(_tail, "volume_linear", 0.0, FADE_SECONDS)
 		if playing and not stream_paused:
 			volume_linear = gain
-			_fade.tween_property(self, "volume_linear", db_to_linear(VOLUME_DB), FADE_SECONDS)
+			_fade.tween_property(self, "volume_linear", db_to_linear(_target_volume_db), FADE_SECONDS)
 		_fade.chain().tween_callback(_stop_tail)
 
 

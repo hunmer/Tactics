@@ -159,7 +159,7 @@ func campaign_opening() -> Dictionary:
 	var paths := {}
 	for file: Dictionary in source.manifest.files:
 		var path := str(file.path)
-		if path not in ["campaign/videos/%s.ogv" % file.sha256, "campaign/backgrounds/%s.img" % file.sha256]:
+		if path not in ["campaign/videos/%s.mp4" % file.sha256, "campaign/videos/%s.ogv" % file.sha256, "campaign/backgrounds/%s.img" % file.sha256]:
 			continue
 		var physical := str(source.version_dir).path_join(path)
 		if source.get("local", false):

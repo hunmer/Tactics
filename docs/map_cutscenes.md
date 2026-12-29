@@ -47,7 +47,7 @@
 | `follow` | `actor`（`null` 表示停止跟随） | 镜头持续跟随该演员 |
 | `move` | `actor`，`to`（`[x, y]` 或演员），`async?`，`run?` | 寻路走过去。目标是演员时走到其相邻格；目标格被占时改走最近的空邻格。`async: true` 表示不等走完就执行下一步 |
 | `face` | `actor`，`to`（演员或 `[x, y]`） | 转向 |
-| `say` | `line` 或 `text`（二选一），`actor?`，`style?`（`bubble`/`box`），`emote?`（章回舞台、战场的底部对白可用 `alert` 感叹、`question` 疑问、`silence` 无语、`anger` 愤怒，随本句显示在说话人头顶） | 有演员的台词显示为头顶气泡，旁白或没有演员的台词显示为对话框。`story` 剧场默认全部显示为底部对话框。说话人不在画面内时，镜头会先移过去 |
+| `say` | `line` 或 `text`（二选一），`actor?`，`style?`（`bubble`/`box`），`gesture?`（地图对白框用 `raise_staff` 举杖，台词结束后放下，缺动作时照常播放），`emote?`（章回舞台、战场的底部对白可用 `alert` 感叹、`question` 疑问、`silence` 无语、`anger` 愤怒，随本句显示在说话人头顶） | 有演员的台词显示为头顶气泡，旁白或没有演员的台词显示为对话框。`story` 剧场默认全部显示为底部对话框。说话人不在画面内时，镜头会先移过去 |
 | `wait` | `seconds` | 停顿 |
 | `join` | — | 等待所有 async 走位结束 |
 | `place` | `actor`，`to`（`[x, y]` 或 `null`） | 直接落位，用于出场和开幕站位。`null` 退场并让出格子，之后可再次出场 |

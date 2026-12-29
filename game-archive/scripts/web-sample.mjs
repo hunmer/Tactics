@@ -11,6 +11,8 @@ import { archiveSkillTable } from "../shared/battle_skill.mjs"
 import { readLibrary } from "../server/assets.mjs"
 import { validateProjectContent } from "../server/project-content.mjs"
 import { buildCampaignDocument, collectReleaseDependencies, planAssetFiles, publishedDocument } from "../server/releases.mjs"
+import { execFileSync } from "node:child_process"
+import { resolveProjectVideo } from "../server/resource-tree.mjs"
 import { packOpening } from "../server/story.mjs"
 
 const output = resolve(process.argv[2])
@@ -79,7 +81,20 @@ for (const f of plan.files) {
 const storyBytes = new Map(story.blobs.map(b => [b.sha256, b.bytes]))
 for (const f of story.files) {
   const flow = flows.find(g => g.nodes.some(n => n.kind === "video" && story.opening.videos[n.refId] === f.path))
-  write(flow?.id ?? "cast", f.path, storyBytes.get(f.sha256))
+  // Web 模板无法加载桌面解码扩展，仅在构建样章时转换，不回写项目资源。
+  let bytes = storyBytes.get(f.sha256)
+  if (f.mediaType === "video/mp4") {
+    const refs = Object.keys(story.opening.videos).filter(id => story.opening.videos[id] === f.path)
+    const source = resolveProjectVideo(join(data, "resources"), projectId, refs[0])
+    bytes = execFileSync("ffmpeg", ["-v", "error", "-i", source, "-c:v", "libtheora", "-q:v", "7",
+      "-c:a", "libvorbis", "-f", "ogv", "pipe:1"], { maxBuffer: 512 * 1024 * 1024 })
+    f.sha256 = createHash("sha256").update(bytes).digest("hex")
+    f.path = `campaign/videos/${f.sha256}.ogv`
+    f.size = bytes.length
+    f.mediaType = "video/ogg"
+    for (const id of refs) story.opening.videos[id] = f.path
+  }
+  write(flow?.id ?? "cast", f.path, bytes)
   files.push(f)
 }
 const content = {}

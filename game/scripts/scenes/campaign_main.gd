@@ -337,17 +337,22 @@ func _on_town_click(event: InputEvent) -> void:
 		_screens.accept_event()
 
 
-func _town_menu() -> void:
+func _open_system_menu() -> void:
 	_town.cancel_route()
-	var actions := [{"text": "继续", "id": "cancel"}, {"text": "出城", "id": "exit"},
-		{"text": "设置", "id": "settings"}, {"text": "返回标题", "id": "title"}]
-	for entry: Dictionary in session().scene_maps():
-		if entry.source != _town.chapter.get("scene_source", ""):
-			actions.append({"text": entry.name, "id": "scene:" + str(entry.id)})
-	var menu := open_modal(_town.chapter.name, "靠近居民或设施按 %s 互动，也可点击居民走近交谈。前往指挥大帐或营门可选择战场。" % Bindings.label("interact"), actions)
-	menu.connect("chosen", func(choice: String) -> void:
+	var menu := ModalScript.new()
+	menu.build_system_menu(_screens)
+	mount_overlay(menu)
+	menu.open()
+	menu.chosen.connect(func(choice: String) -> void:
 		match choice:
-			"exit": go_levels()
+			"load":
+				go_save_select()
+			"save":
+				var result: Dictionary = session().save_current()
+				if result.ok:
+					open_modal("存档完成", "已保存当前冒险档案。", [{"text": "确定", "id": "close"}])
+				else:
+					open_error("存档失败", result.error)
 			"settings":
 				_srpg_state.settings_return = "town"
 				show_srpg("settings")
@@ -355,9 +360,8 @@ func _town_menu() -> void:
 				_drop_town()
 				session().leave_profile()
 				show_srpg("title")
-			_:
-				if choice.begins_with("scene:"):
-					_enter_home(choice.trim_prefix("scene:"))
+			"quit":
+				_confirm_quit()
 	)
 
 
@@ -627,7 +631,7 @@ func show_srpg(screen_id: String, model: Dictionary = {}) -> void:
 			_show_town()
 			return
 		_town.process_mode = Node.PROCESS_MODE_DISABLED
-		if screen_id in ["title", "saves", "new_adventure"]:
+		if screen_id in ["title", "new_adventure"]:
 			_drop_town()
 	_srpg_screen_id = screen_id
 	for child: Node in _screens.get_children():
@@ -702,7 +706,9 @@ func _build_srpg_model(screen_id: String) -> Dictionary:
 		"results":
 			return SrpgAdapter.results_model(sess)
 		"saves":
-			return SrpgAdapter.saves_model(sess)
+			var model := SrpgAdapter.saves_model(sess)
+			model.load_only = _town != null
+			return model
 		"settings":
 			var model := SrpgAdapter.settings_model(settings_node())
 			var web := get_node_or_null("/root/WebCampaign")
@@ -742,7 +748,7 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 		"saves.new":
 			go_new_adventure("saves")
 		"saves.back":
-			show_srpg("title")
+			_srpg_back()
 		"saves.load":
 			_load_profile(sess, str(payload.get("profile_id", "")))
 		"saves.copy", "saves.rename", "saves.delete":
@@ -827,6 +833,10 @@ func _on_srpg_action(action: String, payload: Dictionary) -> void:
 				open_error("转职或换装失败", result.get("error", "未知错误"))
 			elif _town != null:
 				_town.refresh_party(sess.get_profile().roster)
+		"prep.smart_equip":
+			var result := CampaignFormatScript.call_dict(sess, "smart_equip", [payload.unit_id, payload.all_members])
+			if not result.get("ok", false):
+				open_error("智能穿戴失败", result.get("error", "未知错误"))
 		"prep.equip":
 			_equip(sess, payload)
 		"prep.unequip":
@@ -1693,7 +1703,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif Bindings.pressed(event, "journal"):
 			_use_facility("journal")
 		elif Bindings.pressed(event, "cancel") or Bindings.pressed(event, "town_menu"):
-			_town_menu()
+			_open_system_menu()
 		elif not direction.is_empty():
 			_town.step(Bindings.DIRECTIONS[direction], Input.is_action_pressed("tactics_speed"))
 		else:
@@ -1745,7 +1755,7 @@ func _handle_difficulty_shortcut(event: InputEvent) -> bool:
 func _srpg_back() -> void:
 	match _srpg_screen_id:
 		"saves":
-			show_srpg("title")
+			show_srpg("town" if _town != null else "title")
 		"new_adventure":
 			if _srpg_state.new_adventure_return == "saves":
 				go_save_select()

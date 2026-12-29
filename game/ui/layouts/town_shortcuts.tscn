@@ -3,12 +3,13 @@
 [ext_resource type="PackedScene" path="res://ui/layouts/camp_shortcut.tscn" id="button"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_crown.png" id="crown"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_mail.png" id="mail"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_helmet.png" id="helmet"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_crystal.png" id="crystal"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_potion.png" id="potion"]
-[ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_scroll.png" id="scroll"]
 [ext_resource type="Texture2D" path="res://srpg-ui-prototype/assets/ui/icon_flags.png" id="flags"]
 [ext_resource type="Texture2D" path="res://addons/at-icons/control/note_double.svg" id="music"]
+
+[ext_resource type="Texture2D" path="res://addons/at-icons/control/keyboard.svg" id="keys"]
+[ext_resource type="Texture2D" path="res://addons/at-icons/control/sliders.svg" id="sliders"]
 
 [node name="TownShortcuts" type="Control"]
 layout_mode = 3
@@ -29,13 +30,9 @@ mouse_filter = 2
 alignment = 1
 theme_override_constants/separation = 10
 
-[node name="units" parent="LeftShortcuts" instance=ExtResource("button")]
-layout_mode = 2
-
 [node name="deploy" parent="LeftShortcuts" instance=ExtResource("button")]
 layout_mode = 2
-text = "整备"
-icon = ExtResource("helmet")
+tooltip_text = "整备 · 查看队员与背包"
 
 [node name="skilltree" parent="LeftShortcuts" instance=ExtResource("button")]
 layout_mode = 2
@@ -69,11 +66,6 @@ layout_mode = 2
 text = "商店"
 icon = ExtResource("potion")
 
-[node name="inventory" parent="RightShortcuts" instance=ExtResource("button")]
-layout_mode = 2
-text = "背包"
-icon = ExtResource("scroll")
-
 [node name="exit" parent="RightShortcuts" instance=ExtResource("button")]
 layout_mode = 2
 text = "出城"
@@ -85,3 +77,17 @@ text = "切换音乐"
 icon = ExtResource("music")
 theme_override_font_sizes/font_size = 13
 tooltip_text = "点击切换背景音乐"
+
+[node name="help" parent="RightShortcuts" instance=ExtResource("button")]
+layout_mode = 2
+text = "快捷键"
+icon = ExtResource("keys")
+theme_override_font_sizes/font_size = 16
+tooltip_text = "查看城镇快捷键"
+
+[node name="environment" parent="RightShortcuts" instance=ExtResource("button")]
+layout_mode = 2
+text = "调节"
+icon = ExtResource("sliders")
+toggle_mode = true
+tooltip_text = "显示或收起环境调节栏"

@@ -71,7 +71,7 @@ func _test_story_supplement() -> void:
 	old.campaign_document.opening = {"flow": first, "nextFlows": []}
 	old.manifest.levels = [{"mapId": "ford", "path": "campaign/levels/1.json"}]
 	var clip := "contract clip".to_utf8_buffer()
-	var video_path := "campaign/videos/%s.ogv" % _serve_blob(clip)
+	var video_path := "campaign/videos/%s.mp4" % _serve_blob(clip)
 	var later := {"id": "later", "nodes": [{"kind": "video", "refId": "ending"}, {"kind": "map", "refId": "ford"}]}
 	var entry := JSON.stringify({"opening": {"flow": first, "nextFlows": [later], "videos": {"ending": video_path}}}).to_utf8_buffer()
 	_serve_blob(entry)
@@ -79,7 +79,7 @@ func _test_story_supplement() -> void:
 	_write_json(_release_dir("4").path_join("manifest.json"), {
 		"schemaVersion": 1, "projectId": PID, "version": "4", "requires": ["campaign.v1"],
 		"entry": {"kind": "campaign", "path": path},
-		"files": [_file_row(path, entry), _file_row(video_path, clip, "video/ogg")],
+		"files": [_file_row(path, entry), _file_row(video_path, clip, "video/mp4")],
 	})
 	_write_json(_root.path_join("releases").path_join(PID).path_join("catalog.json"), {
 		"projectId": PID, "recommendedVersion": "4", "releases": {"4": {"kind": "campaign"}},

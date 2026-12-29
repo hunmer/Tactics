@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/components/modal_action.tscn" id="action"]
+
+[node name="SystemMenu" type="VBoxContainer"]
+theme_override_constants/separation = 8
+
+[node name="Action_cancel" parent="." instance=ExtResource("action")]
+layout_mode = 2
+text = "继续游戏"
+
+[node name="Action_load" parent="." instance=ExtResource("action")]
+layout_mode = 2
+text = "读取档案"
+
+[node name="Action_save" parent="." instance=ExtResource("action")]
+layout_mode = 2
+text = "存档"
+
+[node name="Action_settings" parent="." instance=ExtResource("action")]
+layout_mode = 2
+text = "设置"
+
+[node name="Action_title" parent="." instance=ExtResource("action")]
+layout_mode = 2
+text = "返回标题"
+
+[node name="Action_quit" parent="." instance=ExtResource("action")]
+layout_mode = 2
+text = "退出游戏"

@@ -8,6 +8,7 @@ const PAD_SHORTCUTS := {
 	"C": "next", "S": "next",
 }
 
+@export var keycap_inset := 12
 @export var hotkey := "A":
 	set(value):
 		hotkey = value.to_upper()
@@ -34,10 +35,11 @@ func _ready() -> void:
 
 func set_phone_layout(phone: bool) -> void:
 	$Keycap.visible = not phone
+	$Keycap.position.x = keycap_inset
 	# 为键帽留出空间，按钮原生文字仍可随模型变化。
 	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		var style := get_theme_stylebox(state).duplicate() as StyleBox
-		style.content_margin_left = 12 if phone else 41
+		style.content_margin_left = 12 if phone else keycap_inset + $Keycap.size.x + 7
 		style.content_margin_right = 12
 		add_theme_stylebox_override(state, style)
 

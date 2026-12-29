@@ -3,7 +3,7 @@ import { validWorldPoints } from "../shared/worldMap.mjs"
 import { movieRouteError, movieRouteGraph } from "../shared/movieRoute.mjs"
 import { isDeepStrictEqual } from "node:util"
 import { createHash } from "node:crypto"
-import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync, readdirSync, statSync } from "node:fs"
+import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync, readdirSync, statSync, lstatSync } from "node:fs"
 import { basename, dirname, join, resolve } from "node:path"
 import { sourcePath } from "./asset-files.mjs"
 import { readLibrary } from "./assets.mjs"
@@ -84,10 +84,14 @@ export function saveStoryEnvelope(path, envelope) {
 
 function resolveStorySteps(mapsRoot, resourcesRoot, projectId, steps, assetsRoot) {
   const videos = new Map()
+  const subtitles = {}
   for (const refId of new Set(steps.filter((node) => node.kind === "video").map((node) => node.refId))) {
     const file = resolveProjectVideo(resourcesRoot, projectId, refId)
     if (!file) return { status: 400, error: `视频资源已不存在：${refId}` }
     videos.set(refId, file)
+    const srt = file.slice(0, -4) + ".srt"
+    const info = lstatSync(srt, { throwIfNoEntry: false })
+    if (info?.isFile() && info.size <= 1024 * 1024) subtitles[refId] = readFileSync(srt, "utf8")
   }
   const sceneIds = new Set(steps.filter((node) => node.kind === "scene").map((node) => node.refId))
   const chapters = []
@@ -131,7 +135,7 @@ function resolveStorySteps(mapsRoot, resourcesRoot, projectId, steps, assetsRoot
       if (path && existsSync(path)) backgrounds.set(asset.id, path)
     }
   }
-  return { chapters, videos, backgrounds }
+  return { chapters, videos, backgrounds, subtitles }
 }
 
 // 发布所有由入口可达的章节。地图是播放暂停点，胜利后仍需沿该组的连线继续。
@@ -200,13 +204,15 @@ export function packOpening(mapsRoot, resourcesRoot, projectId, assetsRoot, flow
   for (const [refId, source] of result.videos) {
     const bytes = readFileSync(source)
     const sha256 = createHash("sha256").update(bytes).digest("hex")
-    const path = `campaign/videos/${sha256}.ogv`
+    const mp4 = source.toLowerCase().endsWith(".mp4")
+    const path = `campaign/videos/${sha256}.${mp4 ? "mp4" : "ogv"}`
     videos.set(refId, path)
     if (files.some(file => file.path === path)) continue
-    files.push({ path, sha256, size: bytes.length, mediaType: "video/ogg" })
-    blobs.push({ sha256, bytes })
+    files.push({ path, sha256, size: bytes.length, mediaType: mp4 ? "video/mp4" : "video/ogg" })
+    blobs.push({ sha256, bytes, videoSource: source })
   }
   const opening = { flow, nextFlows, chapters: result.chapters, videos: Object.fromEntries(videos) }
+  if (Object.keys(result.subtitles).length) opening.subtitles = result.subtitles
   if (result.backgrounds.size) {
     opening.backgrounds = {}
     for (const [id, source] of result.backgrounds) {
@@ -223,7 +229,8 @@ export function packOpening(mapsRoot, resourcesRoot, projectId, assetsRoot, flow
   return { opening, files, blobs, fingerprint }
 }
 
-function prepareStoryPreview({ mapsRoot, resourcesRoot, assetsRoot, projectId, revision, flowId, nodeId, startLine, route }) {
+function prepareStoryPreview(options, interactive = false) {
+  const { mapsRoot, resourcesRoot, assetsRoot, projectId, revision, flowId, nodeId, startLine, route } = options
   if (!Number.isSafeInteger(revision) || revision < 0) {
     return { status: 400, error: "revision 必须是不小于 0 的整数。", path: "revision" }
   }
@@ -258,15 +265,26 @@ function prepareStoryPreview({ mapsRoot, resourcesRoot, assetsRoot, projectId, r
   if (startLine !== undefined && (!nodeId || steps[0].kind !== "scene" || !Number.isSafeInteger(startLine) || startLine < 0)) {
     return { status: 400, error: "请指定单个对话节点和非负整数行号。", path: "startLine" }
   }
+  // 单幕试玩允许手动续播，录制仍只收集指定节点。后续素材缺失时保留当前幕试玩。
+  if (interactive && nodeId) {
+    const graph = movieRouteGraph(flow)
+    const reachable = new Set([nodeId])
+    for (const id of reachable) {
+      for (const next of graph.steps.get(id)?.next ?? []) reachable.add(next.id)
+    }
+    steps = [...reachable].map(id => graph.steps.get(id))
+  }
   const result = resolveStorySteps(mapsRoot, resourcesRoot, projectId, steps, assetsRoot)
+  if (result.error && interactive && nodeId && steps.length > 1) return prepareStoryPreview(options)
   if (result.error) return { status: result.status, error: result.error }
   const { chapters, videos } = result
   const payload = { flow, chapters, videos: Object.fromEntries(videos) }
+  if (Object.keys(result.subtitles).length) payload.subtitles = result.subtitles
   if (result.backgrounds.size) payload.backgrounds = Object.fromEntries(result.backgrounds)
   if (nodeId !== undefined) payload.nodeId = nodeId
   if (route !== undefined) payload.route = [...route]
   if (startLine !== undefined) {
-    const lines = chapters[0]?.scenes[0]?.lines
+    const lines = chapters.flatMap(chapter => chapter.scenes).find(scene => scene.id === steps[0].refId)?.lines
     if (!Array.isArray(lines) || startLine >= lines.length) {
       return { status: 400, error: "所选台词不存在，请刷新目标。", path: "startLine" }
     }
@@ -277,9 +295,10 @@ function prepareStoryPreview({ mapsRoot, resourcesRoot, assetsRoot, projectId, r
   for (const [scene, { mapId, cutscene, envelope }] of findStoryStages(mapsRoot, projectId, chapters)) {
     if (!documents.has(mapId)) documents.set(mapId, prepareMapPreview(envelope.document, null, "scene", assetsRoot, projectId))
     const prepared = documents.get(mapId)
+    if (prepared.error && interactive && nodeId && steps.length > 1) return prepareStoryPreview(options)
     if (prepared.error) return { status: 400, error: `剧情舞台《${envelope.name}》无法试玩：${prepared.error}` }
     const stage = { cutscene, document: prepared.document }
-    if (startLine !== undefined) {
+    if (startLine !== undefined && scene === steps[0].refId) {
       // 保留前面的走位和布景供播放器快进。舞台未编排此句时单独播放全屏对白。
       const script = prepared.document.cutscenes.find(item => item.id === cutscene)
       stage.startStep = script.steps.findIndex(step => step.op === "say" && step.line === startLine)
@@ -467,7 +486,7 @@ export function registerStoryRoutes(app, { mapsRoot, resourcesRoot, assetsRoot, 
     const { projectId } = request.params
     if (!requireProject(request, response) || !authorize.preview(request, response, projectId)) return
     const { revision, flowId, nodeId, startLine } = request.body ?? {}
-    const payload = prepareStoryPreview({ mapsRoot, resourcesRoot, assetsRoot, projectId, revision, flowId, nodeId, startLine })
+    const payload = prepareStoryPreview({ mapsRoot, resourcesRoot, assetsRoot, projectId, revision, flowId, nodeId, startLine }, true)
     if (payload.error) {
       const { status, ...body } = payload
       return response.status(status).json(body)

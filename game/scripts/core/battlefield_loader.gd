@@ -993,11 +993,60 @@ static func _parse_drop_table(raw, label: String, faction: StringName) -> Dictio
 	return { "ok": true, "table": table }
 
 
+const WAVE_TRIGGERS := ["turn", "enemy_remaining_percent", "player_hp_percent", "player_deaths",
+	"player_occupies", "and", "or", "AND", "OR"]
+
+
+## 根节点还包含单位和落点，子节点只允许一个条件。错误路径定位到具体分支。
+static func _parse_wave_trigger(raw: Variant, width: int, height: int, path: String, depth := 0) -> Dictionary:
+	if depth > 16:
+		return {"ok": false, "error": path + " 组合条件嵌套超过 16 层"}
+	if not raw is Dictionary or (depth > 0 and raw.size() != 1):
+		return {"ok": false, "error": path + " 必须是单个触发条件对象"}
+	var keys := WAVE_TRIGGERS.filter(func(k): return raw.has(k))
+	if keys.size() != 1:
+		return {"ok": false, "error": path + " 须指定唯一触发条件，多条件请用 and 或 or"}
+	var key := String(keys[0]).to_lower()
+	var value: Variant = raw[keys[0]]
+	path += "." + key
+	match key:
+		"and", "or":
+			if not value is Array or value.is_empty():
+				return {"ok": false, "error": path + " 必须为非空条件数组"}
+			var children := []
+			for i in value.size():
+				var child := _parse_wave_trigger(value[i], width, height, path + "[%d]" % i, depth + 1)
+				if not child.ok:
+					return child
+				children.append(child.value)
+			value = children
+		"turn":
+			if not _is_json_int(value) or value < 1:
+				return {"ok": false, "error": path + " 必须为正整数"}
+			value = int(value)
+		"player_occupies":
+			if not value is Array or value.size() != 2 or not _is_json_int(value[0]) or not _is_json_int(value[1]) \
+					or value[0] < 0 or value[0] >= width or value[1] < 0 or value[1] >= height:
+				return {"ok": false, "error": path + " 必须为地图内整数坐标 [x,y]"}
+			value = Vector2i(value[0], value[1])
+		_:
+			var invalid := {"ok": false, "error": path + " 需要 lte 或 gte 非负整数阈值，百分比不能超过 100"}
+			if not value is Dictionary or value.size() != 1:
+				return invalid
+			var op: Variant = value.keys()[0]
+			if op not in ["lte", "gte"] or not _is_json_int(value[op]) or value[op] < 0 \
+					or (key != "player_deaths" and value[op] > 100):
+				return invalid
+			value = {op: int(value[op])}
+	return {"ok": true, "value": {key: value}}
+
+
 ## 增援波次解析：[{turn:N, units:[unitdef...], positions:[{x,y}...]}]。
 ## unitdef 格式同 enemyUnits（但不带 x/y，坐标由 positions 并列提供）。
-## 校验：turn 为 ≥1 整数；units/positions 等长非空；坐标界内、可站立、
+## 我方可用敌军比例、全队生命比例、阵亡人数或占领坐标替代正整数 turn。
+## 校验：units/positions 等长非空；坐标界内、可站立、
 ## 不与初始单位及其他波次单位重叠（静态检查；运行期占位由 spawner 兜底挪格）。
-## 返回 { ok, waves:[{&"turn":N, &"units":[UnitData...]}] } 或 { ok:false, error }。
+## 返回 { ok, waves } 或 { ok:false, error }。
 static func _parse_reinforcements(
 		d: Dictionary, map: Array, width: int, height: int, occupied: Dictionary, prefix := "u_r"
 		) -> Dictionary:
@@ -1015,11 +1064,13 @@ static func _parse_reinforcements(
 		if w.get("faction", "enemy") not in ["enemy", "player"]:
 			return {"ok": false, "error": "reinforcements[%d].faction 必须是 enemy 或 player" % i}
 		var faction := StringName(w.get("faction", "enemy"))
-		if not _is_json_int(w.get("turn", null)):
-			return { "ok": false, "error": "reinforcements[%d] 缺少整数 \"turn\"（第几轮敌方回合刷入）" % i }
-		var rturn := int(w["turn"])
-		if rturn < 1:
-			return { "ok": false, "error": "reinforcements[%d] 的 turn 必须 ≥1（得到 %d）" % [i, rturn] }
+		var trigger := _parse_wave_trigger(w, width, height, "reinforcements[%d]" % i)
+		if not trigger.ok:
+			return trigger
+		var wave: Dictionary = trigger.value
+		if faction != &"player" and not wave.has("turn"):
+			return {"ok": false, "error": "reinforcements[%d] 敌方仅支持 turn" % i}
+		wave.faction = faction
 		var units_raw = w.get("units", [])
 		var pos_raw = w.get("positions", [])
 		if not (units_raw is Array) or (units_raw as Array).is_empty():
@@ -1045,7 +1096,9 @@ static func _parse_reinforcements(
 		var chance: Variant = w.get("chance", 1.0)
 		if typeof(chance) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(chance)) or chance < 0 or chance > 1:
 			return { "ok": false, "error": "reinforcements[%d].chance 必须在 0～1 之间" % i }
-		waves.append({ &"faction": faction, &"turn": rturn, &"units": parsed["units"], &"chance": float(chance) })
+		wave.units = parsed.units
+		wave.chance = float(chance)
+		waves.append(wave)
 	return { "ok": true, "waves": waves }
 
 

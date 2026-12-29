@@ -77,6 +77,11 @@ func _init(id := "prep") -> void:
 		button.pressed.connect(_select_tab.bind(str(button.name)))
 	_tab_content = layout.get_node("%TabContent")
 	_item_detail = layout.get_node("%ItemDetail")
+	var smart := layout.get_node("%SmartEquipActions")
+	smart.get_node("SmartEquip").pressed.connect(func():
+		emit_action("prep.smart_equip", {unit_id = _selected_unit().id, all_members = false}))
+	smart.get_node("SmartEquipAll").pressed.connect(func():
+		emit_action("prep.smart_equip", {unit_id = _selected_unit().id, all_members = true}))
 	layout.get_node("%UseReclassSeal").pressed.connect(func():
 		emit_action("prep.use_seal", {"unit_id": _selected_unit().id}))
 	_inventory = layout.get_node("%PrepInventory")

@@ -92,35 +92,22 @@
         {
           "speaker": "narrator",
           "emotion": "neutral",
-          "sfx": "sfx_blade_slash",
-          "text": "光柱成型的最后一瞬，一名银发染血的精灵族长斩开守卫防线，携着额头燃烧般的母晶微光冲上祭坛！"
-        },
-        {
-          "speaker": "elf_chieftain",
-          "emotion": "angry",
-          "text": "疯子！你们拿四卷来杀人，还敢强改灵语之律？整片大陆都得给你们陪葬！"
-        },
-        {
-          "speaker": "former_hierarch",
-          "emotion": "angry",
-          "text": "异端竟敢亵渎神迹！杀了他！绝不能让他靠近阵眼！"
+          "text": "守卫背对祭坛，守着长阶。最后一遍祷词响起，内圈的白袍人一齐向前。"
         },
         {
           "speaker": "narrator",
           "emotion": "neutral",
-          "sfx": "sfx_crystal_shatter",
-          "text": "精灵族长不顾光矛贯体，将染血利刃死死贯入阵眼，拼死夺走了最关键的「灵语残卷」并跃入夜色。"
-        },
-        {
-          "speaker": "former_hierarch",
-          "emotion": "panic",
-          "text": "不！把圣卷还给我！"
+          "text": "正中的信徒和旁人一样，低头，合掌。只有他的拇指一直在动，一寸寸放开缠在指间的浅金编绳。"
         },
         {
           "speaker": "narrator",
           "emotion": "neutral",
-          "sfx": "sfx_petrify_wave",
-          "text": "被强行截断、违背自愿之律的愿望轰然反噬。祭坛周围无论信徒还是异端，瞬间在惊恐中化作灰白石像；其余三卷震飞散落大陆，漫天灰雪就此降下。"
+          "text": "阵眼上方，四卷缓缓轮转。他藏在兜帽下的目光，始终追着其中一卷。"
+        },
+        {
+          "speaker": "narrator",
+          "emotion": "neutral",
+          "text": "「灵语残卷」转到了他面前。他双手微微一分，绳圈滑出了袖口。"
         }
       ]
     },
@@ -134,7 +121,7 @@
         {
           "speaker": "narrator",
           "emotion": "neutral",
-          "text": "石化边界之外，两名幸存的年轻教廷祭司凝望着满目石像与不断向外爬行的灰雾。"
+          "text": "那个混在信徒中的白袍人，正是精灵族长。他已带着「灵语残卷」遁入夜色。石化边界外，两名年轻祭司望着仍在向外蔓延的灰雾。"
         },
         {
           "speaker": "young_priest",

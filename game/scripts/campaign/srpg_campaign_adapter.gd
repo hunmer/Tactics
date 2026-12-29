@@ -493,7 +493,7 @@ static func evolution_model(session: Node, selected_unit_id: String) -> Dictiona
 	var units := []
 	var roster: Array = profile.get("roster", [])
 	for unit: Dictionary in roster:
-		units.append(_unit_model(unit, int(profile.get("gold", 0))))
+		units.append(_unit_model(unit, int(profile.get("gold", 0)), {}, profile.get("sidequests", {})))
 	var selected := _selected_unit(units, selected_unit_id)
 	if not selected.is_empty():
 		var source := _selected_unit(roster, selected.id)
@@ -519,11 +519,12 @@ static func _prep_for_chapter(profile: Dictionary, chapter: Dictionary, selected
 	var permanent := CampaignDifficultyScript.permanent_losses(str(profile.get("difficulty_preset", "")), profile.get("difficulty_overrides", {}))
 	var units: Array = []
 	if roster is Array:
+		var owners := Roster.gear_owners(roster)
 		var delayed: Dictionary = chapter.get("reinforcement_ids", {})
 		for index in roster.size():
 			var raw: Variant = roster[index]
 			if raw is Dictionary and str(raw.get("id", "")) not in delayed:
-				var model := _unit_model(raw, int(profile.get("gold", 0)))
+				var model := _unit_model(raw, int(profile.get("gold", 0)), owners, profile.get("sidequests", {}))
 				model["critical"] = permanent and raw.get("name", "") in CampaignDifficultyScript.catalog().critical
 				model["absent"] = raw.get("name", "") in chapter.get("absent", [])
 				if chapter.has("deployment_order"):
@@ -600,7 +601,7 @@ static func _weapon_ranks(unit: Dictionary, primary: StringName) -> Array[Dictio
 	return ranks
 
 
-static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
+static func _unit_model(unit: Dictionary, gold: int, owners := {}, records := {}) -> Dictionary:
 	var uid := String(unit.get("id", ""))
 	var class_id := StringName(String(unit.get("classId", "")))
 	var stats: Dictionary = unit.get("stats", {}) if unit.get("stats", {}) is Dictionary else {}
@@ -622,13 +623,15 @@ static func _unit_model(unit: Dictionary, gold: int) -> Dictionary:
 		}
 	var catalog: Array = []
 	var listed := {}
-	for item: Variant in EquipmentDataScript.catalog_for(class_id, unit):
+	for item: Variant in Roster.gear_catalog(class_id, unit, records):
 		if item is not Dictionary:
 			continue
 		var entry: Dictionary = item
 		var entry_id := String(entry.get("id", ""))
 		var check: Dictionary = EquipmentDataScript.can_equip(unit, StringName(entry_id))
 		var wid := StringName(EquipmentDataScript.get_entry(StringName(entry_id)).get(&"weapon_id", &""))
+		if owners.has(entry_id) and owners[entry_id].id != uid:
+			check = {ok = false, reason = "已由%s穿戴，请先卸下" % CharacterNames.display(owners[entry_id].name)}
 		listed[wid] = true
 		var stock := WeaponDataScript.stock(unit, wid)
 		var emergency := WeaponDataScript.emergency_replacement(unit, wid, gold)

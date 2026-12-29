@@ -1,14 +1,70 @@
 [gd_scene format=3]
 
+[sub_resource type="StyleBoxFlat" id="Frame"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.0745, 0.1255, 0.2118, 0.929)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.62, 0.62, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
 
-
-[node name="TownHint" type="PanelContainer"]
+[node name="TownHint" type="ColorRect"]
+visible = false
 layout_mode = 3
-offset_left = 20.0
-offset_top = 18.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.09, 0.52)
 
-[node name="Hint" type="Label" parent="."]
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -284.0
+offset_right = 284.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Frame")
+
+[node name="Rows" type="VBoxContainer" parent="Panel"]
 layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Panel/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "快捷键"
+horizontal_alignment = 1
+
+[node name="Rule" type="HSeparator" parent="Panel/Rows"]
+layout_mode = 2
+
+[node name="Hint" type="Label" parent="Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/line_spacing = 8
 theme_override_font_sizes/font_size = 18
-theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "城镇 · 移动与交互提示"
+autowrap_mode = 3
+
+[node name="Close" type="Button" parent="Panel/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "关闭"
+
+[connection signal="pressed" from="Panel/Rows/Close" to="." method="hide"]

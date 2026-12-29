@@ -83,6 +83,14 @@ func setup_captions(chapter: Dictionary, campaign_token: String) -> void:
 	var scheduler = StoryActSchedulerScript.new()
 	var overrides: Dictionary = binding.get("trigger_overrides", {}).duplicate()
 	var required: Array = binding.get("required_scenes", []).duplicate()
+	# 银泪河旧友随初始阵容出场时，首轮操作前重逢。援军阵容沿用接战时机。
+	if chapter_id == "ch01":
+		if chapter.enemyUnits.any(func(u): return talk.role(u) == "imperial_friend"):
+			overrides["ch01_mid_old_friend"] = "turn_1_start"
+		for wave: Dictionary in chapter.get("reinforcements", []):
+			if wave.get("faction") == &"player" and wave.units.any(func(u): return talk.role(u) == "knight_officer"):
+				overrides["ch01_mid_rally"] = "officer_arrival"
+				break
 	# 新版河谷战场的囚牢戏只随招降触发。旧地图没有待招降的窃贼，仍按原回合播放。
 	if chapter_id == "ch06" and chapter.enemyUnits.any(func(u): return talk.role(u) == "thief"):
 		overrides["ch06_mid_thief_defects"] = "recruit"
@@ -300,6 +308,9 @@ func pre_battle_act() -> void:
 
 func turn_act(turn_num: int) -> void:
 	await boss_state_act()
+	if _chapter_id == "ch01" and is_instance_valid(stage) and stage.chapter.playerUnits.any(
+			func(u): return u.get("reinforcement", false) and not u.isDead and talk.role(u) == "knight_officer"):
+		await event_act("ch01_mid_rally")
 	await _play_all(func() -> Dictionary: return _scheduler.act_for_boss_or_turn(turn_num))
 
 

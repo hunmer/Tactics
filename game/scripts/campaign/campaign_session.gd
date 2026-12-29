@@ -401,6 +401,7 @@ func load_profile(profile_id: String) -> Dictionary:
 
 
 func _activate_profile(state: Dictionary, attempt: Dictionary) -> void:
+	Roster.gear_owners(state.roster, true)
 	_state = state
 	_attempt = attempt
 	_last_result = {}
@@ -499,6 +500,8 @@ func town_quest_action(npc: String, id: String, action: String) -> String:
 	staged["sidequests"] = context.records
 	staged["tracked_quest"] = Sidequests.tracked_id(staged)
 	var result := _save_quests(staged)
+	if result.ok and id == "13" and action in ["A", "B"]:
+		message += "\n获得报酬：幸运坠饰 ×1"
 	if result.ok and action == "accept":
 		feedback_requested.emit(&"ui_quest")
 	return message if result.ok else "无法保存委托进度，请重试。%s" % result.error
@@ -576,7 +579,28 @@ func _commit_trade(trade: Dictionary, reason: String) -> Dictionary:
 
 
 func equip_item(roster_id: String, entry_id: String, replace_broken := false) -> Dictionary:
+	if not Roster.gear_unlocked(entry_id, _state.get("sidequests", {})):
+		return {ok = false, error = "完成对应的委托后才能装备"}
+	var owner: Dictionary = Roster.gear_owners(_state.get("roster", [])).get(entry_id, {})
+	if not owner.is_empty() and owner.id != roster_id and not replace_broken:
+		return {ok = false, error = "已由%s穿戴，请先卸下" % owner.name}
 	return _edit_gear(roster_id, Equipment.equip.bind(int(_state.get("gold", 0)), entry_id, replace_broken), "equipped")
+
+
+func smart_equip(roster_id: String, all_members: bool) -> Dictionary:
+	if _state.is_empty() or not _attempt.is_empty():
+		return {ok = false, error = "仅可在战前整备时更换装备"}
+	var staged := _state.duplicate(true)
+	var targets: Array = staged.roster if all_members else [Roster.find_unit(staged, roster_id)]
+	var changed := 0
+	for unit in targets:
+		if unit.is_empty() or unit.get("isDead", false):
+			if not all_members:
+				return {ok = false, error = "队员不可用"}
+			continue
+		changed += Equipment.smart_equip(unit, Roster.gear_owners(staged.roster), staged.get("sidequests", {}))
+	var receipt := {ok = true, changed = changed}
+	return _commit_preparation(staged, receipt, "equipped") if changed > 0 else receipt
 
 
 func unequip_item(roster_id: String, slot: String) -> Dictionary:

@@ -65,9 +65,16 @@ func _record(args: PackedStringArray) -> void:
 		if frame >= fps * LIMIT_SECONDS:
 			failure = "录制超过 10 分钟，请缩短剧情或分段导出。"
 			break
+		# 固定帧率录制可能远快于异步 MP4 解码，限制影片段的采集速度，避免跳帧、反复 seek。
+		var pace_video := story != null and story.state == "video" and story._video.stream.is_class("FFmpegVideoStream")
+		var started := Time.get_ticks_usec()
 		if not await capture_frame():
 			OS.remove_logger(errors)
 			return
+		if pace_video:
+			var remaining := roundi(1000000.0 / fps) - (Time.get_ticks_usec() - started)
+			if remaining > 0:
+				OS.delay_usec(remaining)
 		_advance_dialogue()
 	OS.remove_logger(errors)
 	if not errors.message.is_empty() or not failure.is_empty():

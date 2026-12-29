@@ -97,8 +97,21 @@ func _run() -> void:
 	copy.store_buffer(FileAccess.get_file_as_bytes(VIDEO))
 	copy.close()
 	payload["videos"] = {"clip": temp_path}
+	payload["subtitles"] = {"clip": "1\r\n00:00:00,000 --> 00:00:00,800\r\n上行\r\n下行\r\n\r\n2\n00:00:01,000 --> 00:00:02,000\n下一句"}
 	var player := _player(payload)
 	_check(player.state == "video" and player.current_step == "video", "real Theora stream starts")
+	var subs = player._subtitles
+	_check(subs.visible and subs.text == "上行\n下行", "播放时显示多行字幕")
+	var fade := minf(Player.VIDEO_FADE_SECONDS, player._video_length * 0.5)
+	player._fade_video(player._video_length - fade * 0.5)
+	_check(is_equal_approx(player._video.self_modulate.r, 0.5) and is_equal_approx(player._video.volume, 0.5), "片尾画面和音量同步渐隐")
+	player._fade_video(player._video_length)
+	_check(player._video.self_modulate == Color.BLACK and is_zero_approx(player._video.volume) and subs.visible, "片尾黑场静音，字幕独立显示")
+	player._fade_video(player._video_length - fade)
+	subs.show_at(0.8)
+	_check(not subs.visible, "间隔隐藏字幕")
+	subs.show_at(1.0)
+	_check(subs.text == "下一句", "起始时间切换字幕")
 	await process_frame
 	await process_frame
 	var toolbar := player._video_toolbar as PixelMargin
@@ -109,6 +122,8 @@ func _run() -> void:
 	while player.state in ["video", "transition"] and Time.get_ticks_msec() < deadline:
 		await create_timer(0.02).timeout
 	_check(player.state == "dialogue" and player.current_step == "dialogue", "native finished starts dialogue automatically")
+	_check(player._video.self_modulate == Color.WHITE and is_equal_approx(player._video.volume, 1.0), "影片结束恢复音量和画面")
+	_check(not subs.visible and subs.text.is_empty(), "影片结束清空字幕")
 	var dialogue := player.get_node_or_null("PreviewDialogue")
 	if dialogue != null:
 		var view := dialogue.get_child(0) as SrpgView
@@ -124,6 +139,8 @@ func _run() -> void:
 		await process_frame
 		await process_frame
 		_check(player.state == "finished", "terminal node ends preview")
+		_check(player.has_node("CampaignModal") and not player._panel.visible
+			and player.find_child("Action_next", true, false) == null, "路线末尾只显示关闭弹窗")
 	player.free()
 	_check_recording(payload)
 	DirAccess.remove_absolute(temp_path)
@@ -139,12 +156,22 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	_check(player.state == "finished", "isolated action never follows graph links")
+	player.find_child("Action_next", true, false).pressed.emit()
+	_check(player.state == "choice", "单幕结束后手动进入路线选择")
+	player._panel.emit_action("dialogue.choice", {"choice_id": "left"})
+	_check(player.current_step == "left" and player.state == "dialogue", "进入选中的下一幕")
 	player.free()
 
+	isolated.flow.edges.pop_back()
 	isolated["startLine"] = 1
 	player = _player(isolated)
 	_check(player._dialogue.get_child(0).model.text == "2nd line", "独立回放从指定的台词开始")
 	_check(isolated.chapters[0].scenes[0].lines.size() == 2, "回放保留全部台词及原行号")
+	player._dialogue.get_child(0).emit_action("dialogue.advance", {})
+	await process_frame
+	await process_frame
+	player.find_child("Action_next", true, false).pressed.emit()
+	_check(player.current_step == "left" and player._dialogue.get_child(0).model.text == "Left", "续播从下一幕第一句开始")
 	player.free()
 
 	player = _player(payload)
@@ -160,6 +187,7 @@ func _run() -> void:
 		DirAccess.remove_absolute(temp_path)
 	else:
 		_check(false, "create invalid video for negative case")
+	await _check_mp4()
 	await _check_stage()
 	await _check_campaign_routes()
 	await _check_failure_capture()
@@ -168,14 +196,31 @@ func _run() -> void:
 	quit(0 if _fails == 0 else 1)
 
 
+func _check_mp4() -> void:
+	var payload := _payload()
+	var path := ProjectSettings.globalize_path("res://tests/fixtures/story_flow_preview.mp4")
+	payload.videos = {"clip": path}
+	payload.subtitles = {"clip": "1\n00:00:00,000 --> 00:00:00,750\n字幕"}
+	var player := _player(payload)
+	_check(player.state == "video" and absf(player._video_length - 0.8) < 0.1 and player._subtitles.visible, "MP4 带音轨、时长与字幕")
+	var deadline := Time.get_ticks_msec() + 3500
+	var advanced := false
+	while player.state in ["video", "transition"] and Time.get_ticks_msec() < deadline:
+		if player.state == "video" and player._video.stream_position > 0.3:
+			advanced = true
+		await create_timer(0.02).timeout
+	_check(advanced and player.state == "dialogue", "MP4 播放完自动进入对话")
+	player.free()
+
+
 func _check_recording(payload: Dictionary) -> void:
 	var trace := _record_snapshot("story", payload)
 	_check(trace.get("video", 0) > 2 and trace.steps == ["video", "dialogue", "left"]
 		and trace.lines == ["1st line", "2nd line", "Left"], "录制完整视频、逐句对白和首条分支")
 	_check_recording_route(payload)
-	# 短夹具不含音轨。内置 cv02 同时含 Theora 和 Vorbis，视频轨时长 46.083 秒。
+	# 短夹具不含音轨。内置 cv02 同时含 H.264 和 AAC，视频轨时长 46.083 秒。
 	var paths := preload("res://scripts/studio/archive_paths.gd")
-	var video := paths.source_path("game_data/resources/%s/videos/cv02_ch01_silver_tear_fire_hw_3danime_480p.ogv" % paths.BUILTIN_PROJECT_ID)
+	var video := paths.source_path("game_data/resources/%s/videos/cv02_ch01_silver_tear_fire_hw_3danime_480p.mp4" % paths.BUILTIN_PROJECT_ID)
 	trace = _record_snapshot("story", {"flow": payload.flow, "nodeId": "video", "videos": {"clip": video}})
 	_check(absf(trace.get("video", 0) - 46.083 * 30) < 5, "带音轨的视频以原速导出，时长不受音频时钟影响")
 	var clip := payload.duplicate(true)
@@ -393,8 +438,17 @@ func _check_stage() -> void:
 		"id": "stage_map", "mapType": "scene", "rows": ["......", "......", "......"],
 		"playerUnits": [{"class": "swordsman", "x": 0, "y": 2}], "npcUnits": [{"class": "soldier", "name": "路人", "x": 2, "y": 1}],
 		"cutscenes": [cutscene]}}, "left": {"cutscene": "talk", "document": {"id": "broken", "mapType": "scene", "rows": []}}}
-	var player := _player(payload)
+	var intro := payload.duplicate(true)
+	intro.flow.nodes.push_front({"id": "v", "kind": "video", "refId": "clip"})
+	intro.flow.edges.push_front({"id": "intro", "from": "v", "to": "a"})
+	intro.videos = {"clip": ProjectSettings.globalize_path(VIDEO)}
+	var player := _player(intro)
 	var stage: Node2D = player._stage
+	_check(player.state == "video" and stage != null and not stage.visible and not stage.can_process(), "影片播放时预建舞台，不提前演出")
+	player._video_toolbar.get_node("Skip").pressed.emit()
+	await process_frame
+	await process_frame
+	_check(stage != null and stage == player._stage and stage.visible and stage.can_process(), "跳过影片后立即复用预建舞台")
 	_check(stage != null and stage.is_staging() and player.state == "dialogue", "绑定的幕在地图上演出")
 	if stage == null:
 		player.free()

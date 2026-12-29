@@ -9,11 +9,12 @@ function projectVideos(tree: ResourceNode, mode: "preview" | "story") {
     else if (node.mime.startsWith("video/")) files.push(node)
   }
   visit(tree)
-  // 同目录同名的 MP4 用于网页预览，OGV 用于剧情引用。
+  // 预览与剧情共用 MP4，旧项目仍支持 OGV。
   const originals = new Set(files.filter(file => /\.mp4$/i.test(file.path)).map(file => file.path.slice(0, -4)))
   return files.filter(file => {
     const ogv = /\.ogv$/i.test(file.path)
-    return mode === "story" ? ogv && file.path.length <= 512 : !ogv || !originals.has(file.path.slice(0, -4))
+    if (mode === "story") return (ogv || /\.mp4$/i.test(file.path)) && file.path.length <= 512
+    return !ogv || !originals.has(file.path.slice(0, -4))
   }).sort((a, b) => a.path.localeCompare(b.path))
 }
 
